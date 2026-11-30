@@ -149,7 +149,8 @@ typology:
     references:
     - FinCEN, Advisory on Elder Financial Exploitation (2022)
   - ref: IND-BEH-122
-    context: Older customers cash in retirement savings to buy bullion collected by couriers.
+    context: Older customers cash in retirement savings to buy bullion, or set aside cash, cards or other
+      valuables, for a courier to collect from their home.
     controls:
     - CTL-075
     - CTL-170

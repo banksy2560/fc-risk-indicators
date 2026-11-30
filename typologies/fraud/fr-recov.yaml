@@ -72,7 +72,8 @@ typology:
       Scam Centers (FIN-2026-Alert005) (2026-09-03) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Scam-Centers.pdf>
       [agent-retrieved 2026-11-27]
   - ref: IND-BEH-122
-    context: Retirement or investment savings are cashed in to buy gold that a courier will collect.
+    context: Retirement or investment savings are cashed in to buy gold, or cash, cards or other valuables
+      are set aside, for a courier to collect from the customer's home.
     controls:
     - CTL-075
     - CTL-170

@@ -1,6 +1,6 @@
 # Reverse index (generated, do not edit)
 
-121 typologies, 710 canonical indicators, 178 canonical controls.
+121 typologies, 709 canonical indicators, 178 canonical controls.
 
 ## Most reused controls
 
@@ -17,7 +17,7 @@
 | CTL-103 | Funds hold, freeze and recall procedure | 27 | 25 |
 | CTL-005 | Beneficial ownership identification and verification | 27 | 21 |
 | CTL-046 | Third-party payer and depositor controls | 27 | 19 |
-| CTL-170 | Front-line recognition and conversation training | 26 | 47 |
+| CTL-170 | Front-line recognition and conversation training | 26 | 46 |
 | CTL-040 | Pass-through and rapid movement detection | 26 | 20 |
 | CTL-051 | Mule account detection model | 26 | 26 |
 | CTL-023 | Risk-based enhanced due diligence | 25 | 30 |

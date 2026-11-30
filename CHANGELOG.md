@@ -2,6 +2,11 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-01: AUSTRAC listing and courier-indicator merge
+
+- SRC-AUSTRAC no longer reads `https://www.austrac.gov.au/media-release/rss.xml`. That feed's newest item is 26 Aug 2026. The weekly ingest now reads the server-rendered news and media releases listing at `https://www.austrac.gov.au/news-and-media/news-and-media-releases` (newest first). Akamai stalls ordinary HTTP/1.1 clients, so this source is fetched with curl over HTTP/2 and a browser User-Agent. A dry run parsed November 2026 items, including the 20 Nov, 11 Nov and 3 Nov releases. AUSTRAC has not been seeded before, so the first successful ingest records items already published as seen and does not report them again.
+- Merged IND-BEH-127 into IND-BEH-122. The schema has no retired, alias or merged-id field (`status` is only draft, sme_reviewed or validated), so IND-BEH-127 was removed and every typology link now points at IND-BEH-122. The canonical wording covers cash, bank cards, gold or other valuables collected by a courier at the customer's home. FinCEN (3 Sep 2026) and Scamwatch (20 Nov 2026) evidence are both on IND-BEH-122. FR-IMP keeps a single link; FR-RECOV and FR-VULN already linked IND-BEH-122. No FR-APP or CY-* typology linked IND-BEH-127.
+
 ## 2026-12-01: monthly fallback scan (quarantined sources)
 Scope: only the five sources the weekly ingest could not fetch on 2026-11-27 and 2026-11-30 (`ingest/quarantine/`): FATF, AUSTRAC, National Anti-Scam Centre / Scamwatch, INTERPOL and the DFAT Australian Sanctions Office. Their public pages were read by hand for publications dated about 1 Nov to 1 Dec 2026. AI-drafted and unreviewed. Snapshot hashes are SHA-256 of the extracted page text, because scripted downloads of these sites were still blocked or timed out.
 

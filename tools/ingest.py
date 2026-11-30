@@ -3,6 +3,7 @@
 
 Usage:
   python3 tools/ingest.py [root]
+  python3 tools/ingest.py --dry-run [root]
   python3 tools/ingest.py --pr-body ingest/new/YYYY-MM-DD.json
 
 Reads sources/registry.yaml. For each source, fetches one public listing
@@ -14,11 +15,20 @@ ingest/seen.json maps each hash to the UTC date it was first seen. The first
 successful fetch of a source records items already published on or before that
 day as seen, and does not report them. Later runs write unseen items to
 ingest/new/YYYY-MM-DD.json. A source that fails is appended to
-ingest/quarantine/YYYY-MM-DD.json and does not fail the run.
+ingest/quarantine/YYYY-MM-DD.json and does not fail the run. --dry-run fetches
+and prints the same counts and does not write those files.
 
-Dependencies: requests, feedparser, PyYAML (see requirements.txt).
+A source may set transport: curl. That fetch uses curl over HTTP/2 with a
+browser User-Agent. Ordinary HTTP/1.1 clients (including requests) are stalled
+by some edges, including Akamai in front of austrac.gov.au. When transport is
+not set and the requests attempt fails, the same curl request is tried once
+before the source is quarantined. An optional html_title_class names the
+element whose text is the publication title on an HTML listing.
+
+Dependencies: requests, feedparser, PyYAML (see requirements.txt). curl is
+required for the HTTP/2 fallback and is present on GitHub-hosted runners.
 """
-import argparse, hashlib, html, json, re, sys, time
+import argparse, hashlib, html, json, re, subprocess, sys, tempfile, time
 from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -33,6 +43,11 @@ UA = "fc-risk-indicators/ingest (+https://github.com/banksy2560/fc-risk-indicato
 UA_ALT = (
     "Mozilla/5.0 (compatible; fc-risk-indicators/ingest; "
     "+https://github.com/banksy2560/fc-risk-indicators)"
+)
+# Browser navigation headers. Used when a host stalls the clients above (AUSTRAC/Akamai).
+UA_BROWSER = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 FETCH_OK = {"rss", "atom", "html", "json", "manual"}
 TRACKING = {
@@ -63,6 +78,28 @@ YEAR_RE = re.compile(r"\b(20\d{2})\b")
 
 class FetchError(Exception):
     pass
+
+
+class ResponseHeaders(dict):
+    """Header map that matches requests' case-insensitive lookup."""
+
+    def get(self, key, default=None):
+        if key in self:
+            return super().get(key, default)
+        folded = key.lower()
+        for name, value in self.items():
+            if name.lower() == folded:
+                return value
+        return default
+
+
+class Fetched:
+    def __init__(self, url, status_code, content, headers):
+        self.url = url
+        self.status_code = status_code
+        self.content = content
+        self.headers = headers
+        self.text = content.decode("utf-8", errors="replace")
 
 
 class Node:
@@ -245,7 +282,87 @@ def looks_like_wall(response):
     ))
 
 
-def fetch_url(session, url):
+def _accept_response(response):
+    if response.status_code in (429, 500, 502, 503, 504) or looks_like_wall(response):
+        raise FetchError(f"HTTP {response.status_code} from {response.url} (blocked or transient)")
+    if response.status_code >= 400 or response.status_code < 200:
+        raise FetchError(f"HTTP {response.status_code} from {response.url}")
+    if not response.content:
+        raise FetchError(f"empty body from {response.url}")
+    return response
+
+
+def _curl_headers(text):
+    blocks = []
+    current = []
+    for line in text.splitlines():
+        if line.startswith("HTTP/"):
+            if current:
+                blocks.append(current)
+            current = [line]
+        else:
+            current.append(line)
+    if current:
+        blocks.append(current)
+    headers = ResponseHeaders()
+    if not blocks:
+        return headers
+    for line in blocks[-1][1:]:
+        if ":" not in line:
+            continue
+        name, value = line.split(":", 1)
+        headers[name.strip()] = value.strip()
+    return headers
+
+
+def fetch_curl(url):
+    """HTTP/2 GET with a browser User-Agent.
+
+    austrac.gov.au (Akamai) completes TLS for requests and then never sends a
+    response. The same URL answers curl --http2 with browser navigation headers.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        body_path = Path(tmp) / "body"
+        header_path = Path(tmp) / "headers"
+        cmd = [
+            "curl", "--http2", "--silent", "--show-error", "--location",
+            "--max-redirs", "5",
+            "--connect-timeout", "10", "--max-time", "35",
+            "--compressed",
+            "-A", UA_BROWSER,
+            "-H", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,application/rss+xml;q=0.8,*/*;q=0.8",
+            "-H", "Accept-Language: en",
+            "-H", "Upgrade-Insecure-Requests: 1",
+            "-H", "Sec-Fetch-Dest: document",
+            "-H", "Sec-Fetch-Mode: navigate",
+            "-H", "Sec-Fetch-Site: none",
+            "-H", "Sec-Fetch-User: ?1",
+            "-D", str(header_path),
+            "-o", str(body_path),
+            "-w", "%{http_code} %{url_effective}",
+            url,
+        ]
+        try:
+            proc = subprocess.run(cmd, capture_output=True, timeout=45)
+        except FileNotFoundError as exc:
+            raise FetchError("curl is not installed; cannot use the HTTP/2 browser fallback") from exc
+        except subprocess.TimeoutExpired as exc:
+            raise FetchError(f"curl fallback timed out for {url}") from exc
+        if proc.returncode != 0:
+            err = proc.stderr.decode("utf-8", errors="replace").strip()
+            raise FetchError(f"curl fallback failed ({proc.returncode}): {err or 'no stderr'}")
+        trailer = proc.stdout.decode("utf-8", errors="replace").strip()
+        parts = trailer.split(" ", 1)
+        if not parts or not parts[0].isdigit():
+            raise FetchError(f"curl fallback status unreadable for {url}: {trailer!r}")
+        status = int(parts[0])
+        final = parts[1].strip() if len(parts) > 1 and parts[1].strip() else url
+        body = body_path.read_bytes() if body_path.exists() else b""
+        header_text = header_path.read_text(encoding="utf-8", errors="replace") if header_path.exists() else ""
+        return Fetched(final, status, body, _curl_headers(header_text))
+
+
+def fetch_requests(session, url):
     errors = []
     headers = {
         "Accept": "application/rss+xml, application/atom+xml, application/xml, application/json, text/html;q=0.9, */*;q=0.8",
@@ -258,16 +375,28 @@ def fetch_url(session, url):
             errors.append(f"{type(exc).__name__}: {exc}")
             time.sleep(2)
             continue
-        if response.status_code in (429, 500, 502, 503, 504) or looks_like_wall(response):
-            errors.append(f"HTTP {response.status_code} from {response.url} (blocked or transient)")
+        try:
+            return _accept_response(response)
+        except FetchError as exc:
+            errors.append(str(exc))
             time.sleep(2)
             continue
-        if response.status_code >= 400:
-            errors.append(f"HTTP {response.status_code} from {response.url}")
-            time.sleep(1)
-            continue
-        return response
     raise FetchError("; ".join(errors) or f"fetch failed for {url}")
+
+
+def fetch_url(session, url, transport=""):
+    mode = (transport or "").strip().lower()
+    if mode == "curl":
+        return _accept_response(fetch_curl(url))
+    if mode not in {"", "requests"}:
+        raise FetchError(f"unknown transport {transport!r}")
+    try:
+        return fetch_requests(session, url)
+    except FetchError as first:
+        try:
+            return _accept_response(fetch_curl(url))
+        except FetchError as second:
+            raise FetchError(f"{first}; {second}") from second
 
 
 def entry_link(entry):
@@ -381,7 +510,22 @@ def _collect(node, out):
     return child_hit
 
 
-def parse_html(text, page_url):
+def _class_text(node, needle):
+    if not needle:
+        return ""
+    classes = (node.attrs.get("class") or "").split()
+    if needle in classes:
+        text = clean_title(node.text())
+        if len(text) >= 12:
+            return text
+    for child in node.children:
+        found = _class_text(child, needle)
+        if found:
+            return found
+    return ""
+
+
+def parse_html(text, page_url, title_class=""):
     parser = ListingHTML()
     parser.feed(text)
     parser.close()
@@ -411,7 +555,10 @@ def parse_html(text, page_url):
         heading = _first_heading(block)
         texts = [clean_title(t) for t in _block_texts(block)]
         texts = [t for t in texts if t and not parse_date(t, host) and t.casefold() not in SKIP_LINK]
-        if heading and len(heading) >= 12:
+        titled = _class_text(block, title_class)
+        if titled:
+            title = titled
+        elif heading and len(heading) >= 12:
             title = heading
         elif texts:
             title = max(texts, key=len)
@@ -540,7 +687,7 @@ def pr_body(path):
     print("\n".join(lines))
 
 
-def ingest(root):
+def ingest(root, dry_run=False):
     root = Path(root)
     registry_path = root / "sources" / "registry.yaml"
     if not registry_path.exists():
@@ -575,13 +722,13 @@ def ingest(root):
             print(f"{source_id:12} {method or '-':6} FAIL  registry entry is incomplete")
             continue
         try:
-            response = fetch_url(session, feed_url)
+            response = fetch_url(session, feed_url, source.get("transport") or "")
             raw = response.content
             snapshot = {"sha256": sha256_bytes(raw), "of": "response_body", "bytes": len(raw)}
             if method in {"rss", "atom"}:
                 parsed = parse_feed(raw, response.url)
             elif method == "html":
-                parsed = parse_html(response.text, response.url)
+                parsed = parse_html(response.text, response.url, source.get("html_title_class") or "")
             else:
                 parsed = parse_json(raw, source, response.url)
         except FetchError as exc:
@@ -624,6 +771,18 @@ def ingest(root):
         seeded[source_id] = seeded.get(source_id) or day
         label = "seed" if first else "scan"
         print(f"{source_id:12} {method:6} ok    {label}  fetched {len(parsed):3}  seeded {added:3}  new {fresh:3}")
+        if dry_run:
+            ordered = sorted(parsed, key=lambda item: item.get("published") or "", reverse=True)
+            for item in ordered[:12]:
+                published = item.get("published") or "-"
+                print(f"    {published:10}  {item['title'][:110]}")
+            if len(ordered) > 12:
+                print(f"    ... {len(ordered) - 12} more")
+
+    if dry_run:
+        print(f"seen={len(seen)} new={len(new_items)} quarantined={len(failures)}")
+        print("dry-run: wrote nothing")
+        return 0
 
     write_seen(seen_path, meta["_meta"], seen)
     wrote_new = None
@@ -650,12 +809,13 @@ def ingest(root):
 def main(argv):
     parser = argparse.ArgumentParser(description="Fetch and de-duplicate public authority publications.")
     parser.add_argument("root", nargs="?", default=".", help="repository root")
+    parser.add_argument("--dry-run", action="store_true", help="fetch and report without writing seen.json, ingest/new or quarantine")
     parser.add_argument("--pr-body", metavar="JSON", help="print a pull-request body for an ingest/new file and exit")
     args = parser.parse_args(argv)
     if args.pr_body:
         pr_body(args.pr_body)
         return 0
-    return ingest(args.root)
+    return ingest(args.root, dry_run=args.dry_run)
 
 
 if __name__ == "__main__":

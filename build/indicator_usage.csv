@@ -5,7 +5,7 @@ IND-BEH-003,Unable or unwilling to explain transaction purpose or origin,behavio
 IND-BEH-004,"Customer accompanied, directed or coached by a third party",behavioural,high,4,FR-RECOV;FR-VULN;HT-TRAFFICK;ML-MULE
 IND-BEH-005,Account controlled or used by someone other than the holder,behavioural,high,5,CY-GIGPLAT;HT-FORCEDLAB;HT-TRAFFICK;ML-THIRDPARTY;SANC-CRYPTO
 IND-BEH-006,Customer on a live call while transacting,behavioural,high,2,CY-ATM;FR-APP
-IND-BEH-007,"Remote-access, emulator or automation tools in session",behavioural,high,3,CY-ATOMULE;CY-NEOBANK;FR-APP
+IND-BEH-007,"Remote-access, emulator or automation tools in session",behavioural,high,4,CY-ATOMULE;CY-NEOBANK;FR-APP;FR-IMP
 IND-BEH-008,"Login from unfamiliar device, location or infrastructure",behavioural,high,2,FR-ATO;FR-IMP
 IND-BEH-009,Multiple failed logins followed by success,behavioural,medium,2,CY-ATOMULE;FR-ATO
 IND-BEH-010,SIM swap or number port before transfers,behavioural,high,2,CY-MVTS;FR-ATO
@@ -125,6 +125,7 @@ IND-BEH-123,"Account accessed through VPN, email or web infrastructure publicly 
 IND-BEH-124,One-sided payment messaging that continues without reply or after warnings,behavioural,medium,1,OP-PAYTEXT
 IND-BEH-125,Customer shares account or payment-alias details with an online gambling or gaming app in return for credits,behavioural,medium,1,OP-SCAMBLE
 IND-BEH-126,"Gambler conceals identity or location with repeated VPN use, many devices or mismatched residence",behavioural,medium,1,ML-CASINO
+IND-BEH-127,Customer hands cash or bank cards to a courier sent to their home by a caller,behavioural,high,1,FR-IMP
 IND-CPT-001,Customs broker or freight forwarder with unusually high disbursements,counterparty,medium,1,BC-FACILIT
 IND-CPT-002,Third party has no anti-bribery policy or refuses audit rights,counterparty,medium,1,BC-FACILIT
 IND-CPT-003,Intermediary introduced by official or customer insists on use,counterparty,high,1,BC-FACILIT

@@ -15,7 +15,7 @@ An open-source catalogue of financial crime **risk indicators (red flags)** orga
 ## Layout
 ```
 controls/<family>.yaml        # 178 canonical controls, each defined once
-indicators/<category>.yaml    # 709 canonical indicators, each defined once
+indicators/<category>.yaml    # 710 canonical indicators, each defined once
 typologies/<domain>/*.yaml    # 121 typologies linking to indicators + controls
 sources/registry.yaml         # public authoritative sources and publications scanned
 ingest/seen.json              # hash of each publication already seen, and when

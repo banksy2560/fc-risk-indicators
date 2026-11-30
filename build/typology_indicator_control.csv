@@ -1052,6 +1052,10 @@ FR-IMP,fraud,IND-BEH-121,"Customer says an official told them to pay in crypto, 
 FR-IMP,fraud,IND-BEH-121,"Customer says an official told them to pay in crypto, gold, gift cards or by international wire",high,CTL-074,Customer education and awareness,preventive,fraud_prevention_friction
 FR-IMP,fraud,IND-BEH-122,Savings or retirement funds withdrawn to buy gold that is handed to a courier,high,CTL-075,Trusted-contact and vulnerable-customer process,preventive,fraud_prevention_friction
 FR-IMP,fraud,IND-BEH-122,Savings or retirement funds withdrawn to buy gold that is handed to a courier,high,CTL-170,Front-line recognition and conversation training,preventive,training_culture
+FR-IMP,fraud,IND-BEH-007,Screen-sharing app installed at a fake support caller's request,high,CTL-091,Behavioural biometrics and session analytics,detective,behavioural_device_analytics
+FR-IMP,fraud,IND-BEH-007,Screen-sharing app installed at a fake support caller's request,high,CTL-170,Front-line recognition and conversation training,preventive,training_culture
+FR-IMP,fraud,IND-BEH-127,Customer hands cash or bank cards to a courier sent to their home by a caller,high,CTL-075,Trusted-contact and vulnerable-customer process,preventive,fraud_prevention_friction
+FR-IMP,fraud,IND-BEH-127,Customer hands cash or bank cards to a courier sent to their home by a caller,high,CTL-170,Front-line recognition and conversation training,preventive,training_culture
 FR-INS,fraud,IND-TYP-025,Claim shortly after policy inception or increase in cover,high,CTL-084,"Income, affordability and underwriting verification",preventive,fraud_prevention_friction
 FR-INS,fraud,IND-TYP-025,Claim shortly after policy inception or increase in cover,high,CTL-085,Claims analytics and payment verification,detective,fraud_prevention_friction
 FR-INS,fraud,IND-TYP-025,Claim shortly after policy inception or increase in cover,high,CTL-083,Consortium and external intelligence data,detective,fraud_prevention_friction

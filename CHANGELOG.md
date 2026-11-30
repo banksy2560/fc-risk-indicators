@@ -2,6 +2,27 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-01: monthly fallback scan (quarantined sources)
+Scope: only the five sources the weekly ingest could not fetch on 2026-11-27 and 2026-11-30 (`ingest/quarantine/`): FATF, AUSTRAC, National Anti-Scam Centre / Scamwatch, INTERPOL and the DFAT Australian Sanctions Office. Their public pages were read by hand for publications dated about 1 Nov to 1 Dec 2026. AI-drafted and unreviewed. Snapshot hashes are SHA-256 of the extracted page text, because scripted downloads of these sites were still blocked or timed out.
+
+Added
+- 1 canonical indicator: IND-BEH-127 (customer hands cash or bank cards to a courier sent to their home by a caller), linked in FR-IMP.
+
+Updated
+- IND-BEH-007 (remote-access tools in session): Scamwatch evidence added (named screen-sharing apps used in fake tech-support scams), and newly linked in FR-IMP.
+- FR-IMP: Scamwatch 2026-11-20 alert added as a source.
+- ML-PMLN: AUSTRAC 2026-11-03 article added as a source (crime as a service; cash to crypto; shell companies as corporate money mules). No new links.
+- `sources/registry.yaml`: 2 publications recorded. `build/` and `site/` regenerated.
+
+Screened, nothing extracted
+- FATF: scam compounds report (5 Nov 2026) already extracted on 2026-11-27; support for low-capacity countries (18 Nov 2026) has no indicators.
+- AUSTRAC: Pacific FIU leaders on drug money (11 Nov 2026) and Comanchero OMCG US sanctions (20 Nov 2026) have no new red flags. The AUSTRAC media-release RSS feed's newest item is dated 26 Aug 2026, so it no longer lists new releases.
+- Scamwatch / NASC: travel scams (16 Nov 2026) and buying and selling scams (3 Nov 2026) are consumer guidance already covered by FR-APP and FR-IMP.
+- INTERPOL: November operations (migrant smuggling 10 Nov, vehicle trafficking 20 Nov, illicit food 25 Nov, Mediterranean border security 26 Nov, General Assembly 30 Nov) give operational results, not financial red flags.
+- DFAT Australian Sanctions Office: November items are listings, delistings and a webinar notice, with no red flags.
+
+Primary sources: Scamwatch, Scam alert: Microsoft pop-up IT support scams (20 Nov 2026); AUSTRAC, Shell companies, crypto and offshore transfers reveal the business of money laundering (3 Nov 2026).
+
 ## 2026-11-27: publication ingest
 The repetitive fetch and de-duplication of the weekly scan now runs in code. `tools/ingest.py` reads `sources/registry.yaml`, fetches each public listing (RSS, Atom, HTML or JSON), and records a SHA-256 of the normalised URL and title in `ingest/seen.json`. The first successful fetch of a source seeds items already published. Later runs write only unseen items to `ingest/new/YYYY-MM-DD.json`. A source that fails goes to `ingest/quarantine/` and does not fail the run.
 

@@ -43,7 +43,7 @@ CTL-071,Cooling-off and delayed release for new payees,fraud_prevention_friction
 CTL-072,Risk-based transaction and account limits,fraud_prevention_friction,preventive,24,16,CY-ATM;CY-DEFI;CY-MVTS;CY-NFTGAME;CY-PREPAID;CY-RANSOM;CY-UNHOSTED;ML-FUNNEL;ML-LOANBACK;ML-MULE;PF-DPRKREV;SANC-CRYPTO;TF-CROWDFUND;TF-LONEACTOR;TF-VASP;XC-PRODUCT
 CTL-073,Strong authentication and step-up,fraud_prevention_friction,preventive,18,12,CY-ATOMULE;CY-GIGPLAT;CY-MVTS;CY-NEOBANK;CY-SYNTHID;FR-ATO;FR-BEC;FR-IMP;ML-MULE;OP-CYBERPROC;TF-VASP;XC-CHANNEL
 CTL-074,Customer education and awareness,fraud_prevention_friction,preventive,20,14,FR-ADV;FR-APP;FR-CHQ;FR-IDT;FR-IMP;FR-INS;FR-PONZ;FR-ROM;FR-TAX;FR-VULN;ML-PENSION;OP-CYBERPROC;OP-SCAMBLE;TF-CROWDFUND
-CTL-075,Trusted-contact and vulnerable-customer process,fraud_prevention_friction,preventive,14,7,FR-ADV;FR-APP;FR-IMP;FR-RECOV;FR-ROM;FR-VULN;ML-PENSION
+CTL-075,Trusted-contact and vulnerable-customer process,fraud_prevention_friction,preventive,15,7,FR-ADV;FR-APP;FR-IMP;FR-RECOV;FR-ROM;FR-VULN;ML-PENSION
 CTL-076,"Seller, organiser and payee verification with payout controls",fraud_prevention_friction,preventive,12,3,CY-GIGPLAT;CY-NFTGAME;TF-CROWDFUND
 CTL-077,Segregation of duties and dual authorisation,fraud_prevention_friction,preventive,10,6,BC-FBRIBE;FR-BEC;FR-INSD;FR-LOAN;FR-PROC;XC-COMPLICITFI
 CTL-078,Vendor master-data and bank-detail change control,fraud_prevention_friction,preventive,8,5,BC-FACILIT;BC-FBRIBE;FR-BEC;FR-INSD;FR-PROC
@@ -142,7 +142,7 @@ CTL-142,Asset registry cross-check,trade_and_supply_chain,detective,12,10,EC-CAR
 CTL-143,Vessel due diligence and tracking analytics,trade_and_supply_chain,preventive,13,5,EC-FISHING;PF-MARITIME;PF-TRADEFIN;SANC-LUXURY;SANC-OILCAP
 CTL-144,Credit and certificate registry verification,trade_and_supply_chain,preventive,5,1,EC-CARBON
 CTL-169,Role-based financial crime training,training_culture,preventive,8,9,BC-FBRIBE;ML-GATEKEEPER;ML-INSSEC;ML-LOANBACK;OP-ARMS;OP-ART;TX-PAYROLL;TX-SKIM;XC-INSTITUTIONAL
-CTL-170,Front-line recognition and conversation training,training_culture,preventive,46,26,FR-ADV;FR-APP;FR-BEC;FR-CHQ;FR-IMP;FR-INS;FR-INSD;FR-PONZ;FR-RECOV;FR-ROM;FR-SCOMP;FR-TFIN;FR-VULN;HT-OCSE;HT-SMUGGLE;HT-TRAFFICK;ML-HVG;ML-MULE;ML-PMLN;ML-STRUCT;OP-CYBERPROC;OP-EXTORT;OP-SCAMBLE;TX-OFFSHORE;XC-CUSTOMER;XC-ONBOARDING-DOC
+CTL-170,Front-line recognition and conversation training,training_culture,preventive,47,26,FR-ADV;FR-APP;FR-BEC;FR-CHQ;FR-IMP;FR-INS;FR-INSD;FR-PONZ;FR-RECOV;FR-ROM;FR-SCOMP;FR-TFIN;FR-VULN;HT-OCSE;HT-SMUGGLE;HT-TRAFFICK;ML-HVG;ML-MULE;ML-PMLN;ML-STRUCT;OP-CYBERPROC;OP-EXTORT;OP-SCAMBLE;TX-OFFSHORE;XC-CUSTOMER;XC-ONBOARDING-DOC
 CTL-171,Typology-focused staff training,training_culture,preventive,13,10,CY-ATM;CY-ATOMULE;CY-DARKNET;CY-DEFI;CY-MIXER;CY-UNHOSTED;HT-TRAFFICK;OP-DRUGS;SANC-OWNERSHIP;TF-STATESPONSOR
 CTL-172,Analyst training on weak-signal combination,training_culture,preventive,3,3,HT-FORCEDLAB;TF-FTF;TF-LONEACTOR
 CTL-173,Sector and partner awareness outreach,training_culture,preventive,6,5,EC-MINING;EC-WASTE;HT-SMUGGLE;OP-TOBACCO;PF-DPRKREV

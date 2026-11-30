@@ -56,6 +56,9 @@ typology:
   - FATF, Investigating Professional Money Laundering, Underground Banking, and the Use of Hawala and
     Other Similar Service Providers (2026-09-03) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/pml-underground-banking-hawala-hossps.html>
     [agent-retrieved 2026-11-27]
+  - AUSTRAC, Shell companies, crypto and offshore transfers reveal the business of money laundering (2026-11-03)
+    <https://www.austrac.gov.au/news-and-media/article/shell-companies-crypto-and-offshore-transfers-reveal-business-money-laundering>
+    [agent-retrieved 2026-12-01]
   indicators:
   - ref: IND-OWN-010
     legacy_id: ML-PMLN-001

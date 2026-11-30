@@ -48,6 +48,9 @@ typology:
   - FinCEN (US Treasury), FinCEN Alert on Money Laundering Activity Associated with Digital Asset Investment
     Scam Centers (FIN-2026-Alert005) (2026-09-03) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Scam-Centers.pdf>
     [agent-retrieved 2026-11-27]
+  - 'National Anti-Scam Centre / Scamwatch (ACCC), Scam alert: Microsoft pop-up IT support scams (2026-11-20)
+    <https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-microsoft-pop-up-it-support-scams>
+    [agent-retrieved 2026-12-01]'
   indicators:
   - ref: IND-BEH-069
     legacy_id: FR-IMP-001
@@ -164,3 +167,25 @@ typology:
     - FinCEN (US Treasury), FinCEN Alert on Money Laundering Activity Associated with Digital Asset Investment
       Scam Centers (FIN-2026-Alert005) (2026-09-03) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Scam-Centers.pdf>
       [agent-retrieved 2026-11-27]
+  - ref: IND-BEH-007
+    context: Caller posing as tech support (for example after a fake security pop-up) or as the bank has
+      the customer install screen-sharing software, then views or moves money in online banking.
+    name_in_typology: Screen-sharing app installed at a fake support caller's request
+    false_positive_context: Genuine IT support or a family member helping with consent.
+    controls:
+    - CTL-091
+    - CTL-170
+    references:
+    - 'National Anti-Scam Centre / Scamwatch (ACCC), Scam alert: Microsoft pop-up IT support scams (2026-11-20)
+      <https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-microsoft-pop-up-it-support-scams>
+      [agent-retrieved 2026-12-01]'
+  - ref: IND-BEH-127
+    context: Victim of a fake tech-support, bank or police call is told to withdraw cash or hand over bank
+      cards to someone who comes to their home to collect them.
+    controls:
+    - CTL-075
+    - CTL-170
+    references:
+    - 'National Anti-Scam Centre / Scamwatch (ACCC), Scam alert: Microsoft pop-up IT support scams (2026-11-20)
+      <https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-microsoft-pop-up-it-support-scams>
+      [agent-retrieved 2026-12-01]'

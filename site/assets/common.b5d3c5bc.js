@@ -56,8 +56,29 @@ FC.download = (name, text) => {
   a.download = name; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 };
-let tt;
-FC.toast = msg => { const t = $('#toast'); if (!t) return; t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); };
+/* toast; with act = { label, run, back } it carries one action button (for example Undo). A keyboard user is moved
+   to the button and, when the toast closes, back to `back`. It stays up while hovered or focused. */
+let tt, tback = null;
+FC.toast = (msg, act) => {
+  const t = $('#toast'); if (!t) return;
+  clearTimeout(tt);
+  t.textContent = msg; t.classList.toggle('act', !!act); t.inert = false; tback = act && act.back || null;
+  const hide = () => {
+    const had = t.contains(document.activeElement);
+    t.classList.remove('on'); t.inert = true;
+    if (had && tback && document.contains(tback)) tback.focus();
+  };
+  const wait = ms => { tt = setTimeout(() => { if (t.matches(':hover') || t.contains(document.activeElement)) wait(1500); else hide(); }, ms); };
+  if (act) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = act.label;
+    b.addEventListener('click', () => { clearTimeout(tt); hide(); act.run(); });
+    t.appendChild(b);
+  }
+  t.classList.add('on');
+  if (act && FC.input === 'kbd') t.querySelector('button').focus();
+  wait(act ? 8000 : 2600);
+};
 FC.copy = async text => {
   try { await navigator.clipboard.writeText(text); }
   catch (e) {

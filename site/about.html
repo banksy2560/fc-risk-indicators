@@ -12,7 +12,7 @@
 <meta property="og:description" content="Status of the library, how typologies, indicators and controls link, how the product questionnaire maps to typologies and its limits, citation tags and licences.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5 22.5 12 12 22.5 1.5 12z' fill='%236f5adc'/%3E%3Ccircle cx='12' cy='12' r='4.4' fill='white'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%237ee6d6'/%3E%3C/svg%3E">
 <style>@font-face{font-family:"Inter";src:url(/assets/inter.f11d729b.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:"DM Sans";src:url(/assets/dmsans.c57593e0.woff2) format("woff2");font-weight:100 1000;font-display:swap}</style>
-<link rel="stylesheet" href="/assets/app.80cccd3d.css">
+<link rel="stylesheet" href="/assets/app.88528481.css">
 <script>window.FC_V="9cb449fd";document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="about">
@@ -37,17 +37,17 @@
 <div class="notice"><strong>v0.1 draft. AI-drafted. Not reviewed.</strong> Content was drafted with AI assistance and has not been validated by subject-matter experts. Exposure tags are AI-inferred descriptions of where a typology typically shows up, not any institution's assessed exposure. Signal strength is an indicative strength, not a risk score. No human has confirmed any citation: check each one before relying on it. Indicators are red flags, not proof of crime. Nothing here is legal or compliance advice.</div>
 
 <h2 id="linking">How linking works</h2>
-<figure class="dia" id="dia" aria-label="A typology links to indicators, and each link names the controls that mitigate it">
- <svg viewBox="0 0 640 150" role="img" aria-label="Typology links to several indicators; each indicator links to one or more controls; one control is shared by two indicators">
-  <g class="dl"><path d="M120 75C170 75 170 28 220 28M120 75H220M120 75C170 75 170 122 220 122"/></g>
-  <g class="dl dl2"><path d="M420 28C470 28 470 28 520 28M420 75C470 75 470 28 520 28M420 75C470 75 470 75 520 75M420 122C470 122 470 75 520 75M420 122C470 122 470 122 520 122"/></g>
-  <g class="dn c-t"><rect x="10" y="55" width="110" height="40" rx="8"/><use href="#m-t" x="20" y="67" width="16" height="16"/><text x="42" y="80">Typology</text></g>
-  <g class="dn c-i"><rect x="220" y="10" width="200" height="36" rx="8"/><use href="#m-i" x="230" y="20" width="16" height="16"/><text x="252" y="33">Indicator A</text>
-   <rect x="220" y="57" width="200" height="36" rx="8"/><use href="#m-i" x="230" y="67" width="16" height="16"/><text x="252" y="80">Indicator B</text>
-   <rect x="220" y="104" width="200" height="36" rx="8"/><use href="#m-i" x="230" y="114" width="16" height="16"/><text x="252" y="127">Indicator C</text></g>
-  <g class="dn c-c"><rect x="520" y="10" width="110" height="36" rx="8"/><use href="#m-c" x="530" y="20" width="16" height="16"/><text x="552" y="33">Control 1</text>
-   <rect x="520" y="57" width="110" height="36" rx="8"/><use href="#m-c" x="530" y="67" width="16" height="16"/><text x="552" y="80">Control 2</text>
-   <rect x="520" y="104" width="110" height="36" rx="8"/><use href="#m-c" x="530" y="114" width="16" height="16"/><text x="552" y="127">Control 3</text></g>
+<figure class="dia" id="dia" aria-label="Indicators on the left, the typology in the centre, controls on the right, as in the linkage view">
+ <svg viewBox="0 0 640 150" role="img" aria-label="A typology in the centre links to the indicators you would observe, on the left, and to the controls that mitigate them, on the right">
+  <g class="dl dl-l"><path d="M255 75C222 75 222 28 190 28M255 75H190M255 75C222 75 222 122 190 122"/></g>
+  <g class="dl"><path d="M385 75C418 75 418 28 450 28M385 75H450M385 75C418 75 418 122 450 122"/></g>
+  <g class="dn c-i"><rect x="10" y="10" width="180" height="36" rx="8"/><use href="#m-i" x="20" y="20" width="16" height="16"/><text x="42" y="33">Indicator A</text>
+   <rect x="10" y="57" width="180" height="36" rx="8"/><use href="#m-i" x="20" y="67" width="16" height="16"/><text x="42" y="80">Indicator B</text>
+   <rect x="10" y="104" width="180" height="36" rx="8"/><use href="#m-i" x="20" y="114" width="16" height="16"/><text x="42" y="127">Indicator C</text></g>
+  <g class="dn c-t"><rect x="255" y="53" width="130" height="44" rx="10"/><use href="#m-t" x="268" y="67" width="16" height="16"/><text x="291" y="80">Typology</text></g>
+  <g class="dn c-c"><rect x="450" y="10" width="180" height="36" rx="8"/><use href="#m-c" x="460" y="20" width="16" height="16"/><text x="482" y="33">Control 1</text>
+   <rect x="450" y="57" width="180" height="36" rx="8"/><use href="#m-c" x="460" y="67" width="16" height="16"/><text x="482" y="80">Control 2</text>
+   <rect x="450" y="104" width="180" height="36" rx="8"/><use href="#m-c" x="460" y="114" width="16" height="16"/><text x="482" y="127">Control 3</text></g>
  </svg>
 </figure>
 <p>A <strong>typology</strong> is a recognisable way a financial crime is carried out. It links to the <strong>indicators</strong> you would observe if it were happening, such as rapid pass-through of received funds.</p>
@@ -86,7 +86,7 @@
 <p>Indicators are red flags, not proof of crime. Nothing here is legal or compliance advice. <a href="https://github.com/banksy2560/fc-risk-indicators">Source on GitHub</a> | Code Apache-2.0, content CC-BY-4.0.</p>
 </div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script defer src="/assets/common.fb9e5f55.js"></script>
+<script defer src="/assets/common.b5d3c5bc.js"></script>
 
 </body>
 </html>

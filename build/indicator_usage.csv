@@ -5,7 +5,7 @@ IND-BEH-003,Unable or unwilling to explain transaction purpose or origin,behavio
 IND-BEH-004,"Customer accompanied, directed or coached by a third party",behavioural,high,4,FR-RECOV;FR-VULN;HT-TRAFFICK;ML-MULE
 IND-BEH-005,Account controlled or used by someone other than the holder,behavioural,high,5,CY-GIGPLAT;HT-FORCEDLAB;HT-TRAFFICK;ML-THIRDPARTY;SANC-CRYPTO
 IND-BEH-006,Customer on a live call while transacting,behavioural,high,2,CY-ATM;FR-APP
-IND-BEH-007,"Remote-access, emulator or automation tools in session",behavioural,high,3,CY-ATOMULE;CY-NEOBANK;FR-APP
+IND-BEH-007,"Remote-access, emulator or automation tools in session",behavioural,high,4,CY-ATOMULE;CY-NEOBANK;FR-APP;FR-IMP
 IND-BEH-008,"Login from unfamiliar device, location or infrastructure",behavioural,high,2,FR-ATO;FR-IMP
 IND-BEH-009,Multiple failed logins followed by success,behavioural,medium,2,CY-ATOMULE;FR-ATO
 IND-BEH-010,SIM swap or number port before transfers,behavioural,high,2,CY-MVTS;FR-ATO
@@ -120,7 +120,7 @@ IND-BEH-118,Activity inconsistent with registered purpose,behavioural,medium,1,T
 IND-BEH-119,Fundraising claims inconsistent with use of funds,behavioural,medium,1,TF-NPO
 IND-BEH-120,"Internal reporting on specific customers blocked, withdrawn or never raised",behavioural,high,1,XC-COMPLICITFI
 IND-BEH-121,"Customer says an official told them to pay in crypto, gold, gift cards or by international wire",behavioural,high,2,FR-IMP;FR-RECOV
-IND-BEH-122,Savings or retirement funds withdrawn to buy gold that is handed to a courier,behavioural,high,3,FR-IMP;FR-RECOV;FR-VULN
+IND-BEH-122,"Cash, bank cards, gold or other valuables handed to a courier at the customer's home",behavioural,high,3,FR-IMP;FR-RECOV;FR-VULN
 IND-BEH-123,"Account accessed through VPN, email or web infrastructure publicly tied to a designated network",behavioural,high,1,SANC-SETTLE
 IND-BEH-124,One-sided payment messaging that continues without reply or after warnings,behavioural,medium,1,OP-PAYTEXT
 IND-BEH-125,Customer shares account or payment-alias details with an online gambling or gaming app in return for credits,behavioural,medium,1,OP-SCAMBLE

@@ -39,6 +39,12 @@ Maker/checker pending for 33 new indicators (`review.state: unreviewed`), 6 new 
 - IND-TXN-173 (spend near incident locations) is weak on its own; consider whether to keep it.
 - SANC-SETTLE is drawn from one source (FinCEN); add UK, EU or Australian sanctions authority material before approval.
 
+## Added by monthly fallback scan 2026-12-01 (AI-drafted, unreviewed, sources retrieved)
+Maker/checker pending for the Scamwatch evidence merged into IND-BEH-122 (`review.state: unreviewed`), new Scamwatch evidence on the existing indicator IND-BEH-007, the updated FR-IMP link and a new source on ML-PMLN. See [CHANGELOG.md](CHANGELOG.md).
+- The Scamwatch consumer alert is additional evidence on IND-BEH-122, alongside the FinCEN scam-centre alert. Confirm that combined basis before approval.
+- IND-BEH-007 is a v0.1 indicator. The `evidence` and `review` blocks added to it cover only the new Scamwatch source, not the original draft.
+- Snapshots for this run hash the extracted page text. The ingest Action could not fetch these sources, and scripted downloads from the box were also blocked, so check them against the live pages.
+
 ## Data quality
 - Singleton indicators kept original wording and some generic default `detection_type` / `data_sources` / `false_positive_notes`.
 - All citations are unverified (see README).

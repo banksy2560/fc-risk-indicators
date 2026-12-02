@@ -134,6 +134,31 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - cyber_enabled/CY-ATOMULE
+  - cyber_enabled/CY-NEOBANK
+  - fraud/FR-APP
+  - fraud/FR-IMP
+  evidence:
+  - source_id: SRC-NASC
+    authority: National Anti-Scam Centre / Scamwatch (ACCC)
+    source_type: government
+    publication: 'Scam alert: Microsoft pop-up IT support scams'
+    url: https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-microsoft-pop-up-it-support-scams
+    published: '2026-11-20'
+    retrieved: '2026-12-01'
+    snapshot:
+      sha256: b3522208c8daba7698c40f00997e38a109b3f6dd3435f77fdb4869b2261e3370
+      of: extracted_text
+    excerpt: ask you to install screen sharing software such as AnyDesk, UltraViewer, Supremo, Quick Assist,
+      ScreenConnect, or similar apps
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
 - id: IND-BEH-008
   name: Login from unfamiliar device, location or infrastructure
   description: Session originates from a device, country, emulator or network not previously associated
@@ -2227,19 +2252,23 @@ indicators:
     decided: null
   added_in: 2026-11-27-scan
 - id: IND-BEH-122
-  name: Savings or retirement funds withdrawn to buy gold that is handed to a courier
-  description: The customer liquidates investment or retirement savings to buy bullion or gold and says
-    they have been told to hand it to a courier or collector.
+  name: Cash, bank cards, gold or other valuables handed to a courier at the customer's home
+  description: The customer withdraws cash, prepares bank cards, or buys gold or other valuables so a
+    courier can collect them from the customer's home. A caller posing as tech support, the bank, police
+    or another official often directs the handover, including for supposed safekeeping.
   category: behavioural
   severity: high
   detection_type:
   - customer_behaviour
   - transaction_monitoring
+  - investigator_judgement
   data_sources:
   - account_transactions
   - customer_contact_notes
+  - branch_observations
   false_positive_notes: Genuine bullion investment held in the customer's own custody or a recognised
-    vault.
+    vault. Customers sending cash, cards or valuables to family through a trusted courier, or genuine
+    card replacement arranged through the bank's own channels.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -2262,6 +2291,19 @@ indicators:
       of: pdf_bytes
     excerpt: A customer withdraws funds from an investment or retirement account to purchase gold from
       a precious metals dealer and indicates that they have been instructed to hand the gold to a courier.
+    extraction_confidence: high
+  - source_id: SRC-NASC
+    authority: National Anti-Scam Centre / Scamwatch (ACCC)
+    source_type: government
+    publication: 'Scam alert: Microsoft pop-up IT support scams'
+    url: https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-microsoft-pop-up-it-support-scams
+    published: '2026-11-20'
+    retrieved: '2026-12-01'
+    snapshot:
+      sha256: b3522208c8daba7698c40f00997e38a109b3f6dd3435f77fdb4869b2261e3370
+      of: extracted_text
+    excerpt: ask you to hand over cash or bank cards to be collected from your home address by someone
+      representing the security company
     extraction_confidence: high
   review:
     state: unreviewed

@@ -38,6 +38,13 @@ function save() {
   try { localStorage.setItem(KEY, s); } catch (e) {}
   SAVED = ''; hideResume();   // a new answer replaces whatever was saved
 }
+/* Reset and the example-profile picker are reversible: the state is snapshotted with enc() first and an Undo toast
+   restores it with dec(). Nothing is offered when there was nothing to lose. */
+const snapshot = () => (S.a.size || S.x.size || S.i.size || S.p) ? enc() : null;
+function offerUndo(snap, msg, back) {
+  if (snap === null) return;
+  FC.toast(msg, { label: 'Undo', back, run: () => { dec(snap); ui.open = {}; applyState(); save(); FC.toast('Answers restored'); } });
+}
 /* Answers in the address restore immediately. Saved answers on this device are never applied on their own: a fresh visit
    starts blank and offers a "Resume" banner (see offerResume). */
 let SAVED = '';
@@ -113,28 +120,37 @@ function chipsFor(r, C) {
   return row('Product', [lab.cp[C.prod.id]]) + row('Channels', r.mc.map(c => lab.cc[c])) + row('Payment rails', r.rl.map(v => lbl('rl', v))) + row('Customer segments', r.sg.map(v => lbl('sg', v))) +
     '<p class="ans">Because you answered: ' + reasons(r, C).map(id => '<q>' + esc(OPT[id].l) + '</q>').join(', ') + '</p>';
 }
-function card(t, inner, kind) {
+function card(t, inner, kind, hid) {
   const off = S.x.has(t.id);
-  return '<article class="mcard' + (off ? ' off' : '') + '" data-t="' + t.id + '"><div class="top2"><h4>' + MARK.t + '<span>' + esc(t.n) + '</span></h4><div class="acts">' +
+  return '<article class="mcard' + (off ? ' off' : '') + '" data-t="' + t.id + '"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span>' + esc(t.n) + '</span></h4><div class="acts">' +
     '<a class="btn" href="/#' + t.id + '" data-focus="open-' + t.id + '">Open linkage</a>' +
     (kind === 'manual' ? '<button type="button" class="btn" data-rm="' + t.id + '" data-focus="rm-' + t.id + '">Remove</button>' :
       '<button type="button" class="btn" data-tog="' + t.id + '" aria-pressed="' + !off + '" data-focus="tog-' + t.id + '">' + (off ? 'Include' : 'Exclude') + '</button>') +
     '</div></div><p class="dom">' + esc(lab.dom[t.d] || '') + ' | ' + t.ni + ' indicators | ' + t.nc + ' controls</p>' + (inner ? '<div class="why">' + inner + '</div>' : '') + '</article>';
 }
+/* each tier shows its first FEW cards; the rest sit behind a "Show all N" button (state kept in ui.open) */
+const FEW = 5;
 function group(key, title, blurb, items, C) {
   if (!items.length) return '';
-  const open = ui.open[key] !== undefined ? ui.open[key] : key === 'strong';
-  return '<details class="tier" data-g="' + key + '"' + (open ? ' open' : '') + '><summary><h3 style="display:inline-flex;margin:0">' + esc(title) + ' <span class="n">(' + items.length + ')</span></h3></summary><p class="note">' + blurb + '</p>' +
-    items.map(r => card(r.t, chipsFor(r, C))).join('') + '</details>';
+  const all = !!ui.open[key], fold = items.length > FEW + 1, id = 'tier-' + key;
+  return '<section class="tier" data-g="' + key + '" aria-labelledby="' + id + '-h"><h3 id="' + id + '-h">' + esc(title) + ' <span class="n">(' + items.length + ')</span></h3><p class="note">' + blurb + '</p>' +
+    '<div id="' + id + '">' + items.map((r, n) => card(r.t, chipsFor(r, C), '', fold && n >= FEW && !all)).join('') + '</div>' +
+    (fold ? '<button type="button" class="more tmore" data-tmore="' + key + '" data-n="' + items.length + '" aria-controls="' + id + '" aria-expanded="' + all + '" data-focus="tmore-' + key + '">' + (all ? 'Show fewer' : 'Show all ' + items.length + ' ' + esc(title.toLowerCase())) + '</button>' : '') + '</section>';
+}
+function tallyText(C) {
+  if (!C.prod) return 'No product chosen';
+  if (!C.chs.length) return 'No channel chosen';
+  const n = k => C.matched.filter(r => r.tier === k).length;
+  return 'Strong ' + n('strong') + ' · Possible ' + n('possible') + ' · Base ' + n('base');
 }
 function renderResults() {
-  const C = compute(), box = $('#results');
-  let h = '<h2>Relevant typologies</h2><p class="disc"><strong>Relevance by exposure overlap, not a risk rating.</strong> Tiers describe how specific the fit is, not how risky anything is. The institution assesses applicability and risk. Exposure tags are AI-inferred and unreviewed.</p>';
+  const C = compute(), box = $('#results'), ok = !!(C.prod && C.chs.length), tally = tallyText(C);
+  let h = '<h2>Relevant typologies</h2><div class="tally"><p>' + tally + '</p><div class="acts"><button type="button" class="btn pri" id="pack" data-focus="pack"' + (ok ? '' : ' disabled') + '>Export product pack (CSV)</button></div></div>';
   const by = k => C.matched.filter(r => r.tier === k);
   if (!C.prod) h += '<p class="note">Choose a product (step 1) to start.</p>';
   else if (!C.chs.length) h += '<p class="note">Tick at least one channel (step 2).</p>';
   else {
-    h += '<p class="note">' + C.matched.length + ' typologies are linked to ' + esc(lab.cp[C.prod.id]) + ' via ' + esc(C.chs.map(c => lab.cc[c.id]).join(', ').toLowerCase()) + '. The more your answers overlap a typology\'s payment rails and customer segments, the more specific the fit. "Retail customers" is treated as true of every consumer product and does not count.</p>';
+    h += '<p class="fitnote">' + C.matched.length + ' typologies are linked to ' + esc(lab.cp[C.prod.id]) + ' via ' + esc(C.chs.map(c => lab.cc[c.id]).join(', ').toLowerCase()) + '. Tiers show how specific the overlap with your answers is, not how risky anything is.</p>';
     h += group('strong', 'Strong fit', 'Product, channel, and both payment rails and customer segments overlap your answers.', by('strong'), C) +
       group('possible', 'Possible fit', 'Product and channel match, and either payment rails or customer segments overlap.', by('possible'), C) +
       group('base', 'Base fit', 'Linked to this product and channel only; no extra overlap with your answers.', by('base'), C);
@@ -147,12 +163,16 @@ function renderResults() {
   const shown = new Set([...C.matched.map(r => r.t.id), ...C.across.map(t => t.id), ...manual.map(t => t.id)]);
   h += '<div class="addrow"><div class="field"><label for="addsel">Add a typology the overlap did not find</label><select id="addsel"><option value="">Choose...</option>' +
     X.domains.map(d => { const ts = X.T.filter(t => t.d === d && !shown.has(t.id)); return ts.length ? '<optgroup label="' + esc(lab.dom[d]) + '">' + ts.map(t => '<option value="' + t.id + '">' + esc(t.n) + '</option>').join('') + '</optgroup>' : ''; }).join('') + '</select></div></div>';
-  h += '<p class="note" style="margin-top:14px"><button type="button" class="btn pri" id="pack"' + (C.prod && C.chs.length ? '' : ' disabled') + '>Export product pack (CSV)</button></p>' +
-    '<p class="note">The pack lists the product, channels and your answers; every typology you have not excluded with its tier, matched tags and rationale; and for each its indicators and controls. Nothing is uploaded.</p>';
+  h += '<p class="note" style="margin-top:14px">The product pack lists the product, channels and your answers; every typology you have not excluded with its tier, matched tags and rationale; and for each its indicators and controls. Nothing is uploaded.</p>';
   const active = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.focus : null, st = box.scrollTop;
   box.innerHTML = h; box.scrollTop = st;
   if (active) { const el = $('[data-focus="' + active + '"]', box); if (el) el.focus({ preventScroll: true }); }
-  if (ui.animate && C.matched.length) { ui.animate = false; FC.enter($$('.tier[open] .mcard', box).slice(0, 12), 0); }
+  if (ui.animate && C.matched.length) { ui.animate = false; FC.enter($$('.tier .mcard:not([hidden])', box).slice(0, 12), 0); }
+  /* one persistent live region announces the tally, not the whole results panel */
+  const live = $('#pmlive'); if (live && live.textContent !== tally) live.textContent = tally;
+  const dk = $('#docktally'); if (dk) dk.textContent = tally;
+  const dp = $('#dockpack'); if (dp) dp.disabled = !ok;
+  dockOk = ok; dock();
   const nq = Q.questions.filter(q => visible(q, C.prod && C.prod.id, C.chs.map(c => c.id))).length;
   const cnt = $('#cnt'); if (cnt) cnt.textContent = S.a.size ? 'Answers: ' + S.a.size + (nq ? ' | ' + nq + ' questions apply' : '') : 'No answers yet';
   window.FC_PM = { C, included: included(C) };
@@ -187,6 +207,7 @@ function exportPack() {
     record_type: 'linkage', product: pn, channels: cn, typology_id: o.t.id, typology: o.t.n, tier: o.tier, indicator_id: iid, indicator: X.IM[iid].n,
     'signal_strength (canonical, indicative, not a risk score)': X.IM[iid].s, control_id: c, control: X.CM[c].n, control_type: X.CM[c].t })))));
   FC.download('product-pack.csv', FC.csv(rows));
+  FC.toast('CSV downloaded');
 }
 
 /* ---------- grid ---------- */
@@ -215,10 +236,22 @@ function shell() {
     '<div class="acts"><button type="button" class="btn" id="reset">Reset</button><button type="button" class="btn" id="share">Copy link</button></div>' +
     '<div class="seg" role="group" aria-label="View"><button type="button" data-tab="assess" aria-pressed="' + !S.g + '">Assess a product</button><button type="button" data-tab="grid" aria-pressed="' + S.g + '">Product by channel grid</button></div>' +
     '<p id="profnote" class="pnote"></p></div>' +
-    '<div class="pmbody" id="pmassess"' + (S.g ? ' hidden' : '') + '><div class="qcol" id="qcol"><p class="qh" id="cnt" aria-live="polite"></p><div id="steps"></div></div><aside class="res" id="results" aria-label="Results" aria-live="polite"></aside></div>' +
-    '<div id="pmgrid"' + (S.g ? '' : ' hidden') + '></div>';
+    '<div class="pmbody" id="pmassess"' + (S.g ? ' hidden' : '') + '><div class="qcol" id="qcol"><p class="qh" id="cnt" aria-live="polite"></p><div id="steps"></div></div><aside class="res" id="results" aria-label="Results" tabindex="-1"></aside></div>' +
+    '<div id="pmgrid"' + (S.g ? '' : ' hidden') + '></div>' +
+    '<p class="sr" id="pmlive" aria-live="polite"></p>' +
+    '<div class="pmdock" id="pmdock" role="region" aria-label="Results summary" hidden><p id="docktally"></p><button type="button" class="btn" id="dockview">View results ↓</button><button type="button" class="btn pri" id="dockpack" disabled>Export</button></div>';
   $('#prof').value = S.p; profNote(); paintSteps(); if (S.g) $('#pmgrid').innerHTML = gridHtml();
   offerResume();
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { resSeen = es.some(e => e.isIntersecting); dock(); }).observe($('#results'));
+  matchMedia('(max-width:1000px)').addEventListener('change', dock);
+}
+/* narrow screens: the results sit below the questions, so a bottom bar carries the tally, a jump and the export.
+   It shows once a product and channel are chosen, and hides while the results panel itself is on screen. */
+let resSeen = false, dockOk = false;
+function dock() {
+  const d = $('#pmdock'); if (!d) return;
+  const on = !S.g && dockOk && !resSeen;
+  d.hidden = !on; document.body.classList.toggle('has-dock', on && matchMedia('(max-width:1000px)').matches);
 }
 /* ---------- remembered answers: opt-in resume ---------- */
 function describeSaved() {
@@ -239,7 +272,13 @@ function offerResume() {
 }
 function hideResume() { const b = $('#resume'); if (b) { b.hidden = true; b.innerHTML = ''; } }
 function applyState() { $('#prof').value = S.p; profNote(); paintSteps(); prune(); renderResults(); applyTab(); }
-function paintSteps() { const st = $('#steps'); if (st) st.innerHTML = stepsHtml(); }
+/* rebuilding the steps (product or channel changed) keeps keyboard focus on the same answer */
+function paintSteps() {
+  const st = $('#steps'); if (!st) return;
+  const a = document.activeElement, keep = a && st.contains(a) && a.matches('input') ? a.value : null;
+  st.innerHTML = stepsHtml();
+  if (keep) { const el = $('input[value="' + keep + '"]', st); if (el) el.focus({ preventScroll: true }); }
+}
 function profNote() {
   const p = PROF[S.p];
   $('#profnote').innerHTML = p ? '<span class="illus" style="margin:0 6px 0 0">illustrative</span>' + esc(p.d) + ' Edit any answer; this is an example, not a real product.' : '';
@@ -251,6 +290,7 @@ function applyTab() {
   $$('.seg button', root).forEach(b => b.setAttribute('aria-pressed', String((b.dataset.tab === 'grid') === g)));
   $('#pmassess').hidden = g; $('#pmgrid').hidden = !g;
   if (g) $('#pmgrid').innerHTML = gridHtml(); else renderResults();
+  dock();
 }
 function setTab(g) { S.g = g; save(); applyTab(); }
 shell(); prune(); renderResults();
@@ -258,8 +298,11 @@ shell(); prune(); renderResults();
 root.addEventListener('change', e => {
   const inp = e.target;
   if (inp.id === 'prof') {
+    const snap = snapshot();
     S.p = inp.value; S.x.clear(); S.i.clear(); S.a = new Set(S.p ? PROF[S.p].a.filter(id => OPT[id]) : []);
-    profNote(); ui.animate = true; ui.open = {}; changed(true); return;
+    profNote(); ui.animate = true; ui.open = {}; changed(true);
+    offerUndo(snap, S.p ? 'Previous answers replaced by the example.' : 'Answers cleared.', inp);
+    return;
   }
   if (inp.id === 'addsel') { if (inp.value) { S.i.add(inp.value); S.x.delete(inp.value); changed(); } return; }
   if (inp.matches('#steps input')) {
@@ -281,9 +324,18 @@ root.addEventListener('click', e => {
   if (t.dataset.tog) { const id = t.dataset.tog; S.x.has(id) ? S.x.delete(id) : S.x.add(id); changed(); }
   else if (t.dataset.rm) { S.i.delete(t.dataset.rm); changed(); }
   else if (t.dataset.clr) { Q.questions.find(q => q.id === t.dataset.clr).o.forEach(o => S.a.delete(o.id)); changed(true); }
-  else if (t.id === 'reset') { S.a.clear(); S.x.clear(); S.i.clear(); S.p = ''; $('#prof').value = ''; profNote(); ui.open = {}; changed(true); }
+  else if (t.id === 'reset') { const snap = snapshot(); S.a.clear(); S.x.clear(); S.i.clear(); S.p = ''; $('#prof').value = ''; profNote(); ui.open = {}; changed(true); offerUndo(snap, 'Answers cleared.', t); }
   else if (t.id === 'share') { save(); FC.copy(location.href); }
-  else if (t.id === 'pack') exportPack();
+  else if (t.id === 'pack' || t.id === 'dockpack') { if (!t.disabled) exportPack(); }
+  else if (t.id === 'dockview') { const r = $('#results'); r.scrollIntoView({ block: 'start' }); r.focus({ preventScroll: true }); }
+  else if (t.dataset.tmore) {
+    const key = t.dataset.tmore, all = !ui.open[key], sec = t.closest('.tier');
+    ui.open[key] = all;
+    $$('.mcard', sec).forEach((c, n) => { c.hidden = !all && n >= FEW; });
+    t.setAttribute('aria-expanded', String(all));
+    t.textContent = all ? 'Show fewer' : 'Show all ' + t.dataset.n + ' ' + $('h3', sec).firstChild.textContent.trim().toLowerCase();
+    if (all) { const f = $$('.mcard', sec)[FEW]; if (f && FC.input === 'kbd') $('a,button', f).focus(); }
+  }
   else if (t.dataset.tab) setTab(t.dataset.tab === 'grid');
   else if (t.dataset.gp) { ui.grid = { p: t.dataset.gp, c: t.dataset.gc }; $('#pmgrid').innerHTML = gridHtml(); const g = $('#glist'); if (g) FC.enter($$('.mcard', g).slice(0, 12), 0); const f = $('[data-focus="g-' + ui.grid.p + '-' + ui.grid.c + '"]'); if (f) f.focus({ preventScroll: true }); }
   else if (t.dataset.assess) {

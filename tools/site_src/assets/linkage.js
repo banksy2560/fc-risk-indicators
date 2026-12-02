@@ -10,6 +10,8 @@ const lab = X.labels;
 const view = $('#view'), strip = $('#strip'), q = $('#q'), qlist = $('#qlist');
 const drawer = $('#drawer'), dbody = $('#dbody'), scrim = $('#scrim');
 const DEFAULT = 'ML-MULE', LIM = 8;
+/* a column folds to LIM items only when it would hide at least three; "Show all 9" never hides a single item */
+const folds = n => n > LIM + 2;
 const SEVR = { high: 0, medium: 1, low: 2 };
 const flat = () => window.matchMedia('(max-width:1000px)').matches;
 const modal = () => window.matchMedia('(max-width:1099px)').matches;
@@ -73,19 +75,37 @@ function paintControls() {
 }
 function paintStrip() {
   const l = stripList();
-  strip.hidden = S.mode !== 't';
-  if (!l.length) { strip.innerHTML = '<span class="none">No typologies match this filter.</span>'; return; }
+  swrap.hidden = S.mode !== 't';
+  if (!l.length) { strip.innerHTML = '<span class="none">No typologies match this filter.</span>'; edges(); return; }
   const on = S.mode === 't' ? S.id : '';
   strip.innerHTML = l.map(t => '<button type="button" data-t="' + t.id + '" aria-pressed="' + (t.id === on) + '" tabindex="' + (t.id === on ? 0 : -1) + '">' + esc(t.n) + '</button>').join('');
   if (!l.some(t => t.id === on)) { const f = $('button', strip); if (f) f.tabIndex = 0; }
   const b = $('button[aria-pressed="true"]', strip);
   if (b) strip.scrollLeft = Math.max(0, b.offsetLeft - strip.clientWidth / 2 + b.offsetWidth / 2);
+  edges();
 }
+/* the strip scrolls sideways with a hidden scrollbar: edge fades and prev/next buttons show that more tabs exist */
+const swrap = $('#stripwrap'), sprev = $('#sprev'), snext = $('#snext');
+function edges() {
+  const max = strip.scrollWidth - strip.clientWidth, x = Math.abs(strip.scrollLeft);
+  const l = max > 1 && x > 1, r = max > 1 && x < max - 1;
+  swrap.classList.toggle('ovf', max > 1); swrap.classList.toggle('fl', l); swrap.classList.toggle('fr', r);
+  sprev.setAttribute('aria-disabled', String(!l)); snext.setAttribute('aria-disabled', String(!r));
+}
+function pageStrip(dir) {
+  if ((dir < 0 ? sprev : snext).getAttribute('aria-disabled') === 'true') return;
+  const calm = !FC.motionOK() || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  strip.scrollBy({ left: dir * Math.max(120, strip.clientWidth * 0.75), behavior: calm ? 'auto' : 'smooth' });
+}
+sprev.addEventListener('click', () => pageStrip(-1));
+snext.addEventListener('click', () => pageStrip(1));
+strip.addEventListener('scroll', edges, { passive: true });
+new ResizeObserver(edges).observe(strip);
 strip.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) go('t', b.dataset.t, '', true); });
 strip.addEventListener('keydown', e => {
   const bs = $$('button', strip), at = bs.indexOf(document.activeElement); if (at < 0) return;
   const to = e.key === 'ArrowRight' ? bs[at + 1] : e.key === 'ArrowLeft' ? bs[at - 1] : e.key === 'Home' ? bs[0] : e.key === 'End' ? bs[bs.length - 1] : null;
-  if (to) { e.preventDefault(); bs.forEach(b => b.tabIndex = -1); to.tabIndex = 0; to.focus(); }
+  if (to) { e.preventDefault(); bs.forEach(b => b.tabIndex = -1); to.tabIndex = 0; to.focus({ preventScroll: true }); to.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
 });
 $('#dom').addEventListener('change', e => { dom = e.target.value; paintControls(); paintStrip(); const l = stripList(); if (S.mode === 't' && l.length && !l.some(t => t.id === S.id)) go('t', l[0].id); });
 $('#cbon').addEventListener('change', e => { CB.on = e.target.checked; dom = CB.on ? 'all' : ''; afterFilter(); });
@@ -323,8 +343,8 @@ function buildModel() {
     const d = cur, inds = d.ind.slice().sort((a, b) => (SEVR[a.s] - SEVR[b.s]) || a.n.localeCompare(b.n));
     const rank = {}; inds.forEach((i, n) => i.c.forEach(c => { if (rank[c] === undefined) rank[c] = n; }));
     const ctls = d.ctl.slice().sort((a, b) => rank[a.id] - rank[b.id] || a.n.localeCompare(b.n));
-    return { L: { k: 'i', title: 'Indicators', sub: 'what you would observe', items: inds.map(i => ({ id: i.id, n: i.n, s: i.s, u: i.u })) },
-      R: { k: 'c', title: 'Controls', sub: 'what mitigates', items: ctls.map(c => ({ id: c.id, n: c.n, t: c.t, u: c.u })) },
+    return { L: { k: 'i', title: 'Indicators', sub: 'what you would observe', items: inds.map(i => ({ id: i.id, n: i.n, s: i.s, u: i.u, cn: canon(IM, i) })) },
+      R: { k: 'c', title: 'Controls', sub: 'what mitigates', items: ctls.map(c => ({ id: c.id, n: c.n, t: c.t, u: c.u, cn: canon(CM, c) })) },
       edges: inds.flatMap(i => i.c.map(c => [i.id, c])),
       center: { k: 't', id: d.id, n: d.n, ds: typSentence(d.ds), meta: [d.ind.length + ' indicators', d.ctl.length + ' controls', d.src.length + ' sources'] } };
   }
@@ -342,18 +362,21 @@ function buildModel() {
     R: { k: rk, title: rk === 'c' ? 'Controls' : 'Indicators', sub: rk === 'c' ? 'what mitigates it' : 'what it mitigates', items: ritems }, edges,
     center: { k: S.mode, id, n: r.n, ds: '', meta: [pl(ts.length)], s: r.s, t: r.t } };
 }
-function nodeHtml(it, k, col, idx, rev) {
-  const hid = idx >= LIM && !ex[col];
+/* a typology may word an indicator for its own context; the canonical name keeps one ID tied to one title */
+function canon(map, x) { const c = map[x.id]; return c && c.n !== x.n ? c.n : ''; }
+function nodeHtml(it, k, col, idx, fold) {
+  const hid = fold && idx >= LIM && !ex[col];
   let sub = '<span class="id">' + it.id + '</span>';
+  if (it.cn) sub += '<span class="canon"><span aria-hidden="true">= </span><span class="sr">canonical name: </span>' + esc(it.cn) + '</span>';
   if (k === 'i') sub += sig(it.s); else if (k === 'c') sub += '<span>' + esc(lab.ct[it.t] || it.t) + '</span>'; else sub += '<span>' + esc(lab.dom[it.d] || '') + '</span>';
   if (it.here) sub += '<span class="reuse">in ' + it.here + ' of these</span>'; else if (it.u > 1 && k !== 't') sub += '<span class="reuse">in ' + it.u + ' typologies</span>';
-  return '<button type="button" class="node c-' + k + (idx >= LIM ? ' extra' : '') + '" data-k="' + k + '" data-id="' + it.id + '" data-col="' + col + '" aria-pressed="false" tabindex="-1"' + (hid ? ' hidden' : '') + '><span class="nm">' + esc(it.n) + '</span><span class="sub">' + sub + '</span></button>';
+  return '<button type="button" class="node c-' + k + (fold && idx >= LIM ? ' extra' : '') + '" data-k="' + k + '" data-id="' + it.id + '" data-col="' + col + '" aria-pressed="false" tabindex="-1"' + (hid ? ' hidden' : '') + '><span class="nm">' + esc(it.n) + '</span><span class="sub">' + sub + '</span></button>';
 }
 function colHtml(c, col) {
-  const n = c.items.length, shown = ex[col] ? n : Math.min(n, LIM);
+  const n = c.items.length, fold = folds(n), shown = ex[col] || !fold ? n : LIM;
   return '<div class="col col-' + (col === 'l' ? 'i' : 'c') + ' c-' + c.k + '" role="group" aria-label="' + esc(c.title) + '"><h3>' + MARK[c.k] + esc(c.title) + ' <span class="ct" data-ct="' + col + '">' + (shown < n ? shown + ' of ' + n : n) + '</span></h3><div class="nodes">' +
-    c.items.map((it, k) => nodeHtml(it, c.k, col, k)).join('') + '</div>' +
-    (n > LIM ? '<button type="button" class="more-btn" data-more="' + col + '" aria-expanded="' + !!ex[col] + '">' + (ex[col] ? 'Show fewer' : 'Show all ' + n) + '</button>' : '') + '<p class="quiet" style="margin:6px 0 0;font-size:12.5px;color:var(--ink-2)">' + esc(c.sub) + '</p></div>';
+    c.items.map((it, k) => nodeHtml(it, c.k, col, k, fold)).join('') + '</div>' +
+    (fold ? '<button type="button" class="more-btn" data-more="' + col + '" aria-expanded="' + !!ex[col] + '">' + (ex[col] ? 'Show fewer' : 'Show all ' + n) + '</button>' : '') + '<p class="quiet" style="margin:6px 0 0;font-size:12.5px;color:var(--ink-2)">' + esc(c.sub) + '</p></div>';
 }
 function centerHtml(c) {
   const kind = c.k === 't' ? 'Typology' : KIND[c.k];
@@ -365,7 +388,7 @@ function renderDiagram(first) {
   const foot = S.mode === 't' ? 'Showing every indicator and control linked to this typology. Click an indicator to see the controls that mitigate it here, or a control to see its indicators.' :
     S.mode === 'i' ? 'Every typology this indicator appears in, and the controls linked to it there. Click a control to see which typologies use it with this indicator, or a typology to open its linkage.' :
       'Every typology this control is used in, and the indicators it mitigates there. Click an indicator to see which typologies pair it with this control, or a typology to open its linkage.';
-  view.innerHTML = '<div class="sheet' + (S.mode === 't' ? '' : ' rev') + '"><p class="cap" id="cap"></p><div class="bflow" id="flow"><svg class="lines" id="lines" aria-hidden="true"></svg>' +
+  view.innerHTML = '<div class="sheet' + (S.mode === 't' ? '' : ' rev') + '"><p class="cap" id="cap" aria-live="polite"></p><div class="bflow" id="flow"><svg class="lines" id="lines" aria-hidden="true"></svg>' +
     colHtml(M.L, 'l') + centerHtml(M.center) + colHtml(M.R, 'r') + '</div>' +
     '<div class="sheet-foot"><p>' + foot + '</p><div class="acts"><button type="button" class="btn" id="bdet">Details</button><button type="button" class="btn" id="bcopy">Copy link</button><button type="button" class="btn" id="bcsv">Export CSV</button></div></div></div>';
   // DOM order for the phone stack comes from CSS order; desktop order is left, centre, right
@@ -408,16 +431,16 @@ function revExtra() {
 }
 function expandFor(side, set) {
   const col = side, items = (col === 'l' ? M.L : M.R).items;
-  const hiddenHit = [...set].some(id => items.findIndex(i => i.id === id) >= LIM);
+  const hiddenHit = folds(items.length) && [...set].some(id => items.findIndex(i => i.id === id) >= LIM);
   if (hiddenHit && !ex[col]) setExpanded(col, true);
 }
 function setExpanded(col, on) {
   ex[col] = on;
-  const items = (col === 'l' ? M.L : M.R).items;
-  $$('.node[data-col="' + col + '"]', view).forEach((n, k) => { n.hidden = k >= LIM && !on; });
+  const items = (col === 'l' ? M.L : M.R).items, fold = folds(items.length);
+  $$('.node[data-col="' + col + '"]', view).forEach((n, k) => { n.hidden = fold && k >= LIM && !on; });
   const b = $('[data-more="' + col + '"]', view);
   if (b) { b.textContent = on ? 'Show fewer' : 'Show all ' + items.length; b.setAttribute('aria-expanded', String(on)); }
-  const c = $('[data-ct="' + col + '"]', view); if (c) c.textContent = on || items.length <= LIM ? items.length : LIM + ' of ' + items.length;
+  const c = $('[data-ct="' + col + '"]', view); if (c) c.textContent = on || !fold ? items.length : LIM + ' of ' + items.length;
 }
 function paintSel(withLines) {
   const rel = relSets();
@@ -495,8 +518,10 @@ async function render(first) {
     }
   }
 }
-window.addEventListener('hashchange', () => { if (applyHash()) render(); });
-window.addEventListener('popstate', () => { if (applyHash()) render(); });
+/* back to the bare address (the fresh-visit entry) restores the default typology */
+function onNav() { if (applyHash()) render(); else if (location.hash.length < 2) { S = { mode: 't', id: DEFAULT, sel: null, want: '' }; render(); } }
+window.addEventListener('hashchange', onNav);
+window.addEventListener('popstate', onNav);
 
 /* ---------- events ---------- */
 view.addEventListener('click', e => {
@@ -535,7 +560,7 @@ function rowsFor() {
   }
   return rows;
 }
-function exportCsv() { FC.download('linkage-' + S.id + '.csv', FC.csv(rowsFor())); }
+function exportCsv() { FC.download('linkage-' + S.id + '.csv', FC.csv(rowsFor())); FC.toast('CSV downloaded'); }
 
 /* ---------- keyboard: arrows move focus between nodes; Enter or Space selects ---------- */
 function roving() {
@@ -564,7 +589,7 @@ view.addEventListener('keydown', e => {
 });
 
 /* ---------- boot ---------- */
+/* a fresh visit to / opens the default typology without rewriting the address; deep links still restore their view */
 if (!applyHash()) S = { mode: 't', id: DEFAULT, sel: null, want: '' };
-if (!parseHash().id && !parseHash().cb) history.replaceState(null, '', location.pathname + location.search + '#' + S.id);
 render(true);
 })();

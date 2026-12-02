@@ -2,35 +2,25 @@
 title: Linkage | FC Risk Indicators
 description: See how a financial crime typology links to the indicators you would observe and the controls that mitigate them. Search an indicator or control to find every typology it appears in.
 nav: home
-scripts: linkage.js, hero.js
+scripts: linkage.js
 -->
-<script>if(location.hash.length>1)document.documentElement.dataset.deep="1"</script>
-<section class="hero" aria-labelledby="hero-h">
- <div class="hero-in wrap">
-  <div class="hero-copy">
-   <h1 id="hero-h"><span class="ln1"><span>Financial crime</span></span><span class="ln1"><span>red flags, linked</span></span><span class="ln1"><span>to controls.</span></span></h1>
-   <p class="hero-sub" data-in="sub">An open catalogue of risk indicators, organised by typology and paired with candidate controls. A draft for risk teams to test and adapt.</p>
-   <div class="hero-btns"><button type="button" class="pill pri" id="explore" data-in="pri">Explore linkage</button><a class="pill" href="/product" data-in="btn">Product mapper</a></div>
-   <dl class="hero-stats"><div data-in="stat"><dt>typologies</dt><dd>{{N_TYP}}</dd></div><div data-in="stat"><dt>indicators</dt><dd>{{N_IND}}</dd></div><div data-in="stat"><dt>controls</dt><dd>{{N_CTL}}</dd></div></dl>
-  </div>
-  <div class="hero-art">
-   <div class="art" aria-hidden="true">
-    <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/782a4a52-4c1e-4471-bb0c-aa232927f4a6.webp" alt="" width="1200" height="1200">
-    <video muted loop playsinline preload="none" data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/435a4fe7-e43b-4e7c-af78-0be083e73569.mp4"></video>
-   </div>
-   <a class="gcard c1" href="/about" data-in="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 5 17h14zM12 5v8m0 0-7 4m7-4 7 4"/><circle cx="12" cy="5" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="19" cy="17" r="2"/><circle cx="12" cy="13" r="1.6"/></svg></span><span><b>Linkage</b><span>Typology to indicator<br>to candidate control.</span></span></a>
-   <a class="gcard c2" href="/product" data-in="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9h3v2h3V9h3v2h3V9h3v2h3V9v12z"/><rect x="9" y="15" width="6" height="4.5" rx="1"/><path d="M10.3 15v-1.4a1.7 1.7 0 0 1 3.4 0V15"/></svg></span><span><b>Product mapper</b><span>Which typologies fit<br>a consumer product?</span></span></a>
+<section class="hero wrap" aria-labelledby="hero-h">
+ <span class="hero-tile" aria-hidden="true">FC</span>
+ <div class="hero-copy">
+  <h1 id="hero-h"><span>Financial crime red flags, linked to controls.</span></h1>
+  <div class="hero-meta">
+   <p class="hero-sub">An open, draft catalogue of risk indicators by typology, paired with candidate controls.</p>
+   <dl class="hero-stats"><div><dt>typologies</dt><dd>{{N_TYP}}</dd></div><div><dt>indicators</dt><dd>{{N_IND}}</dd></div><div><dt>controls</dt><dd>{{N_CTL}}</dd></div></dl>
   </div>
  </div>
- <ul class="hero-row" aria-label="Some of the domains covered"><li data-in="logo">Fraud</li><li data-in="logo">Sanctions</li><li data-in="logo">money laundering</li><li data-in="logo">BRIBERY</li></ul>
 </section>
 <div class="wrap" id="linkage">
-<h2 class="display pagetitle">How a typology connects to indicators and controls</h2>
+<h2 class="sectitle">How a typology connects to indicators and controls</h2>
 <form class="finder" role="search" onsubmit="return false">
  <div class="field grow">
-  <label for="q">Search a typology, indicator or control</label>
+  <label for="q">Search a typology, indicator or control <kbd class="kh" aria-hidden="true">/</kbd></label>
   <div class="combo">
-   <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="For example: mule, structuring, sanctions screening" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list">
+   <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="For example: mule, structuring, sanctions screening" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-keyshortcuts="/">
    <ul id="qlist" role="listbox" aria-label="Search results" hidden></ul>
   </div>
  </div>
@@ -42,14 +32,19 @@ scripts: linkage.js, hero.js
  <div class="field"><label for="cbc">Channel</label><select id="cbc"></select></div>
  <p class="cbnote" id="cbnote"></p>
 </div>
-<div class="sheetwrap" id="sheetwrap" aria-live="polite">
- <div class="tabs-ix" id="strip" role="group" aria-label="Typologies"></div>
+<div class="sheetwrap" id="sheetwrap">
+ <div class="stripwrap" id="stripwrap">
+  <button type="button" class="sbtn" id="sprev" aria-label="Scroll typology tabs back" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+  <div class="tabs-ix" id="strip" role="group" aria-label="Typologies"></div>
+  <button type="button" class="sbtn" id="snext" aria-label="Scroll typology tabs forward" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+ </div>
  <div id="view"><p class="loading">Loading...</p></div>
 </div>
 </div>
 <aside id="drawer" class="drawer" aria-label="Details">
  <div class="drawer-head"><span class="eyebrow" id="dkind"></span><button type="button" class="x" id="dclose" aria-label="Close details">Close <kbd class="kh" aria-hidden="true">Esc</kbd></button></div>
  <div class="drawer-body" id="dbody" tabindex="-1"></div>
+ <p class="drawer-foot" aria-hidden="true">In the diagram, <kbd>&larr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>&rarr;</kbd> move between items, <kbd>Enter</kbd> traces one, <kbd>Esc</kbd> closes.</p>
 </aside>
 <div id="scrim" class="scrim" hidden></div>
 <noscript><div class="wrap"><p class="notice">This page needs JavaScript to draw the linkage.</p></div></noscript>

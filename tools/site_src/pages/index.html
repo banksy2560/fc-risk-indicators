@@ -15,12 +15,12 @@ scripts: linkage.js
  </div>
 </section>
 <div class="wrap" id="linkage">
-<h2 class="sectitle">How a typology connects to indicators and controls</h2>
+<h2 class="sectitle" id="sectitle">How a typology connects to indicators and controls</h2>
 <form class="finder" role="search" onsubmit="return false">
  <div class="field grow">
   <label for="q">Search a typology, indicator or control <kbd class="kh" aria-hidden="true">/</kbd></label>
   <div class="combo">
-   <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="For example: mule, structuring, sanctions screening" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-keyshortcuts="/">
+   <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"placeholder="For example: mule, structuring, sanctions screening" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-keyshortcuts="/">
    <ul id="qlist" role="listbox" aria-label="Search results" hidden></ul>
   </div>
  </div>
@@ -43,7 +43,7 @@ scripts: linkage.js
 </div>
 <aside id="drawer" class="drawer" aria-label="Details">
  <div class="drawer-head"><span class="eyebrow" id="dkind"></span><button type="button" class="x" id="dclose" aria-label="Close details">Close <kbd class="kh" aria-hidden="true">Esc</kbd></button></div>
- <div class="drawer-body" id="dbody" tabindex="-1"></div>
+ <div class="drawer-body" id="dbody" tabindex="-1" role="region" aria-labelledby="dkind dtitle"></div>
  <p class="drawer-foot" aria-hidden="true">In the diagram, <kbd>&larr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>&rarr;</kbd> move between items, <kbd>Enter</kbd> traces one, <kbd>Esc</kbd> closes.</p>
 </aside>
 <div id="scrim" class="scrim" hidden></div>

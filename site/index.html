@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0c11">
 <title>Linkage | FC Risk Indicators</title>
 <meta name="description" content="See how a financial crime typology links to the indicators you would observe and the controls that mitigate them. Search an indicator or control to find every typology it appears in.">
 <meta property="og:type" content="website">
@@ -12,7 +13,7 @@
 <meta property="og:description" content="See how a financial crime typology links to the indicators you would observe and the controls that mitigate them. Search an indicator or control to find every typology it appears in.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5 22.5 12 12 22.5 1.5 12z' fill='%236f5adc'/%3E%3Ccircle cx='12' cy='12' r='4.4' fill='white'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%237ee6d6'/%3E%3C/svg%3E">
 <style>@font-face{font-family:"Inter";src:url(/assets/inter.f11d729b.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:"DM Sans";src:url(/assets/dmsans.c57593e0.woff2) format("woff2");font-weight:100 1000;font-display:swap}</style>
-<link rel="stylesheet" href="/assets/app.88528481.css">
+<link rel="stylesheet" href="/assets/app.6970c1b3.css">
 <script>window.FC_V="b321bfbd";document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="index">
@@ -22,7 +23,7 @@
 <symbol id="m-c" viewBox="0 0 24 24"><path d="M12 1.8 20.5 5v6.3c0 5.2-3.6 9.3-8.5 11-4.9-1.7-8.5-5.8-8.5-11V5z" fill="currentColor"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
-<div class="banner" role="region" aria-label="Content status"><div class="wrap"><strong>Draft v0.1</strong><span>AI-drafted and unreviewed. Exposure tags are AI-inferred. Signal strength is not a risk score. No human has confirmed any citation. <a href="/about#status">What this means</a></span></div></div>
+<div class="banner" role="region" aria-label="Content status"><div class="wrap"><strong>Draft v0.1</strong><span><span class="bl">AI-drafted and unreviewed. Exposure tags are AI-inferred. Signal strength is not a risk score. No human has confirmed any citation. </span><span class="bs">Unreviewed AI draft. </span><a href="/about#status">What this means</a></span></div></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="/" aria-label="FC Risk Indicators, home"><span class="tile" aria-hidden="true">FC</span><span>Risk Indicators</span></a>
 <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button>
@@ -41,12 +42,12 @@
  </div>
 </section>
 <div class="wrap" id="linkage">
-<h2 class="sectitle">How a typology connects to indicators and controls</h2>
+<h2 class="sectitle" id="sectitle">How a typology connects to indicators and controls</h2>
 <form class="finder" role="search" onsubmit="return false">
  <div class="field grow">
   <label for="q">Search a typology, indicator or control <kbd class="kh" aria-hidden="true">/</kbd></label>
   <div class="combo">
-   <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="For example: mule, structuring, sanctions screening" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-keyshortcuts="/">
+   <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"placeholder="For example: mule, structuring, sanctions screening" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-keyshortcuts="/">
    <ul id="qlist" role="listbox" aria-label="Search results" hidden></ul>
   </div>
  </div>
@@ -69,7 +70,7 @@
 </div>
 <aside id="drawer" class="drawer" aria-label="Details">
  <div class="drawer-head"><span class="eyebrow" id="dkind"></span><button type="button" class="x" id="dclose" aria-label="Close details">Close <kbd class="kh" aria-hidden="true">Esc</kbd></button></div>
- <div class="drawer-body" id="dbody" tabindex="-1"></div>
+ <div class="drawer-body" id="dbody" tabindex="-1" role="region" aria-labelledby="dkind dtitle"></div>
  <p class="drawer-foot" aria-hidden="true">In the diagram, <kbd>&larr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>&rarr;</kbd> move between items, <kbd>Enter</kbd> traces one, <kbd>Esc</kbd> closes.</p>
 </aside>
 <div id="scrim" class="scrim" hidden></div>
@@ -81,6 +82,6 @@
 </div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script defer src="/assets/common.b5d3c5bc.js"></script>
-<script defer src="/assets/linkage.567001c9.js"></script>
+<script defer src="/assets/linkage.4b07b5f7.js"></script>
 </body>
 </html>

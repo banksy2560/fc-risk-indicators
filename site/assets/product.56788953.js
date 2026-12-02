@@ -15,7 +15,7 @@ const BASELINE_SEG = 'retail';   // true of every consumer product, so it does n
 
 /* ---------- state ---------- */
 const S = { a: new Set(), x: new Set(), i: new Set(), p: '', g: false };
-let ui = { open: {}, animate: true, grid: null };
+let ui = { open: {}, det: {}, animate: true, grid: null };
 const enc = () => {
   const p = new URLSearchParams();
   if (S.a.size) p.set('a', [...S.a].join(','));
@@ -110,23 +110,30 @@ function stepsHtml() {
 
 /* ---------- results ---------- */
 const lbl = (dim, v) => (lab.tag[dim] && lab.tag[dim][v]) || v;
+/* the answers behind a card's rail and segment matches (product and channel are the same for every card, so they are not repeated) */
 function reasons(r, C) {
-  const ids = [C.prod.opt.id].concat(C.chs.filter(c => r.mc.includes(c.id)).map(c => c.opt.id));
+  const ids = [];
   r.rl.forEach(v => C.why.rl[v].forEach(id => ids.push(id))); r.sg.forEach(v => C.why.sg[v].forEach(id => ids.push(id)));
   return [...new Set(ids)];
 }
+/* a card shows only what sets it apart: matched rails and segments, channels when it matches only some of yours,
+   and the answers behind them folded into a closed <details> */
 function chipsFor(r, C) {
   const row = (l, arr) => arr.length ? '<div class="dimrow"><span class="dl">' + l + '</span>' + arr.map(v => '<span class="chip match">' + esc(v) + '</span>').join('') + '</div>' : '';
-  return row('Product', [lab.cp[C.prod.id]]) + row('Channels', r.mc.map(c => lab.cc[c])) + row('Payment rails', r.rl.map(v => lbl('rl', v))) + row('Customer segments', r.sg.map(v => lbl('sg', v))) +
-    '<p class="ans">Because you answered: ' + reasons(r, C).map(id => '<q>' + esc(OPT[id].l) + '</q>').join(', ') + '</p>';
+  const n = r.rl.length + r.sg.length, ids = reasons(r, C), partial = C.chs.length > 1 && r.mc.length < C.chs.length;
+  let h = (partial ? row('Only via', r.mc.map(c => lab.cc[c])) : '') + row('Payment rails', r.rl.map(v => lbl('rl', v))) + row('Customer segments', r.sg.map(v => lbl('sg', v)));
+  if (ids.length) h += '<details class="ans" data-d="' + r.t.id + '"' + (ui.det[r.t.id] ? ' open' : '') + '><summary data-focus="det-' + r.t.id + '">' + n + ' matched tag' + (n === 1 ? '' : 's') + ' from ' + ids.length + ' answer' + (ids.length === 1 ? '' : 's') + '</summary>' +
+    '<p>Because you answered ' + ids.map(id => '<q>' + esc(OPT[id].l) + '</q>').join(', ') + '</p></details>';
+  return h;
 }
+/* Exclude/Include swaps its label to name the action; the card itself says when it is excluded, so there is no aria-pressed */
 function card(t, inner, kind, hid) {
-  const off = S.x.has(t.id);
+  const off = S.x.has(t.id), nm = '<span class="sr"> ' + esc(t.n) + '</span>';
   return '<article class="mcard' + (off ? ' off' : '') + '" data-t="' + t.id + '"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span>' + esc(t.n) + '</span></h4><div class="acts">' +
-    '<a class="btn" href="/#' + t.id + '" data-focus="open-' + t.id + '">Open linkage</a>' +
-    (kind === 'manual' ? '<button type="button" class="btn" data-rm="' + t.id + '" data-focus="rm-' + t.id + '">Remove</button>' :
-      '<button type="button" class="btn" data-tog="' + t.id + '" aria-pressed="' + !off + '" data-focus="tog-' + t.id + '">' + (off ? 'Include' : 'Exclude') + '</button>') +
-    '</div></div><p class="dom">' + esc(lab.dom[t.d] || '') + ' | ' + t.ni + ' indicators | ' + t.nc + ' controls</p>' + (inner ? '<div class="why">' + inner + '</div>' : '') + '</article>';
+    '<a class="btn" href="/#' + t.id + '" data-focus="open-' + t.id + '">Open linkage' + nm + '</a>' +
+    (kind === 'manual' ? '<button type="button" class="btn" data-rm="' + t.id + '" data-focus="rm-' + t.id + '">Remove' + nm + '</button>' :
+      '<button type="button" class="btn" data-tog="' + t.id + '" data-focus="tog-' + t.id + '">' + (off ? 'Include' : 'Exclude') + nm + '</button>') +
+    '</div></div><p class="dom">' + (off ? '<b class="offtag">Excluded from export</b> | ' : '') + esc(lab.dom[t.d] || '') + ' | ' + t.ni + ' indicators | ' + t.nc + ' controls</p>' + (inner ? '<div class="why">' + inner + '</div>' : '') + '</article>';
 }
 /* each tier shows its first FEW cards; the rest sit behind a "Show all N" button (state kept in ui.open) */
 const FEW = 5;
@@ -156,8 +163,9 @@ function renderResults() {
       group('base', 'Base fit', 'Linked to this product and channel only; no extra overlap with your answers.', by('base'), C);
   }
   const manual = [...S.i].map(id => X.TM[id]).filter(t => t && !C.matched.some(r => r.t.id === t.id) && !t.x);
-  if (manual.length) h += '<details class="tier" data-g="man" open><summary><h3 style="display:inline-flex;margin:0">Added by you <span class="n">(' + manual.length + ')</span></h3></summary>' + manual.map(t => card(t, '', 'manual')).join('') + '</details>';
-  h += '<details class="tier" data-g="across"' + (ui.open.across ? ' open' : '') + '><summary><h3 style="display:inline-flex;margin:0">Applies across all products <span class="n">(' + C.across.length + ')</span></h3></summary><p class="note">Cross-cutting typologies are not tied to one product or channel, so they are listed apart from the ranking.</p>' + C.across.map(t => card(t, '')).join('') + '</details>';
+  /* the heading stays a real heading outside the disclosure; the summary only names what opens */
+  if (manual.length) h += '<section class="tier" aria-labelledby="tier-man-h"><h3 id="tier-man-h">Added by you <span class="n">(' + manual.length + ')</span></h3><details data-g="man" open><summary>List the ' + manual.length + ' typolog' + (manual.length === 1 ? 'y' : 'ies') + ' you added</summary>' + manual.map(t => card(t, '', 'manual')).join('') + '</details></section>';
+  h += '<section class="tier" aria-labelledby="tier-across-h"><h3 id="tier-across-h">Applies across all products <span class="n">(' + C.across.length + ')</span></h3><p class="note">Cross-cutting typologies are not tied to one product or channel, so they are listed apart from the ranking.</p><details data-g="across"' + (ui.open.across ? ' open' : '') + '><summary>Show the ' + C.across.length + ' cross-cutting typologies</summary>' + C.across.map(t => card(t, '')).join('') + '</details></section>';
   const excl = [...S.x].map(id => X.TM[id]).filter(Boolean);
   if (excl.length) h += '<p class="note" style="margin-top:12px">Excluded by you: ' + excl.length + '. Excluded cards are dimmed and left out of the export.</p>';
   const shown = new Set([...C.matched.map(r => r.t.id), ...C.across.map(t => t.id), ...manual.map(t => t.id)]);
@@ -186,6 +194,14 @@ function included(C) {
 }
 
 /* ---------- export ---------- */
+/* product-pack-everyday-account-mobile-app.csv: product and channels in the name so packs do not overwrite each other */
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function packName(C) {
+  const parts = C.prod ? [lab.cp[C.prod.id]].concat(C.chs.map(c => lab.cc[c.id])) : [];
+  let s = slug(parts.join(' '));
+  if (s.length > 80) s = s.slice(0, 81).replace(/-[^-]*$/, '');   // cap at 80 characters, cut at a word boundary
+  return 'product-pack' + (s ? '-' + s : '') + '.csv';
+}
 function exportPack() {
   const C = compute(), inc = included(C), rows = [];
   const head = ['record_type', 'product', 'channels', 'typology_id', 'typology', 'tier', 'matched_channels', 'matched_payment_rails', 'matched_customer_segments', 'consumer_rationale',
@@ -206,18 +222,22 @@ function exportPack() {
   inc.forEach(o => (X.L[o.t.id] || []).forEach(([iid, cs]) => cs.forEach(c => rows.push(row({
     record_type: 'linkage', product: pn, channels: cn, typology_id: o.t.id, typology: o.t.n, tier: o.tier, indicator_id: iid, indicator: X.IM[iid].n,
     'signal_strength (canonical, indicative, not a risk score)': X.IM[iid].s, control_id: c, control: X.CM[c].n, control_type: X.CM[c].t })))));
-  FC.download('product-pack.csv', FC.csv(rows));
+  FC.download(packName(C), FC.csv(rows));
   FC.toast('CSV downloaded');
 }
 
 /* ---------- grid ---------- */
 function gridHtml() {
   const ps = Object.keys(lab.cp), cs = Object.keys(lab.cc);
+  /* each cell is shaded on one sequential scale from the smallest to the largest count, so hotspots stand out */
+  const cnt = {}; ps.forEach(p => cs.forEach(c => { cnt[p + '~' + c] = baseSet(p, c).length; }));
+  const vals = Object.values(cnt), lo = Math.min(...vals), hi = Math.max(...vals), g = n => hi > lo ? ((n - lo) / (hi - lo)).toFixed(3) : '0';
   let h = '<section class="gridv"><h2>Product by channel</h2><p class="note">Each cell counts the consumer-relevant typologies linked to that product via that channel. Counts of linked typologies, not risk. The ' + X.T.filter(t => t.x).length + ' cross-cutting typologies apply across all products and are not counted. Tags are AI-inferred and unreviewed.</p>' +
+    '<p class="gkey">' + lo + ' <i aria-hidden="true"></i> ' + hi + ': brighter cells link more typologies</p>' +
     '<div class="gscroll"><table class="gtab"><caption class="sr">Typologies linked to each consumer product and channel</caption><thead><tr><th scope="col">Product</th>' + cs.map(c => '<th scope="col">' + esc(lab.cc[c]) + '</th>').join('') + '</tr></thead><tbody>' +
     ps.map(p => '<tr><th scope="row">' + esc(lab.cp[p]) + '</th>' + cs.map(c => {
-      const n = baseSet(p, c).length, on = ui.grid && ui.grid.p === p && ui.grid.c === c;
-      return '<td><button type="button" class="gcell" data-gp="' + p + '" data-gc="' + c + '" aria-pressed="' + !!on + '" data-focus="g-' + p + '-' + c + '"><b>' + n + '</b><span class="sr"> typologies for ' + esc(lab.cp[p]) + ' via ' + esc(lab.cc[c]) + '</span></button></td>';
+      const n = cnt[p + '~' + c], on = ui.grid && ui.grid.p === p && ui.grid.c === c;
+      return '<td><button type="button" class="gcell" style="--g:' + g(n) + '" data-gp="' + p + '" data-gc="' + c + '" aria-pressed="' + !!on + '" data-focus="g-' + p + '-' + c + '"><b>' + n + '</b><span class="sr"> typologies for ' + esc(lab.cp[p]) + ' via ' + esc(lab.cc[c]) + '</span></button></td>';
     }).join('') + '</tr>').join('') + '</tbody></table></div>';
   if (ui.grid) {
     const { p, c } = ui.grid, l = baseSet(p, c);
@@ -233,7 +253,8 @@ function shell() {
     '<div id="resume" class="resume" role="region" aria-label="Saved answers" hidden></div>' +
     '<div class="pmbar"><div class="field"><label for="prof">Start from an example <span class="illus">illustrative</span></label><select id="prof"><option value="">None: start blank</option>' +
     Q.profiles.map(p => '<option value="' + esc(p.id) + '">' + esc(p.n) + '</option>').join('') + '</select></div>' +
-    '<div class="acts"><button type="button" class="btn" id="reset">Reset</button><button type="button" class="btn" id="share">Copy link</button></div>' +
+    /* Copy link is the everyday action; Reset (undoable) sits after it as a quiet text button */
+    '<div class="acts"><button type="button" class="btn" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>Copy link</button><button type="button" class="btn quiet" id="reset">Reset</button></div>' +
     '<div class="seg" role="group" aria-label="View"><button type="button" data-tab="assess" aria-pressed="' + !S.g + '">Assess a product</button><button type="button" data-tab="grid" aria-pressed="' + S.g + '">Product by channel grid</button></div>' +
     '<p id="profnote" class="pnote"></p></div>' +
     '<div class="pmbody" id="pmassess"' + (S.g ? ' hidden' : '') + '><div class="qcol" id="qcol"><p class="qh" id="cnt" aria-live="polite"></p><div id="steps"></div></div><aside class="res" id="results" aria-label="Results" tabindex="-1"></aside></div>' +
@@ -241,6 +262,7 @@ function shell() {
     '<p class="sr" id="pmlive" aria-live="polite"></p>' +
     '<div class="pmdock" id="pmdock" role="region" aria-label="Results summary" hidden><p id="docktally"></p><button type="button" class="btn" id="dockview">View results ↓</button><button type="button" class="btn pri" id="dockpack" disabled>Export</button></div>';
   $('#prof').value = S.p; profNote(); paintSteps(); if (S.g) $('#pmgrid').innerHTML = gridHtml();
+  barFor();
   offerResume();
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { resSeen = es.some(e => e.isIntersecting); dock(); }).observe($('#results'));
   matchMedia('(max-width:1000px)').addEventListener('change', dock);
@@ -265,7 +287,7 @@ function offerResume() {
   const box = $('#resume'); if (!box || !SAVED) return;
   const d = describeSaved(); if (!d) return;
   box.innerHTML = '<p><strong>Saved on this device.</strong> Your last assessment (' + esc(d) + ') is stored in this browser only and has not been loaded.</p>' +
-    '<div class="acts"><button type="button" class="btn" id="resumebtn">Resume your last assessment on this device (' + esc(d) + ')</button>' +
+    '<div class="acts"><button type="button" class="btn" id="resumebtn">Resume your last assessment on this device</button>' +
     '<button type="button" class="btn" id="forgetbtn">Forget saved answers</button>' +
     '<button type="button" class="btn quiet" id="dismissbtn" aria-label="Dismiss, keep saved answers">Dismiss</button></div>';
   box.hidden = false;
@@ -290,7 +312,15 @@ function applyTab() {
   $$('.seg button', root).forEach(b => b.setAttribute('aria-pressed', String((b.dataset.tab === 'grid') === g)));
   $('#pmassess').hidden = g; $('#pmgrid').hidden = !g;
   if (g) $('#pmgrid').innerHTML = gridHtml(); else renderResults();
-  dock();
+  barFor(); dock();
+}
+/* the grid tab ignores the example profile and answers, so their controls step aside there, and the heading says what is shown */
+const H1 = $('h1.pagetitle'), H1T = H1 ? H1.textContent : '', DOCT = document.title;
+function barFor() {
+  const g = S.g;
+  $('#prof').closest('.field').hidden = g; $('#reset').hidden = g; $('#profnote').hidden = g;
+  if (H1) H1.textContent = g ? 'Typologies by product and channel' : H1T;
+  document.title = g ? 'Product by channel grid | ' + DOCT : DOCT;
 }
 function setTab(g) { S.g = g; save(); applyTab(); }
 shell(); prune(); renderResults();
@@ -337,7 +367,18 @@ root.addEventListener('click', e => {
     if (all) { const f = $$('.mcard', sec)[FEW]; if (f && FC.input === 'kbd') $('a,button', f).focus(); }
   }
   else if (t.dataset.tab) setTab(t.dataset.tab === 'grid');
-  else if (t.dataset.gp) { ui.grid = { p: t.dataset.gp, c: t.dataset.gc }; $('#pmgrid').innerHTML = gridHtml(); const g = $('#glist'); if (g) FC.enter($$('.mcard', g).slice(0, 12), 0); const f = $('[data-focus="g-' + ui.grid.p + '-' + ui.grid.c + '"]'); if (f) f.focus({ preventScroll: true }); }
+  else if (t.dataset.gp) {
+    ui.grid = { p: t.dataset.gp, c: t.dataset.gc }; $('#pmgrid').innerHTML = gridHtml();
+    const f = $('[data-focus="g-' + ui.grid.p + '-' + ui.grid.c + '"]'); if (f) f.focus({ preventScroll: true });
+    const g = $('#glist');
+    if (g) {
+      FC.enter($$('.mcard', g).slice(0, 12), 0);
+      const calm = !FC.motionOK() || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      g.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+      const n = baseSet(ui.grid.p, ui.grid.c).length, live = $('#pmlive');
+      if (live) live.textContent = n + ' typolog' + (n === 1 ? 'y' : 'ies') + ' for ' + lab.cp[ui.grid.p] + ' via ' + lab.cc[ui.grid.c] + ', listed below the grid.';
+    }
+  }
   else if (t.dataset.assess) {
     const [p, c] = t.dataset.assess.split('~');
     Q01.o.concat(Q02.o).forEach(o => S.a.delete(o.id));
@@ -346,6 +387,6 @@ root.addEventListener('click', e => {
     S.p = ''; $('#prof').value = ''; profNote(); ui.animate = true; setTab(false); changed(true);
   }
 });
-root.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.g) ui.open[d.dataset.g] = d.open; }, true);
+root.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.g) ui.open[d.dataset.g] = d.open; if (d.dataset && d.dataset.d) ui.det[d.dataset.d] = d.open; }, true);
 window.addEventListener('hashchange', () => { dec(location.hash.slice(1)); applyState(); });
 })();

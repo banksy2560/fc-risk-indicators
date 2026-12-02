@@ -18,16 +18,16 @@ const modal = () => window.matchMedia('(max-width:1099px)').matches;
 const pl = n => n + ' typolog' + (n === 1 ? 'y' : 'ies');
 
 /* ---------- state + hash ---------- */
-let S = { mode: 't', id: DEFAULT, sel: null, want: '' };   // mode: t (typology) | i | c (reverse)
+let S = { mode: 't', id: DEFAULT, sel: null, want: '', from: '' };   // mode: t (typology) | i | c (reverse); from: the typology a reverse view was reached from
 let CB = { on: false, p: '', c: '' };                        // consumer bank view
 let dom = '';                                                // '' = follow the open typology, 'all', or a domain id
 let cur = null, M = null, tok = 0, ex = { l: false, r: false };
 
 function parseHash() {
-  const o = { id: '', sel: '', cb: null };
+  const o = { id: '', sel: '', cb: null, from: '' };
   decodeURIComponent(location.hash.slice(1)).split('&').forEach((p, n) => {
     const [k, v] = p.split('=');
-    if (v === undefined) { if (n === 0 && k) o.id = k; } else if (k === 't') o.id = v; else if (k === 'sel') o.sel = v;
+    if (v === undefined) { if (n === 0 && k) o.id = k; } else if (k === 't') o.id = v; else if (k === 'sel') o.sel = v; else if (k === 'from') o.from = v;
     else if (k === 'cb') { const [a, b] = v.split('~'); o.cb = { p: a || '', c: b || '' }; }
   });
   return o;
@@ -37,19 +37,23 @@ function applyHash() {
   if (h.cb) CB = { on: true, p: lab.cp[h.cb.p] ? h.cb.p : '', c: lab.cc[h.cb.c] ? h.cb.c : '' };
   const k = kindOf(h.id);
   if (k === 't' && TM[h.id]) S = { mode: 't', id: h.id, sel: null, want: h.sel };
-  else if (k === 'i' && IM[h.id]) S = { mode: 'i', id: h.id, sel: null, want: '' };
-  else if (k === 'c' && CM[h.id]) S = { mode: 'c', id: h.id, sel: null, want: '' };
+  else if (k === 'i' && IM[h.id]) S = { mode: 'i', id: h.id, sel: null, want: '', from: TM[h.from] ? h.from : '' };
+  else if (k === 'c' && CM[h.id]) S = { mode: 'c', id: h.id, sel: null, want: '', from: TM[h.from] ? h.from : '' };
   else if (h.cb) { const l = stripList(); S = { mode: 't', id: (l[0] || TM[DEFAULT]).id, sel: null, want: '' }; }
   else return false;
   return true;
 }
-const hashFor = s => '#' + s.id + (s.mode === 't' && s.sel ? '&sel=' + s.sel.id : '') + (CB.on ? '&cb=' + CB.p + '~' + CB.c : '');
+const hashFor = s => '#' + s.id + (s.mode === 't' && s.sel ? '&sel=' + s.sel.id : '') + (s.mode !== 't' && s.from ? '&from=' + s.from : '') + (CB.on ? '&cb=' + CB.p + '~' + CB.c : '');
 function writeHash(push) {
   const h = hashFor(S);
   if (location.hash === h) return;
   history[push ? 'pushState' : 'replaceState'](null, '', location.pathname + location.search + h);
 }
-function go(mode, id, sel, push) { S = { mode, id, sel: null, want: sel || '' }; writeHash(push !== false); render(); }
+/* a reverse view remembers the typology it was reached from, so it can offer a way back (kept across reverse-to-reverse hops) */
+function go(mode, id, sel, push) {
+  const from = mode === 't' ? '' : S.mode === 't' ? S.id : S.from || '';
+  S = { mode, id, sel: null, want: sel || '', from }; writeHash(push !== false); render();
+}
 
 /* ---------- consumer bank filter + tab strip ---------- */
 const cbMatch = t => t.x || (t.cn.r && (!CB.p || t.cn.p.includes(CB.p)) && (!CB.c || t.cn.c.includes(CB.c)));
@@ -90,7 +94,8 @@ function edges() {
   const max = strip.scrollWidth - strip.clientWidth, x = Math.abs(strip.scrollLeft);
   const l = max > 1 && x > 1, r = max > 1 && x < max - 1;
   swrap.classList.toggle('ovf', max > 1); swrap.classList.toggle('fl', l); swrap.classList.toggle('fr', r);
-  sprev.setAttribute('aria-disabled', String(!l)); snext.setAttribute('aria-disabled', String(!r));
+  // a button that cannot scroll further leaves the tab order (it keeps focus if it already has it)
+  [[sprev, l], [snext, r]].forEach(([b, on]) => { b.setAttribute('aria-disabled', String(!on)); b.tabIndex = on ? 0 : -1; });
 }
 function pageStrip(dir) {
   if ((dir < 0 ? sprev : snext).getAttribute('aria-disabled') === 'true') return;
@@ -198,7 +203,8 @@ function search(text) {
   const pick = [], per = { t: 0, i: 0, c: 0 };
   hits.forEach(h => { if (pick.length < MAXR && per[h.k] < 6) { pick.push(h); per[h.k]++; } });
   hits.forEach(h => { if (pick.length < MAXR && !pick.includes(h)) pick.push(h); });
-  const list = ['t', 'i', 'c'].flatMap(k => pick.filter(h => h.k === k));
+  // one list in score order, so the best match is first and pre-selected; each row carries its kind
+  const list = hits.filter(h => pick.includes(h));
   list.forEach(h => { h.desc = h.s < 600 ? snippet(h.d, toks, ts) : ''; });
   return { list, more: hits.length - list.length };
 }
@@ -207,14 +213,13 @@ function runSearch() { const r = search(q.value); results = r.list; more = r.mor
 function paintResults() {
   if (!results.length) {
     qlist.hidden = !q.value.trim(); qlist.innerHTML = q.value.trim() ? '<li role="presentation" class="meta">' + (loadingText && !loadedText ? 'Searching descriptions...' : 'No match. Try fewer words.') + '</li>' : '';
-    q.setAttribute('aria-expanded', String(!qlist.hidden)); return;
+    q.setAttribute('aria-expanded', String(!qlist.hidden)); q.removeAttribute('aria-activedescendant'); return;
   }
-  let html = '', last = '';
+  let html = '';
   results.forEach((x, n) => {
-    if (x.k !== last) { last = x.k; html += '<li role="presentation" class="eyebrow">' + KIND[x.k] + '</li>'; }
-    const meta = x.k === 't' ? esc(lab.dom[x.r.d] || '') : 'in ' + pl(x.r.u);
+    const meta = '<b>' + KIND[x.k] + '</b>' + (x.k === 't' ? esc(lab.dom[x.r.d] || '') : 'in ' + pl(x.r.u));
     const why = x.s < 600 ? '<span class="why">' + (x.desc ? 'Matches ' + (x.k === 't' ? 'description or context' : 'description') + ': ' + x.desc : 'Matches description') + '</span>' : '';
-    html += '<li role="option" id="qo' + n + '" data-n="' + n + '" class="c-' + x.k + '" aria-selected="' + (n === active) + '" aria-label="' + esc(KIND[x.k] + ': ' + x.r.n + (x.s < 600 ? ', matches description' : '')) + '">' + MARK[x.k] + '<span class="rt"><span>' + esc(x.r.n) + '</span>' + why + '</span><span class="meta">' + meta + '</span></li>';
+    html += '<li role="option" id="qo' + n + '" data-n="' + n + '" class="c-' + x.k + '" aria-selected="' + (n === active) + '" aria-label="' + esc(KIND[x.k] + ': ' + x.r.n + (x.s < 600 ? ', matches description' : '')) + '">' + MARK[x.k] + '<span class="rt"><span>' + esc(x.r.n) + '</span>' + why + '</span><span class="meta" aria-hidden="true">' + meta + '</span></li>';
   });
   if (more > 0) html += '<li role="presentation" class="meta more">' + more + ' more. Add a word to narrow the search.</li>';
   qlist.innerHTML = html; qlist.hidden = false; q.setAttribute('aria-expanded', 'true');
@@ -242,11 +247,21 @@ document.addEventListener('keydown', e => {
 
 /* ---------- drawer ---------- */
 let returnTo = null, drawerOpen = false;
+/* On wide screens the open drawer narrows the diagram (CSS pads #sheetwrap), which can rewrap names above the
+   clicked node. Keep that node where it was under the pointer: measure it, change the layout, scroll back the difference. */
+function keepPlace(el, change) {
+  const y0 = el && document.contains(el) && !modal() ? el.getBoundingClientRect().top : null;
+  change();
+  if (y0 === null) return;
+  const dy = el.getBoundingClientRect().top - y0;
+  if (Math.abs(dy) >= 1) window.scrollBy({ top: dy, behavior: 'instant' });
+}
 function openDrawer(kind, html, opts) {
   opts = opts || {};
   $('#dkind').textContent = kind; dbody.innerHTML = html;
+  const ht = $('h2', dbody); if (ht) ht.id = 'dtitle';   // names the drawer body region: "<kind> <title>"
   drawer.removeAttribute('inert'); drawer.setAttribute('aria-hidden', 'false');
-  drawer.classList.add('open'); document.body.classList.add('drawer-open');
+  keepPlace(opts.from, () => { drawer.classList.add('open'); document.body.classList.add('drawer-open'); });
   if (modal()) { drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-modal', 'true'); scrim.hidden = false; scrim.classList.add('open'); }
   else { drawer.removeAttribute('role'); drawer.removeAttribute('aria-modal'); }
   if (opts.from) returnTo = opts.from;
@@ -257,7 +272,8 @@ function openDrawer(kind, html, opts) {
 function closeDrawer(restore) {
   if (!drawerOpen) return false;
   drawerOpen = false;
-  drawer.classList.remove('open'); scrim.classList.remove('open'); document.body.classList.remove('drawer-open');
+  const at = S.sel && $('.node[data-id="' + S.sel.id + '"]', view) || (returnTo && view.contains(returnTo) ? returnTo : null);
+  keepPlace(at, () => { drawer.classList.remove('open'); scrim.classList.remove('open'); document.body.classList.remove('drawer-open'); });
   drawer.setAttribute('inert', ''); drawer.setAttribute('aria-hidden', 'true');
   setTimeout(() => { if (!drawerOpen) scrim.hidden = true; }, 240);
   if (restore !== false && returnTo && document.contains(returnTo)) returnTo.focus();
@@ -306,7 +322,7 @@ function drawerTyp(d) {
 }
 function drawerInd(n) {
   const ctls = n.c.map(c => cur.ctl.find(x => x.id === c));
-  return '<h2>' + esc(n.n) + '</h2><p class="quiet">' + n.id + '</p>' + (n.cn ? '<p class="quiet">Canonical indicator: ' + esc(n.cn) + '</p>' : '') +
+  return '<h2>' + esc(n.n) + '</h2><p class="quiet">' + n.id + '</p>' + (n.cn ? '<p class="quiet">Catalogue name: ' + esc(n.cn) + '</p>' : '') +
     '<p>' + sig(n.s) + '</p><p class="quiet">Signal strength is indicative, not a risk score.</p>' +
     (n.cx ? '<h3>How it shows up in this typology</h3><p>' + esc(n.cx) + '</p>' : '') +
     '<h3>What it is</h3><p>' + esc(n.ds) + '</p>' + (n.fp ? '<h3>Possible false positives</h3><p>' + esc(n.fp) + '</p>' : '') +
@@ -367,7 +383,7 @@ function canon(map, x) { const c = map[x.id]; return c && c.n !== x.n ? c.n : ''
 function nodeHtml(it, k, col, idx, fold) {
   const hid = fold && idx >= LIM && !ex[col];
   let sub = '<span class="id">' + it.id + '</span>';
-  if (it.cn) sub += '<span class="canon"><span aria-hidden="true">= </span><span class="sr">canonical name: </span>' + esc(it.cn) + '</span>';
+  if (it.cn) sub += '<span class="canon"><span class="cl">Catalogue name:</span> ' + esc(it.cn) + '</span>';
   if (k === 'i') sub += sig(it.s); else if (k === 'c') sub += '<span>' + esc(lab.ct[it.t] || it.t) + '</span>'; else sub += '<span>' + esc(lab.dom[it.d] || '') + '</span>';
   if (it.here) sub += '<span class="reuse">in ' + it.here + ' of these</span>'; else if (it.u > 1 && k !== 't') sub += '<span class="reuse">in ' + it.u + ' typologies</span>';
   return '<button type="button" class="node c-' + k + (fold && idx >= LIM ? ' extra' : '') + '" data-k="' + k + '" data-id="' + it.id + '" data-col="' + col + '" aria-pressed="false" tabindex="-1"' + (hid ? ' hidden' : '') + '><span class="nm">' + esc(it.n) + '</span><span class="sub">' + sub + '</span></button>';
@@ -388,7 +404,8 @@ function renderDiagram(first) {
   const foot = S.mode === 't' ? 'Showing every indicator and control linked to this typology. Click an indicator to see the controls that mitigate it here, or a control to see its indicators.' :
     S.mode === 'i' ? 'Every typology this indicator appears in, and the controls linked to it there. Click a control to see which typologies use it with this indicator, or a typology to open its linkage.' :
       'Every typology this control is used in, and the indicators it mitigates there. Click an indicator to see which typologies pair it with this control, or a typology to open its linkage.';
-  view.innerHTML = '<div class="sheet' + (S.mode === 't' ? '' : ' rev') + '"><p class="cap" id="cap" aria-live="polite"></p><div class="bflow" id="flow"><svg class="lines" id="lines" aria-hidden="true"></svg>' +
+  const back = S.mode !== 't' && S.from && TM[S.from] ? '<p class="backrow"><a class="backlink" href="#' + S.from + '&sel=' + S.id + '" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>Back to ' + esc(TM[S.from].n) + '</a></p>' : '';
+  view.innerHTML = back + '<div class="sheet' + (S.mode === 't' ? '' : ' rev') + '"><p class="cap" id="cap" aria-live="polite"></p><div class="bflow" id="flow"><svg class="lines" id="lines" aria-hidden="true"></svg>' +
     colHtml(M.L, 'l') + centerHtml(M.center) + colHtml(M.R, 'r') + '</div>' +
     '<div class="sheet-foot"><p>' + foot + '</p><div class="acts"><button type="button" class="btn" id="bdet">Details</button><button type="button" class="btn" id="bcopy">Copy link</button><button type="button" class="btn" id="bcsv">Export CSV</button></div></div></div>';
   // DOM order for the phone stack comes from CSS order; desktop order is left, centre, right
@@ -397,7 +414,8 @@ function renderDiagram(first) {
   paintSel(false);
   if (ro) ro.disconnect(); ro = new ResizeObserver(relayout); ro.observe(fl);
   if (!flat()) drawLines(first, !first);
-  if (first) { FC.enter($$('.typnode', view), 0); FC.enter($$('.col-i .node:not([hidden])', view), 0); FC.enter($$('.col-c .node:not([hidden])', view), 40); }
+  // no base delay on any column: the new view starts appearing on the frame after the click
+  if (first) { FC.enter($$('.typnode', view), 0); FC.enter($$('.col-i .node:not([hidden])', view), 0); FC.enter($$('.col-c .node:not([hidden])', view), 0); }
 }
 
 /* ---------- selection ---------- */
@@ -493,6 +511,7 @@ let ro = null, rq = 0;
 function relayout() { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => drawLines(false, true)); }
 
 /* ---------- render ---------- */
+const SECT = { t: 'How a typology connects to indicators and controls', i: 'How an indicator connects to typologies and controls', c: 'How a control connects to typologies and indicators' };
 const setTitle = n => { document.title = n + ' | Linkage | FC Risk Indicators'; };
 const nameOf = () => ({ t: TM, i: IM, c: CM })[S.mode][S.id].n;
 async function render(first) {
@@ -500,9 +519,11 @@ async function render(first) {
   setTitle(nameOf());   // synchronous: title follows the selection before any data loads
   closeDrawer(false); ex = { l: false, r: false };
   paintControls(); paintStrip();
+  const st = $('#sectitle'); if (st) st.textContent = SECT[S.mode];
   if (S.mode === 't') {
     let d;
-    try { d = await FC.getJSON('/data/t/' + S.id + '.json'); } catch (e) { view.innerHTML = '<p class="notice">Could not load this typology.</p>'; return; }
+    try { d = await FC.getJSON('/data/t/' + S.id + '.json'); }
+    catch (e) { if (my === tok) view.innerHTML = '<div class="notice failrow" role="alert"><p>Could not load this typology. Check your connection, then try again.</p><button type="button" class="btn" data-retry>Retry</button></div>'; return; }
     if (my !== tok) return;
     cur = d; setTitle(d.n);
   } else cur = null;
@@ -511,7 +532,7 @@ async function render(first) {
   if (want && M) {
     const k = kindOf(want);
     if (k !== 't' && ((k === M.L.k && M.L.items.some(i => i.id === want)) || (k === M.R.k && M.R.items.some(i => i.id === want)))) {
-      S.sel = { k, id: want };
+      S.sel = { k, id: want }; writeHash(false);   // the address names the selection it is showing
       const rel = relSets(), side = k === M.L.k ? 'r' : 'l'; if (rel) expandFor(side, rel[side]);
       paintSel(true);
       const el = $('.node[data-id="' + want + '"]', view); if (el && !flat()) el.scrollIntoView({ block: 'nearest' });
@@ -525,6 +546,8 @@ window.addEventListener('popstate', onNav);
 
 /* ---------- events ---------- */
 view.addEventListener('click', e => {
+  if (e.target.closest('[data-retry]')) { render(); return; }
+  if (e.target.closest('[data-back]')) { e.preventDefault(); go('t', S.from, S.id, true); return; }
   if (e.target.closest('[data-clear]')) { select(null); return; }
   const mb = e.target.closest('[data-more]');
   if (mb) { setExpanded(mb.dataset.more, !ex[mb.dataset.more]); drawLines(false, true); relayout(); return; }

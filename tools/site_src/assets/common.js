@@ -106,6 +106,38 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 })();
 
+/* colour scheme: follow the system until the visitor chooses, then keep that choice on this browser only */
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('theme');
+  if (!btn) return;
+  const root = document.documentElement;
+  const meta = document.getElementById('theme-color');
+  const saved = () => { try { return localStorage.getItem('fc-theme'); } catch (e) { return null; } };
+  const sync = () => {
+    const dark = root.dataset.theme === 'dark';
+    if (meta) meta.setAttribute('content', dark ? '#131210' : '#f3efe6');
+    btn.setAttribute('aria-pressed', String(dark));
+    btn.setAttribute('aria-label', dark ? 'Switch to light colour scheme' : 'Switch to dark colour scheme');
+    const lab = btn.querySelector('.theme-label');
+    if (lab) lab.textContent = dark ? 'Light' : 'Dark';
+  };
+  sync();
+  btn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('fc-theme', next); } catch (e) {}
+    sync();
+  });
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const onScheme = () => {
+    const s = saved();
+    if (s === 'light' || s === 'dark') return;
+    root.dataset.theme = mq.matches ? 'dark' : 'light';
+    sync();
+  };
+  if (mq.addEventListener) mq.addEventListener('change', onScheme);
+});
+
 /* small-screen menu */
 (() => {
   const top = document.querySelector('.top'), b = top && top.querySelector('.menu');

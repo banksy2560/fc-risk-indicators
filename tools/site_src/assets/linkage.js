@@ -80,6 +80,8 @@ function paintControls() {
 function paintStrip() {
   const l = stripList();
   swrap.hidden = S.mode !== 't';
+  const meta = $('#stripmeta');
+  if (meta) { meta.hidden = !l.length; meta.textContent = l.length ? (l.length + ' typolog' + (l.length === 1 ? 'y' : 'ies')) : ''; }
   if (!l.length) { strip.innerHTML = '<span class="none">No typologies match this filter.</span>'; edges(); return; }
   const on = S.mode === 't' ? S.id : '';
   strip.innerHTML = l.map(t => '<button type="button" data-t="' + t.id + '" aria-pressed="' + (t.id === on) + '" tabindex="' + (t.id === on ? 0 : -1) + '">' + esc(t.n) + '</button>').join('');
@@ -217,9 +219,9 @@ function paintResults() {
   }
   let html = '';
   results.forEach((x, n) => {
-    const meta = '<b>' + KIND[x.k] + '</b>' + (x.k === 't' ? esc(lab.dom[x.r.d] || '') : 'in ' + pl(x.r.u));
+    const where = x.k === 't' ? esc(lab.dom[x.r.d] || '') : 'in ' + pl(x.r.u);
     const why = x.s < 600 ? '<span class="why">' + (x.desc ? 'Matches ' + (x.k === 't' ? 'description or context' : 'description') + ': ' + x.desc : 'Matches description') + '</span>' : '';
-    html += '<li role="option" id="qo' + n + '" data-n="' + n + '" class="c-' + x.k + '" aria-selected="' + (n === active) + '" aria-label="' + esc(KIND[x.k] + ': ' + x.r.n + (x.s < 600 ? ', matches description' : '')) + '">' + MARK[x.k] + '<span class="rt"><span>' + esc(x.r.n) + '</span>' + why + '</span><span class="meta" aria-hidden="true">' + meta + '</span></li>';
+    html += '<li role="option" id="qo' + n + '" data-n="' + n + '" class="c-' + x.k + '" aria-selected="' + (n === active) + '" aria-label="' + esc(KIND[x.k] + ': ' + x.r.n + (x.s < 600 ? ', matches description' : '')) + '">' + MARK[x.k] + '<span class="rt"><span class="rn">' + esc(x.r.n) + '</span>' + why + '</span><span class="meta" aria-hidden="true"><span class="kind">' + KIND[x.k] + '</span><span class="where">' + where + '</span></span></li>';
   });
   if (more > 0) html += '<li role="presentation" class="meta more">' + more + ' more. Add a word to narrow the search.</li>';
   qlist.innerHTML = html; qlist.hidden = false; q.setAttribute('aria-expanded', 'true');
@@ -259,6 +261,8 @@ function keepPlace(el, change) {
 function openDrawer(kind, html, opts) {
   opts = opts || {};
   $('#dkind').textContent = kind; dbody.innerHTML = html;
+  drawer.classList.remove('c-t', 'c-i', 'c-c');
+  drawer.classList.add(kind === 'Indicator' ? 'c-i' : kind === 'Control' ? 'c-c' : 'c-t');
   const ht = $('h2', dbody); if (ht) ht.id = 'dtitle';   // names the drawer body region: "<kind> <title>"
   drawer.removeAttribute('inert'); drawer.setAttribute('aria-hidden', 'false');
   keepPlace(opts.from, () => { drawer.classList.add('open'); document.body.classList.add('drawer-open'); });
@@ -308,12 +312,13 @@ function alsoList(kind, id, excl) {
   const mkl = t => '<li>' + MARK.t + '<a href="#' + t + '&sel=' + id + '" data-go="t:' + t + ':' + id + '">' + esc(TM[t].n) + '</a></li>';
   return '<h3>Also used in ' + pl(rest.length) + '</h3><ul class="lst c-t">' + rest.slice(0, 6).map(mkl).join('') + '</ul>' +
     (rest.length > 6 ? '<details><summary>Show the other ' + (rest.length - 6) + '</summary><ul class="lst c-t">' + rest.slice(6).map(mkl).join('') + '</ul></details>' : '') +
-    '<p style="margin-top:8px"><a href="#' + id + '" data-go="' + kind + ':' + id + '">See all ' + pl(all.length) + ' for this ' + (kind === 'i' ? 'indicator' : 'control') + '</a></p>';
+    '<p class="xref"><a href="#' + id + '" data-go="' + kind + ':' + id + '">See all ' + pl(all.length) + ' for this ' + (kind === 'i' ? 'indicator' : 'control') + '</a></p>';
 }
 const chips = (arr, map) => '<div class="chips">' + arr.map(v => '<span class="chip">' + esc((map && map[v]) || v) + '</span>').join('') + '</div>';
+const prov = '<p class="prov">AI-drafted and unreviewed.</p>';
 function drawerTyp(d) {
-  const cn = d.cn, g = ['ch', 'rl', 'sg', 'pr'].filter(s => d.e[s].length).map(s => '<p class="quiet" style="margin:6px 0 2px">' + esc(lab.dim[s]) + '</p>' + chips(d.e[s], lab.tag[s])).join('');
-  return '<h2>' + esc(d.n) + '</h2><p class="quiet">' + esc(lab.dom[d.d] || d.d) + '</p><p>' + esc(d.ds) + '</p>' +
+  const cn = d.cn, g = ['ch', 'rl', 'sg', 'pr'].filter(s => d.e[s].length).map(s => '<p class="dimlabel">' + esc(lab.dim[s]) + '</p>' + chips(d.e[s], lab.tag[s])).join('');
+  return '<h2>' + esc(d.n) + '</h2><p class="did">' + esc(d.id) + '</p>' + prov + '<p class="quiet">' + esc(lab.dom[d.d] || d.d) + '</p><p>' + esc(d.ds) + '</p>' +
     ((d.st.length || d.sc.length) ? '<h3>Stage and sectors</h3>' + chips(d.st.concat(d.sc), lab.sec) : '') +
     '<h3>Sources</h3>' + srcList(d.src) +
     '<details><summary>Where it typically shows up <span class="illus">AI-inferred</span></summary>' +
@@ -322,7 +327,7 @@ function drawerTyp(d) {
 }
 function drawerInd(n) {
   const ctls = n.c.map(c => cur.ctl.find(x => x.id === c));
-  return '<h2>' + esc(n.n) + '</h2><p class="quiet">' + n.id + '</p>' + (n.cn ? '<p class="quiet">Catalogue name: ' + esc(n.cn) + '</p>' : '') +
+  return '<h2>' + esc(n.n) + '</h2><p class="did">' + n.id + '</p>' + prov + (n.cn ? '<p class="quiet">Catalogue name: ' + esc(n.cn) + '</p>' : '') +
     '<p>' + sig(n.s) + '</p><p class="quiet">Signal strength is indicative, not a risk score.</p>' +
     (n.cx ? '<h3>How it shows up in this typology</h3><p>' + esc(n.cx) + '</p>' : '') +
     '<h3>What it is</h3><p>' + esc(n.ds) + '</p>' + (n.fp ? '<h3>Possible false positives</h3><p>' + esc(n.fp) + '</p>' : '') +
@@ -331,15 +336,15 @@ function drawerInd(n) {
 }
 function drawerCtl(c) {
   const inds = cur.ind.filter(i => i.c.includes(c.id));
-  return '<h2>' + esc(c.n) + '</h2><p class="quiet">' + c.id + '</p><p><span class="chip">' + esc(lab.ct[c.t] || c.t) + '</span> <span class="chip">' + esc(lab.im[c.im] || c.im) + '</span></p>' +
+  return '<h2>' + esc(c.n) + '</h2><p class="did">' + c.id + '</p>' + prov + '<p><span class="chip">' + esc(lab.ct[c.t] || c.t) + '</span> <span class="chip">' + esc(lab.im[c.im] || c.im) + '</span></p>' +
     '<h3>What it is</h3><p>' + esc(c.ds) + '</p>' +
     '<h3>Mitigates here: ' + inds.length + ' indicator' + (inds.length === 1 ? '' : 's') + '</h3><ul class="lst c-i">' + inds.map(i => '<li>' + MARK.i + '<button type="button" class="linkbtn" data-pick="i:' + i.id + '">' + esc(i.n) + '</button></li>').join('') + '</ul>' +
     alsoList('c', c.id, cur.id);
 }
 async function drawerCanon(kind, id, extra) {
   const r = await FC.getJSON('/data/' + kind + '/' + id + '.json'), n = (kind === 'i' ? X.indTyps[id] : X.ctlTyps[id]).length;
-  const head = kind === 'i' ? '<h2>' + esc(r.n) + '</h2><p class="quiet">' + id + '</p><p>' + sig(r.s) + '</p><p class="quiet">Signal strength is indicative, not a risk score.</p>' :
-    '<h2>' + esc(r.n) + '</h2><p class="quiet">' + id + '</p><p><span class="chip">' + esc(lab.ct[r.t] || r.t) + '</span> <span class="chip">' + esc(lab.im[r.im] || r.im) + '</span></p>';
+  const head = kind === 'i' ? '<h2>' + esc(r.n) + '</h2><p class="did">' + id + '</p>' + prov + '<p>' + sig(r.s) + '</p><p class="quiet">Signal strength is indicative, not a risk score.</p>' :
+    '<h2>' + esc(r.n) + '</h2><p class="did">' + id + '</p>' + prov + '<p><span class="chip">' + esc(lab.ct[r.t] || r.t) + '</span> <span class="chip">' + esc(lab.im[r.im] || r.im) + '</span></p>';
   return head + '<h3>What it is</h3><p>' + esc(r.ds) + '</p>' + (kind === 'i' && r.fp ? '<h3>Possible false positives</h3><p>' + esc(r.fp) + '</p>' : '') +
     (kind === 'c' && r.aka.length ? '<h3>Also known as</h3><p>' + esc(r.aka.join('; ')) + '</p>' : '') +
     '<h3>Reuse</h3><p>Appears in ' + pl(n) + '. How it shows up differs by typology: open one to read its context.</p>' + (extra || '');
@@ -390,9 +395,9 @@ function nodeHtml(it, k, col, idx, fold) {
 }
 function colHtml(c, col) {
   const n = c.items.length, fold = folds(n), shown = ex[col] || !fold ? n : LIM;
-  return '<div class="col col-' + (col === 'l' ? 'i' : 'c') + ' c-' + c.k + '" role="group" aria-label="' + esc(c.title) + '"><h3>' + MARK[c.k] + esc(c.title) + ' <span class="ct" data-ct="' + col + '">' + (shown < n ? shown + ' of ' + n : n) + '</span></h3><div class="nodes">' +
+  return '<div class="col col-' + (col === 'l' ? 'i' : 'c') + ' c-' + c.k + '" role="group" aria-label="' + esc(c.title) + '"><h3>' + MARK[c.k] + esc(c.title) + ' <span class="ct" data-ct="' + col + '">' + (shown < n ? shown + ' of ' + n : n) + '</span></h3><p class="colnote">' + esc(c.sub) + '</p><div class="nodes">' +
     c.items.map((it, k) => nodeHtml(it, c.k, col, k, fold)).join('') + '</div>' +
-    (fold ? '<button type="button" class="more-btn" data-more="' + col + '" aria-expanded="' + !!ex[col] + '">' + (ex[col] ? 'Show fewer' : 'Show all ' + n) + '</button>' : '') + '<p class="quiet" style="margin:6px 0 0;font-size:12.5px;color:var(--ink-2)">' + esc(c.sub) + '</p></div>';
+    (fold ? '<button type="button" class="more-btn" data-more="' + col + '" aria-expanded="' + !!ex[col] + '">' + (ex[col] ? 'Show fewer' : 'Show all ' + n) + '</button>' : '') + '</div>';
 }
 function centerHtml(c) {
   const kind = c.k === 't' ? 'Typology' : KIND[c.k];
@@ -445,7 +450,7 @@ function revExtra() {
   const rel = relSets(); if (!rel) return '';
   const ts = [...rel.l];
   return '<h3>Together in ' + pl(ts.length) + '</h3><ul class="lst c-t">' + ts.map(t => '<li>' + MARK.t + '<a href="#' + t + '&sel=' + S.sel.id + '" data-go="t:' + t + ':' + S.sel.id + '">' + esc(TM[t].n) + '</a></li>').join('') + '</ul>' +
-    '<p style="margin-top:8px"><a href="#' + S.sel.id + '" data-go="' + S.sel.k + ':' + S.sel.id + '">Make this the centre of the view</a></p>';
+    '<p class="xref"><a href="#' + S.sel.id + '" data-go="' + S.sel.k + ':' + S.sel.id + '">Make this the centre of the view</a></p>';
 }
 function expandFor(side, set) {
   const col = side, items = (col === 'l' ? M.L : M.R).items;

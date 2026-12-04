@@ -34,4 +34,4 @@ Import the repo, set Root Directory to `site`, Framework Preset "Other", no buil
 ## Motion
 Only transform, opacity and clip-path animate; tokens are at the top of `app.css`. Keyboard use (arrows, Enter, Esc) never animates. Under `prefers-reduced-motion` only short opacity fades remain. `data-motion="off"` on `<html>` disables motion.
 
-Fonts (Inter, DM Sans; SIL OFL 1.1, see `tools/site_src/assets/fonts-ofl.txt`) are self-hosted. The site makes no third-party network requests.
+Fonts (Source Serif 4 and Source Sans 3; SIL OFL 1.1, see `tools/site_src/assets/fonts-ofl.txt`) are self-hosted. The site makes no third-party network requests. Colour follows the system light or dark setting until the visitor chooses one; that choice stays in this browser under `fc-theme`.

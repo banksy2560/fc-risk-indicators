@@ -5,37 +5,33 @@ nav: home
 scripts: linkage.js
 -->
 <div class="wrap home">
-<header class="hero-copy">
- <p class="eyebrow">Open draft catalogue</p>
+<header class="intro">
  <h1 id="hero-h">Financial crime red flags, linked to controls.</h1>
- <hr class="rule-mark">
- <p class="hero-sub">Each typology names the indicators you would observe and the candidate controls that mitigate them. Indicators and controls are defined once and reused, so the same control can serve many typologies.</p>
- <dl class="hero-stats"><div><dt>Typologies</dt><dd>{{N_TYP}}</dd></div><div><dt>Indicators</dt><dd>{{N_IND}}</dd></div><div><dt>Controls</dt><dd>{{N_CTL}}</dd></div></dl>
-</header>
-<ol class="chain" aria-label="How the catalogue is organised">
- <li class="c-t"><span class="chain-ico" aria-hidden="true"><svg class="mk" viewBox="0 0 24 24"><use href="#m-t"/></svg></span><span class="chain-copy"><span class="chain-k">Typology</span><span class="chain-d">A recognisable way a financial crime is carried out.</span></span></li>
- <li class="c-i"><span class="chain-ico" aria-hidden="true"><svg class="mk" viewBox="0 0 24 24"><use href="#m-i"/></svg></span><span class="chain-copy"><span class="chain-k">Indicator</span><span class="chain-d">What you would observe if that typology were happening.</span></span></li>
- <li class="c-c"><span class="chain-ico" aria-hidden="true"><svg class="mk" viewBox="0 0 24 24"><use href="#m-c"/></svg></span><span class="chain-copy"><span class="chain-k">Control</span><span class="chain-d">A candidate control that can mitigate that indicator.</span></span></li>
-</ol>
-<div id="linkage">
-<h2 class="sectitle" id="sectitle">How a typology connects to indicators and controls</h2>
-<form class="finder" role="search" onsubmit="return false">
- <div class="field grow">
-  <label for="q">Search typologies, indicators and controls <kbd class="kh" aria-hidden="true">/</kbd></label>
-  <div class="combo">
-   <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Try mule, structuring, sanctions screening" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-keyshortcuts="/">
-   <ul id="qlist" role="listbox" aria-label="Search results" hidden></ul>
+ <p class="hero-sub">Search a typology, an indicator, or a control.</p>
+ <form class="finder" role="search" onsubmit="return false">
+  <div class="field grow">
+   <label for="q">Search <kbd class="kh" aria-hidden="true">/</kbd></label>
+   <div class="combo">
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="mule, structuring, sanctions screening" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-keyshortcuts="/">
+    <ul id="qlist" role="listbox" aria-label="Search results" hidden></ul>
+   </div>
   </div>
+ </form>
+ <dl class="hero-stats"><div><dt>typologies</dt><dd>{{N_TYP}}</dd></div><div><dt>indicators</dt><dd>{{N_IND}}</dd></div><div><dt>controls</dt><dd>{{N_CTL}}</dd></div></dl>
+</header>
+<div id="linkage">
+<h2 class="sectitle" id="sectitle">Typology</h2>
+<details class="filters" id="filters">
+ <summary>Filters and typology list</summary>
+ <div class="filterrow">
+  <div class="field"><label for="dom">Domain</label><select id="dom"></select></div>
+  <div class="field field-chk"><label class="chk"><input type="checkbox" id="cbon"> Consumer bank view</label></div>
  </div>
- <div class="field"><label for="dom">Domain</label><select id="dom"></select></div>
- <div class="field field-chk"><label class="chk"><input type="checkbox" id="cbon"> Consumer bank view</label></div>
-</form>
-<div class="cbrow" id="cbrow" hidden>
- <div class="field"><label for="cbp">Product</label><select id="cbp"></select></div>
- <div class="field"><label for="cbc">Channel</label><select id="cbc"></select></div>
- <p class="cbnote" id="cbnote"></p>
-</div>
-<div class="sheetwrap" id="sheetwrap">
+ <div class="cbrow" id="cbrow" hidden>
+  <div class="field"><label for="cbp">Product</label><select id="cbp"></select></div>
+  <div class="field"><label for="cbc">Channel</label><select id="cbc"></select></div>
+  <p class="cbnote" id="cbnote"></p>
+ </div>
  <div class="stripwrap" id="stripwrap">
   <p class="stripmeta" id="stripmeta" aria-live="polite"></p>
   <div class="striprow">
@@ -44,6 +40,8 @@ scripts: linkage.js
    <button type="button" class="sbtn" id="snext" aria-label="Scroll typology tabs forward" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
   </div>
  </div>
+</details>
+<div class="sheetwrap" id="sheetwrap">
  <div id="view"><p class="loading">Loading the catalogue…</p></div>
 </div>
 </div>

@@ -14,7 +14,7 @@ const DEFAULT = 'ML-MULE', LIM = 8;
 const folds = n => n > LIM + 2;
 const SEVR = { high: 0, medium: 1, low: 2 };
 const flat = () => window.matchMedia('(max-width:1000px)').matches;
-const modal = () => window.matchMedia('(max-width:1099px)').matches;
+const modal = () => true;
 const pl = n => n + ' typolog' + (n === 1 ? 'y' : 'ies');
 
 /* ---------- state + hash ---------- */
@@ -76,6 +76,8 @@ function paintControls() {
     const what = (CB.p ? lab.cp[CB.p] : 'any product') + ' via ' + (CB.c ? lab.cc[CB.c] : 'any channel');
     $('#cbnote').textContent = spec + ' typolog' + (spec === 1 ? 'y' : 'ies') + ' relevant to ' + what + ', plus ' + all + ' that apply across all products. Tags are AI-inferred, not any institution\'s assessed exposure.';
   }
+  const filters = $('#filters');
+  if (filters && CB.on) filters.open = true;
 }
 function paintStrip() {
   const l = stripList();
@@ -104,6 +106,13 @@ function pageStrip(dir) {
   const calm = !FC.motionOK() || matchMedia('(prefers-reduced-motion: reduce)').matches;
   strip.scrollBy({ left: dir * Math.max(120, strip.clientWidth * 0.75), behavior: calm ? 'auto' : 'smooth' });
 }
+const filtersEl = $('#filters');
+if (filtersEl) filtersEl.addEventListener('toggle', () => {
+  if (!filtersEl.open) return;
+  const b = $('button[aria-pressed="true"]', strip);
+  if (b) strip.scrollLeft = Math.max(0, b.offsetLeft - strip.clientWidth / 2 + b.offsetWidth / 2);
+  edges();
+});
 sprev.addEventListener('click', () => pageStrip(-1));
 snext.addEventListener('click', () => pageStrip(1));
 strip.addEventListener('scroll', edges, { passive: true });
@@ -388,20 +397,18 @@ function canon(map, x) { const c = map[x.id]; return c && c.n !== x.n ? c.n : ''
 function nodeHtml(it, k, col, idx, fold) {
   const hid = fold && idx >= LIM && !ex[col];
   let sub = '<span class="id">' + it.id + '</span>';
-  if (it.cn) sub += '<span class="canon"><span class="cl">Catalogue name:</span> ' + esc(it.cn) + '</span>';
-  if (k === 'i') sub += sig(it.s); else if (k === 'c') sub += '<span>' + esc(lab.ct[it.t] || it.t) + '</span>'; else sub += '<span>' + esc(lab.dom[it.d] || '') + '</span>';
-  if (it.here) sub += '<span class="reuse">in ' + it.here + ' of these</span>'; else if (it.u > 1 && k !== 't') sub += '<span class="reuse">in ' + it.u + ' typologies</span>';
+  if (k === 't' && it.d) sub += '<span>' + esc(lab.dom[it.d] || '') + '</span>';
   return '<button type="button" class="node c-' + k + (fold && idx >= LIM ? ' extra' : '') + '" data-k="' + k + '" data-id="' + it.id + '" data-col="' + col + '" aria-pressed="false" tabindex="-1"' + (hid ? ' hidden' : '') + '><span class="nm">' + esc(it.n) + '</span><span class="sub">' + sub + '</span></button>';
 }
 function colHtml(c, col) {
   const n = c.items.length, fold = folds(n), shown = ex[col] || !fold ? n : LIM;
-  return '<div class="col col-' + (col === 'l' ? 'i' : 'c') + ' c-' + c.k + '" role="group" aria-label="' + esc(c.title) + '"><h3>' + MARK[c.k] + esc(c.title) + ' <span class="ct" data-ct="' + col + '">' + (shown < n ? shown + ' of ' + n : n) + '</span></h3><p class="colnote">' + esc(c.sub) + '</p><div class="nodes">' +
+  return '<div class="col col-' + (col === 'l' ? 'i' : 'c') + ' c-' + c.k + '" role="group" aria-label="' + esc(c.title) + '"><h3>' + esc(c.title) + ' <span class="ct" data-ct="' + col + '">' + (shown < n ? shown + ' of ' + n : n) + '</span></h3><p class="colnote">' + esc(c.sub) + '</p><div class="nodes">' +
     c.items.map((it, k) => nodeHtml(it, c.k, col, k, fold)).join('') + '</div>' +
     (fold ? '<button type="button" class="more-btn" data-more="' + col + '" aria-expanded="' + !!ex[col] + '">' + (ex[col] ? 'Show fewer' : 'Show all ' + n) + '</button>' : '') + '</div>';
 }
 function centerHtml(c) {
   const kind = c.k === 't' ? 'Typology' : KIND[c.k];
-  return '<div class="col col-t"><button type="button" class="typnode c-' + c.k + '" data-k="center" data-id="' + c.id + '" data-col="m" aria-pressed="false" tabindex="0"><span class="k">' + MARK[c.k] + kind + '<span class="id">' + c.id + '</span></span><span class="nm">' + esc(c.n) + '</span>' +
+  return '<div class="col col-t"><button type="button" class="typnode c-' + c.k + '" data-k="center" data-id="' + c.id + '" data-col="m" aria-pressed="false" tabindex="0"><span class="k">' + kind + '<span class="id">' + c.id + '</span></span><span class="nm">' + esc(c.n) + '</span>' +
     (c.ds ? '<p>' + esc(c.ds) + '</p>' : '') + '<span class="meta">' + (c.s ? sig(c.s) : '') + (c.t ? '<span>' + esc(lab.ct[c.t] || c.t) + '</span>' : '') + c.meta.map(m => '<span>' + esc(m) + '</span>').join('') + '</span></button></div>';
 }
 function renderDiagram(first) {
@@ -495,7 +502,7 @@ function drawLines(animate, instant) {
   const pt = (el, side) => { const r = el.getBoundingClientRect(); return [(side === 'r' ? r.right : r.left) - box.left, r.top + r.height / 2 - box.top]; };
   const rel = relSets(), segs = [];
   const add = (a, b, strong) => { const [x1, y1] = pt(a, 'r'), [x2, y2] = pt(b, 'l'), dx = (x2 - x1) / 2; segs.push({ d: 'M' + x1 + ',' + y1 + ' C' + (x1 + dx) + ',' + y1 + ' ' + (x2 - dx) + ',' + y2 + ' ' + x2 + ',' + y2, strong }); };
-  const ids = rel ? [[...rel.l], [...rel.r]] : [M.L.items.map(i => i.id), M.R.items.map(i => i.id)];
+  const ids = rel ? [[...rel.l], [...rel.r]] : [[], []];
   const by = (col, id) => $('.node[data-col="' + col + '"][data-id="' + id + '"]', view);
   ids[0].forEach(id => { const n = by('l', id); if (vis(n)) add(n, card, !!rel); });
   ids[1].forEach(id => { const n = by('r', id); if (vis(n)) { const [x1, y1] = pt(card, 'r'), [x2, y2] = pt(n, 'l'), dx = (x2 - x1) / 2; segs.push({ d: 'M' + x1 + ',' + y1 + ' C' + (x1 + dx) + ',' + y1 + ' ' + (x2 - dx) + ',' + y2 + ' ' + x2 + ',' + y2, strong: !!rel }); } });
@@ -516,7 +523,7 @@ let ro = null, rq = 0;
 function relayout() { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => drawLines(false, true)); }
 
 /* ---------- render ---------- */
-const SECT = { t: 'How a typology connects to indicators and controls', i: 'How an indicator connects to typologies and controls', c: 'How a control connects to typologies and indicators' };
+const SECT = { t: 'Typology', i: 'Indicator', c: 'Control' };
 const setTitle = n => { document.title = n + ' | Linkage | FC Risk Indicators'; };
 const nameOf = () => ({ t: TM, i: IM, c: CM })[S.mode][S.id].n;
 async function render(first) {

@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const saved = () => { try { return localStorage.getItem('fc-theme'); } catch (e) { return null; } };
   const sync = () => {
     const dark = root.dataset.theme === 'dark';
-    if (meta) meta.setAttribute('content', dark ? '#131210' : '#f3efe6');
+    if (meta) meta.setAttribute('content', dark ? '#161616' : '#ffffff');
     btn.setAttribute('aria-pressed', String(dark));
     btn.setAttribute('aria-label', dark ? 'Switch to light colour scheme' : 'Switch to dark colour scheme');
     const lab = btn.querySelector('.theme-label');

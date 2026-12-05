@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" id="theme-color" content="#f3efe6">
+<meta name="theme-color" id="theme-color" content="#ffffff">
 <title>About | FC Risk Indicators</title>
 <meta name="description" content="Status of the library, how typologies, indicators and controls link, how the product questionnaire maps to typologies and its limits, citation tags and licences.">
 <meta property="og:type" content="website">
@@ -18,11 +18,11 @@
   var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
   document.documentElement.setAttribute('data-theme', t);
   var m=document.getElementById('theme-color');
-  if(m) m.setAttribute('content', t==='dark'?'#131210':'#f3efe6');
+  if(m) m.setAttribute('content', t==='dark'?'#161616':'#ffffff');
 })();
 </script>
-<style>html[data-theme="light"]{background:#f3efe6}html[data-theme="dark"]{background:#131210}@font-face{font-family:"Source Serif 4";src:url(/assets/source-serif.58f2b561.woff2) format("woff2");font-weight:200 900;font-display:swap;font-style:normal}@font-face{font-family:"Source Sans 3";src:url(/assets/source-sans.fe93b8f8.woff2) format("woff2");font-weight:200 900;font-display:swap;font-style:normal}</style>
-<link rel="stylesheet" href="/assets/app.7de201f2.css">
+<style>html[data-theme="light"]{background:#fff}html[data-theme="dark"]{background:#161616}@font-face{font-family:"Source Serif 4";src:url(/assets/source-serif.58f2b561.woff2) format("woff2");font-weight:200 900;font-display:swap;font-style:normal}@font-face{font-family:"Source Sans 3";src:url(/assets/source-sans.fe93b8f8.woff2) format("woff2");font-weight:200 900;font-display:swap;font-style:normal}</style>
+<link rel="stylesheet" href="/assets/app.5615822d.css">
 <script>window.FC_V="b321bfbd";document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="about">
@@ -34,7 +34,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="banner" role="region" aria-label="Content status"><div class="wrap"><strong>Draft v0.1</strong><span><span class="bl">AI-drafted and unreviewed. Exposure tags are AI-inferred. Signal strength is not a risk score. No human has confirmed any citation. </span><span class="bs">Unreviewed AI draft. </span><a href="/about#status">What this means</a></span></div></div>
 <header class="top"><div class="wrap">
-<a class="brand" href="/" aria-label="FC Risk Indicators, home"><span class="tile" aria-hidden="true">FC</span><span>Risk Indicators</span></a>
+<a class="brand" href="/" aria-label="FC Risk Indicators, home">Risk Indicators</a>
 <nav id="nav" aria-label="Primary"><a href="/">Linkage</a><a href="/product">Product mapper</a><a href="/about" aria-current="page">About</a></nav>
 <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Switch to dark colour scheme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="theme-label">Dark</span></button>
 <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button>
@@ -49,6 +49,13 @@
 <div class="notice"><strong>v0.1 draft. AI-drafted. Not reviewed.</strong> Content was drafted with AI assistance and has not been validated by subject-matter experts. Exposure tags are AI-inferred descriptions of where a typology typically shows up, not any institution's assessed exposure. Signal strength is an indicative strength, not a risk score. No human has confirmed any citation: check each one before relying on it. Indicators are red flags, not proof of crime. Nothing here is legal or compliance advice.</div>
 
 <h2 id="linking">How linking works</h2>
+<p>The catalogue is organised in one direction, and can be read in both.</p>
+<ol>
+ <li><strong>Typology.</strong> A recognisable way a financial crime is carried out.</li>
+ <li><strong>Indicator.</strong> What you would observe if that typology were happening.</li>
+ <li><strong>Control.</strong> A candidate control that can mitigate that indicator.</li>
+</ol>
+<p>Indicators and controls are defined once and linked many times, so the same control can serve many typologies. On the linkage page, search is the way in. Domain, consumer-bank filters, and the typology list sit behind “Filters and typology list”.</p>
 <figure class="dia" id="dia" aria-label="How a typology links to indicators and controls, laid out as in the linkage view">
  <svg class="dia-n" viewBox="0 0 320 326" role="img" aria-label="A typology at the top links to the indicators you would observe, below it, and to the controls that mitigate them, at the bottom">
   <g class="dl dl-v"><path d="M160 46V68M160 182V206"/></g>
@@ -72,9 +79,7 @@
    <rect x="450" y="104" width="180" height="36" rx="8"/><use href="#m-c" x="460" y="114" width="16" height="16"/><text x="482" y="127">Control 3</text></g>
  </svg>
 </figure>
-<p>A <strong>typology</strong> is a recognisable way a financial crime is carried out. It links to the <strong>indicators</strong> you would observe if it were happening, such as rapid pass-through of received funds.</p>
-<p>Each of those links names the <strong>controls</strong> that mitigate that indicator in that typology. Indicators and controls are defined once and linked many times, so the same control can serve several indicators and several typologies. The reuse count on each node shows how many typologies share it.</p>
-<p>The linkage view reads in both directions: pick a typology to see its indicators and controls, or search an indicator or control to see every typology it appears in.</p>
+<p>Open an indicator to read how it shows up in that typology, what else it might be, and which controls mitigate it here. The detail also lists every other typology that uses the same indicator or control. Search works the other way: an indicator or a control in the centre, and every typology it belongs to beside it.</p>
 
 <h2 id="mapping">How the product mapper works, and its limits</h2>
 <p>The mapper covers a consumer bank: seven products (everyday account, savings account, term deposit, credit card, personal loan, home loan fixed and variable) and four channels (mobile app, internet banking, phone banking, retail network). You pick one product and the channels it is offered through; only the questions that apply to that product and channel are shown. Each typology carries AI-inferred consumer products and channels, and the typologies linked to your product and at least one of your channels form the base set. Your answers map to payment rails and customer segments, and a typology is a <strong>strong fit</strong> when both overlap its exposure, a <strong>possible fit</strong> when one does, and a <strong>base fit</strong> when only product and channel match. Retail customers is treated as true of every consumer product, so it does not count. Each result shows which tags matched and which answers implied them. Cross-cutting typologies are listed separately as applying across all products.</p>
@@ -108,7 +113,7 @@
 <p>Indicators are red flags, not proof of crime. Nothing here is legal or compliance advice. <a href="https://github.com/banksy2560/fc-risk-indicators">Source on GitHub</a> · Code Apache-2.0, content CC-BY-4.0.</p>
 </div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script defer src="/assets/common.c78bc319.js"></script>
+<script defer src="/assets/common.ac0496ad.js"></script>
 
 </body>
 </html>

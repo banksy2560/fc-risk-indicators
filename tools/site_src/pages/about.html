@@ -6,11 +6,19 @@ scripts:
 -->
 <div class="wrap prose">
 <h1 class="display pagetitle">About</h1>
+<p class="lede">What this draft is, how a typology links to the indicators you would observe and the controls that mitigate them, and what the product mapper does not decide.</p>
 
 <h2 id="status">Status</h2>
 <div class="notice"><strong>v0.1 draft. AI-drafted. Not reviewed.</strong> Content was drafted with AI assistance and has not been validated by subject-matter experts. Exposure tags are AI-inferred descriptions of where a typology typically shows up, not any institution's assessed exposure. Signal strength is an indicative strength, not a risk score. No human has confirmed any citation: check each one before relying on it. Indicators are red flags, not proof of crime. Nothing here is legal or compliance advice.</div>
 
 <h2 id="linking">How linking works</h2>
+<p>The catalogue is organised in one direction, and can be read in both.</p>
+<ol>
+ <li><strong>Typology.</strong> A recognisable way a financial crime is carried out.</li>
+ <li><strong>Indicator.</strong> What you would observe if that typology were happening.</li>
+ <li><strong>Control.</strong> A candidate control that can mitigate that indicator.</li>
+</ol>
+<p>Indicators and controls are defined once and linked many times, so the same control can serve many typologies. On the linkage page, search is the way in. Domain, consumer-bank filters, and the typology list sit behind “Filters and typology list”.</p>
 <figure class="dia" id="dia" aria-label="How a typology links to indicators and controls, laid out as in the linkage view">
  <svg class="dia-n" viewBox="0 0 320 326" role="img" aria-label="A typology at the top links to the indicators you would observe, below it, and to the controls that mitigate them, at the bottom">
   <g class="dl dl-v"><path d="M160 46V68M160 182V206"/></g>
@@ -34,9 +42,7 @@ scripts:
    <rect x="450" y="104" width="180" height="36" rx="8"/><use href="#m-c" x="460" y="114" width="16" height="16"/><text x="482" y="127">Control 3</text></g>
  </svg>
 </figure>
-<p>A <strong>typology</strong> is a recognisable way a financial crime is carried out. It links to the <strong>indicators</strong> you would observe if it were happening, such as rapid pass-through of received funds.</p>
-<p>Each of those links names the <strong>controls</strong> that mitigate that indicator in that typology. Indicators and controls are defined once and linked many times, so the same control can serve several indicators and several typologies. The reuse count on each node shows how many typologies share it.</p>
-<p>The linkage view reads in both directions: pick a typology to see its indicators and controls, or search an indicator or control to see every typology it appears in.</p>
+<p>Open an indicator to read how it shows up in that typology, what else it might be, and which controls mitigate it here. The detail also lists every other typology that uses the same indicator or control. Search works the other way: an indicator or a control in the centre, and every typology it belongs to beside it.</p>
 
 <h2 id="mapping">How the product mapper works, and its limits</h2>
 <p>The mapper covers a consumer bank: seven products (everyday account, savings account, term deposit, credit card, personal loan, home loan fixed and variable) and four channels (mobile app, internet banking, phone banking, retail network). You pick one product and the channels it is offered through; only the questions that apply to that product and channel are shown. Each typology carries AI-inferred consumer products and channels, and the typologies linked to your product and at least one of your channels form the base set. Your answers map to payment rails and customer segments, and a typology is a <strong>strong fit</strong> when both overlap its exposure, a <strong>possible fit</strong> when one does, and a <strong>base fit</strong> when only product and channel match. Retail customers is treated as true of every consumer product, so it does not count. Each result shows which tags matched and which answers implied them. Cross-cutting typologies are listed separately as applying across all products.</p>

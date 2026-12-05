@@ -173,8 +173,11 @@ input[type=search],select{background:transparent;border:0;border-bottom:1px soli
 .typnode p{color:var(--ink-2);font-size:1rem;line-height:1.55}
 .typnode .meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:12px;color:var(--ink-3);font-size:.95rem}
 svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
-.ln{fill:none;stroke:var(--line);stroke-width:1.25;stroke-linecap:round}
-.ln.strong{stroke:var(--accent);stroke-width:1.75}
+.ln{fill:none;stroke:var(--accent);stroke-width:1.15;stroke-linecap:round;opacity:.4}
+.bflow.focus .ln.dim{opacity:.12}
+.bflow.focus .ln.strong{opacity:1;stroke-width:1.6}
+.pkt{fill:var(--accent)}
+.bflow.focus .pkt:not(.strong){opacity:.25}
 .sheet-foot{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-top:28px}
 .sheet-foot p{color:var(--ink-3);font-size:.95rem;max-width:62ch}
 .acts{display:flex;gap:16px;flex-wrap:wrap}
@@ -182,14 +185,15 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .backlink{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:600;text-decoration:none;color:var(--link)}
 .backlink svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .failrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+@media (min-width:1100px){
+  body.drawer-open .sheetwrap{padding-right:calc(var(--drawer) + 8px - var(--gut))}
+  body.drawer-open .scrim{display:none}
+}
 @media (max-width:860px){
-  .bflow{grid-template-columns:minmax(0,1fr);gap:36px 0}
-  .bflow svg.lines{display:none}
+  .bflow{grid-template-columns:minmax(0,1fr);gap:28px 0}
   .bflow .col-t{order:0}
-  .bflow .col-i,.bflow .col-c{position:relative}
   .bflow .col-i{order:1}
   .bflow .col-c{order:2}
-  .bflow .col-i::before,.bflow .col-c::before{content:"";position:absolute;left:14px;top:-36px;width:1px;height:36px;background:var(--rule-strong)}
 }
 /* detail */
 .drawer{position:fixed;z-index:50;top:0;right:0;bottom:0;width:min(var(--drawer),100vw);padding-top:var(--sat);background:var(--bg);border-left:1px solid var(--rule);display:flex;flex-direction:column;transform:translateX(100%);transition:transform var(--d-close) var(--ease-out)}
@@ -215,7 +219,7 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .scrim{position:fixed;inset:0;z-index:45;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity var(--d-close) var(--ease-out)}
 .scrim.open{opacity:1;pointer-events:auto}
 @media (max-width:1099px){
-  .drawer{top:auto;left:0;right:0;width:auto;max-height:88dvh;border-left:0;border-top:1px solid var(--rule);transform:translateY(100%)}
+  .drawer{top:auto;left:0;right:0;width:auto;max-height:54dvh;border-left:0;border-top:1px solid var(--rule);transform:translateY(100%)}
   .drawer.open{transform:translateY(0)}
   .drawer-body{padding-bottom:calc(28px + var(--sab))}
 }
@@ -314,9 +318,12 @@ fieldset.q legend{font-weight:600;padding:0}
 .dia .dia-n{display:none}
 /* motion */
 .node{transition:color var(--d-dim) var(--ease-out),border-color var(--d-dim) var(--ease-out)}
-.ln{transition:opacity var(--d-line) var(--ease-out)}
-.ln.pre{opacity:0}
-.ln.now{transition:none}
+.ln.draw{transition:stroke-dashoffset .7s var(--ease-out)}
+.dia .dl path{stroke:var(--accent);stroke-width:1.25}
+@media (prefers-reduced-motion:no-preference){
+  .dia .dl path{stroke-dasharray:2 8;animation:flowdash 3.6s linear infinite}
+}
+@keyframes flowdash{to{stroke-dashoffset:-40}}
 @keyframes enter{from{opacity:0}to{opacity:1}}
 .enter{animation:enter var(--d-enter) var(--ease-out) backwards}
 @media (hover:hover) and (pointer:fine){
@@ -327,7 +334,7 @@ html.js .dia:not(.on) .dn,html.js .dia:not(.on) .dl path{opacity:0}
 .dia .dn,.dia .dl path{transition:opacity var(--d-line) var(--ease-out)}
 @media (prefers-reduced-motion:reduce){
   .enter{animation:none}
-  .ln,.drawer,.scrim,.dia .dn,.dia .dl path{transition:none}
+  .ln,.ln.draw,.drawer,.scrim,.dia .dn,.dia .dl path{transition:none;animation:none;stroke-dasharray:none}
   .drawer,.drawer.open{transform:none;opacity:0;pointer-events:none}
   .drawer.open{opacity:1;pointer-events:auto}
   html.js .dia:not(.on) .dn,html.js .dia:not(.on) .dl path{opacity:1}
@@ -335,7 +342,8 @@ html.js .dia:not(.on) .dn,html.js .dia:not(.on) .dl path{opacity:0}
 }
 :root[data-motion="off"] .enter{animation:none}
 :root[data-motion="off"] .ln,:root[data-motion="off"] .drawer,:root[data-motion="off"] .scrim{transition:none}
-:root[data-input="kbd"] .node,:root[data-input="kbd"] .ln,:root[data-input="kbd"] .drawer,:root[data-input="kbd"] .scrim{transition:none}
+:root[data-input="kbd"] .node,:root[data-input="kbd"] .drawer,:root[data-input="kbd"] .scrim{transition:none}
+:root[data-input="kbd"] .ln.draw{transition:none;stroke-dashoffset:0}
 @media (max-width:760px){
   .menu{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--ink);margin-left:8px}
   .menu i,.menu i::before,.menu i::after{display:block;width:16px;height:1.5px;background:currentColor;content:""}

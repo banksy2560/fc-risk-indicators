@@ -76,10 +76,14 @@ function paintControls() {
     const what = (CB.p ? lab.cp[CB.p] : 'any product') + ' via ' + (CB.c ? lab.cc[CB.c] : 'any channel');
     $('#cbnote').textContent = spec + ' typolog' + (spec === 1 ? 'y' : 'ies') + ' relevant to ' + what + ', plus ' + all + ' that apply across all products. Tags are AI-inferred, not any institution\'s assessed exposure.';
   }
+  const filters = $('#filters');
+  if (filters && CB.on) filters.open = true;
 }
 function paintStrip() {
   const l = stripList();
   swrap.hidden = S.mode !== 't';
+  const meta = $('#stripmeta');
+  if (meta) { meta.hidden = !l.length; meta.textContent = l.length ? (l.length + ' typolog' + (l.length === 1 ? 'y' : 'ies')) : ''; }
   if (!l.length) { strip.innerHTML = '<span class="none">No typologies match this filter.</span>'; edges(); return; }
   const on = S.mode === 't' ? S.id : '';
   strip.innerHTML = l.map(t => '<button type="button" data-t="' + t.id + '" aria-pressed="' + (t.id === on) + '" tabindex="' + (t.id === on ? 0 : -1) + '">' + esc(t.n) + '</button>').join('');
@@ -102,6 +106,13 @@ function pageStrip(dir) {
   const calm = !FC.motionOK() || matchMedia('(prefers-reduced-motion: reduce)').matches;
   strip.scrollBy({ left: dir * Math.max(120, strip.clientWidth * 0.75), behavior: calm ? 'auto' : 'smooth' });
 }
+const filtersEl = $('#filters');
+if (filtersEl) filtersEl.addEventListener('toggle', () => {
+  if (!filtersEl.open) return;
+  const b = $('button[aria-pressed="true"]', strip);
+  if (b) strip.scrollLeft = Math.max(0, b.offsetLeft - strip.clientWidth / 2 + b.offsetWidth / 2);
+  edges();
+});
 sprev.addEventListener('click', () => pageStrip(-1));
 snext.addEventListener('click', () => pageStrip(1));
 strip.addEventListener('scroll', edges, { passive: true });
@@ -217,9 +228,9 @@ function paintResults() {
   }
   let html = '';
   results.forEach((x, n) => {
-    const meta = '<b>' + KIND[x.k] + '</b>' + (x.k === 't' ? esc(lab.dom[x.r.d] || '') : 'in ' + pl(x.r.u));
+    const where = x.k === 't' ? esc(lab.dom[x.r.d] || '') : 'in ' + pl(x.r.u);
     const why = x.s < 600 ? '<span class="why">' + (x.desc ? 'Matches ' + (x.k === 't' ? 'description or context' : 'description') + ': ' + x.desc : 'Matches description') + '</span>' : '';
-    html += '<li role="option" id="qo' + n + '" data-n="' + n + '" class="c-' + x.k + '" aria-selected="' + (n === active) + '" aria-label="' + esc(KIND[x.k] + ': ' + x.r.n + (x.s < 600 ? ', matches description' : '')) + '">' + MARK[x.k] + '<span class="rt"><span>' + esc(x.r.n) + '</span>' + why + '</span><span class="meta" aria-hidden="true">' + meta + '</span></li>';
+    html += '<li role="option" id="qo' + n + '" data-n="' + n + '" class="c-' + x.k + '" aria-selected="' + (n === active) + '" aria-label="' + esc(KIND[x.k] + ': ' + x.r.n + (x.s < 600 ? ', matches description' : '')) + '">' + MARK[x.k] + '<span class="rt"><span class="rn">' + esc(x.r.n) + '</span>' + why + '</span><span class="meta" aria-hidden="true"><span class="kind">' + KIND[x.k] + '</span><span class="where">' + where + '</span></span></li>';
   });
   if (more > 0) html += '<li role="presentation" class="meta more">' + more + ' more. Add a word to narrow the search.</li>';
   qlist.innerHTML = html; qlist.hidden = false; q.setAttribute('aria-expanded', 'true');
@@ -259,6 +270,8 @@ function keepPlace(el, change) {
 function openDrawer(kind, html, opts) {
   opts = opts || {};
   $('#dkind').textContent = kind; dbody.innerHTML = html;
+  drawer.classList.remove('c-t', 'c-i', 'c-c');
+  drawer.classList.add(kind === 'Indicator' ? 'c-i' : kind === 'Control' ? 'c-c' : 'c-t');
   const ht = $('h2', dbody); if (ht) ht.id = 'dtitle';   // names the drawer body region: "<kind> <title>"
   drawer.removeAttribute('inert'); drawer.setAttribute('aria-hidden', 'false');
   keepPlace(opts.from, () => { drawer.classList.add('open'); document.body.classList.add('drawer-open'); });
@@ -308,12 +321,13 @@ function alsoList(kind, id, excl) {
   const mkl = t => '<li>' + MARK.t + '<a href="#' + t + '&sel=' + id + '" data-go="t:' + t + ':' + id + '">' + esc(TM[t].n) + '</a></li>';
   return '<h3>Also used in ' + pl(rest.length) + '</h3><ul class="lst c-t">' + rest.slice(0, 6).map(mkl).join('') + '</ul>' +
     (rest.length > 6 ? '<details><summary>Show the other ' + (rest.length - 6) + '</summary><ul class="lst c-t">' + rest.slice(6).map(mkl).join('') + '</ul></details>' : '') +
-    '<p style="margin-top:8px"><a href="#' + id + '" data-go="' + kind + ':' + id + '">See all ' + pl(all.length) + ' for this ' + (kind === 'i' ? 'indicator' : 'control') + '</a></p>';
+    '<p class="xref"><a href="#' + id + '" data-go="' + kind + ':' + id + '">See all ' + pl(all.length) + ' for this ' + (kind === 'i' ? 'indicator' : 'control') + '</a></p>';
 }
 const chips = (arr, map) => '<div class="chips">' + arr.map(v => '<span class="chip">' + esc((map && map[v]) || v) + '</span>').join('') + '</div>';
+const prov = '<p class="prov">AI-drafted and unreviewed.</p>';
 function drawerTyp(d) {
-  const cn = d.cn, g = ['ch', 'rl', 'sg', 'pr'].filter(s => d.e[s].length).map(s => '<p class="quiet" style="margin:6px 0 2px">' + esc(lab.dim[s]) + '</p>' + chips(d.e[s], lab.tag[s])).join('');
-  return '<h2>' + esc(d.n) + '</h2><p class="quiet">' + esc(lab.dom[d.d] || d.d) + '</p><p>' + esc(d.ds) + '</p>' +
+  const cn = d.cn, g = ['ch', 'rl', 'sg', 'pr'].filter(s => d.e[s].length).map(s => '<p class="dimlabel">' + esc(lab.dim[s]) + '</p>' + chips(d.e[s], lab.tag[s])).join('');
+  return '<h2>' + esc(d.n) + '</h2><p class="did">' + esc(d.id) + '</p>' + prov + '<p class="quiet">' + esc(lab.dom[d.d] || d.d) + '</p><p>' + esc(d.ds) + '</p>' +
     ((d.st.length || d.sc.length) ? '<h3>Stage and sectors</h3>' + chips(d.st.concat(d.sc), lab.sec) : '') +
     '<h3>Sources</h3>' + srcList(d.src) +
     '<details><summary>Where it typically shows up <span class="illus">AI-inferred</span></summary>' +
@@ -322,7 +336,7 @@ function drawerTyp(d) {
 }
 function drawerInd(n) {
   const ctls = n.c.map(c => cur.ctl.find(x => x.id === c));
-  return '<h2>' + esc(n.n) + '</h2><p class="quiet">' + n.id + '</p>' + (n.cn ? '<p class="quiet">Catalogue name: ' + esc(n.cn) + '</p>' : '') +
+  return '<h2>' + esc(n.n) + '</h2><p class="did">' + n.id + '</p>' + prov + (n.cn ? '<p class="quiet">Catalogue name: ' + esc(n.cn) + '</p>' : '') +
     '<p>' + sig(n.s) + '</p><p class="quiet">Signal strength is indicative, not a risk score.</p>' +
     (n.cx ? '<h3>How it shows up in this typology</h3><p>' + esc(n.cx) + '</p>' : '') +
     '<h3>What it is</h3><p>' + esc(n.ds) + '</p>' + (n.fp ? '<h3>Possible false positives</h3><p>' + esc(n.fp) + '</p>' : '') +
@@ -331,15 +345,15 @@ function drawerInd(n) {
 }
 function drawerCtl(c) {
   const inds = cur.ind.filter(i => i.c.includes(c.id));
-  return '<h2>' + esc(c.n) + '</h2><p class="quiet">' + c.id + '</p><p><span class="chip">' + esc(lab.ct[c.t] || c.t) + '</span> <span class="chip">' + esc(lab.im[c.im] || c.im) + '</span></p>' +
+  return '<h2>' + esc(c.n) + '</h2><p class="did">' + c.id + '</p>' + prov + '<p><span class="chip">' + esc(lab.ct[c.t] || c.t) + '</span> <span class="chip">' + esc(lab.im[c.im] || c.im) + '</span></p>' +
     '<h3>What it is</h3><p>' + esc(c.ds) + '</p>' +
     '<h3>Mitigates here: ' + inds.length + ' indicator' + (inds.length === 1 ? '' : 's') + '</h3><ul class="lst c-i">' + inds.map(i => '<li>' + MARK.i + '<button type="button" class="linkbtn" data-pick="i:' + i.id + '">' + esc(i.n) + '</button></li>').join('') + '</ul>' +
     alsoList('c', c.id, cur.id);
 }
 async function drawerCanon(kind, id, extra) {
   const r = await FC.getJSON('/data/' + kind + '/' + id + '.json'), n = (kind === 'i' ? X.indTyps[id] : X.ctlTyps[id]).length;
-  const head = kind === 'i' ? '<h2>' + esc(r.n) + '</h2><p class="quiet">' + id + '</p><p>' + sig(r.s) + '</p><p class="quiet">Signal strength is indicative, not a risk score.</p>' :
-    '<h2>' + esc(r.n) + '</h2><p class="quiet">' + id + '</p><p><span class="chip">' + esc(lab.ct[r.t] || r.t) + '</span> <span class="chip">' + esc(lab.im[r.im] || r.im) + '</span></p>';
+  const head = kind === 'i' ? '<h2>' + esc(r.n) + '</h2><p class="did">' + id + '</p>' + prov + '<p>' + sig(r.s) + '</p><p class="quiet">Signal strength is indicative, not a risk score.</p>' :
+    '<h2>' + esc(r.n) + '</h2><p class="did">' + id + '</p>' + prov + '<p><span class="chip">' + esc(lab.ct[r.t] || r.t) + '</span> <span class="chip">' + esc(lab.im[r.im] || r.im) + '</span></p>';
   return head + '<h3>What it is</h3><p>' + esc(r.ds) + '</p>' + (kind === 'i' && r.fp ? '<h3>Possible false positives</h3><p>' + esc(r.fp) + '</p>' : '') +
     (kind === 'c' && r.aka.length ? '<h3>Also known as</h3><p>' + esc(r.aka.join('; ')) + '</p>' : '') +
     '<h3>Reuse</h3><p>Appears in ' + pl(n) + '. How it shows up differs by typology: open one to read its context.</p>' + (extra || '');
@@ -383,27 +397,25 @@ function canon(map, x) { const c = map[x.id]; return c && c.n !== x.n ? c.n : ''
 function nodeHtml(it, k, col, idx, fold) {
   const hid = fold && idx >= LIM && !ex[col];
   let sub = '<span class="id">' + it.id + '</span>';
-  if (it.cn) sub += '<span class="canon"><span class="cl">Catalogue name:</span> ' + esc(it.cn) + '</span>';
-  if (k === 'i') sub += sig(it.s); else if (k === 'c') sub += '<span>' + esc(lab.ct[it.t] || it.t) + '</span>'; else sub += '<span>' + esc(lab.dom[it.d] || '') + '</span>';
-  if (it.here) sub += '<span class="reuse">in ' + it.here + ' of these</span>'; else if (it.u > 1 && k !== 't') sub += '<span class="reuse">in ' + it.u + ' typologies</span>';
+  if (k === 't' && it.d) sub += '<span>' + esc(lab.dom[it.d] || '') + '</span>';
   return '<button type="button" class="node c-' + k + (fold && idx >= LIM ? ' extra' : '') + '" data-k="' + k + '" data-id="' + it.id + '" data-col="' + col + '" aria-pressed="false" tabindex="-1"' + (hid ? ' hidden' : '') + '><span class="nm">' + esc(it.n) + '</span><span class="sub">' + sub + '</span></button>';
 }
 function colHtml(c, col) {
   const n = c.items.length, fold = folds(n), shown = ex[col] || !fold ? n : LIM;
-  return '<div class="col col-' + (col === 'l' ? 'i' : 'c') + ' c-' + c.k + '" role="group" aria-label="' + esc(c.title) + '"><h3>' + MARK[c.k] + esc(c.title) + ' <span class="ct" data-ct="' + col + '">' + (shown < n ? shown + ' of ' + n : n) + '</span></h3><div class="nodes">' +
+  return '<div class="col col-' + (col === 'l' ? 'i' : 'c') + ' c-' + c.k + '" role="group" aria-label="' + esc(c.title) + '"><h3>' + esc(c.title) + ' <span class="ct" data-ct="' + col + '">' + (shown < n ? shown + ' of ' + n : n) + '</span></h3><p class="colnote">' + esc(c.sub) + '</p><div class="nodes">' +
     c.items.map((it, k) => nodeHtml(it, c.k, col, k, fold)).join('') + '</div>' +
-    (fold ? '<button type="button" class="more-btn" data-more="' + col + '" aria-expanded="' + !!ex[col] + '">' + (ex[col] ? 'Show fewer' : 'Show all ' + n) + '</button>' : '') + '<p class="quiet" style="margin:6px 0 0;font-size:12.5px;color:var(--ink-2)">' + esc(c.sub) + '</p></div>';
+    (fold ? '<button type="button" class="more-btn" data-more="' + col + '" aria-expanded="' + !!ex[col] + '">' + (ex[col] ? 'Show fewer' : 'Show all ' + n) + '</button>' : '') + '</div>';
 }
 function centerHtml(c) {
   const kind = c.k === 't' ? 'Typology' : KIND[c.k];
-  return '<div class="col col-t"><button type="button" class="typnode c-' + c.k + '" data-k="center" data-id="' + c.id + '" data-col="m" aria-pressed="false" tabindex="0"><span class="k">' + MARK[c.k] + kind + '<span class="id">' + c.id + '</span></span><span class="nm">' + esc(c.n) + '</span>' +
+  return '<div class="col col-t"><button type="button" class="typnode c-' + c.k + '" data-k="center" data-id="' + c.id + '" data-col="m" aria-pressed="false" tabindex="0"><span class="k">' + kind + '<span class="id">' + c.id + '</span></span><span class="nm">' + esc(c.n) + '</span>' +
     (c.ds ? '<p>' + esc(c.ds) + '</p>' : '') + '<span class="meta">' + (c.s ? sig(c.s) : '') + (c.t ? '<span>' + esc(lab.ct[c.t] || c.t) + '</span>' : '') + c.meta.map(m => '<span>' + esc(m) + '</span>').join('') + '</span></button></div>';
 }
 function renderDiagram(first) {
   M = buildModel();
-  const foot = S.mode === 't' ? 'Showing every indicator and control linked to this typology. Click an indicator to see the controls that mitigate it here, or a control to see its indicators.' :
-    S.mode === 'i' ? 'Every typology this indicator appears in, and the controls linked to it there. Click a control to see which typologies use it with this indicator, or a typology to open its linkage.' :
-      'Every typology this control is used in, and the indicators it mitigates there. Click an indicator to see which typologies pair it with this control, or a typology to open its linkage.';
+  const foot = S.mode === 't' ? 'Connectors run from this typology to each indicator and each control. Select an indicator to trace the controls that mitigate it here, or a control to trace its indicators.' :
+    S.mode === 'i' ? 'Connectors run from this indicator to every typology it appears in, and to the controls linked with it there. Select one to trace just those links.' :
+      'Connectors run from this control to every typology that uses it, and to the indicators it mitigates there. Select one to trace just those links.';
   const back = S.mode !== 't' && S.from && TM[S.from] ? '<p class="backrow"><a class="backlink" href="#' + S.from + '&sel=' + S.id + '" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>Back to ' + esc(TM[S.from].n) + '</a></p>' : '';
   view.innerHTML = back + '<div class="sheet' + (S.mode === 't' ? '' : ' rev') + '"><p class="cap" id="cap" aria-live="polite"></p><div class="bflow" id="flow"><svg class="lines" id="lines" aria-hidden="true"></svg>' +
     colHtml(M.L, 'l') + centerHtml(M.center) + colHtml(M.R, 'r') + '</div>' +
@@ -411,21 +423,25 @@ function renderDiagram(first) {
   // DOM order for the phone stack comes from CSS order; desktop order is left, centre, right
   const fl = $('#flow', view); fl.insertBefore($('.col-t', fl), $('.col-c', fl));
   roving();
+  H = null;
   paintSel(false);
   if (ro) ro.disconnect(); ro = new ResizeObserver(relayout); ro.observe(fl);
-  if (!flat()) drawLines(first, !first);
+  drawLines(first, !first);
   // no base delay on any column: the new view starts appearing on the frame after the click
   if (first) { FC.enter($$('.typnode', view), 0); FC.enter($$('.col-i .node:not([hidden])', view), 0); FC.enter($$('.col-c .node:not([hidden])', view), 0); }
 }
 
 /* ---------- selection ---------- */
-function relSets() {
-  if (!S.sel || !M) return null;
-  const isL = S.sel.k === M.L.k, key = isL ? 0 : 1;
-  const hit = M.edges.filter(e => e[key] === S.sel.id);
+let H = null; // hover or keyboard focus, used only when nothing is selected
+function relFor(sel) {
+  if (!sel || !M || (sel.k !== M.L.k && sel.k !== M.R.k)) return null;
+  const key = sel.k === M.L.k ? 0 : 1;
+  const hit = M.edges.filter(e => e[key] === sel.id);
   if (!hit.length) return null;
   return { l: new Set(hit.map(e => e[0])), r: new Set(hit.map(e => e[1])) };
 }
+function relSets() { return relFor(S.sel); }
+function focusSel() { return S.sel || H || null; }
 function select(sel, o) {
   o = o || {};
   if (sel && S.sel && S.sel.id === sel.id && !o.open) sel = null;
@@ -445,7 +461,7 @@ function revExtra() {
   const rel = relSets(); if (!rel) return '';
   const ts = [...rel.l];
   return '<h3>Together in ' + pl(ts.length) + '</h3><ul class="lst c-t">' + ts.map(t => '<li>' + MARK.t + '<a href="#' + t + '&sel=' + S.sel.id + '" data-go="t:' + t + ':' + S.sel.id + '">' + esc(TM[t].n) + '</a></li>').join('') + '</ul>' +
-    '<p style="margin-top:8px"><a href="#' + S.sel.id + '" data-go="' + S.sel.k + ':' + S.sel.id + '">Make this the centre of the view</a></p>';
+    '<p class="xref"><a href="#' + S.sel.id + '" data-go="' + S.sel.k + ':' + S.sel.id + '">Make this the centre of the view</a></p>';
 }
 function expandFor(side, set) {
   const col = side, items = (col === 'l' ? M.L : M.R).items;
@@ -461,57 +477,123 @@ function setExpanded(col, on) {
   const c = $('[data-ct="' + col + '"]', view); if (c) c.textContent = on || !fold ? items.length : LIM + ' of ' + items.length;
 }
 function paintSel(withLines) {
-  const rel = relSets();
+  const focus = focusSel(), rel = focus ? relFor(focus) : null;
   $$('.node', view).forEach(el => {
-    const k = el.dataset.k, id = el.dataset.id, isSel = !!S.sel && S.sel.id === id;
+    const id = el.dataset.id, isSel = !!S.sel && S.sel.id === id;
     el.setAttribute('aria-pressed', String(isSel));
     const inRel = rel ? (el.dataset.col === 'l' ? rel.l : rel.r).has(id) : true;
     el.classList.toggle('dim', !!rel && !inRel);
     el.classList.toggle('hl', !!rel && inRel && !isSel);
   });
+  const flow = $('#flow', view); if (flow) flow.classList.toggle('focus', !!rel);
   const cap = $('#cap');
   if (cap) {
-    if (!S.sel) cap.textContent = S.mode === 't' ? 'All links for this typology. Select an indicator or control to trace it.' : 'All links for this ' + (S.mode === 'i' ? 'indicator' : 'control') + '. Select an item on the right to trace it.';
+    const who = S.sel || H;
+    if (!who) cap.textContent = S.mode === 't' ? 'Connectors run from this typology to each indicator and each control. Select one to trace its links.' : 'Connectors run from this ' + (S.mode === 'i' ? 'indicator' : 'control') + ' to the items around it. Select one to trace its links.';
     else if (!rel) cap.textContent = '';
     else {
-      const nm = ((S.sel.k === M.L.k ? M.L : M.R).items.find(i => i.id === S.sel.id) || {}).n;
-      const n = S.sel.k === M.L.k ? rel.r.size : rel.l.size, what = S.sel.k === M.L.k ? M.R : M.L;
-      cap.innerHTML = '<span>' + MARK[S.sel.k] + ' <b>' + esc(nm) + '</b> links to <b>' + n + '</b> ' + (n === 1 ? what.title.toLowerCase().replace(/ies$/, 'y').replace(/s$/, '') : what.title.toLowerCase()) + ' here.</span> <button type="button" class="linkbtn" data-clear>Clear</button>';
+      const nm = ((who.k === M.L.k ? M.L : M.R).items.find(i => i.id === who.id) || {}).n;
+      const n = who.k === M.L.k ? rel.r.size : rel.l.size, what = who.k === M.L.k ? M.R : M.L;
+      const word = n === 1 ? what.title.toLowerCase().replace(/ies$/, 'y').replace(/s$/, '') : what.title.toLowerCase();
+      cap.innerHTML = '<span><b>' + esc(nm) + '</b> links to <b>' + n + '</b> ' + word + ' here.</span>' + (S.sel ? ' <button type="button" class="linkbtn" data-clear>Clear</button>' : '');
     }
   }
-  if (withLines && !flat()) drawLines(true);
+  if (withLines) drawLines(false);
 }
 
-/* ---------- connectors: indicator -> card -> control, for the selected node only ---------- */
+/* ---------- connectors: typology out to each indicator and each control ---------- */
+const NS = 'http://www.w3.org/2000/svg', MAX_PKT = 8;
+function flowOK() {
+  if (document.documentElement.dataset.motion === 'off') return false;
+  return !matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 function drawLines(animate, instant) {
-  const svg = $('#lines', view); if (!svg || !M || flat()) return;
-  const flow = $('#flow', view), box = flow.getBoundingClientRect(), card = $('.typnode', view);
+  const svg = $('#lines', view); if (!svg || !M) return;
+  const flow = $('#flow', view), card = $('.typnode', view); if (!flow || !card) return;
+  const box = flow.getBoundingClientRect();
+  if (box.width < 2 || box.height < 2) return;
+  const isFlat = flat();
   const vis = n => n && !n.hidden && n.offsetParent !== null;
-  const pt = (el, side) => { const r = el.getBoundingClientRect(); return [(side === 'r' ? r.right : r.left) - box.left, r.top + r.height / 2 - box.top]; };
-  const rel = relSets(), segs = [];
-  const add = (a, b, strong) => { const [x1, y1] = pt(a, 'r'), [x2, y2] = pt(b, 'l'), dx = (x2 - x1) / 2; segs.push({ d: 'M' + x1 + ',' + y1 + ' C' + (x1 + dx) + ',' + y1 + ' ' + (x2 - dx) + ',' + y2 + ' ' + x2 + ',' + y2, strong }); };
-  const ids = rel ? [[...rel.l], [...rel.r]] : [M.L.items.map(i => i.id), M.R.items.map(i => i.id)];
+  const pt = (el, side) => {
+    const r = el.getBoundingClientRect();
+    const y = r.top + r.height / 2 - box.top;
+    if (isFlat && side === 'card') return [Math.max(8, r.left + 18 - box.left), r.bottom - box.top];
+    if (isFlat) return [Math.max(8, r.left + 8 - box.left), y];
+    return [(side === 'r' ? r.right : r.left) - box.left, y];
+  };
+  const curve = (a, b) => {
+    if (isFlat) {
+      const dy = Math.max(24, (b[1] - a[1]) * 0.45);
+      return 'M' + a[0] + ',' + a[1] + ' C' + a[0] + ',' + (a[1] + dy) + ' ' + b[0] + ',' + (b[1] - dy) + ' ' + b[0] + ',' + b[1];
+    }
+    const dx = (b[0] - a[0]) / 2;
+    return 'M' + a[0] + ',' + a[1] + ' C' + (a[0] + dx) + ',' + a[1] + ' ' + (b[0] - dx) + ',' + b[1] + ' ' + b[0] + ',' + b[1];
+  };
+  const focus = focusSel(), rel = focus ? relFor(focus) : null, segs = [];
   const by = (col, id) => $('.node[data-col="' + col + '"][data-id="' + id + '"]', view);
-  ids[0].forEach(id => { const n = by('l', id); if (vis(n)) add(n, card, !!rel); });
-  ids[1].forEach(id => { const n = by('r', id); if (vis(n)) { const [x1, y1] = pt(card, 'r'), [x2, y2] = pt(n, 'l'), dx = (x2 - x1) / 2; segs.push({ d: 'M' + x1 + ',' + y1 + ' C' + (x1 + dx) + ',' + y1 + ' ' + (x2 - dx) + ',' + y2 + ' ' + x2 + ',' + y2, strong: !!rel }); } });
-  const rev = !!S.sel && S.sel.k === M.R.k;
+  const pushSpoke = (node, id, sideSet, toLeft) => {
+    if (!vis(node)) return;
+    const on = !rel || sideSet.has(id);
+    const a = pt(card, isFlat ? 'card' : (toLeft ? 'l' : 'r'));
+    const b = pt(node, isFlat ? 'node' : (toLeft ? 'r' : 'l'));
+    segs.push({ d: curve(a, b), strong: !!rel && on, dim: !!rel && !on });
+  };
+  M.L.items.forEach(it => pushSpoke(by('l', it.id), it.id, rel ? rel.l : new Set(), true));
+  M.R.items.forEach(it => pushSpoke(by('r', it.id), it.id, rel ? rel.r : new Set(), false));
+  if (flowOK()) {
+    const pool = segs.filter(s => rel ? s.strong : !s.dim);
+    const step = Math.max(1, Math.ceil(pool.length / MAX_PKT));
+    let n = 0;
+    pool.forEach((s, i) => { if (i % step === 0 && n < MAX_PKT) { s.pkt = true; n++; } });
+  }
   svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
-  const key = (S.sel ? S.sel.id : 'none') + '|' + S.id + S.mode + ex.l + ex.r;
-  const old = $$('path', svg);
-  if (instant && svg.dataset.key === key && old.length === segs.length) { old.forEach((p, n) => p.setAttribute('d', segs[n].d)); return; }
+  svg.setAttribute('width', box.width);
+  svg.setAttribute('height', box.height);
+  const key = (focus ? focus.id : 'all') + '|' + S.id + S.mode + ex.l + ex.r + (isFlat ? 'f' : 'w') + segs.length;
+  if (instant && svg.dataset.key === key) {
+    $$('path', svg).forEach((p, i) => { if (segs[i]) p.setAttribute('d', segs[i].d); });
+    $$('animateMotion', svg).forEach((m, i) => { const s = segs.filter(x => x.pkt)[i]; if (s) m.setAttribute('path', s.d); });
+    return;
+  }
   svg.dataset.key = key;
-  const mkp = s => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', s.d); p.setAttribute('class', 'ln' + (s.strong ? ' strong' : '')); return p; };
-  old.forEach(p => p.remove());
-  if (instant || !animate || !FC.motionOK()) { segs.forEach(s => { const p = mkp(s); p.classList.add('now'); svg.appendChild(p); }); return; }
-  const fresh = segs.map(s => { const p = mkp(s); p.classList.add('pre'); if (rev) p.classList.add('rev'); svg.appendChild(p); return p; });
-  void svg.getBoundingClientRect();
-  requestAnimationFrame(() => fresh.forEach(p => p.classList.remove('pre')));
+  svg.replaceChildren();
+  const draw = animate && !instant && flowOK() && FC.input !== 'kbd';
+  segs.forEach((s, i) => {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', s.d);
+    p.setAttribute('class', 'ln' + (s.strong ? ' strong' : '') + (s.dim ? ' dim' : ''));
+    svg.appendChild(p);
+    if (draw) {
+      let len = 0;
+      try { len = p.getTotalLength(); } catch (e) { len = 0; }
+      if (len > 1) {
+        p.style.strokeDasharray = String(len);
+        p.style.strokeDashoffset = String(len);
+        p.style.transitionDelay = Math.min(i, 10) * 40 + 'ms';
+        p.classList.add('draw');
+      }
+    }
+    if (s.pkt) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', '2.4');
+      c.setAttribute('class', 'pkt' + (s.strong ? ' strong' : ''));
+      const m = document.createElementNS(NS, 'animateMotion');
+      m.setAttribute('dur', '6.5s');
+      m.setAttribute('repeatCount', 'indefinite');
+      m.setAttribute('calcMode', 'linear');
+      m.setAttribute('path', s.d);
+      m.setAttribute('begin', (0.35 + (i % MAX_PKT) * 0.45) + 's');
+      c.appendChild(m);
+      svg.appendChild(c);
+    }
+  });
+  if (draw) requestAnimationFrame(() => $$('path.draw', svg).forEach(p => { p.style.strokeDashoffset = '0'; }));
 }
 let ro = null, rq = 0;
 function relayout() { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => drawLines(false, true)); }
 
 /* ---------- render ---------- */
-const SECT = { t: 'How a typology connects to indicators and controls', i: 'How an indicator connects to typologies and controls', c: 'How a control connects to typologies and indicators' };
+const SECT = { t: 'Typology', i: 'Indicator', c: 'Control' };
 const setTitle = n => { document.title = n + ' | Linkage | FC Risk Indicators'; };
 const nameOf = () => ({ t: TM, i: IM, c: CM })[S.mode][S.id].n;
 async function render(first) {
@@ -545,6 +627,24 @@ window.addEventListener('hashchange', onNav);
 window.addEventListener('popstate', onNav);
 
 /* ---------- events ---------- */
+function arm(node) {
+  if (!node || node.dataset.k === 'center') { if (H) { H = null; if (!S.sel) paintSel(true); } return; }
+  if (H && H.id === node.dataset.id) return;
+  H = { k: node.dataset.k, id: node.dataset.id };
+  if (!S.sel) paintSel(true);
+}
+view.addEventListener('pointerover', e => { const n = e.target.closest && e.target.closest('.node'); if (n && view.contains(n)) arm(n); });
+view.addEventListener('pointerout', e => {
+  const n = e.target.closest && e.target.closest('.node'); if (!n) return;
+  if (e.relatedTarget && n.contains(e.relatedTarget)) return;
+  if (H && H.id === n.dataset.id && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.node'))) { H = null; if (!S.sel) paintSel(true); }
+});
+view.addEventListener('focusin', e => { const n = e.target.closest && e.target.closest('.node'); if (n) arm(n); });
+view.addEventListener('focusout', e => {
+  const n = e.target.closest && e.target.closest('.node'); if (!n || (H && H.id !== n.dataset.id)) return;
+  if (e.relatedTarget && e.relatedTarget.closest && view.contains(e.relatedTarget) && e.relatedTarget.closest('.node')) return;
+  H = null; if (!S.sel) paintSel(true);
+});
 view.addEventListener('click', e => {
   if (e.target.closest('[data-retry]')) { render(); return; }
   if (e.target.closest('[data-back]')) { e.preventDefault(); go('t', S.from, S.id, true); return; }

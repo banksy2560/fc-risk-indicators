@@ -4,41 +4,46 @@ description: See how a financial crime typology links to the indicators you woul
 nav: home
 scripts: linkage.js
 -->
-<section class="hero wrap" aria-labelledby="hero-h">
- <span class="hero-tile" aria-hidden="true">FC</span>
- <div class="hero-copy">
-  <h1 id="hero-h"><span>Financial crime red flags, linked to controls.</span></h1>
-  <div class="hero-meta">
-   <p class="hero-sub">An open, draft catalogue of risk indicators by typology, paired with candidate controls.</p>
-   <dl class="hero-stats"><div><dt>typologies</dt><dd>{{N_TYP}}</dd></div><div><dt>indicators</dt><dd>{{N_IND}}</dd></div><div><dt>controls</dt><dd>{{N_CTL}}</dd></div></dl>
+<div class="wrap home">
+<header class="intro">
+ <h1 id="hero-h">Financial crime red flags, linked to controls.</h1>
+ <p class="hero-sub">Search a typology, an indicator, or a control.</p>
+ <form class="finder" role="search" onsubmit="return false">
+  <div class="field grow">
+   <label for="q">Search <kbd class="kh" aria-hidden="true">/</kbd></label>
+   <div class="combo">
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="mule, structuring, sanctions screening" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-keyshortcuts="/">
+    <ul id="qlist" role="listbox" aria-label="Search results" hidden></ul>
+   </div>
   </div>
+ </form>
+ <dl class="hero-stats"><div><dt>typologies</dt><dd>{{N_TYP}}</dd></div><div><dt>indicators</dt><dd>{{N_IND}}</dd></div><div><dt>controls</dt><dd>{{N_CTL}}</dd></div></dl>
+</header>
+<div id="linkage">
+<h2 class="sectitle" id="sectitle">Typology</h2>
+<details class="filters" id="filters">
+ <summary>Filters and typology list</summary>
+ <div class="filterrow">
+  <div class="field"><label for="dom">Domain</label><select id="dom"></select></div>
+  <div class="field field-chk"><label class="chk"><input type="checkbox" id="cbon"> Consumer bank view</label></div>
  </div>
-</section>
-<div class="wrap" id="linkage">
-<h2 class="sectitle" id="sectitle">How a typology connects to indicators and controls</h2>
-<form class="finder" role="search" onsubmit="return false">
- <div class="field grow">
-  <label for="q">Search a typology, indicator or control <kbd class="kh" aria-hidden="true">/</kbd></label>
-  <div class="combo">
-   <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"placeholder="For example: mule, structuring, sanctions screening" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-keyshortcuts="/">
-   <ul id="qlist" role="listbox" aria-label="Search results" hidden></ul>
-  </div>
+ <div class="cbrow" id="cbrow" hidden>
+  <div class="field"><label for="cbp">Product</label><select id="cbp"></select></div>
+  <div class="field"><label for="cbc">Channel</label><select id="cbc"></select></div>
+  <p class="cbnote" id="cbnote"></p>
  </div>
- <div class="field"><label for="dom">Domain</label><select id="dom"></select></div>
- <div class="field"><label class="chk"><input type="checkbox" id="cbon"> Consumer bank view</label></div>
-</form>
-<div class="cbrow" id="cbrow" hidden>
- <div class="field"><label for="cbp">Product</label><select id="cbp"></select></div>
- <div class="field"><label for="cbc">Channel</label><select id="cbc"></select></div>
- <p class="cbnote" id="cbnote"></p>
-</div>
-<div class="sheetwrap" id="sheetwrap">
  <div class="stripwrap" id="stripwrap">
-  <button type="button" class="sbtn" id="sprev" aria-label="Scroll typology tabs back" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
-  <div class="tabs-ix" id="strip" role="group" aria-label="Typologies"></div>
-  <button type="button" class="sbtn" id="snext" aria-label="Scroll typology tabs forward" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+  <p class="stripmeta" id="stripmeta" aria-live="polite"></p>
+  <div class="striprow">
+   <button type="button" class="sbtn" id="sprev" aria-label="Scroll typology tabs back" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+   <div class="tabs-ix" id="strip" role="group" aria-label="Typologies"></div>
+   <button type="button" class="sbtn" id="snext" aria-label="Scroll typology tabs forward" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+  </div>
  </div>
- <div id="view"><p class="loading">Loading...</p></div>
+</details>
+<div class="sheetwrap" id="sheetwrap">
+ <div id="view"><p class="loading">Loading the catalogue…</p></div>
+</div>
 </div>
 </div>
 <aside id="drawer" class="drawer" aria-label="Details">

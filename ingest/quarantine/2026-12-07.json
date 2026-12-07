@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-07",
+  "failures": [
+    {
+      "source_id": "SRC-FATF",
+      "authority": "Financial Action Task Force (FATF)",
+      "fetch": "html",
+      "feed_url": "https://www.fatf-gafi.org/en/the-fatf/news.html",
+      "error": "HTTP 403 from https://www.fatf-gafi.org/en/the-fatf/news.html (blocked or transient); HTTP 403 from https://www.fatf-gafi.org/en/the-fatf/news.html (blocked or transient); HTTP 403 from https://www.fatf-gafi.org/en/the-fatf/news.html (blocked or transient)"
+    },
+    {
+      "source_id": "SRC-NASC",
+      "authority": "National Anti-Scam Centre / Scamwatch (ACCC)",
+      "fetch": "html",
+      "feed_url": "https://www.nasc.gov.au/reports-and-publications",
+      "error": "no publications parsed from https://www.nasc.gov.au/reports-and-publications"
+    },
+    {
+      "source_id": "SRC-DFAT",
+      "authority": "DFAT Australian Sanctions Office",
+      "fetch": "html",
+      "feed_url": "https://www.dfat.gov.au/taxonomy/term/3418",
+      "error": "no publications parsed from https://www.dfat.gov.au/taxonomy/term/3418"
+    }
+  ]
+}

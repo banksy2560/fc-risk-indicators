@@ -939,6 +939,17 @@ FR-BUST,fraud,IND-BEH-064,Early limit increase requests,medium,CTL-037,"Velocity
 FR-BUST,fraud,IND-BEH-021,Customer disputes legitimate transactions after use,medium,CTL-057,Merchant transaction and portfolio monitoring,detective,transaction_monitoring
 FR-BUST,fraud,IND-BEH-021,Customer disputes legitimate transactions after use,medium,CTL-083,Consortium and external intelligence data,detective,fraud_prevention_friction
 FR-BUST,fraud,IND-BEH-021,Customer disputes legitimate transactions after use,medium,CTL-094,Case management and cross-team escalation,governance,investigation_reporting
+FR-CARGO,fraud,IND-CPT-026,Unlicensed or cloned operator receiving payments,high,CTL-069,Payee name verification,preventive,fraud_prevention_friction
+FR-CARGO,fraud,IND-CPT-026,Unlicensed or cloned operator receiving payments,high,CTL-116,Licence and regulatory status verification,preventive,third_party_correspondent
+FR-CARGO,fraud,IND-CPT-026,Unlicensed or cloned operator receiving payments,high,CTL-112,Third-party and intermediary due diligence,preventive,third_party_correspondent
+FR-CARGO,fraud,IND-OWN-031,Established transport or logistics firm taken over by new controllers before a change in activity,medium,CTL-014,Periodic and event-driven KYC refresh,preventive,customer_due_diligence
+FR-CARGO,fraud,IND-OWN-031,Established transport or logistics firm taken over by new controllers before a change in activity,medium,CTL-005,Beneficial ownership identification and verification,preventive,customer_due_diligence
+FR-CARGO,fraud,IND-OWN-031,Established transport or logistics firm taken over by new controllers before a change in activity,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+FR-CARGO,fraud,IND-TYP-070,Carrier secures freight loads at keen rates then subcontracts or reroutes them mid-transit,medium,CTL-125,Shipment tracking and logistics evidence,detective,trade_and_supply_chain
+FR-CARGO,fraud,IND-TYP-070,Carrier secures freight loads at keen rates then subcontracts or reroutes them mid-transit,medium,CTL-121,Subcontractor transparency,preventive,third_party_correspondent
+FR-CARGO,fraud,IND-TYP-070,Carrier secures freight loads at keen rates then subcontracts or reroutes them mid-transit,medium,CTL-086,Independent verification of underlying transaction,preventive,fraud_prevention_friction
+FR-CARGO,fraud,IND-TXN-101,Deposits unsupported by supplier or cost-of-sales activity,high,CTL-055,Declared turnover and cash-flow reconciliation,detective,transaction_monitoring
+FR-CARGO,fraud,IND-TXN-101,Deposits unsupported by supplier or cost-of-sales activity,high,CTL-140,Trade-and-settlement reconciliation,detective,trade_and_supply_chain
 FR-CHQ,fraud,IND-TXN-031,Large cheque deposited followed by prompt withdrawals,high,CTL-079,Deposit holds and funds-availability policy,preventive,fraud_prevention_friction
 FR-CHQ,fraud,IND-TXN-031,Large cheque deposited followed by prompt withdrawals,high,CTL-081,Cheque and image analytics,detective,fraud_prevention_friction
 FR-CHQ,fraud,IND-TXN-031,Large cheque deposited followed by prompt withdrawals,high,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
@@ -1260,6 +1271,9 @@ FR-SCOMP,fraud,IND-TYP-069,"Exposure to guarantee-marketplace wallets, tokens or
 FR-SCOMP,fraud,IND-TYP-069,"Exposure to guarantee-marketplace wallets, tokens or shared infrastructure",high,CTL-149,Counterparty VASP and platform due diligence,preventive,virtual_assets
 FR-SCOMP,fraud,IND-CPT-064,Receiving exchange or remitter advertises 'no KYC' or claims false regulator approval,medium,CTL-116,Licence and regulatory status verification,preventive,third_party_correspondent
 FR-SCOMP,fraud,IND-CPT-064,Receiving exchange or remitter advertises 'no KYC' or claims false regulator approval,medium,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
+FR-SCOMP,fraud,IND-CPT-033,Travel and visa fee payments for groups from the same recruiter,medium,CTL-122,Labour provider and recruiter due diligence,preventive,third_party_correspondent
+FR-SCOMP,fraud,IND-CPT-033,Travel and visa fee payments for groups from the same recruiter,medium,CTL-053,Risk-weighted counterparty monitoring,detective,transaction_monitoring
+FR-SCOMP,fraud,IND-CPT-033,Travel and visa fee payments for groups from the same recruiter,medium,CTL-093,Specialist investigation and suspicious activity reporting,corrective,investigation_reporting
 FR-TAX,fraud,IND-TXN-024,Refund or benefit credited to account of different name,high,CTL-089,Refund destination and validation controls,preventive,fraud_prevention_friction
 FR-TAX,fraud,IND-TXN-024,Refund or benefit credited to account of different name,high,CTL-069,Payee name verification,preventive,fraud_prevention_friction
 FR-TAX,fraud,IND-TXN-024,Refund or benefit credited to account of different name,high,CTL-051,Mule account detection model,detective,transaction_monitoring
@@ -1695,6 +1709,12 @@ ML-PENSION,money_laundering,IND-TXN-157,Rapid chain of transfers between retirem
 ML-PENSION,money_laundering,IND-TXN-157,Rapid chain of transfers between retirement schemes or providers,medium,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
 ML-PENSION,money_laundering,IND-DOC-068,Early-access or hardship claim without supporting evidence,medium,CTL-086,Independent verification of underlying transaction,preventive,fraud_prevention_friction
 ML-PENSION,money_laundering,IND-DOC-068,Early-access or hardship claim without supporting evidence,medium,CTL-085,Claims analytics and payment verification,detective,fraud_prevention_friction
+ML-PENSION,money_laundering,IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,medium,CTL-074,Customer education and awareness,preventive,fraud_prevention_friction
+ML-PENSION,money_laundering,IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,medium,CTL-170,Front-line recognition and conversation training,preventive,training_culture
+ML-PENSION,money_laundering,IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,medium,CTL-075,Trusted-contact and vulnerable-customer process,preventive,fraud_prevention_friction
+ML-PENSION,money_laundering,IND-PRD-003,Use of introducers or intermediaries,high,CTL-019,Introducer and reliance due diligence,preventive,customer_due_diligence
+ML-PENSION,money_laundering,IND-PRD-003,Use of introducers or intermediaries,high,CTL-112,Third-party and intermediary due diligence,preventive,third_party_correspondent
+ML-PENSION,money_laundering,IND-PRD-003,Use of introducers or intermediaries,high,CTL-116,Licence and regulatory status verification,preventive,third_party_correspondent
 ML-PEP,money_laundering,IND-CUS-001,Wealth inconsistent with official income,high,CTL-013,Source of wealth corroboration,preventive,customer_due_diligence
 ML-PEP,money_laundering,IND-CUS-001,Wealth inconsistent with official income,high,CTL-025,Senior management approval and risk acceptance,governance,enhanced_due_diligence
 ML-PEP,money_laundering,IND-OWN-023,Use of relatives or close associates as account holders,high,CTL-028,"PEP, relative and close associate screening",preventive,screening

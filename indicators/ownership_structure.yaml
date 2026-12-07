@@ -563,3 +563,43 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-11-27-scan
+- id: IND-OWN-031
+  name: 'Established transport or logistics firm taken over by new controllers before a change in activity'
+  description: 'An established haulage, freight or logistics company passes to new owners or directors and soon after takes on many high-value loads, changes its bank, contact or platform details, or pays unrelated parties, trading on the firm''s existing reputation.'
+  category: ownership_structure
+  severity: medium
+  detection_type:
+  - kyc_review
+  - transaction_monitoring
+  - external_intel
+  data_sources:
+  - company_registry
+  - transaction_data
+  - adverse_media
+  false_positive_notes: 'Transport firms are bought and sold for ordinary commercial reasons, and new owners often grow, refinance or restructure the business.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - fraud/FR-CARGO
+  evidence:
+  - source_id: SRC-EUROPOL
+    authority: Europol (IOCTA and threat assessments)
+    source_type: law_enforcement
+    publication: 'Fake carriers, real losses: organised crime exploits Europe''s freight platforms'
+    url: https://www.europol.europa.eu/media-press/newsroom/news/fake-carriers-real-losses-organised-crime-exploits-europes-freight-platforms
+    published: '2026-12-04'
+    retrieved: '2026-12-07'
+    snapshot:
+      sha256: 307a2e94dc948d470d7fd9b077bb6ca599e3b1d86b4dcd5e717ef884cbbd7fc8
+      of: extracted_text
+    excerpt: 'Others take over existing transport firms to exploit their reputations.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-07-ingest

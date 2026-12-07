@@ -54,6 +54,7 @@ typology:
   - UNODC, Global Report on Trafficking in Persons (biennial; specify edition e.g. 2024) <https://www.unodc.org/unodc/en/data-and-analysis/glotip.html>
     [corrected, agent-reviewed]
   - Egmont Group, public material on financial intelligence and human trafficking [too vague, unverified]
+  - 'UNODC, UNODC global human trafficking report: trafficking to run scam operations proliferates worldwide as technology transforms how traffickers recruit, control and exploit victims (2026-11-30) <https://www.unodc.org/unodc/en/press/releases/2026/November/unodc-global-human-trafficking-report_-trafficking-to-run-scam-operations-proliferates-worldwide-as-technology-transforms-how-traffickers-recruit--control-and-exploit-victims.html> [agent-retrieved 2026-12-07]'
   indicators:
   - ref: IND-BEH-005
     legacy_id: HT-TRAFFICK-001

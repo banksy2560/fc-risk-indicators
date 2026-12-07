@@ -2,6 +2,29 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-07: weekly ingest review (PR #13)
+Scope: only the 45 items in `ingest/new/2026-12-07.json` on pull request #13 (branch `ingest/2026-12-07`). No broad web search. AI-drafted and unreviewed. Snapshot hashes are SHA-256 of the extracted page text retrieved on 2026-12-07.
+
+Added
+- 1 typology: FR-CARGO (cargo fraud through carrier impersonation on online freight platforms), from Europol's 4 Dec 2026 release on its cargo fraud Spotlight report. Only the release was read, not the full report.
+- 3 canonical indicators: IND-BEH-128 (super switch or rollover soon after an unsolicited call offering a free super review, including AI voice agents), IND-OWN-031 (established transport or logistics firm taken over by new controllers before a change in activity), IND-TYP-070 (carrier wins loads at keen rates then subcontracts or reroutes them mid-transit). IND-BEH-127 was retired on 2026-12-01, so the new behavioural id is IND-BEH-128 to avoid reusing it.
+- 8 typology-indicator links: 4 in FR-CARGO (IND-CPT-026, IND-OWN-031, IND-TYP-070, IND-TXN-101), 2 in ML-PENSION (IND-BEH-128, IND-PRD-003), 1 in FR-SCOMP (IND-CPT-033). No new controls.
+
+Updated
+- Evidence and review blocks added to existing indicators: IND-CPT-026 and IND-TXN-101 (Europol cargo fraud), IND-PRD-003 (ASIC on lead generators doing fact-finding; description now mentions lead generators), IND-TYP-053 (Europol fuel VAT fraud; description now includes fuel and other hydrocarbons), IND-CPT-033 (UNODC: recruiters paid per victim supplied to scam compounds).
+- TX-VATFRAUD: fuel and hydrocarbons added to the description and the IND-TYP-053 context; Europol fuel fraud release added as a source.
+- ML-PENSION: ASIC 26-297MR, 26-299MR and 26-308MR added as sources.
+- FR-SCOMP and HT-TRAFFICK: UNODC Global Report on Trafficking in Persons 2026 release added as a source.
+- `sources/registry.yaml`: 6 publications recorded. `build/` and `site/` regenerated.
+
+Screened, nothing extracted
+- ASIC: director disqualifications, adviser and credit bans, penalties, a deputy chair appointment, the Hannover Life suit, the Shaw and Partners fine and the SMA conflicts release are enforcement or conduct items with no new red flags.
+- UK NCA and Europol migrant smuggling actions (1-4 Dec 2026) and the Europol executive director and EU Most Wanted items report operational results only; HT-SMUGGLE already covers per-crossing fees and cash.
+- FCA: claims management interim review (2 Dec 2026) is mainly conduct; its point on complex and offshore funding chains is covered by existing ownership indicators. Other FCA items (insolvencies, litigation funding, rules, speeches) have no red flags.
+- EBA (statistics calendar, innovation factsheet, MREL dashboard, stablecoin market report, appeal decision), MAS (disclosure conviction, cyber incidents statement, crypto letter, ILP disclosures, FinTech Festival), HKMA ordinance, UNODC anti-corruption statement and the OFAC Iran-related designation notice have no new typology content.
+
+Primary sources: Europol, Fake carriers, real losses (4 Dec 2026); Europol, 19 arrested in EUR 153 million fuel fraud crackdown (1 Dec 2026); ASIC 26-297MR (1 Dec 2026), 26-299MR (2 Dec 2026) and 26-308MR (4 Dec 2026); UNODC Global Report on Trafficking in Persons 2026 release (30 Nov 2026).
+
 ## 2026-12-01: AUSTRAC listing and courier-indicator merge
 
 - SRC-AUSTRAC no longer reads `https://www.austrac.gov.au/media-release/rss.xml`. That feed's newest item is 26 Aug 2026. The weekly ingest now reads the server-rendered news and media releases listing at `https://www.austrac.gov.au/news-and-media/news-and-media-releases` (newest first). Akamai stalls ordinary HTTP/1.1 clients, so this source is fetched with curl over HTTP/2 and a browser User-Agent. A dry run parsed November 2026 items, including the 20 Nov, 11 Nov and 3 Nov releases. AUSTRAC has not been seeded before, so the first successful ingest records items already published as seen and does not report them again.

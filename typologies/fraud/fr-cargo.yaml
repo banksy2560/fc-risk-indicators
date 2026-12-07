@@ -1,0 +1,66 @@
+typology:
+  id: FR-CARGO
+  name: Cargo fraud through carrier impersonation on online freight platforms
+  domain: fraud
+  description: 'Criminal networks pose as legitimate transport companies on online freight exchange platforms, using stolen logins, insiders, fraudulent registrations, front companies or taken-over transport firms, to win loads of high-demand goods such as metals, construction materials, food, beverages and electronics. The goods are collected with false vehicle plates or subcontracted and rerouted mid-transit, then stored, moved across borders and sold, sometimes through seemingly legitimate businesses.'
+  exposure:
+    channels:
+    - online_platform
+    - online_banking
+    payment_rails:
+    - wire_swift
+    - fast_payments
+    customer_segments:
+    - sme
+    - corporate
+    products:
+    - transaction_account
+    - trade_finance
+    basis: ai_inferred
+    rationale: 'Business-to-business freight bookings and payments between shippers, carriers and buyers of resold goods.'
+    consumer:
+      relevant: false
+      products: []
+      channels: []
+      basis: ai_inferred
+      rationale: 'The fraud targets shippers, carriers and logistics firms, not consumer products.'
+  sectors:
+  - banking
+  - payments
+  - trade_finance
+  - insurance
+  sources:
+  - 'Europol (IOCTA and threat assessments), Fake carriers, real losses: organised crime exploits Europe''s freight platforms (2026-12-04) <https://www.europol.europa.eu/media-press/newsroom/news/fake-carriers-real-losses-organised-crime-exploits-europes-freight-platforms> [agent-retrieved 2026-12-07]'
+  indicators:
+  - ref: IND-CPT-026
+    context: 'Load bookings or freight payments go to a carrier that presents as an established logistics company but whose registration, contact or bank details do not match that company.'
+    false_positive_context: 'Genuine carriers trade under brand names or through group entities with different details.'
+    controls:
+    - CTL-069
+    - CTL-116
+    - CTL-112
+    references:
+    - 'Europol (IOCTA and threat assessments), Fake carriers, real losses: organised crime exploits Europe''s freight platforms (2026-12-04) <https://www.europol.europa.eu/media-press/newsroom/news/fake-carriers-real-losses-organised-crime-exploits-europes-freight-platforms> [agent-retrieved 2026-12-07]'
+  - ref: IND-OWN-031
+    context: 'A long-established haulage or logistics firm changes owners or directors and soon starts winning many high-value loads or changes its payment and contact details.'
+    controls:
+    - CTL-014
+    - CTL-005
+    - CTL-042
+    references:
+    - 'Europol (IOCTA and threat assessments), Fake carriers, real losses: organised crime exploits Europe''s freight platforms (2026-12-04) <https://www.europol.europa.eu/media-press/newsroom/news/fake-carriers-real-losses-organised-crime-exploits-europes-freight-platforms> [agent-retrieved 2026-12-07]'
+  - ref: IND-TYP-070
+    context: 'A carrier found through a freight exchange wins high-demand loads at keen rates, then subcontracts them or changes the delivery destination while the goods are in transit.'
+    controls:
+    - CTL-125
+    - CTL-121
+    - CTL-086
+    references:
+    - 'Europol (IOCTA and threat assessments), Fake carriers, real losses: organised crime exploits Europe''s freight platforms (2026-12-04) <https://www.europol.europa.eu/media-press/newsroom/news/fake-carriers-real-losses-organised-crime-exploits-europes-freight-platforms> [agent-retrieved 2026-12-07]'
+  - ref: IND-TXN-101
+    context: 'A wholesaler sells metals, construction materials, food, beverages or electronics with few matching payments to suppliers or carriers, consistent with resale of stolen cargo.'
+    controls:
+    - CTL-055
+    - CTL-140
+    references:
+    - 'Europol (IOCTA and threat assessments), Fake carriers, real losses: organised crime exploits Europe''s freight platforms (2026-12-04) <https://www.europol.europa.eu/media-press/newsroom/news/fake-carriers-real-losses-organised-crime-exploits-europes-freight-platforms> [agent-retrieved 2026-12-07]'

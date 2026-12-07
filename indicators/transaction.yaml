@@ -1651,7 +1651,7 @@ indicators:
   confidence: unassessed
 - id: IND-TXN-101
   name: Deposits unsupported by supplier or cost-of-sales activity
-  description: Cash takings are high but there are few payments to suppliers, rent, wages or tax authorities.
+  description: Takings or sales receipts are high but there are few payments to suppliers, carriers, rent, wages or tax authorities, as when goods of unclear origin are resold.
   category: transaction
   severity: high
   detection_type:
@@ -1665,6 +1665,28 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - fraud/FR-CARGO
+  - money_laundering/ML-CASHBIZ
+  evidence:
+  - source_id: SRC-EUROPOL
+    authority: Europol (IOCTA and threat assessments)
+    source_type: law_enforcement
+    publication: 'Fake carriers, real losses: organised crime exploits Europe''s freight platforms'
+    url: https://www.europol.europa.eu/media-press/newsroom/news/fake-carriers-real-losses-organised-crime-exploits-europes-freight-platforms
+    published: '2026-12-04'
+    retrieved: '2026-12-07'
+    snapshot:
+      sha256: 307a2e94dc948d470d7fd9b077bb6ca599e3b1d86b4dcd5e717ef884cbbd7fc8
+      of: extracted_text
+    excerpt: 'Stolen cargo is often stored in warehouses and moved across multiple countries before being sold, sometimes through seemingly legitimate businesses.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
 - id: IND-TXN-102
   name: Sudden growth in cash volumes
   description: Step-change in deposit values or frequency without explanation such as new outlets or season.

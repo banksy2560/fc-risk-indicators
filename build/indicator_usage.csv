@@ -125,6 +125,7 @@ IND-BEH-123,"Account accessed through VPN, email or web infrastructure publicly 
 IND-BEH-124,One-sided payment messaging that continues without reply or after warnings,behavioural,medium,1,OP-PAYTEXT
 IND-BEH-125,Customer shares account or payment-alias details with an online gambling or gaming app in return for credits,behavioural,medium,1,OP-SCAMBLE
 IND-BEH-126,"Gambler conceals identity or location with repeated VPN use, many devices or mismatched residence",behavioural,medium,1,ML-CASINO
+IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,behavioural,medium,1,ML-PENSION
 IND-CPT-001,Customs broker or freight forwarder with unusually high disbursements,counterparty,medium,1,BC-FACILIT
 IND-CPT-002,Third party has no anti-bribery policy or refuses audit rights,counterparty,medium,1,BC-FACILIT
 IND-CPT-003,Intermediary introduced by official or customer insists on use,counterparty,high,1,BC-FACILIT
@@ -150,14 +151,14 @@ IND-CPT-022,Transaction laundering through front merchants,counterparty,high,2,F
 IND-CPT-023,Repeated claims across insurers by linked parties,counterparty,high,1,FR-INS
 IND-CPT-024,Repair or medical invoices inflated or from linked providers,counterparty,medium,1,FR-INS
 IND-CPT-025,Broker or intermediary with unusual early default rate,counterparty,high,1,FR-LOAN
-IND-CPT-026,Unlicensed or cloned operator receiving payments,counterparty,high,4,FR-PONZ;FR-ROM;OP-GAMBLE;OP-SCAMBLE
+IND-CPT-026,Unlicensed or cloned operator receiving payments,counterparty,high,5,FR-CARGO;FR-PONZ;FR-ROM;OP-GAMBLE;OP-SCAMBLE
 IND-CPT-027,Rotation of winning bidders,counterparty,high,1,FR-PROC
 IND-CPT-028,Official has undisclosed relationship with supplier,counterparty,high,1,FR-PROC
 IND-CPT-029,Invoices from related parties with round values,counterparty,high,1,FR-TFIN
 IND-CPT-030,Debtor denies or cannot confirm the invoice,counterparty,high,1,FR-TFIN
 IND-CPT-031,Payments to platforms flagged for illegal content,counterparty,high,1,HT-OCSE
 IND-CPT-032,Document fraud service payments,counterparty,high,1,HT-SMUGGLE
-IND-CPT-033,Travel and visa fee payments for groups from the same recruiter,counterparty,medium,1,HT-TRAFFICK
+IND-CPT-033,Travel and visa fee payments for groups from the same recruiter,counterparty,medium,2,FR-SCOMP;HT-TRAFFICK
 IND-CPT-034,Respondent serves undisclosed downstream institutions,counterparty,high,2,ML-CORRBANK;XC-COMPLICITFI
 IND-CPT-035,Many unrelated depositors paying into one account,counterparty,high,3,ML-CUCKOO;ML-FUNNEL;ML-STRUCT
 IND-CPT-036,Auction or intermediary used to obscure parties,counterparty,medium,2,ML-HVG;ML-SHAMLEGAL
@@ -395,9 +396,10 @@ IND-OWN-027,Aggregate designated-party ownership just below the threshold,owners
 IND-OWN-028,"Shared addresses, phone numbers or advisers with designated entities",ownership_structure,medium,1,SANC-OWNERSHIP
 IND-OWN-029,Institution ownership or control passes to opaque parties followed by a volume surge,ownership_structure,high,1,XC-COMPLICITFI
 IND-OWN-030,"Gambling operator with threshold-avoiding ownership, white-label dependence or frequent brand and URL changes",ownership_structure,high,1,OP-GAMBLE
+IND-OWN-031,Established transport or logistics firm taken over by new controllers before a change in activity,ownership_structure,medium,1,FR-CARGO
 IND-PRD-001,Prime real estate purchases in foreign cities,product_channel,medium,1,BC-KLEPTO
 IND-PRD-002,Non-face-to-face relationship,product_channel,medium,1,XC-CHANNEL
-IND-PRD-003,Use of introducers or intermediaries,product_channel,high,1,XC-CHANNEL
+IND-PRD-003,Use of introducers or intermediaries,product_channel,high,2,ML-PENSION;XC-CHANNEL
 IND-PRD-004,Reliance on third-party CDD,product_channel,high,1,XC-CHANNEL
 IND-PRD-005,"Spike in volume via a single channel, agent or source",product_channel,medium,2,FR-PROC;XC-CHANNEL
 IND-PRD-006,Anonymous or masked access,product_channel,medium,1,XC-CHANNEL
@@ -566,7 +568,7 @@ IND-TXN-097,Wage or benefit payments immediately withdrawn by another person,tra
 IND-TXN-098,Large undeclared or inconsistent cross-border cash declarations,transaction,high,1,ML-BULKCASH
 IND-TXN-099,Large cash deposits soon after foreign travel,transaction,medium,1,ML-BULKCASH
 IND-TXN-100,Cash deposits exceed plausible business capacity,transaction,high,1,ML-CASHBIZ
-IND-TXN-101,Deposits unsupported by supplier or cost-of-sales activity,transaction,high,1,ML-CASHBIZ
+IND-TXN-101,Deposits unsupported by supplier or cost-of-sales activity,transaction,high,2,FR-CARGO;ML-CASHBIZ
 IND-TXN-102,Sudden growth in cash volumes,transaction,medium,1,ML-CASHBIZ
 IND-TXN-103,Large cash withdrawals paired with deposits of equivalent value,transaction,medium,1,ML-CASHBIZ
 IND-TXN-104,Transaction volumes disproportionate to respondent's size,transaction,medium,2,ML-CORRBANK;XC-COMPLICITFI
@@ -708,3 +710,4 @@ IND-TYP-066,Promotion campaign alongside concentrated selling by connected holde
 IND-TYP-067,Token deployer or insider wallets distributing holdings into promoted price rise,typology_specific,high,1,OP-MKTABUSE
 IND-TYP-068,"Royalty, licence or intangible-asset payments concentrated in a low-tax affiliate with minimal functions",typology_specific,high,1,TX-TRANSFERPRICE
 IND-TYP-069,"Exposure to guarantee-marketplace wallets, tokens or shared infrastructure",typology_specific,high,2,CY-GUARANTEE;FR-SCOMP
+IND-TYP-070,Carrier secures freight loads at keen rates then subcontracts or reroutes them mid-transit,typology_specific,medium,1,FR-CARGO

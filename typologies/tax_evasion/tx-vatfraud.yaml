@@ -4,7 +4,7 @@ typology:
   domain: tax_evasion
   description: Missing-trader and carousel schemes exploit VAT refund and cross-border zero-rating rules
     by creating chains of invoices and trades where the VAT collected is never remitted. Common goods
-    include electronics, metals, and emissions allowances; flows are fast, circular and between thinly
+    include electronics, metals, fuel and other hydrocarbons, and emissions allowances; flows are fast, circular and between thinly
     capitalised companies.
   exposure:
     channels:
@@ -38,6 +38,7 @@ typology:
   - FATF/OECD, Money Laundering Awareness Handbook for Tax Examiners and Tax Auditors (2012) [replacement
     suggested, unverified]
   - Council Directive 2006/112/EC on the common system of value added tax [replacement suggested, unverified]
+  - 'Europol (IOCTA and threat assessments), 19 arrested in EUR 153 million fuel fraud crackdown (2026-12-01) <https://www.europol.europa.eu/media-press/newsroom/news/19-arrested-in-eur-153-million-fuel-fraud-crackdown> [agent-retrieved 2026-12-07]'
   indicators:
   - ref: IND-CUS-010
     legacy_id: TX-VATFRAUD-001
@@ -58,12 +59,13 @@ typology:
     - CTL-095
   - ref: IND-TYP-053
     legacy_id: TX-VATFRAUD-003
-    context: Trade in mobile phones, chips, precious metals, or CO2 allowances with no storage or transport
-      evidence.
+    context: 'Trade in mobile phones, chips, precious metals, fuel and other hydrocarbons, or CO2 allowances with no storage or transport evidence.'
     false_positive_context: These goods are legitimate high-volume trade lines.
     controls:
     - CTL-015
     - CTL-125
+    references:
+    - 'Europol (IOCTA and threat assessments), 19 arrested in EUR 153 million fuel fraud crackdown (2026-12-01) <https://www.europol.europa.eu/media-press/newsroom/news/19-arrested-in-eur-153-million-fuel-fraud-crackdown> [agent-retrieved 2026-12-07]'
   - ref: IND-TXN-144
     legacy_id: TX-VATFRAUD-004
     context: Funds received from buyer are paid onward to supplier, often same day, leaving little retained.

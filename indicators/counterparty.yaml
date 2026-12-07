@@ -431,6 +431,31 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - fraud/FR-CARGO
+  - fraud/FR-PONZ
+  - fraud/FR-ROM
+  - other_predicate/OP-GAMBLE
+  - other_predicate/OP-SCAMBLE
+  evidence:
+  - source_id: SRC-EUROPOL
+    authority: Europol (IOCTA and threat assessments)
+    source_type: law_enforcement
+    publication: 'Fake carriers, real losses: organised crime exploits Europe''s freight platforms'
+    url: https://www.europol.europa.eu/media-press/newsroom/news/fake-carriers-real-losses-organised-crime-exploits-europes-freight-platforms
+    published: '2026-12-04'
+    retrieved: '2026-12-07'
+    snapshot:
+      sha256: 307a2e94dc948d470d7fd9b077bb6ca599e3b1d86b4dcd5e717ef884cbbd7fc8
+      of: extracted_text
+    excerpt: 'Posing as established logistics companies, they offer competitive rates to secure shipments.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
 - id: IND-CPT-027
   name: Rotation of winning bidders
   description: Contracts win in turn across a small group.
@@ -541,6 +566,28 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - fraud/FR-SCOMP
+  - human_trafficking_modern_slavery/HT-TRAFFICK
+  evidence:
+  - source_id: SRC-UNODC
+    authority: UNODC
+    source_type: intergovernmental
+    publication: 'UNODC global human trafficking report: trafficking to run scam operations proliferates worldwide as technology transforms how traffickers recruit, control and exploit victims'
+    url: https://www.unodc.org/unodc/en/press/releases/2026/November/unodc-global-human-trafficking-report_-trafficking-to-run-scam-operations-proliferates-worldwide-as-technology-transforms-how-traffickers-recruit--control-and-exploit-victims.html
+    published: '2026-11-30'
+    retrieved: '2026-12-07'
+    snapshot:
+      sha256: e5118c5f6a6403742e23767546f96a19d7b5d3653b0d62da9df027a37b46520b
+      of: extracted_text
+    excerpt: 'Such recruiters are paid for each victim identified and brought to the compounds.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
 - id: IND-CPT-034
   name: Respondent serves undisclosed downstream institutions
   description: Respondent provides access to its account for other banks or payment firms (nesting) without

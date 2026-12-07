@@ -2477,3 +2477,53 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-11-27-scan
+- id: IND-BEH-128
+  name: 'Superannuation switch or rollover soon after an unsolicited call offering a free super review'
+  description: 'The member asks to switch funds, roll over or move their superannuation shortly after an unsolicited call, sometimes from an AI voice agent that does not say it is automated, offering a free super review or health check and a follow-up call from a consultant or adviser.'
+  category: behavioural
+  severity: medium
+  detection_type:
+  - customer_behaviour
+  - investigator_judgement
+  data_sources:
+  - customer_contact_notes
+  - transaction_data
+  false_positive_notes: 'Members review, consolidate or switch super for genuine reasons, including after contact from their own fund or an adviser they chose themselves.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - money_laundering/ML-PENSION
+  evidence:
+  - source_id: SRC-ASIC
+    authority: ASIC
+    source_type: regulator
+    publication: '26-297MR ASIC warns Australians about AI bots calling to talk about superannuation'
+    url: https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation
+    published: '2026-12-01'
+    retrieved: '2026-12-07'
+    snapshot:
+      sha256: e25cdbf57605418c5d8903704221c117aeaed0913e833718ffac434bede87a48
+      of: extracted_text
+    excerpt: 'some lead generators using AI bots to make unsolicited calls offering free super reviews or health checks, then referring consumers to a financial adviser who encourages them to switch super funds'
+    extraction_confidence: high
+  - source_id: SRC-ASIC
+    authority: ASIC
+    source_type: regulator
+    publication: '26-299MR ASIC warns consumers about AI-generated cold calls from Super Support Australia and National Super Support'
+    url: https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-299mr-asic-warns-consumers-about-ai-generated-cold-calls-from-super-support-australia-and-national-super-support
+    published: '2026-12-02'
+    retrieved: '2026-12-07'
+    snapshot:
+      sha256: 8074515b8931571811522d62269410a444f5ef6a5233c71ca427e21b92ba354b
+      of: extracted_text
+    excerpt: 'not voluntarily disclosed that it is an AI voice agent, only indicating “I am AI” when pressed'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-07-ingest

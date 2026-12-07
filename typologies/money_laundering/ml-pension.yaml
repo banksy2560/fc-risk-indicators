@@ -35,6 +35,9 @@ typology:
   - OECD, Guidelines on Pension Fund Asset Management, 2017 [unverified]
   - IOPS (International Organisation of Pension Supervisors), Toolkit for Risk-Based Pensions Supervision,
     2010 [unverified]
+  - 'ASIC, 26-297MR ASIC warns Australians about AI bots calling to talk about superannuation (2026-12-01) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation> [agent-retrieved 2026-12-07]'
+  - 'ASIC, 26-299MR ASIC warns consumers about AI-generated cold calls from Super Support Australia and National Super Support (2026-12-02) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-299mr-asic-warns-consumers-about-ai-generated-cold-calls-from-super-support-australia-and-national-super-support> [agent-retrieved 2026-12-07]'
+  - 'ASIC, 26-308MR ASIC bans former Venture Egg adviser Clint Groenmeyer for seven years (2026-12-04) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-308mr-asic-bans-former-venture-egg-adviser-clint-groenmeyer-for-seven-years> [agent-retrieved 2026-12-07]'
   indicators:
   - ref: IND-CUS-001
     context: Large lump-sum contributions that exceed what the member's declared income and savings could
@@ -95,3 +98,22 @@ typology:
     controls:
     - CTL-086
     - CTL-085
+  - ref: IND-BEH-128
+    context: 'The member asks to switch or roll over their super soon after an unsolicited call, sometimes from an AI voice agent, offering a free super review or health check.'
+    controls:
+    - CTL-074
+    - CTL-170
+    - CTL-075
+    references:
+    - 'ASIC, 26-297MR ASIC warns Australians about AI bots calling to talk about superannuation (2026-12-01) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation> [agent-retrieved 2026-12-07]'
+    - 'ASIC, 26-299MR ASIC warns consumers about AI-generated cold calls from Super Support Australia and National Super Support (2026-12-02) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-299mr-asic-warns-consumers-about-ai-generated-cold-calls-from-super-support-australia-and-national-super-support> [agent-retrieved 2026-12-07]'
+  - ref: IND-PRD-003
+    context: 'Advice to switch super comes through lead generators or third-party referral partners who do the fact-finding, with the licensed adviser brought in only shortly before the advice is given.'
+    false_positive_context: 'Licensees can lawfully use referral partners and paraplanners when they oversee them properly.'
+    controls:
+    - CTL-019
+    - CTL-112
+    - CTL-116
+    references:
+    - 'ASIC, 26-297MR ASIC warns Australians about AI bots calling to talk about superannuation (2026-12-01) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation> [agent-retrieved 2026-12-07]'
+    - 'ASIC, 26-308MR ASIC bans former Venture Egg adviser Clint Groenmeyer for seven years (2026-12-04) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-308mr-asic-bans-former-venture-egg-adviser-clint-groenmeyer-for-seven-years> [agent-retrieved 2026-12-07]'

@@ -32,7 +32,7 @@ indicators:
   confidence: unassessed
 - id: IND-PRD-003
   name: Use of introducers or intermediaries
-  description: Customers originate from agents, brokers or introducers who may not apply adequate checks.
+  description: Customers originate from agents, brokers, introducers or lead generators who may not apply adequate checks or may be unlicensed.
   category: product_channel
   severity: high
   detection_type:
@@ -44,6 +44,28 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - cross_cutting/XC-CHANNEL
+  - money_laundering/ML-PENSION
+  evidence:
+  - source_id: SRC-ASIC
+    authority: ASIC
+    source_type: regulator
+    publication: '26-297MR ASIC warns Australians about AI bots calling to talk about superannuation'
+    url: https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation
+    published: '2026-12-01'
+    retrieved: '2026-12-07'
+    snapshot:
+      sha256: e25cdbf57605418c5d8903704221c117aeaed0913e833718ffac434bede87a48
+      of: extracted_text
+    excerpt: 'It found some licensees allowed lead generators to undertake specialist tasks such as fact-finding, assessment of clients’ risk profiles and discussing advice recommendations.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
 - id: IND-PRD-004
   name: Reliance on third-party CDD
   description: Institution relies on another entity's due diligence without testing it.

@@ -45,6 +45,13 @@ Maker/checker pending for the Scamwatch evidence merged into IND-BEH-122 (`revie
 - IND-BEH-007 is a v0.1 indicator. The `evidence` and `review` blocks added to it cover only the new Scamwatch source, not the original draft.
 - Snapshots for this run hash the extracted page text. The ingest Action could not fetch these sources, and scripted downloads from the box were also blocked, so check them against the live pages.
 
+## Added by weekly ingest review 2026-12-07 (AI-drafted, unreviewed, sources retrieved)
+Maker/checker pending for the new typology FR-CARGO, 3 new indicators (IND-BEH-128, IND-OWN-031, IND-TYP-070, `review.state: unreviewed`), new evidence on IND-CPT-026, IND-TXN-101, IND-PRD-003, IND-TYP-053 and IND-CPT-033, and new links in FR-CARGO, ML-PENSION and FR-SCOMP. See [CHANGELOG.md](CHANGELOG.md).
+- FR-CARGO rests on one Europol news release; read the full Spotlight report before approval.
+- IND-BEH-128 comes from ASIC warnings about lead generation, which ASIC treats as possible misleading conduct rather than proven fraud. Confirm it belongs in ML-PENSION or move it to a conduct or scam typology.
+- IND-PRD-003, IND-TXN-101, IND-TYP-053, IND-CPT-026 and IND-CPT-033 are v0.1 indicators. Their new `evidence` and `review` blocks cover only the new sources, and two canonical descriptions were widened (IND-PRD-003 lead generators; IND-TYP-053 fuel). Check the wider wording still fits the other typologies that link them.
+- IND-TXN-101 was written for cash businesses; its description now also covers sales receipts without matching supplier or carrier costs.
+
 ## Data quality
 - Singleton indicators kept original wording and some generic default `detection_type` / `data_sources` / `false_positive_notes`.
 - All citations are unverified (see README).

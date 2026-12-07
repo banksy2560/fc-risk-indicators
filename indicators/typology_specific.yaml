@@ -822,8 +822,8 @@ indicators:
   confidence: unassessed
 - id: IND-TYP-053
   name: Goods are high-value, low-weight and easily moved
-  description: Trade in mobile phones, chips, precious metals, or CO2 allowances with no storage or transport
-    evidence.
+  description: Trade in mobile phones, chips, precious metals, fuel and other hydrocarbons, or CO2 allowances with no
+    storage or transport evidence.
   category: typology_specific
   severity: medium
   detection_type:
@@ -837,6 +837,27 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - tax_evasion/TX-VATFRAUD
+  evidence:
+  - source_id: SRC-EUROPOL
+    authority: Europol (IOCTA and threat assessments)
+    source_type: law_enforcement
+    publication: '19 arrested in EUR 153 million fuel fraud crackdown'
+    url: https://www.europol.europa.eu/media-press/newsroom/news/19-arrested-in-eur-153-million-fuel-fraud-crackdown
+    published: '2026-12-01'
+    retrieved: '2026-12-07'
+    snapshot:
+      sha256: 04ac17f9035660d2504c10ecb747ef7af3353923182c5abe7ec75f7496c7ab3e
+      of: extracted_text
+    excerpt: 'a network of companies operating across multiple jurisdictions was used to evade tax obligations in the hydrocarbon sector'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
 - id: IND-TYP-054
   name: Campaign narrative linked to extremist content or designated groups
   description: Fundraising page, post or channel references violent groups, glorifies violence or is linked
@@ -1168,3 +1189,42 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-11-27-scan
+- id: IND-TYP-070
+  name: 'Carrier secures freight loads at keen rates then subcontracts or reroutes them mid-transit'
+  description: 'A carrier, often new to the shipper or found through an online freight exchange, wins loads of high-demand goods with competitive rates, then hands them to other carriers or changes the delivery destination while the goods are in transit.'
+  category: typology_specific
+  severity: medium
+  detection_type:
+  - document_review
+  - investigator_judgement
+  - external_intel
+  data_sources:
+  - shipping_documents
+  - logistics_data
+  false_positive_notes: 'Subcontracting and route changes are routine in road freight because of capacity, congestion or customer instructions.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - fraud/FR-CARGO
+  evidence:
+  - source_id: SRC-EUROPOL
+    authority: Europol (IOCTA and threat assessments)
+    source_type: law_enforcement
+    publication: 'Fake carriers, real losses: organised crime exploits Europe''s freight platforms'
+    url: https://www.europol.europa.eu/media-press/newsroom/news/fake-carriers-real-losses-organised-crime-exploits-europes-freight-platforms
+    published: '2026-12-04'
+    retrieved: '2026-12-07'
+    snapshot:
+      sha256: 307a2e94dc948d470d7fd9b077bb6ca599e3b1d86b4dcd5e717ef884cbbd7fc8
+      of: extracted_text
+    excerpt: 'Once a contract is secured, criminals either collect goods themselves (using forged or fake vehicle plates) or subcontract to unsuspecting carriers, rerouting shipments mid-transit.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-07-ingest

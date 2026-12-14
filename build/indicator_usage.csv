@@ -24,7 +24,7 @@ IND-BEH-022,Overpayment by cheque or money order from an unknown party,behaviour
 IND-BEH-023,Expense claims with unusual gifts or entertainment near licence events,behavioural,medium,1,BC-FACILIT
 IND-BEH-024,Payments timed around contract award,behavioural,medium,1,BC-FBRIBE
 IND-BEH-025,Repeated wins by the same supplier with narrow margins,behavioural,medium,1,BC-KICKBACK
-IND-BEH-026,Luxury asset spending inconsistent with profile,behavioural,medium,1,BC-KLEPTO
+IND-BEH-026,Luxury asset spending inconsistent with profile,behavioural,medium,2,BC-KLEPTO;OP-FUELSMUG
 IND-BEH-027,Channel used inconsistent with customer profile,behavioural,low,1,XC-CHANNEL
 IND-BEH-028,Occupation or business inconsistent with wealth,behavioural,medium,1,XC-CUSTOMER
 IND-BEH-029,Weak AML governance and oversight,behavioural,high,1,XC-INSTITUTIONAL
@@ -126,6 +126,8 @@ IND-BEH-124,One-sided payment messaging that continues without reply or after wa
 IND-BEH-125,Customer shares account or payment-alias details with an online gambling or gaming app in return for credits,behavioural,medium,1,OP-SCAMBLE
 IND-BEH-126,"Gambler conceals identity or location with repeated VPN use, many devices or mismatched residence",behavioural,medium,1,ML-CASINO
 IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,behavioural,medium,1,ML-PENSION
+IND-BEH-129,High-risk gambling customer recruited as an affiliate or referrer and paid commissions,behavioural,high,1,ML-CASINO
+IND-BEH-130,High-risk relationships kept for commercial value despite known criminal links,behavioural,high,1,XC-INSTITUTIONAL
 IND-CPT-001,Customs broker or freight forwarder with unusually high disbursements,counterparty,medium,1,BC-FACILIT
 IND-CPT-002,Third party has no anti-bribery policy or refuses audit rights,counterparty,medium,1,BC-FACILIT
 IND-CPT-003,Intermediary introduced by official or customer insists on use,counterparty,high,1,BC-FACILIT
@@ -195,7 +197,7 @@ IND-CPT-066,Depositor names or contact details appear fictitious or are reused a
 IND-CPT-067,"Business spend on telecoms, numbers, hosting or computing capacity out of line with its profile",counterparty,medium,1,FR-SCOMP
 IND-CUS-001,Wealth or spending inconsistent with known means,customer,high,6,BC-KLEPTO;ML-HVG;ML-PENSION;ML-PEP;ML-REALESTATE;TX-SKIM
 IND-CUS-002,Account activity inconsistent with declared occupation or income,customer,medium,6,CY-ATOMULE;CY-DARKNET;CY-MVTS;CY-NEOBANK;ML-MULE;ML-STRUCT
-IND-CUS-003,Adverse media on customer or associates,customer,high,8,BC-KLEPTO;EC-FISHING;EC-LOGGING;EC-WASTE;EC-WILDLIFE;HT-OCSE;TF-LONEACTOR;XC-CUSTOMER
+IND-CUS-003,Adverse media on customer or associates,customer,high,9,BC-KLEPTO;EC-FISHING;EC-LOGGING;EC-WASTE;EC-WILDLIFE;HT-OCSE;OP-FUELSMUG;TF-LONEACTOR;XC-CUSTOMER
 IND-CUS-004,"Prior regulatory, criminal or enforcement history",customer,high,2,SANC-ENABLERS;XC-CUSTOMER
 IND-CUS-005,"Missing, misused or unverifiable licence or registration",customer,high,4,EC-MINING;EC-WASTE;TF-HAWALA;TF-NPO
 IND-CUS-006,Account collecting funds from many unrelated payers,customer,high,3,HT-SMUGGLE;ML-HAWALA;OP-EXTORT
@@ -300,7 +302,7 @@ IND-DOC-048,Fake commercial front using civilian goods descriptions,document,med
 IND-DOC-049,Provenance gaps or documents inconsistent with object history,document,high,2,ML-FREEPORT;OP-ART
 IND-DOC-050,Vague or generic goods descriptions,document,high,2,OP-COUNTER;PF-TRADEFIN
 IND-DOC-051,"Forced purchase of services, supplies or cars at inflated prices",document,medium,1,OP-EXTORT
-IND-DOC-052,Goods in transit declared to low-tax or non-EU destinations but not arriving,document,high,1,OP-TOBACCO
+IND-DOC-052,Goods in transit declared to low-tax or non-EU destinations but not arriving,document,high,2,EC-WASTE;OP-TOBACCO
 IND-DOC-053,Use of multiple identities or fabricated credentials in onboarding,document,medium,1,PF-DPRKREV
 IND-DOC-054,"End-user information vague, missing or refused",document,high,2,PF-DUALUSE;SANC-DIVERSION
 IND-DOC-055,Price or specification not in line with commercial norms,document,medium,1,PF-DUALUSE
@@ -320,6 +322,7 @@ IND-DOC-068,Early-access or hardship claim without supporting evidence,document,
 IND-DOC-069,Claim with no commercial basis or prior trading history,document,medium,1,ML-SHAMLEGAL
 IND-DOC-070,Trade documents show signs of AI generation or tampering,document,high,2,ML-TBML;SANC-SETTLE
 IND-DOC-071,"Payment text contains threats, coercion, references to self-harm or coded criminal terms",document,high,1,OP-PAYTEXT
+IND-DOC-072,"Fuel cargoes declared as waste oils, lubricants, additives or other goods outside fuel excise",document,high,1,OP-FUELSMUG
 IND-GEO-001,Loads immediately followed by foreign ATM withdrawals,geographic,high,1,CY-PREPAID
 IND-GEO-002,Funds routed to project developers in high-risk jurisdictions with no activity,geographic,medium,1,EC-CARBON
 IND-GEO-003,Port calls in ports of low inspection standards,geographic,medium,1,EC-FISHING
@@ -365,13 +368,13 @@ IND-GEO-042,Sanctioned country proximity,geographic,high,1,XC-GEOGRAPHY
 IND-GEO-043,Offshore financial centre use for non-resident clients,geographic,medium,1,XC-GEOGRAPHY
 IND-GEO-044,Cross-border corridor with known abuse typologies,geographic,medium,3,FR-XBMULE;ML-HAWALA;XC-GEOGRAPHY
 IND-GEO-045,Exchange provider obscures its location or structure while appearing to operate in a scam-centre region,geographic,medium,1,CY-GUARANTEE
-IND-GEO-046,Cash deposits made far from where the account holder lives or banks,geographic,medium,1,ML-CUCKOO
+IND-GEO-046,Cash deposits made far from where the account holder lives or banks,geographic,medium,2,ML-CUCKOO;OP-FUELSMUG
 IND-OWN-001,Nominee directors or shareholders,ownership_structure,high,5,ML-SHELL;ML-TCSP;SANC-OWNERSHIP;TX-OFFSHORE;XC-OWNERSHIP
 IND-OWN-002,Complex layered structure without commercial rationale,ownership_structure,high,9,BC-KLEPTO;EC-FISHING;ML-GATEKEEPER;ML-SHELL;ML-TCSP;SANC-OWNERSHIP;TX-TRANSFERPRICE;XC-CUSTOMER;XC-OWNERSHIP
 IND-OWN-003,High-value asset held through opaque vehicle,ownership_structure,high,6,ML-FREEPORT;ML-HVG;ML-REALESTATE;ML-SPORTS;OP-ART;SANC-LUXURY
 IND-OWN-004,Passive offshore vehicle or foundation holding personal assets,ownership_structure,high,2,ML-PEP;TX-OFFSHORE
 IND-OWN-005,Beneficial owner or controller cannot be identified,ownership_structure,high,5,ML-CASHBIZ;ML-NPO;ML-SPORTS;PF-CORRESP;XC-OWNERSHIP
-IND-OWN-006,Shell entity with no operating footprint,ownership_structure,high,6,BC-FBRIBE;FR-BEC;FR-PROC;OP-MKTABUSE;PF-DUALUSE;XC-OWNERSHIP
+IND-OWN-006,Shell entity with no operating footprint,ownership_structure,high,7,BC-FBRIBE;FR-BEC;FR-PROC;OP-FUELSMUG;OP-MKTABUSE;PF-DUALUSE;XC-OWNERSHIP
 IND-OWN-007,Newly formed entity with vague purpose and large flows,ownership_structure,high,5,CY-NEOBANK;ML-PMLN;OP-DRUGS;SANC-SETTLE;XC-OWNERSHIP
 IND-OWN-008,Registered address shared by many entities,ownership_structure,medium,3,ML-SHELL;ML-TCSP;XC-OWNERSHIP
 IND-OWN-009,Short-lived or rotating entities with common controllers,ownership_structure,high,5,EC-LOGGING;EC-WASTE;PF-MARITIME;TX-PAYROLL;TX-VATFRAUD
@@ -397,7 +400,8 @@ IND-OWN-028,"Shared addresses, phone numbers or advisers with designated entitie
 IND-OWN-029,Institution ownership or control passes to opaque parties followed by a volume surge,ownership_structure,high,1,XC-COMPLICITFI
 IND-OWN-030,"Gambling operator with threshold-avoiding ownership, white-label dependence or frequent brand and URL changes",ownership_structure,high,1,OP-GAMBLE
 IND-OWN-031,Established transport or logistics firm taken over by new controllers before a change in activity,ownership_structure,medium,1,FR-CARGO
-IND-PRD-001,Prime real estate purchases in foreign cities,product_channel,medium,1,BC-KLEPTO
+IND-OWN-032,"Small, newly formed company shares its name with a foreign company or trades abroad with no local subsidiary",ownership_structure,medium,1,OP-FUELSMUG
+IND-PRD-001,Prime real estate purchases in foreign cities,product_channel,medium,3,BC-KLEPTO;FR-SCOMP;ML-REALESTATE
 IND-PRD-002,Non-face-to-face relationship,product_channel,medium,1,XC-CHANNEL
 IND-PRD-003,Use of introducers or intermediaries,product_channel,high,2,ML-PENSION;XC-CHANNEL
 IND-PRD-004,Reliance on third-party CDD,product_channel,high,1,XC-CHANNEL
@@ -468,7 +472,8 @@ IND-PRD-068,Cultural property or antiquities sales with weak provenance,product_
 IND-PRD-069,Safe deposit box access clustered around cash deposits or withdrawals,product_channel,medium,1,ML-FREEPORT
 IND-PRD-070,Gambling payments disguised as ordinary retail purchases through sham merchants,product_channel,high,2,CY-PAYFAC;OP-GAMBLE
 IND-PRD-071,Virtual account numbers obscure which institution or account actually receives funds,product_channel,medium,1,FR-SCOMP
-IND-TXN-001,Rapid pass-through of received funds,transaction,high,9,CY-ATOMULE;CY-MIXER;FR-APP;FR-XBMULE;ML-MULE;ML-NPO;ML-SHELL;TF-NPO;XC-TXN-BEHAVIOUR
+IND-PRD-072,Cash paid into online betting accounts through retail-outlet QR or barcode deposits without identifying the depositor,product_channel,medium,1,ML-CASINO
+IND-TXN-001,Rapid pass-through of received funds,transaction,high,10,CY-ATOMULE;CY-MIXER;FR-APP;FR-XBMULE;ML-MULE;ML-NPO;ML-SHELL;OP-FUELSMUG;TF-NPO;XC-TXN-BEHAVIOUR
 IND-TXN-002,Rapid movement offshore or to crypto after receipt,transaction,high,4,FR-BEC;FR-SCOMP;ML-MULE;OP-MKTABUSE
 IND-TXN-003,Account receiving funds from multiple apparent fraud victims,transaction,high,6,CY-ATOMULE;CY-RANSOM;FR-ATO;FR-IMP;FR-SCOMP;OP-CYBERPROC
 IND-TXN-004,Many unrelated senders paying a single account or recipient,transaction,high,8,CY-DARKNET;CY-MVTS;CY-NEOBANK;CY-NFTGAME;CY-PREPAID;FR-PONZ;HT-OCSE;OP-GAMBLE
@@ -633,7 +638,7 @@ IND-TXN-162,Substantial use of a stablecoin marketed as unfreezable or not coope
 IND-TXN-163,Exchange customer runs offsetting trades like an unregistered OTC or P2P desk,transaction,medium,1,CY-GUARANTEE
 IND-TXN-164,"Stablecoins received from a DeFi service without AML controls, converted and withdrawn as fiat",transaction,medium,1,FR-SCOMP
 IND-TXN-165,Exposure to a sanctions-linked settlement stablecoin or its wrapped versions,transaction,high,2,SANC-CRYPTO;SANC-SETTLE
-IND-TXN-166,Trade customer pays in stablecoins for commodities not usually bought with digital assets,transaction,high,1,SANC-SETTLE
+IND-TXN-166,Trade customer pays in stablecoins for commodities not usually bought with digital assets,transaction,high,2,OP-FUELSMUG;SANC-SETTLE
 IND-TXN-167,Payments routed through several shell companies in different jurisdictions before reaching the end recipient,transaction,high,1,SANC-SETTLE
 IND-TXN-168,Account expecting an overseas transfer instead receives domestic third-party cash deposits,transaction,high,1,ML-CUCKOO
 IND-TXN-169,One card or phone number used to make cash deposits into many unrelated accounts,transaction,high,1,ML-CUCKOO
@@ -641,6 +646,7 @@ IND-TXN-170,Repeated very low-value payments to one recipient carrying messages,
 IND-TXN-171,"High volume of small payments through phone-number payment aliases, quickly forwarded",transaction,high,2,OP-GAMBLE;OP-SCAMBLE
 IND-TXN-172,Recurring instalment-style payments to unknown parties following threats,transaction,medium,1,OP-EXTORT
 IND-TXN-173,"Spending on short-term lodging, car hire and fuel near incident locations far from the customer's base",transaction,low,1,OP-EXTORT
+IND-TXN-174,"Same-day large payments to a refinery or distributor for fuel exports, then matching inbound payments from unpermitted or newly formed firms",transaction,high,1,OP-FUELSMUG
 IND-TYP-001,Same external wallet used by multiple unrelated customers,typology_specific,high,2,CY-ATM;CY-UNHOSTED
 IND-TYP-002,Destination wallet linked to scam or fraud clusters,typology_specific,high,2,CY-ATM;FR-SCOMP
 IND-TYP-003,Operator lacks effective transaction monitoring,typology_specific,medium,1,CY-ATM
@@ -693,7 +699,7 @@ IND-TYP-049,Ship-to-ship transfers without clear commercial purpose,typology_spe
 IND-TYP-050,Vessel or aircraft registered under flags of convenience with managers in secrecy locations,typology_specific,medium,1,SANC-LUXURY
 IND-TYP-051,"Tanker with older age, unusual classification, or no recognised P&I",typology_specific,medium,1,SANC-OILCAP
 IND-TYP-052,Screening alerts closed repeatedly for the same pattern with minimal rationale,typology_specific,low,2,SANC-STRIPPING;XC-COMPLICITFI
-IND-TYP-053,"Goods are high-value, low-weight and easily moved",typology_specific,medium,1,TX-VATFRAUD
+IND-TYP-053,"Goods are high-value, low-weight and easily moved",typology_specific,medium,2,OP-FUELSMUG;TX-VATFRAUD
 IND-TYP-054,Campaign narrative linked to extremist content or designated groups,typology_specific,high,1,TF-CROWDFUND
 IND-TYP-055,Business pays recurring unexplained amounts to regional intermediaries,typology_specific,high,1,TF-EXTORT
 IND-TYP-056,Purchase of equipment commonly carried by fighters,typology_specific,low,1,TF-FTF
@@ -711,3 +717,4 @@ IND-TYP-067,Token deployer or insider wallets distributing holdings into promote
 IND-TYP-068,"Royalty, licence or intangible-asset payments concentrated in a low-tax affiliate with minimal functions",typology_specific,high,1,TX-TRANSFERPRICE
 IND-TYP-069,"Exposure to guarantee-marketplace wallets, tokens or shared infrastructure",typology_specific,high,2,CY-GUARANTEE;FR-SCOMP
 IND-TYP-070,Carrier secures freight loads at keen rates then subcontracts or reroutes them mid-transit,typology_specific,medium,1,FR-CARGO
+IND-TYP-071,Fuel sale payments come from a foreign buyer without the permit needed to import fuel,typology_specific,high,1,OP-FUELSMUG

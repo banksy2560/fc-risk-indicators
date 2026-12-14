@@ -45,6 +45,7 @@ typology:
   - FATF, Guidance on the Risk-Based Approach for Casinos (2008) <https://www.fatf-gafi.org/> [agent-reviewed]
   - FATF, Risks of Gaming and Gambling (Red Flag Risk Indicators) (2026-09-09) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/risks-of-gaming-and-gambling.html>
     [agent-retrieved 2026-11-27]
+  - 'AUSTRAC, Entain ordered to pay $185 million penalty for wide-ranging money laundering failures (2026-12-10) <https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures> [agent-retrieved 2026-12-14]'
   indicators:
   - ref: IND-TXN-027
     legacy_id: ML-CASINO-001
@@ -125,3 +126,20 @@ typology:
     references:
     - FATF, Risks of Gaming and Gambling (Red Flag Risk Indicators) (2026-09-09) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/risks-of-gaming-and-gambling.html>
       [agent-retrieved 2026-11-27]
+  - ref: IND-BEH-129
+    context: 'An online betting operator signs up a customer it already rates as high risk, with unverified source of funds, as an affiliate paid commission for referrals; the affiliate also accesses or tries to access referred customers’ accounts.'
+    false_positive_context: 'Affiliate programmes are a normal marketing channel for betting operators.'
+    controls:
+    - CTL-060
+    - CTL-019
+    - CTL-177
+    references:
+    - 'AUSTRAC, Entain ordered to pay $185 million penalty for wide-ranging money laundering failures (2026-12-10) <https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures> [agent-retrieved 2026-12-14]'
+  - ref: IND-PRD-072
+    context: 'Betting accounts are topped up with cash at newsagents or other retail outlets by QR code, with no record of who paid the cash in.'
+    controls:
+    - CTL-046
+    - CTL-072
+    - CTL-153
+    references:
+    - 'AUSTRAC, Entain ordered to pay $185 million penalty for wide-ranging money laundering failures (2026-12-10) <https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures> [agent-retrieved 2026-12-14]'

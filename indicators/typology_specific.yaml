@@ -839,6 +839,7 @@ indicators:
   confidence: unassessed
   taxonomy_nodes:
   - tax_evasion/TX-VATFRAUD
+  - other_predicate/OP-FUELSMUG
   evidence:
   - source_id: SRC-EUROPOL
     authority: Europol (IOCTA and threat assessments)
@@ -851,6 +852,18 @@ indicators:
       sha256: 04ac17f9035660d2504c10ecb747ef7af3353923182c5abe7ec75f7496c7ab3e
       of: extracted_text
     excerpt: 'a network of companies operating across multiple jurisdictions was used to evade tax obligations in the hydrocarbon sector'
+    extraction_confidence: high
+  - source_id: SRC-FINCEN
+    authority: FinCEN (US Treasury)
+    source_type: fiu
+    publication: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
+    url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
+    published: '2026-06-30'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
+      of: pdf_bytes
+    excerpt: 'Un cliente es una empresa estadounidense o mexicana del sector del petróleo y gas natural con una actividad transaccional significativa, pero sin una infraestructura aparente para almacenar y transportar combustible.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -1228,3 +1241,43 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-07-ingest
+- id: IND-TYP-071
+  name: 'Fuel sale payments come from a foreign buyer without the permit needed to import fuel'
+  description: 'An oil, gas or fuel trading customer receives wire payments for fuel exports directly from a foreign company that does not hold the import permit the destination country requires, or from a domestic distributor that is not allowed to import.'
+  category: typology_specific
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  - kyc_review
+  - document_review
+  data_sources:
+  - wire_transfer_data
+  - export_documents
+  - permit_registers
+  false_positive_notes: 'Payments may legitimately come from a group treasury or a permitted importer paying on behalf of an affiliate; confirm the permit holder and the export documents.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - other_predicate/OP-FUELSMUG
+  evidence:
+  - source_id: SRC-FINCEN
+    authority: FinCEN (US Treasury)
+    source_type: fiu
+    publication: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
+    url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
+    published: '2026-06-30'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
+      of: pdf_bytes
+    excerpt: 'Un cliente es una empresa estadounidense del sector del petróleo y gas natural que recibe transferencias bancarias para compras de combustible de una empresa mexicana sin un permiso SENER.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-14-ingest

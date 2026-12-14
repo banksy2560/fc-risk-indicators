@@ -39,6 +39,7 @@ typology:
   - 'UNEP and INTERPOL, The Rise of Environmental Crime: A Growing Threat to Natural Resources, Peace,
     Development and Security (2016) <https://wedocs.unep.org/20.500.11822/7662> [corrected, agent-reviewed]'
   - Europol, public material on environmental crime and waste trafficking [too vague, unverified]
+  - 'Europol (IOCTA and threat assessments), Major Europol-coordinated operation dismantles hazardous waste trafficking network across Europe (2026-12-10) <https://www.europol.europa.eu/media-press/newsroom/news/major-europol-coordinated-operation-dismantles-hazardous-waste-trafficking-network-across-europe> [agent-retrieved 2026-12-14]'
   indicators:
   - ref: IND-DOC-022
     legacy_id: EC-WASTE-001
@@ -102,3 +103,13 @@ typology:
     controls:
     - CTL-032
     - CTL-024
+  - ref: IND-DOC-052
+    context: 'Waste broker or treatment firm holds shipping records, customs declarations and recovery certificates for treatment at facilities in other countries, but the waste never leaves the country and is dumped; there are no matching payments to foreign hauliers or treatment plants.'
+    name_in_typology: 'Paper-only cross-border waste shipments with false recovery certificates'
+    false_positive_context: 'Shipment paperwork can lag behind physical movements, and treatment fees may be paid by a broker or group company.'
+    controls:
+    - CTL-123
+    - CTL-125
+    - CTL-134
+    references:
+    - 'Europol (IOCTA and threat assessments), Major Europol-coordinated operation dismantles hazardous waste trafficking network across Europe (2026-12-10) <https://www.europol.europa.eu/media-press/newsroom/news/major-europol-coordinated-operation-dismantles-hazardous-waste-trafficking-network-across-europe> [agent-retrieved 2026-12-14]'

@@ -29,6 +29,7 @@ typology:
     [agent-reviewed]
   - Wolfsberg Group, Guidance on a Risk Based Approach for Managing Money Laundering Risks (2006) <https://wolfsberg-group.org/resources/rba>
     [corrected, agent-reviewed]
+  - 'AUSTRAC, Entain ordered to pay $185 million penalty for wide-ranging money laundering failures (2026-12-10) <https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures> [agent-retrieved 2026-12-14]'
   indicators:
   - ref: IND-BEH-029
     legacy_id: XC-INSTITUTIONAL-001
@@ -40,6 +41,8 @@ typology:
     - CTL-156
     - CTL-175
     - CTL-157
+    references:
+    - 'AUSTRAC, Entain ordered to pay $185 million penalty for wide-ranging money laundering failures (2026-12-10) <https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures> [agent-retrieved 2026-12-14]'
   - ref: IND-BEH-030
     legacy_id: XC-INSTITUTIONAL-002
     context: Monitoring or screening alerts stay unreviewed beyond service levels.
@@ -118,3 +121,12 @@ typology:
     - CTL-161
     - CTL-175
     - CTL-155
+  - ref: IND-BEH-130
+    context: 'High-revenue customers with suspected criminal links or charges keep betting or transacting for long periods, with no source-of-funds checks and no exit, because commercial considerations favour keeping them.'
+    controls:
+    - CTL-016
+    - CTL-025
+    - CTL-175
+    - CTL-014
+    references:
+    - 'AUSTRAC, Entain ordered to pay $185 million penalty for wide-ranging money laundering failures (2026-12-10) <https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures> [agent-retrieved 2026-12-14]'

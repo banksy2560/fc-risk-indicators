@@ -505,6 +505,28 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - bribery_corruption/BC-KLEPTO
+  - other_predicate/OP-FUELSMUG
+  evidence:
+  - source_id: SRC-FINCEN
+    authority: FinCEN (US Treasury)
+    source_type: fiu
+    publication: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
+    url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
+    published: '2026-06-30'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
+      of: pdf_bytes
+    excerpt: 'tiene transacciones salientes o gastos relacionados con empresas sin vínculo aparente con el sector, como empresas dedicadas a la venta de bienes de lujo'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
 - id: IND-BEH-027
   name: Channel used inconsistent with customer profile
   description: Customer uses channels atypical for them, such as a distant branch or sudden switch to
@@ -561,6 +583,27 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - cross_cutting/XC-INSTITUTIONAL
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Entain ordered to pay $185 million penalty for wide-ranging money laundering failures'
+    url: https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures
+    published: '2026-12-10'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: 3d9a2af174cb5137baf056549ef52e2f7d1ac5195a923421c3fe08c655cb2157
+      of: extracted_text
+    excerpt: 'Entain''s board and senior management also failed to exercise adequate oversight of the company’s AML/CTF program.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
 - id: IND-BEH-030
   name: Persistent alert backlog
   description: Monitoring or screening alerts stay unreviewed beyond service levels.
@@ -2527,3 +2570,81 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-07-ingest
+- id: IND-BEH-129
+  name: 'High-risk gambling customer recruited as an affiliate or referrer and paid commissions'
+  description: 'A betting or gaming customer already assessed as high risk, or with suspected criminal links, is signed up as an affiliate, introducer or promoter and paid commissions for referring new customers, sometimes while also accessing or trying to access the accounts of the customers they referred.'
+  category: behavioural
+  severity: high
+  detection_type:
+  - kyc_review
+  - investigator_judgement
+  data_sources:
+  - affiliate_records
+  - commission_payments
+  - account_access_logs
+  false_positive_notes: 'Legitimate affiliate and referral programmes recruit active customers; the concern is high customer risk, unexplained source of funds or access to referred accounts.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - money_laundering/ML-CASINO
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Entain ordered to pay $185 million penalty for wide-ranging money laundering failures'
+    url: https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures
+    published: '2026-12-10'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: 3d9a2af174cb5137baf056549ef52e2f7d1ac5195a923421c3fe08c655cb2157
+      of: extracted_text
+    excerpt: 'Instead, Entain invited the customer to become an ‘affiliate’ responsible for promoting Entain and generating new customers.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-14-ingest
+- id: IND-BEH-130
+  name: 'High-risk relationships kept for commercial value despite known criminal links'
+  description: 'Customers with suspected criminal profiles, charges or associations keep transacting for months or years after the risk is known, without source-of-funds checks or an exit decision, because they generate significant revenue.'
+  category: behavioural
+  severity: high
+  detection_type:
+  - investigator_judgement
+  - kyc_review
+  data_sources:
+  - customer_risk_ratings
+  - case_management_records
+  - management_information
+  false_positive_notes: 'Some relationships are kept on purpose under documented risk acceptance, enhanced monitoring or at law-enforcement request.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - cross_cutting/XC-INSTITUTIONAL
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Entain ordered to pay $185 million penalty for wide-ranging money laundering failures'
+    url: https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures
+    published: '2026-12-10'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: 3d9a2af174cb5137baf056549ef52e2f7d1ac5195a923421c3fe08c655cb2157
+      of: extracted_text
+    excerpt: 'In some cases, Entain continued the customer relationship and continued accepting revenue for months or years despite being aware of high ML/TF risks, including in relation to customers with suspected criminal profiles and associations.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-14-ingest

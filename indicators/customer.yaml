@@ -61,6 +61,35 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - bribery_corruption/BC-KLEPTO
+  - cross_cutting/XC-CUSTOMER
+  - environmental_crime/EC-FISHING
+  - environmental_crime/EC-LOGGING
+  - environmental_crime/EC-WASTE
+  - environmental_crime/EC-WILDLIFE
+  - human_trafficking_modern_slavery/HT-OCSE
+  - other_predicate/OP-FUELSMUG
+  - terrorist_financing/TF-LONEACTOR
+  evidence:
+  - source_id: SRC-FINCEN
+    authority: FinCEN (US Treasury)
+    source_type: fiu
+    publication: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
+    url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
+    published: '2026-06-30'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
+      of: pdf_bytes
+    excerpt: 'que está vinculada a actividades relacionadas con huachicol según informes de medios estadounidenses o mexicanos.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
 - id: IND-CUS-004
   name: Prior regulatory, criminal or enforcement history
   description: Customer or principal has previous convictions, enforcement or disciplinary action, or

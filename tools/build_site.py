@@ -55,6 +55,7 @@ OVERRIDE = {
     'real_assets': 'Real assets (property, art, vessels, commodities)', 'company_formation_services': 'Company formation services',
     'transaction_account': 'Transaction account', 'savings_deposit': 'Savings and deposits', 'credit_card': 'Credit card',
     'trade_finance': 'Trade finance', 'merchant_services': 'Merchant services', 'card': 'Card', 'cash': 'Cash', 'cheque': 'Cheque',
+    'bnpl_cash_like': 'BNPL and cash-like credit',
 }
 
 

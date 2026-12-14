@@ -10,6 +10,7 @@ const KEY = 'fc-product-v2';
 const OPT = {}, QOF = {}, PROF = {};
 Q.questions.forEach(q => q.o.forEach(o => { OPT[o.id] = o; QOF[o.id] = q; }));
 Q.profiles.forEach(p => PROF[p.id] = p);
+const QBY = {}; Q.questions.forEach(q => QBY[q.id] = q);
 const Q01 = Q.questions.find(q => q.id === 'Q01'), Q02 = Q.questions.find(q => q.id === 'Q02');
 const BASELINE_SEG = 'retail';   // true of every consumer product, so it does not count as a segment overlap
 
@@ -23,6 +24,7 @@ const enc = () => {
   if (S.i.size) p.set('i', [...S.i].join(','));
   if (S.p) p.set('p', S.p);
   if (S.g) p.set('g', '1');
+  if (S.g && ui.grid) p.set('gc', ui.grid.p + '~' + ui.grid.c);   // the selected grid cell is shareable too
   return p.toString();
 };
 function dec(str) {
@@ -30,13 +32,27 @@ function dec(str) {
   S.a = new Set(list('a').filter(id => OPT[id])); S.x = new Set(list('x').filter(id => X.TM[id])); S.i = new Set(list('i').filter(id => X.TM[id]));
   S.p = PROF[p.get('p')] ? p.get('p') : ''; S.g = p.get('g') === '1';
   if (S.p && !p.has('a')) S.a = new Set(PROF[S.p].a.filter(id => OPT[id]));
+  const [gp, gcc] = (p.get('gc') || '').split('~');
+  ui.grid = S.g && lab.cp[gp] && lab.cc[gcc] ? { p: gp, c: gcc } : null;
   return str.length > 0;
 }
+const hasAnswers = () => !!(S.a.size || S.x.size || S.i.size || S.p);
+/* The address always follows the state. Local storage only takes real answers: switching to the grid or copying a link
+   while saved answers are waiting does not wipe them. The first real answer replaces the saved assessment, with Undo. */
 function save() {
   const s = enc();
   try { history.replaceState(null, '', location.pathname + (s ? '#' + s : '')); } catch (e) {}
+  if (SAVED && !hasAnswers()) return;
   try { localStorage.setItem(KEY, s); } catch (e) {}
-  SAVED = ''; hideResume();   // a new answer replaces whatever was saved
+  if (SAVED) {
+    const old = SAVED, a = document.activeElement;
+    SAVED = ''; hideResume();
+    FC.toast('Saved assessment replaced by your new answers.', { label: 'Undo', back: a, run: () => {
+      dec(old); ui.open = {}; ui.animate = true; applyState(); save(); FC.toast('Saved assessment restored');
+    } });
+    /* answering by keyboard keeps focus on the answer rather than jumping to the toast */
+    if (FC.input === 'kbd' && a && document.contains(a)) a.focus({ preventScroll: true });
+  }
 }
 /* Reset and the example-profile picker are reversible: the state is snapshotted with enc() first and an Undo toast
    restores it with dec(). Nothing is offered when there was nothing to lose. */
@@ -64,16 +80,22 @@ function visible(q, prod, chs) {
   if (q.ac.length && !q.ac.some(c => chs.includes(c))) return false;
   return true;
 }
-function prune() {
+/* Answers to questions hidden by the current product or channels are kept (switching back restores them) but take no
+   part in matching, progress or the export: everything below reads only the visible questions. */
+const visQs = (prod, chs) => Q.questions.filter(q => visible(q, prod, chs));
+function progress() {
   const p = product(), cs = channels().map(c => c.id);
-  Q.questions.forEach(q => { if (q.id !== 'Q01' && q.id !== 'Q02' && !visible(q, p && p.id, cs)) q.o.forEach(o => S.a.delete(o.id)); });
+  if (!p || !cs.length) return null;
+  const vs = visQs(p.id, cs);
+  return { done: vs.filter(q => q.o.some(o => S.a.has(o.id))).length, of: vs.length };
 }
+const progText = pg => pg ? pg.done + ' of ' + pg.of + ' questions answered' : '';
 const baseSet = (p, c) => X.T.filter(t => !t.x && t.cn.r && t.cn.p.includes(p) && t.cn.c.includes(c));
 function compute() {
   const prod = product(), chs = channels(), C = { prod, chs, matched: [], across: X.T.filter(t => t.x), tags: { rl: new Set(), sg: new Set() }, why: { rl: {}, sg: {} } };
   if (!prod || !chs.length) return C;
   const cids = chs.map(c => c.id);
-  Q.questions.filter(q => visible(q, prod.id, cids)).forEach(q => q.o.forEach(o => {
+  visQs(prod.id, cids).forEach(q => q.o.forEach(o => {
     if (!S.a.has(o.id)) return;
     ['rl', 'sg'].forEach(s => (o.m[s] || []).forEach(v => { C.tags[s].add(v); (C.why[s][v] = C.why[s][v] || []).push(o.id); }));
   }));
@@ -91,19 +113,21 @@ function compute() {
 
 /* ---------- questions panel ---------- */
 const optHtml = (q, o, cls) => '<label class="opt' + (cls || '') + '"><input type="' + (q.ty === 'multi' ? 'checkbox' : 'radio') + '" name="' + q.id + '" value="' + o.id + '"' + (S.a.has(o.id) ? ' checked' : '') + '><span>' + esc(o.l) + '</span></label>';
+const stepH = (n, t) => '<h2><span class="stepn">' + n + '</span><span>' + esc(t) + '</span></h2>';
 function stepsHtml() {
   const prod = product(), chs = channels(), cids = chs.map(c => c.id);
-  let h = '<section class="qsec"><h2><span class="stepn">1</span> ' + esc(Q01.t) + '</h2><p class="qh">' + esc(Q01.h) + '</p><div class="pcards" role="radiogroup" aria-label="Product">' + Q01.o.map(o => optHtml(Q01, o, ' pcard')).join('') + '</div></section>';
-  h += '<section class="qsec"><h2><span class="stepn">2</span> ' + esc(Q02.t) + '</h2><p class="qh">' + esc(Q02.h) + '</p><div class="ccards">' + Q02.o.map(o => optHtml(Q02, o, ' pcard')).join('') + '</div></section>';
-  h += '<section class="qsec" id="step3"><h2><span class="stepn">3</span> Questions for this product</h2>';
+  let h = '<section class="qsec" id="step1">' + stepH(1, Q01.t) + '<p class="qh">' + esc(Q01.h) + '</p><div class="pcards" role="radiogroup" aria-label="Product">' + Q01.o.map(o => optHtml(Q01, o, ' pcard')).join('') + '</div></section>';
+  h += '<section class="qsec">' + stepH(2, Q02.t) + '<p class="qh">' + esc(Q02.h) + '</p><div class="ccards">' + Q02.o.map(o => optHtml(Q02, o, ' pcard')).join('') + '</div></section>';
+  h += '<section class="qsec" id="step3">' + stepH(3, 'Questions for this product');
   if (!prod || !chs.length) return h + '<p class="qh">Choose a product and at least one channel to see the questions that apply.</p></section>';
-  const vis = Q.questions.filter(q => visible(q, prod.id, cids)), bySec = {};
+  const vis = visQs(prod.id, cids), bySec = {};
   vis.forEach(q => (bySec[q.s] = bySec[q.s] || []).push(q));
-  h += '<p class="qh">' + vis.length + ' questions apply to ' + esc(lab.cp[prod.id]) + ' via ' + esc(chs.map(c => lab.cc[c.id]).join(', ').toLowerCase()) + '. Skip any you are unsure about.</p>';
+  h += '<p class="qh">' + vis.length + ' questions apply to ' + esc(lab.cp[prod.id]) + ' via ' + esc(chs.map(c => lab.cc[c.id]).join(', ').toLowerCase()) + '. Skip any you are unsure about.</p>' +
+    '<p class="qprog" id="qprog">' + progText(progress()) + '</p>';
   Q.sections.filter(s => bySec[s.id]).forEach(s => {
-    h += '<h3 class="qsub">' + esc(s.t) + '</h3>' + bySec[s.id].map(q => '<fieldset class="q" data-q="' + q.id + '"><legend>' + esc(q.t) + ' <span class="qtype">(' + (q.ty === 'multi' ? 'select all that apply' : 'select one') + ')</span></legend>' +
+    h += '<h3 class="qsub">' + esc(s.t) + '</h3>' + bySec[s.id].map(q => '<fieldset class="q" data-q="' + q.id + '"><legend>' + esc(q.t) + ' <span class="qtype">' + (q.ty === 'multi' ? 'Select all that apply' : 'Select one') + '</span></legend>' +
       (q.h ? '<p class="qh">' + esc(q.h) + '</p>' : '') + q.o.map(o => optHtml(q, o)).join('') +
-      (q.ty === 'single' ? '<button type="button" class="linkbtn clr" data-clr="' + q.id + '">Clear answer</button>' : '') + '</fieldset>').join('');
+      (q.ty === 'single' ? '<button type="button" class="linkbtn clr" data-clr="' + q.id + '" data-focus="clr-' + q.id + '"' + (q.o.some(o => S.a.has(o.id)) ? '' : ' hidden') + '>Clear answer</button>' : '') + '</fieldset>').join('');
   });
   return h + '</section>';
 }
@@ -127,32 +151,39 @@ function chipsFor(r, C) {
   return h;
 }
 /* Exclude/Include swaps its label to name the action; the card itself says when it is excluded, so there is no aria-pressed */
+/* Card actions are quiet text buttons (38 bordered pairs were heavy). Exclude/Include swaps its label to name the action;
+   the card itself says when it is excluded, so there is no aria-pressed. */
 function card(t, inner, kind, hid) {
   const off = S.x.has(t.id), nm = '<span class="sr"> ' + esc(t.n) + '</span>';
-  return '<article class="mcard' + (off ? ' off' : '') + '" data-t="' + t.id + '"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span>' + esc(t.n) + '</span></h4><div class="acts">' +
-    '<a class="btn" href="/#' + t.id + '" data-focus="open-' + t.id + '">Open linkage' + nm + '</a>' +
-    (kind === 'manual' ? '<button type="button" class="btn" data-rm="' + t.id + '" data-focus="rm-' + t.id + '">Remove' + nm + '</button>' :
-      '<button type="button" class="btn" data-tog="' + t.id + '" data-focus="tog-' + t.id + '">' + (off ? 'Include' : 'Exclude') + nm + '</button>') +
+  return '<article class="mcard' + (off ? ' off' : '') + '" data-t="' + t.id + '"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span class="nm">' + esc(t.n) + '</span></h4><div class="acts">' +
+    '<a class="btn quiet sm" href="/#' + t.id + '" data-focus="open-' + t.id + '">Open linkage' + nm + '</a>' +
+    (kind === 'manual' ? '<button type="button" class="btn quiet sm sub" data-rm="' + t.id + '" data-focus="rm-' + t.id + '">Remove' + nm + '</button>' :
+      kind === 'plain' ? '' : '<button type="button" class="btn quiet sm sub" data-tog="' + t.id + '" data-focus="tog-' + t.id + '">' + (off ? 'Include' : 'Exclude') + nm + '</button>') +
     '</div></div><p class="dom">' + (off ? '<b class="offtag">Excluded from export</b> | ' : '') + esc(lab.dom[t.d] || '') + ' | ' + t.ni + ' indicators | ' + t.nc + ' controls</p>' + (inner ? '<div class="why">' + inner + '</div>' : '') + '</article>';
 }
 /* each tier shows its first FEW cards; the rest sit behind a "Show all N" button (state kept in ui.open) */
 const FEW = 5;
+const moreText = (all, n, title) => all ? 'Show fewer' : 'Show all ' + n + ' ' + title + ' typologies';
 function group(key, title, blurb, items, C) {
   if (!items.length) return '';
   const all = !!ui.open[key], fold = items.length > FEW + 1, id = 'tier-' + key;
   return '<section class="tier" data-g="' + key + '" aria-labelledby="' + id + '-h"><h3 id="' + id + '-h">' + esc(title) + ' <span class="n">(' + items.length + ')</span></h3><p class="note">' + blurb + '</p>' +
     '<div id="' + id + '">' + items.map((r, n) => card(r.t, chipsFor(r, C), '', fold && n >= FEW && !all)).join('') + '</div>' +
-    (fold ? '<button type="button" class="more tmore" data-tmore="' + key + '" data-n="' + items.length + '" aria-controls="' + id + '" aria-expanded="' + all + '" data-focus="tmore-' + key + '">' + (all ? 'Show fewer' : 'Show all ' + items.length + ' ' + esc(title.toLowerCase())) + '</button>' : '') + '</section>';
+    (fold ? '<button type="button" class="more tmore" data-tmore="' + key + '" data-title="' + esc(title) + '" data-n="' + items.length + '" aria-controls="' + id + '" aria-expanded="' + all + '" data-focus="tmore-' + key + '">' + esc(moreText(all, items.length, title)) + '</button>' : '') + '</section>';
 }
+/* the tally counts what goes into the pack: excluded typologies leave their tier and are counted apart */
 function tallyText(C) {
   if (!C.prod) return 'No product chosen';
   if (!C.chs.length) return 'No channel chosen';
-  const n = k => C.matched.filter(r => r.tier === k).length;
-  return 'Strong ' + n('strong') + ' · Possible ' + n('possible') + ' · Base ' + n('base');
+  const n = k => C.matched.filter(r => r.tier === k && !S.x.has(r.t.id)).length;
+  const xn = C.matched.filter(r => S.x.has(r.t.id)).length + C.across.filter(t => S.x.has(t.id)).length;
+  return 'Strong ' + n('strong') + ' · Possible ' + n('possible') + ' · Base ' + n('base') + (xn ? ' · ' + xn + ' excluded' : '');
 }
 function renderResults() {
-  const C = compute(), box = $('#results'), ok = !!(C.prod && C.chs.length), tally = tallyText(C);
-  let h = '<h2>Relevant typologies</h2><div class="tally"><p>' + tally + '</p><div class="acts"><button type="button" class="btn pri" id="pack" data-focus="pack"' + (ok ? '' : ' disabled') + '>Export product pack (CSV)</button></div></div>';
+  const C = compute(), box = $('#results'), ok = !!(C.prod && C.chs.length), tally = tallyText(C), prog = progText(progress());
+  let h = '<h2>Relevant typologies</h2><button type="button" class="linkbtn backq" data-backq data-focus="backq">Back to questions</button>' +
+    '<div class="tally"><div class="tl"><p>' + tally + '</p>' + (prog ? '<p class="tsub">' + prog + '</p>' : '') + '</div><div class="acts"><button type="button" class="btn pri" id="pack" data-focus="pack"' + (ok ? '' : ' disabled aria-describedby="packhint"') + '>Export product pack (CSV)</button></div>' +
+    (ok ? '' : '<p class="packhint" id="packhint">Choose a product and at least one channel to export a pack.</p>') + '</div>';
   const by = k => C.matched.filter(r => r.tier === k);
   if (!C.prod) h += '<p class="note">Choose a product (step 1) to start.</p>';
   else if (!C.chs.length) h += '<p class="note">Tick at least one channel (step 2).</p>';
@@ -167,23 +198,29 @@ function renderResults() {
   if (manual.length) h += '<section class="tier" aria-labelledby="tier-man-h"><h3 id="tier-man-h">Added by you <span class="n">(' + manual.length + ')</span></h3><details data-g="man" open><summary>List the ' + manual.length + ' typolog' + (manual.length === 1 ? 'y' : 'ies') + ' you added</summary>' + manual.map(t => card(t, '', 'manual')).join('') + '</details></section>';
   h += '<section class="tier" aria-labelledby="tier-across-h"><h3 id="tier-across-h">Applies across all products <span class="n">(' + C.across.length + ')</span></h3><p class="note">Cross-cutting typologies are not tied to one product or channel, so they are listed apart from the ranking.</p><details data-g="across"' + (ui.open.across ? ' open' : '') + '><summary>Show the ' + C.across.length + ' cross-cutting typologies</summary>' + C.across.map(t => card(t, '')).join('') + '</details></section>';
   const excl = [...S.x].map(id => X.TM[id]).filter(Boolean);
-  if (excl.length) h += '<p class="note" style="margin-top:12px">Excluded by you: ' + excl.length + '. Excluded cards are dimmed and left out of the export.</p>';
+  if (excl.length) h += '<p class="note xnote">Excluded by you: ' + excl.length + '. Excluded cards are dimmed and left out of the export.</p>';
   const shown = new Set([...C.matched.map(r => r.t.id), ...C.across.map(t => t.id), ...manual.map(t => t.id)]);
-  h += '<div class="addrow"><div class="field"><label for="addsel">Add a typology the overlap did not find</label><select id="addsel"><option value="">Choose...</option>' +
+  h += '<div class="addrow"><div class="field"><label for="addsel">Add a typology the overlap did not find</label><select id="addsel" data-focus="addsel"><option value="">Choose...</option>' +
     X.domains.map(d => { const ts = X.T.filter(t => t.d === d && !shown.has(t.id)); return ts.length ? '<optgroup label="' + esc(lab.dom[d]) + '">' + ts.map(t => '<option value="' + t.id + '">' + esc(t.n) + '</option>').join('') + '</optgroup>' : ''; }).join('') + '</select></div></div>';
-  h += '<p class="note" style="margin-top:14px">The product pack lists the product, channels and your answers; every typology you have not excluded with its tier, matched tags and rationale; and for each its indicators and controls. Nothing is uploaded.</p>';
+  h += '<p class="note packnote">The product pack lists the product, channels and your answers; every typology you have not excluded with its tier, matched tags and rationale; and for each its indicators and controls. Nothing is uploaded.</p>';
   const active = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.focus : null, st = box.scrollTop;
   box.innerHTML = h; box.scrollTop = st;
   if (active) { const el = $('[data-focus="' + active + '"]', box); if (el) el.focus({ preventScroll: true }); }
   if (ui.animate && C.matched.length) { ui.animate = false; FC.enter($$('.tier .mcard:not([hidden])', box).slice(0, 12), 0); }
-  /* one persistent live region announces the tally, not the whole results panel */
+  /* the one page live region announces the tally, not the whole results panel */
   const live = $('#pmlive'); if (live && live.textContent !== tally) live.textContent = tally;
-  const dk = $('#docktally'); if (dk) dk.textContent = tally;
+  const dk = $('#docktally'); if (dk) dk.innerHTML = tally.split(' · ').map(x => '<span>' + esc(x) + '</span>').join(' · ');   // wraps only between parts
+  const dq = $('#dockprog'); if (dq) dq.textContent = prog;
+  const qp = $('#qprog'); if (qp) qp.textContent = prog;
+  $$('#steps .clr', root).forEach(b => { b.hidden = !QBY[b.dataset.clr].o.some(o => S.a.has(o.id)); });
   const dp = $('#dockpack'); if (dp) dp.disabled = !ok;
-  dockOk = ok; dock();
-  const nq = Q.questions.filter(q => visible(q, C.prod && C.prod.id, C.chs.map(c => c.id))).length;
-  const cnt = $('#cnt'); if (cnt) cnt.textContent = S.a.size ? 'Answers: ' + S.a.size + (nq ? ' | ' + nq + ' questions apply' : '') : 'No answers yet';
+  dockOk = ok; dock(); fade();
   window.FC_PM = { C, included: included(C) };
+}
+/* desktop: the results panel scrolls on its own, so its bottom edge fades while there is more below */
+function fade() {
+  const r = $('#results'); if (!r) return;
+  r.classList.toggle('more-below', r.scrollHeight - r.scrollTop - r.clientHeight > 4);
 }
 function included(C) {
   const out = [];
@@ -212,7 +249,8 @@ function exportPack() {
   rows.push(row({ record_type: 'note', note: 'Relevance by exposure overlap, not a risk rating. Tiers describe specificity of fit (strong = product, channel, payment rails and customer segments overlap; possible = one of rails or segments; base = product and channel only; across_all = cross-cutting; manual = added by the user), not risk. The institution assesses applicability and risk. Exposure tags are AI-inferred and unreviewed (draft v0.1).' }));
   if (S.p && PROF[S.p]) rows.push(row({ record_type: 'note', note: 'Started from illustrative example profile: ' + PROF[S.p].n + ' (not a real product)' }));
   rows.push(row({ record_type: 'product', product: pn, channels: cn }));
-  Q.questions.forEach(q => q.o.filter(o => S.a.has(o.id)).forEach(o => rows.push(row({
+  const vq = new Set([Q01, Q02].concat(C.prod && C.chs.length ? visQs(C.prod.id, C.chs.map(c => c.id)) : []));
+  Q.questions.filter(q => vq.has(q)).forEach(q => q.o.filter(o => S.a.has(o.id)).forEach(o => rows.push(row({
     record_type: 'product_answer', product: pn, channels: cn, question_id: q.id, question: q.t, answer_id: o.id, answer: o.l,
     implied_tags: [['pr', 'Product'], ['ch', 'Channels'], ['rl', 'Payment rails'], ['sg', 'Customer segments']].filter(d => (o.m[d[0]] || []).length).map(d => d[1] + ': ' + o.m[d[0]].map(v => d[0] === 'pr' ? lab.cp[v] : d[0] === 'ch' ? lab.cc[v] : lbl(d[0], v)).join(', ')).join('; ') }))));
   inc.forEach(o => rows.push(row({
@@ -227,47 +265,65 @@ function exportPack() {
 }
 
 /* ---------- grid ---------- */
+const GFOLD = 8;
 function gridHtml() {
   const ps = Object.keys(lab.cp), cs = Object.keys(lab.cc);
-  /* each cell is shaded on one sequential scale from the smallest to the largest count, so hotspots stand out */
+  /* each cell is shaded on one sequential accent scale from the smallest to the largest count (--g 0..1), so hotspots
+     stand out; the darkest step is light enough that the count keeps 4.5:1 in both themes */
   const cnt = {}; ps.forEach(p => cs.forEach(c => { cnt[p + '~' + c] = baseSet(p, c).length; }));
   const vals = Object.values(cnt), lo = Math.min(...vals), hi = Math.max(...vals), g = n => hi > lo ? ((n - lo) / (hi - lo)).toFixed(3) : '0';
-  let h = '<section class="gridv"><h2>Product by channel</h2><p class="note">Each cell counts the consumer-relevant typologies linked to that product via that channel. Counts of linked typologies, not risk. The ' + X.T.filter(t => t.x).length + ' cross-cutting typologies apply across all products and are not counted. Tags are AI-inferred and unreviewed.</p>' +
-    '<p class="gkey">' + lo + ' <i aria-hidden="true"></i> ' + hi + ': brighter cells link more typologies</p>' +
-    '<div class="gscroll"><table class="gtab"><caption class="sr">Typologies linked to each consumer product and channel</caption><thead><tr><th scope="col">Product</th>' + cs.map(c => '<th scope="col">' + esc(lab.cc[c]) + '</th>').join('') + '</tr></thead><tbody>' +
+  let h = '<section class="gridv" aria-label="Product by channel grid"><p class="note">Counts of linked typologies, not risk. The ' + X.T.filter(t => t.x).length + ' cross-cutting typologies apply across all products and are not counted. Tags are AI-inferred and unreviewed.</p>' +
+    '<p class="gkey"><span>' + lo + '</span><i aria-hidden="true"></i><span>' + hi + '</span><span class="gkt">typologies per cell; stronger shading links more</span></p>' +
+    '<div class="gscroll" id="gscroll"><table class="gtab"><caption class="sr">Typologies linked to each consumer product and channel</caption><thead><tr><th scope="col">Product</th>' + cs.map(c => '<th scope="col">' + esc(lab.cc[c]) + '</th>').join('') + '</tr></thead><tbody>' +
     ps.map(p => '<tr><th scope="row">' + esc(lab.cp[p]) + '</th>' + cs.map(c => {
       const n = cnt[p + '~' + c], on = ui.grid && ui.grid.p === p && ui.grid.c === c;
       return '<td><button type="button" class="gcell" style="--g:' + g(n) + '" data-gp="' + p + '" data-gc="' + c + '" aria-pressed="' + !!on + '" data-focus="g-' + p + '-' + c + '"><b>' + n + '</b><span class="sr"> typologies for ' + esc(lab.cp[p]) + ' via ' + esc(lab.cc[c]) + '</span></button></td>';
     }).join('') + '</tr>').join('') + '</tbody></table></div>';
   if (ui.grid) {
-    const { p, c } = ui.grid, l = baseSet(p, c);
-    h += '<div class="glist" id="glist" tabindex="-1"><h3>' + esc(lab.cp[p]) + ' via ' + esc(lab.cc[c]) + ' <span class="n">(' + l.length + ')</span></h3><p class="acts"><a class="btn" href="/#cb=' + p + '~' + c + '">Browse in the linkage view</a><button type="button" class="btn" data-assess="' + p + '~' + c + '">Assess this product</button></p>' +
-      l.map(t => '<article class="mcard"><div class="top2"><h4>' + MARK.t + '<span>' + esc(t.n) + '</span></h4><div class="acts"><a class="btn" href="/#' + t.id + '">Open linkage</a></div></div><p class="dom">' + esc(lab.dom[t.d] || '') + ' | ' + t.ni + ' indicators | ' + t.nc + ' controls</p></article>').join('') + '</div>';
-  } else h += '<p class="note">Select a cell to list its typologies.</p>';
+    /* the cell list is grouped by domain (catalogue order, then name) and folds after the first GFOLD cards */
+    const { p, c } = ui.grid, l = baseSet(p, c), all = !!ui.open.grid, fold = l.length > GFOLD + 1;
+    let k = 0;
+    const groups = X.domains.map(d => ({ d, ts: l.filter(t => t.d === d).sort((a, b) => a.n.localeCompare(b.n)) })).filter(x => x.ts.length);
+    const body = groups.map(x => {
+      const cards = x.ts.map(t => {
+        const hid = fold && !all && k++ >= GFOLD;
+        return '<article class="mcard"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span class="nm">' + esc(t.n) + '</span></h4><div class="acts"><a class="btn quiet sm" href="/#' + t.id + '">Open linkage<span class="sr"> ' + esc(t.n) + '</span></a></div></div><p class="dom">' + t.ni + ' indicators | ' + t.nc + ' controls</p></article>';
+      });
+      const allHid = cards.every(h => h.startsWith('<article class="mcard" hidden'));
+      return '<section class="gdom"' + (allHid ? ' hidden' : '') + '><h3 class="gdh">' + esc(lab.dom[x.d] || x.d) + ' <span class="n">(' + x.ts.length + ')</span></h3>' + cards.join('') + '</section>';
+    }).join('');
+    h += '<div class="glist" id="glist" tabindex="-1"><h2>' + esc(lab.cp[p]) + ' via ' + esc(lab.cc[c]) + ' <span class="n">(' + l.length + ')</span></h2>' +
+      '<p class="acts"><button type="button" class="btn quiet sm" data-backgrid data-focus="backgrid">Back to grid</button><a class="btn sm" href="/#cb=' + p + '~' + c + '">Browse in the linkage view</a><button type="button" class="btn sm" data-assess="' + p + '~' + c + '">Assess this product</button></p>' +
+      '<div id="glbody">' + body + '</div>' +
+      (fold ? '<button type="button" class="more gmore" data-gmore aria-controls="glbody" aria-expanded="' + all + '" data-focus="gmore">' + (all ? 'Show fewer' : 'Show all ' + l.length + ' typologies') + '</button>' : '') + '</div>';
+  } else h += '<p class="note gsel">Select a cell to list its typologies.</p>';
   return h + '</section>';
 }
 
 /* ---------- shell ---------- */
 function shell() {
   root.innerHTML =
+    /* the two views are tabs: a left-aligned row with an accent underline on the selected one */
+    '<div class="pmtabs" role="tablist" aria-label="View"><button type="button" role="tab" id="tab-assess" aria-controls="pmassess" data-tab="assess">Assess a product</button><button type="button" role="tab" id="tab-grid" aria-controls="pmgrid" data-tab="grid">Product by channel grid</button></div>' +
     '<div id="resume" class="resume" role="region" aria-label="Saved answers" hidden></div>' +
     '<div class="pmbar"><div class="field"><label for="prof">Start from an example <span class="illus">illustrative</span></label><select id="prof"><option value="">None: start blank</option>' +
     Q.profiles.map(p => '<option value="' + esc(p.id) + '">' + esc(p.n) + '</option>').join('') + '</select></div>' +
     /* Copy link is the everyday action; Reset (undoable) sits after it as a quiet text button */
     '<div class="acts"><button type="button" class="btn" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>Copy link</button><button type="button" class="btn quiet" id="reset">Reset</button></div>' +
-    '<div class="seg" role="group" aria-label="View"><button type="button" data-tab="assess" aria-pressed="' + !S.g + '">Assess a product</button><button type="button" data-tab="grid" aria-pressed="' + S.g + '">Product by channel grid</button></div>' +
     '<p id="profnote" class="pnote"></p></div>' +
-    '<div class="pmbody" id="pmassess"' + (S.g ? ' hidden' : '') + '><div class="qcol" id="qcol"><p class="qh" id="cnt" aria-live="polite"></p><div id="steps"></div></div><aside class="res" id="results" aria-label="Results" tabindex="-1"></aside></div>' +
-    '<div id="pmgrid"' + (S.g ? '' : ' hidden') + '></div>' +
+    '<div class="pmbody" id="pmassess" role="tabpanel" aria-labelledby="tab-assess"' + (S.g ? ' hidden' : '') + '><div class="qcol" id="qcol" tabindex="-1"><div id="steps"></div></div><aside class="res" id="results" aria-label="Results" tabindex="-1"></aside></div>' +
+    '<div id="pmgrid" role="tabpanel" aria-labelledby="tab-grid"' + (S.g ? '' : ' hidden') + '></div>' +
     '<p class="sr" id="pmlive" aria-live="polite"></p>' +
-    '<div class="pmdock" id="pmdock" role="region" aria-label="Results summary" hidden><p id="docktally"></p><button type="button" class="btn" id="dockview">View results ↓</button><button type="button" class="btn pri" id="dockpack" disabled>Export</button></div>';
+    '<div class="pmdock" id="pmdock" role="region" aria-label="Results summary" hidden><div class="dtxt"><p id="docktally"></p><p id="dockprog"></p></div><button type="button" class="btn sm" id="dockview">Results<span class="sr"> below</span></button><button type="button" class="btn pri sm" id="dockpack" disabled>Export</button></div>';
   $('#prof').value = S.p; profNote(); paintSteps(); if (S.g) $('#pmgrid').innerHTML = gridHtml();
-  barFor();
+  tabsFor(); barFor();
   offerResume();
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { resSeen = es.some(e => e.isIntersecting); dock(); }).observe($('#results'));
   matchMedia('(max-width:1000px)').addEventListener('change', dock);
+  $('#results').addEventListener('scroll', fade, { passive: true });
+  window.addEventListener('resize', fade, { passive: true });
 }
-/* narrow screens: the results sit below the questions, so a bottom bar carries the tally, a jump and the export.
+/* narrow screens: the results sit below the questions, so a bottom bar carries the tally, progress, a jump and the export.
    It shows once a product and channel are chosen, and hides while the results panel itself is on screen. */
 let resSeen = false, dockOk = false;
 function dock() {
@@ -277,23 +333,26 @@ function dock() {
 }
 /* ---------- remembered answers: opt-in resume ---------- */
 function describeSaved() {
-  const snap = enc(); dec(SAVED);
-  const p = product(), n = channels().length, has = S.a.size || S.x.size || S.i.size || S.p;
-  dec(snap);
+  const snap = enc(), g0 = ui.grid; dec(SAVED);
+  const p = product(), n = channels().length, has = hasAnswers(), pg = progress(), xn = S.x.size;
+  dec(snap); ui.grid = g0;
   if (!has) return '';
-  return p ? p.opt.l + (n ? ', ' + n + ' channel' + (n === 1 ? '' : 's') : '') : 'answers saved';
+  const bits = p ? [p.opt.l].concat(n ? [n + ' channel' + (n === 1 ? '' : 's')] : []) : ['answers saved'];
+  if (pg) bits.push(pg.done + ' of ' + pg.of + ' questions answered');
+  if (xn) bits.push(xn + ' excluded');
+  return bits.join(', ');
 }
 function offerResume() {
   const box = $('#resume'); if (!box || !SAVED) return;
   const d = describeSaved(); if (!d) return;
   box.innerHTML = '<p><strong>Saved on this device.</strong> Your last assessment (' + esc(d) + ') is stored in this browser only and has not been loaded.</p>' +
-    '<div class="acts"><button type="button" class="btn" id="resumebtn">Resume your last assessment on this device</button>' +
-    '<button type="button" class="btn" id="forgetbtn">Forget saved answers</button>' +
+    '<div class="acts"><button type="button" class="btn pri" id="resumebtn">Resume<span class="sr"> your last assessment on this device</span></button>' +
+    '<button type="button" class="btn quiet" id="forgetbtn">Forget<span class="sr"> saved answers</span></button>' +
     '<button type="button" class="btn quiet" id="dismissbtn" aria-label="Dismiss, keep saved answers">Dismiss</button></div>';
   box.hidden = false;
 }
 function hideResume() { const b = $('#resume'); if (b) { b.hidden = true; b.innerHTML = ''; } }
-function applyState() { $('#prof').value = S.p; profNote(); paintSteps(); prune(); renderResults(); applyTab(); }
+function applyState() { $('#prof').value = S.p; profNote(); paintSteps(); renderResults(); applyTab(); }
 /* rebuilding the steps (product or channel changed) keeps keyboard focus on the same answer */
 function paintSteps() {
   const st = $('#steps'); if (!st) return;
@@ -301,30 +360,41 @@ function paintSteps() {
   st.innerHTML = stepsHtml();
   if (keep) { const el = $('input[value="' + keep + '"]', st); if (el) el.focus({ preventScroll: true }); }
 }
+/* the example's description carries its "illustrative only" sentence once, at the end; the label already has the badge */
+const ILLUS = /^Illustrative only, not an assessment of any real product\.\s*/;
 function profNote() {
   const p = PROF[S.p];
-  $('#profnote').innerHTML = p ? '<span class="illus" style="margin:0 6px 0 0">illustrative</span>' + esc(p.d) + ' Edit any answer; this is an example, not a real product.' : '';
+  $('#profnote').innerHTML = p ? '<span>' + esc(p.d.replace(ILLUS, '')) + ' Illustrative only, not an assessment of any real product. Edit any answer.</span>' : '';
 }
-function changed(rebuild) { prune(); save(); if (rebuild) paintSteps(); else syncInputs(); renderResults(); }
+function changed(rebuild) { save(); if (rebuild) paintSteps(); else syncInputs(); renderResults(); }
 function syncInputs() { $$('#steps input', root).forEach(i => { i.checked = S.a.has(i.value); }); }
+function tabsFor() {
+  $$('.pmtabs [role=tab]', root).forEach(b => { const on = (b.dataset.tab === 'grid') === S.g; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+}
 function applyTab() {
   const g = S.g;
-  $$('.seg button', root).forEach(b => b.setAttribute('aria-pressed', String((b.dataset.tab === 'grid') === g)));
+  tabsFor();
   $('#pmassess').hidden = g; $('#pmgrid').hidden = !g;
   if (g) $('#pmgrid').innerHTML = gridHtml(); else renderResults();
   barFor(); dock();
 }
-/* the grid tab ignores the example profile and answers, so their controls step aside there, and the heading says what is shown */
+/* the grid tab ignores the example profile and answers, so their controls step aside there, and the heading and lede
+   say what is shown */
 const H1 = $('h1.pagetitle'), H1T = H1 ? H1.textContent : '', DOCT = document.title;
+const LEDE = $('.wrap > .lede'), LEDEH = LEDE ? LEDE.innerHTML : '';
+const GLEDE = 'Every consumer product against every channel. Each cell counts the typologies linked to that pair in the catalogue; select one to list them. The grid does not use your answers.';
 function barFor() {
   const g = S.g;
   $('#prof').closest('.field').hidden = g; $('#reset').hidden = g; $('#profnote').hidden = g;
   if (H1) H1.textContent = g ? 'Typologies by product and channel' : H1T;
+  if (LEDE) { if (g) LEDE.textContent = GLEDE; else if (LEDE.innerHTML !== LEDEH) LEDE.innerHTML = LEDEH; }
   document.title = g ? 'Product by channel grid | ' + DOCT : DOCT;
 }
 function setTab(g) { S.g = g; save(); applyTab(); }
-shell(); prune(); renderResults();
+const focusFirst = sel => { const el = $(sel, root); if (el) el.focus({ preventScroll: true }); return el; };
+shell(); renderResults();
 
+let lastQ = null;   // the last answer touched, so "Back to questions" returns to it
 root.addEventListener('change', e => {
   const inp = e.target;
   if (inp.id === 'prof') {
@@ -334,9 +404,17 @@ root.addEventListener('change', e => {
     offerUndo(snap, S.p ? 'Previous answers replaced by the example.' : 'Answers cleared.', inp);
     return;
   }
-  if (inp.id === 'addsel') { if (inp.value) { S.i.add(inp.value); S.x.delete(inp.value); changed(); } return; }
+  if (inp.id === 'addsel') {
+    const id = inp.value; if (!id) return;
+    S.i.add(id); S.x.delete(id); changed();
+    const back = $('#addsel'); if (back) back.focus({ preventScroll: true });
+    FC.toast('Added ' + X.TM[id].n + ' under "Added by you".', { label: 'Undo', back, run: () => { S.i.delete(id); changed(); FC.toast('Removed ' + X.TM[id].n); } });
+    if (FC.input === 'kbd' && back && document.contains(back)) back.focus({ preventScroll: true });
+    return;
+  }
   if (inp.matches('#steps input')) {
     const o = OPT[inp.value], q = QOF[inp.value];
+    lastQ = inp.value;
     if (q.ty === 'single') { q.o.forEach(x => S.a.delete(x.id)); S.a.add(o.id); }
     else if (inp.checked) {
       const none = x => !['pr', 'ch', 'rl', 'sg'].some(s => (x.m[s] || []).length);
@@ -346,33 +424,60 @@ root.addEventListener('change', e => {
     changed(q.id === 'Q01' || q.id === 'Q02');
   }
 });
+root.addEventListener('keydown', e => {
+  const t = e.target; if (!t.matches || !t.matches('.pmtabs [role=tab]')) return;
+  const tabs = $$('.pmtabs [role=tab]', root), i = tabs.indexOf(t);
+  const j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+  if (j < 0) return;
+  e.preventDefault(); setTab(tabs[j].dataset.tab === 'grid'); tabs[j].focus();
+});
 root.addEventListener('click', e => {
   const t = e.target.closest('button,a,summary'); if (!t) return;
-  if (t.id === 'resumebtn') { dec(SAVED); ui.animate = true; ui.open = {}; applyState(); save(); const m = $('#prof'); if (m) m.focus({ preventScroll: true }); FC.toast('Saved answers restored'); return; }
-  if (t.id === 'forgetbtn') { try { localStorage.removeItem(KEY); } catch (e) {} SAVED = ''; hideResume(); FC.toast('Saved answers forgotten'); return; }
-  if (t.id === 'dismissbtn') { SAVED = ''; hideResume(); return; }
+  if (t.id === 'resumebtn') {
+    const s = SAVED; SAVED = ''; hideResume();
+    dec(s); S.g = false; ui.animate = true; ui.open = {}; applyState(); save();
+    focusFirst('#step1 input:checked') || focusFirst('#step1 input');
+    FC.toast('Saved answers restored'); return;
+  }
+  if (t.id === 'forgetbtn') { try { localStorage.removeItem(KEY); } catch (e) {} SAVED = ''; hideResume(); focusFirst('#prof'); FC.toast('Saved answers forgotten'); return; }
+  if (t.id === 'dismissbtn') { SAVED = ''; hideResume(); focusFirst('#prof'); return; }
   if (t.dataset.tog) { const id = t.dataset.tog; S.x.has(id) ? S.x.delete(id) : S.x.add(id); changed(); }
-  else if (t.dataset.rm) { S.i.delete(t.dataset.rm); changed(); }
-  else if (t.dataset.clr) { Q.questions.find(q => q.id === t.dataset.clr).o.forEach(o => S.a.delete(o.id)); changed(true); }
+  else if (t.dataset.rm) { S.i.delete(t.dataset.rm); changed(); focusFirst('#addsel'); }
+  else if (t.dataset.clr) { const q = t.dataset.clr; QBY[q].o.forEach(o => S.a.delete(o.id)); changed(true); focusFirst('input[name="' + q + '"]'); }
   else if (t.id === 'reset') { const snap = snapshot(); S.a.clear(); S.x.clear(); S.i.clear(); S.p = ''; $('#prof').value = ''; profNote(); ui.open = {}; changed(true); offerUndo(snap, 'Answers cleared.', t); }
   else if (t.id === 'share') { save(); FC.copy(location.href); }
   else if (t.id === 'pack' || t.id === 'dockpack') { if (!t.disabled) exportPack(); }
   else if (t.id === 'dockview') { const r = $('#results'); r.scrollIntoView({ block: 'start' }); r.focus({ preventScroll: true }); }
+  else if (t.dataset.backq !== undefined) {
+    const el = lastQ && $('#steps input[value="' + lastQ + '"]', root);
+    if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); }
+    else { const s3 = $('#step3') || $('#qcol'); s3.scrollIntoView({ block: 'start' }); $('#qcol').focus({ preventScroll: true }); }
+  }
   else if (t.dataset.tmore) {
     const key = t.dataset.tmore, all = !ui.open[key], sec = t.closest('.tier');
     ui.open[key] = all;
     $$('.mcard', sec).forEach((c, n) => { c.hidden = !all && n >= FEW; });
     t.setAttribute('aria-expanded', String(all));
-    t.textContent = all ? 'Show fewer' : 'Show all ' + t.dataset.n + ' ' + $('h3', sec).firstChild.textContent.trim().toLowerCase();
+    t.textContent = moreText(all, t.dataset.n, t.dataset.title);
     if (all) { const f = $$('.mcard', sec)[FEW]; if (f && FC.input === 'kbd') $('a,button', f).focus(); }
+    fade();
+  }
+  else if (t.dataset.gmore !== undefined) {
+    ui.open.grid = !ui.open.grid; $('#pmgrid').innerHTML = gridHtml();
+    if (ui.open.grid) { const f = $$('#glbody .mcard')[GFOLD]; if (f && FC.input === 'kbd') $('a', f).focus(); else focusFirst('[data-focus="gmore"]'); }
+    else focusFirst('[data-focus="gmore"]');
+  }
+  else if (t.dataset.backgrid !== undefined) {
+    const gs = $('#gscroll'); if (gs) gs.scrollIntoView({ block: 'center' });
+    if (ui.grid) focusFirst('[data-focus="g-' + ui.grid.p + '-' + ui.grid.c + '"]');
   }
   else if (t.dataset.tab) setTab(t.dataset.tab === 'grid');
   else if (t.dataset.gp) {
-    ui.grid = { p: t.dataset.gp, c: t.dataset.gc }; $('#pmgrid').innerHTML = gridHtml();
+    ui.grid = { p: t.dataset.gp, c: t.dataset.gc }; ui.open.grid = false; $('#pmgrid').innerHTML = gridHtml(); save();
     const f = $('[data-focus="g-' + ui.grid.p + '-' + ui.grid.c + '"]'); if (f) f.focus({ preventScroll: true });
     const g = $('#glist');
     if (g) {
-      FC.enter($$('.mcard', g).slice(0, 12), 0);
+      FC.enter($$('.mcard:not([hidden])', g).slice(0, 12), 0);
       const calm = !FC.motionOK() || matchMedia('(prefers-reduced-motion: reduce)').matches;
       g.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
       const n = baseSet(ui.grid.p, ui.grid.c).length, live = $('#pmlive');
@@ -385,8 +490,9 @@ root.addEventListener('click', e => {
     const po = Q01.o.find(o => o.m.pr && o.m.pr[0] === p), co = Q02.o.find(o => o.m.ch && o.m.ch[0] === c);
     if (po) S.a.add(po.id); if (co) S.a.add(co.id);
     S.p = ''; $('#prof').value = ''; profNote(); ui.animate = true; setTab(false); changed(true);
+    $('#pmassess').scrollIntoView({ block: 'start' }); focusFirst('#step1 input:checked');
   }
 });
-root.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.g) ui.open[d.dataset.g] = d.open; if (d.dataset && d.dataset.d) ui.det[d.dataset.d] = d.open; }, true);
+root.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.g) ui.open[d.dataset.g] = d.open; if (d.dataset && d.dataset.d) ui.det[d.dataset.d] = d.open; fade(); }, true);
 window.addEventListener('hashchange', () => { dec(location.hash.slice(1)); applyState(); });
 })();

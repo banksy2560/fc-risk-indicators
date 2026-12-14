@@ -23,6 +23,7 @@
 <link rel="icon" href="/assets/icon.6b36a90b.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.901f0298.png">
 <link rel="preload" href="/assets/source-sans.fe93b8f8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/source-serif.58f2b561.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* colour scheme before first paint: a stored choice pins it, otherwise the system setting applies */
 (function(){
@@ -34,8 +35,8 @@
 })();
 </script>
 <style>html{background:#fff}@media (prefers-color-scheme:dark){html:not([data-theme="light"]){background:#161616}}html[data-theme="dark"]{background:#161616}@font-face{font-family:"Source Serif 4";src:url(/assets/source-serif.58f2b561.woff2) format("woff2");font-weight:200 900;font-display:swap;font-style:normal}@font-face{font-family:"Source Sans 3";src:url(/assets/source-sans.fe93b8f8.woff2) format("woff2");font-weight:200 900;font-display:swap;font-style:normal}</style>
-<link rel="stylesheet" href="/assets/app.4896c37e.css">
-<script>window.FC_V="f0f8ad86";document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/app.7c3c5840.css">
+<script>window.FC_V="707f662c";document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="index">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -74,8 +75,16 @@
 </header>
 <div id="linkage">
 <h2 class="sectitle" id="sectitle">Typology</h2>
+<div class="stripwrap" id="stripwrap">
+ <p class="stripmeta" id="stripmeta" aria-live="polite"></p>
+ <div class="striprow">
+  <button type="button" class="sbtn" id="sprev" aria-label="Scroll typology tabs back" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+  <div class="tabs-ix" id="strip" role="group" aria-label="Typologies"></div>
+  <button type="button" class="sbtn" id="snext" aria-label="Scroll typology tabs forward" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+ </div>
+</div>
 <details class="filters" id="filters">
- <summary>Filters and typology list</summary>
+ <summary>Filters</summary>
  <div class="filterrow">
   <div class="field"><label for="dom">Domain</label><select id="dom"></select></div>
   <div class="field field-chk"><label class="chk"><input type="checkbox" id="cbon"> Consumer bank view</label></div>
@@ -85,14 +94,6 @@
   <div class="field"><label for="cbc">Channel</label><select id="cbc"></select></div>
   <p class="cbnote" id="cbnote"></p>
  </div>
- <div class="stripwrap" id="stripwrap">
-  <p class="stripmeta" id="stripmeta" aria-live="polite"></p>
-  <div class="striprow">
-   <button type="button" class="sbtn" id="sprev" aria-label="Scroll typology tabs back" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
-   <div class="tabs-ix" id="strip" role="group" aria-label="Typologies"></div>
-   <button type="button" class="sbtn" id="snext" aria-label="Scroll typology tabs forward" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
-  </div>
- </div>
 </details>
 <div class="sheetwrap" id="sheetwrap">
  <div id="view"><p class="loading">Loading the catalogue…</p></div>
@@ -100,7 +101,7 @@
 </div>
 </div>
 <aside id="drawer" class="drawer" aria-label="Details">
- <div class="drawer-head"><span class="eyebrow" id="dkind"></span><button type="button" class="x" id="dclose" aria-label="Close details">Close <kbd class="kh" aria-hidden="true">Esc</kbd></button></div>
+ <div class="drawer-head" id="dhead"><span class="grab" aria-hidden="true"></span><span class="eyebrow" id="dkind"></span><button type="button" class="x" id="dclose" aria-label="Close details">Close <kbd class="kh" aria-hidden="true">Esc</kbd></button></div>
  <div class="drawer-body" id="dbody" tabindex="-1" role="region" aria-labelledby="dkind dtitle"></div>
  <p class="drawer-foot" aria-hidden="true">In the diagram, <kbd>&larr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>&rarr;</kbd> move between items, <kbd>Enter</kbd> traces one, <kbd>Esc</kbd> closes.</p>
 </aside>
@@ -113,6 +114,6 @@
 </div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script defer src="/assets/common.9a6c9979.js"></script>
-<script defer src="/assets/linkage.bf9cd855.js"></script>
+<script defer src="/assets/linkage.b08657d0.js"></script>
 </body>
 </html>

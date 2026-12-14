@@ -32,8 +32,6 @@ typology:
   - FATF Recommendations, Recommendation 1 and Interpretive Note (assessing risks and applying a risk-based
     approach) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html>
     [agent-reviewed]
-  - Wolfsberg Group, Guidance on a Risk Based Approach for Managing Money Laundering Risks (2006) <https://wolfsberg-group.org/resources/rba>
-    [corrected, agent-reviewed]
   indicators:
   - ref: IND-PRD-002
     legacy_id: XC-CHANNEL-001

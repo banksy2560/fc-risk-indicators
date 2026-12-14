@@ -27,8 +27,6 @@ typology:
   - FATF Recommendations, Recommendation 1 and Interpretive Note (assessing risks and applying a risk-based
     approach) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html>
     [agent-reviewed]
-  - Wolfsberg Group, Guidance on a Risk Based Approach for Managing Money Laundering Risks (2006) <https://wolfsberg-group.org/resources/rba>
-    [corrected, agent-reviewed]
   - 'AUSTRAC, Entain ordered to pay $185 million penalty for wide-ranging money laundering failures (2026-12-10) <https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures> [agent-retrieved 2026-12-14]'
   indicators:
   - ref: IND-BEH-029

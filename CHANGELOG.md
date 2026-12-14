@@ -2,6 +2,15 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-14: key-market ingest scope
+The weekly scan now reads only Australia, the UK, the US, Hong Kong, Singapore, New Zealand, Interpol, FATF, UNODC and Europol. Canada (FINTRAC), Egmont, the EBA, Wolfsberg and DFAT were removed. A title/URL pre-filter drops routine notices before they reach the pull request. Details are in the pull request.
+
+Removed, because their only evidence was FINTRAC:
+- IND-TXN-172, Recurring instalment-style payments to unknown parties following threats
+- IND-TXN-173, Spending on short-term lodging, car hire and fuel near incident locations far from the customer's base
+
+No typology or control was left without an in-scope source or a remaining link. Wolfsberg-only and Egmont-only citations were removed. Joint FATF or Interpol publications that also name Egmont were kept.
+
 ## 2026-12-14: weekly ingest review (PR #14)
 Scope: only the 47 items in `ingest/new/2026-12-14.json` on pull request #14 (branch `ingest/2026-12-14`). No broad web search. AI-drafted and unreviewed. Snapshot hashes are SHA-256 of the extracted page text retrieved on 2026-12-14, or of the PDF bytes for the FinCEN alert and the HKMA circular.
 

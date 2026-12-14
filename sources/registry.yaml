@@ -3,9 +3,13 @@ meta:
   description: Registry of public, authoritative sources scanned by the typology research agent. Public
     sources only; never internal or institution-specific data. tools/ingest.py reads fetch and
     feed_url. fetch is rss, atom, html (a server-rendered listing), json (a public JSON listing
-    when there is no feed) or manual (no reliable machine-readable listing). Optional transport
-    curl fetches with HTTP/2 and a browser User-Agent when ordinary HTTP/1.1 clients are stalled.
-    Optional html_title_class names the element whose text is the publication title.
+    when there is no feed) or manual (no reliable machine-readable listing). Set enabled to false
+    to skip a source. Optional transport curl fetches with HTTP/2 and a browser User-Agent when
+    ordinary HTTP/1.1 clients are stalled. Optional html_title_class names the element whose text
+    is the publication title. Optional html_item_class or html_item_tag limits an HTML listing to
+    those elements. prefilter.keep is a list of regular expressions; a match keeps the item. Each
+    source may set drop to id/pattern pairs matched against the title and the URL. A dropped item
+    is counted and recorded as seen, and is not opened on the pull request.
   updated: '2026-12-14'
   status_values:
   - extracted
@@ -18,6 +22,16 @@ meta:
   - html
   - json
   - manual
+prefilter:
+  keep:
+  - '(?i)typolog'
+  - '(?i)alert'
+  - '(?i)advisor'
+  - '(?i)red[\s-]?flag'
+  - '(?i)guidan'
+  - '(?i)scam'
+  - '(?i)case[\s-]?stud'
+# Removed 2026-12, out of key-market scope: SRC-FINTRAC (Canada), SRC-EGMONT, SRC-EBA, SRC-WOLFSBERG, SRC-DFAT.
 sources:
 - id: SRC-FATF
   authority: Financial Action Task Force (FATF)
@@ -26,8 +40,16 @@ sources:
   url: https://www.fatf-gafi.org/en/publications.html
   scan: weekly
   fetch: html
-  feed_url: https://www.fatf-gafi.org/en/the-fatf/news.html
-  fetch_note: No public RSS. The news page is the chronological list. Cloudflare often challenges scripted clients.
+  feed_url: https://www.fatf-gafi.org/en/publications.html
+  transport: curl
+  html_item_class: cmp-teaser
+  html_title_class: cmp-teaser__title-link
+  fetch_note: No public RSS. Reports are teasers on the publications page (the old /en/the-fatf/news.html
+    path is not the current listing). Cloudflare often returns HTTP 403 to scripted clients, including
+    curl over HTTP/2 with a browser User-Agent; a failure is quarantined and does not fail the run.
+  drop:
+  - id: speech
+    pattern: '(?i)\b(keynote speech|speech by|speech at|speech to)\b'
 - id: SRC-AUSTRAC
   authority: AUSTRAC, incl. Fintel Alliance financial crime guides
   type: fiu
@@ -52,24 +74,6 @@ sources:
   fetch: html
   feed_url: https://www.fincen.gov/resources/advisoriesbulletinsfact-sheets
   fetch_note: No official RSS. Advisories, alerts, notices and fact sheets are a server-rendered table.
-- id: SRC-FINTRAC
-  authority: FINTRAC (Canada)
-  type: fiu
-  jurisdiction: CA
-  url: https://fintrac-canafe.canada.ca/intel/intel-eng
-  scan: weekly
-  fetch: atom
-  feed_url: https://fintrac-canafe.canada.ca/rss/rss-eng.xml
-  fetch_note: Official What's New Atom feed. The strategic-intelligence catalogue is a separate scripted table.
-- id: SRC-EGMONT
-  authority: Egmont Group
-  type: fiu_network
-  jurisdiction: international
-  url: https://egmontgroup.org/
-  scan: weekly
-  fetch: rss
-  feed_url: https://egmontgroup.org/resource_type/publications/feed/
-  fetch_note: WordPress publications archive. The site-wide /feed/ is empty.
 - id: SRC-ASIC
   authority: ASIC
   type: regulator
@@ -83,15 +87,35 @@ sources:
   json_date: publishedDate
   json_url_base: https://www.asic.gov.au
   fetch_note: No RSS. The media-release page is client-rendered; this is the public JSON that page loads.
+  drop:
+  - id: ban
+    pattern: '(?i)\bbans?\b'
+  - id: disqualification
+    pattern: '(?i)disqualif'
+  - id: penalty
+    pattern: '(?i)(penalt|\bfined\b)'
+  - id: enforcement
+    pattern: '(?i)(\bsues\b|\bsued\b|suspends? (?:the )?(?:afsl? |afs )?licen|charge against)'
+  - id: insolvency
+    pattern: '(?i)(liquidat|\badministration\b|\binsolvency\b)'
+  - id: speech
+    pattern: '(?i)\b(speech by|speech at|speech to|keynote)\b'
+  - id: appointment
+    pattern: '(?i)\b(appoint|welcomes)\b'
 - id: SRC-NASC
   authority: National Anti-Scam Centre / Scamwatch (ACCC)
   type: government
   jurisdiction: AU
-  url: https://www.nasc.gov.au/reports-and-publications
+  url: https://www.scamwatch.gov.au/about-us/news-and-alerts
   scan: weekly
-  fetch: html
-  feed_url: https://www.nasc.gov.au/reports-and-publications
-  fetch_note: No RSS found. Akamai often denies scripted clients; failures are quarantined.
+  fetch: rss
+  feed_url: https://www.scamwatch.gov.au/rss/news-feed.xml
+  transport: curl
+  fetch_note: The reports-and-publications page is undated section cards, so the HTML parser finds no
+    publications. The NASC /news page is a lazy Drupal view with no rows in the server HTML, and
+    /rss/news_centre.xml/accc_news returns article HTML rather than feed items. This Scamwatch RSS is
+    the chronological listing of alerts and media updates. Akamai denies ordinary clients; curl over
+    HTTP/2 with a browser User-Agent succeeds. The ACCC media-release RSS currently has an empty channel.
 - id: SRC-NCA
   authority: UK National Crime Agency
   type: law_enforcement
@@ -110,6 +134,13 @@ sources:
   fetch: rss
   feed_url: https://www.fca.org.uk/news/rss.xml
   fetch_note: Official news RSS. The separate warnings feed is not ingested.
+  drop:
+  - id: insolvency
+    pattern: '(?i)(liquidat|\badministration\b|\binsolvency\b)'
+  - id: speech
+    pattern: '(?i)(/speeches?/|\bspeech by\b|\bspeech at\b|\bspeech to\b|\bkeynote\b)'
+  - id: corporate
+    pattern: '(?i)\b(appoint|vacancy|recruit)\b'
 - id: SRC-EUROPOL
   authority: Europol (IOCTA and threat assessments)
   type: law_enforcement
@@ -119,15 +150,9 @@ sources:
   fetch: rss
   feed_url: https://www.europol.europa.eu/cms/api/rss/news
   fetch_note: Official newsroom RSS. Items often omit a publication date.
-- id: SRC-EBA
-  authority: European Banking Authority
-  type: regulator
-  jurisdiction: EU
-  url: https://www.eba.europa.eu/
-  scan: weekly
-  fetch: rss
-  feed_url: https://www.eba.europa.eu/news-press/news/rss.xml
-  fetch_note: Official news RSS.
+  drop:
+  - id: appointment
+    pattern: '(?i)\bappoint'
 - id: SRC-MAS
   authority: Monetary Authority of Singapore
   type: regulator
@@ -142,6 +167,13 @@ sources:
   json_date: mas_date_tdt
   json_url_base: https://www.mas.gov.sg
   fetch_note: No RSS. The news page is a client-side search; this is the public API that page calls.
+  drop:
+  - id: speech
+    pattern: '(?i)\b(speech by|speech at|speech to|keynote)\b'
+  - id: statistics
+    pattern: '(?i)\bstatistics\b'
+  - id: corporate
+    pattern: '(?i)\b(fintech festival|appoint|resign)\b'
 - id: SRC-HKMA
   authority: Hong Kong Monetary Authority
   type: regulator
@@ -151,6 +183,11 @@ sources:
   fetch: rss
   feed_url: https://www.hkma.gov.hk/eng/other-information/rss/rss_circulars.xml
   fetch_note: Official circulars RSS. The press-release feed is mostly tender notices and is not ingested.
+  drop:
+  - id: prudential
+    pattern: '(?i)(supervisory policy manual|\bprudential\b|\bstatistics\b)'
+  - id: speech
+    pattern: '(?i)\b(speech by|speech at|speech to|keynote)\b'
 - id: SRC-INTERPOL
   authority: INTERPOL
   type: law_enforcement
@@ -169,15 +206,9 @@ sources:
   fetch: html
   feed_url: https://www.unodc.org/unodc/en/press/index.html?latest=
   fetch_note: Server-rendered digital press room. A publications RSS exists but currently carries a single item, so it is not the listing used here.
-- id: SRC-WOLFSBERG
-  authority: Wolfsberg Group
-  type: industry_body
-  jurisdiction: international
-  url: https://wolfsberg-group.org/
-  scan: weekly
-  fetch: html
-  feed_url: https://wolfsberg-group.org/resources
-  fetch_note: No RSS. /feed/ 404s. The resources page is server-rendered.
+  drop:
+  - id: speech
+    pattern: '(?i)\b(speech by|speech at|speech to|keynote)\b'
 - id: SRC-OFAC
   authority: US Treasury OFAC
   type: sanctions_authority
@@ -187,15 +218,94 @@ sources:
   fetch: html
   feed_url: https://ofac.treasury.gov/recent-actions
   fetch_note: OFAC retired its RSS feed on 31 January 2025. Recent actions are a server-rendered listing.
-- id: SRC-DFAT
-  authority: DFAT Australian Sanctions Office
-  type: sanctions_authority
+  drop:
+  - id: designation
+    pattern: '(?i)\bdesignations?\b'
+  - id: recent-actions
+    pattern: '(?i)/recent-actions/'
+- id: SRC-AFP
+  authority: Australian Federal Police
+  type: law_enforcement
   jurisdiction: AU
-  url: https://www.dfat.gov.au/international-relations/security/sanctions
+  url: https://www.afp.gov.au/news-centre
   scan: weekly
   fetch: html
-  feed_url: https://www.dfat.gov.au/taxonomy/term/3418
-  fetch_note: Australian Sanctions Office news listing. No RSS found.
+  feed_url: https://www.afp.gov.au/news-centre
+  transport: curl
+  fetch_note: The media-release path redirects to this server-rendered news centre. It lists general
+    police releases, not a financial-crime subset. Podcast URLs are dropped.
+  drop:
+  - id: podcast
+    pattern: '(?i)/podcast'
+  - id: speech
+    pattern: '(?i)\b(speech by|speech at|speech to|keynote)\b'
+  - id: corporate
+    pattern: '(?i)\b(appoint|vacancy|recruit)\b'
+- id: SRC-OFSI
+  authority: HM Treasury Office of Financial Sanctions Implementation (OFSI)
+  type: sanctions_authority
+  jurisdiction: UK
+  url: https://www.gov.uk/government/organisations/office-of-financial-sanctions-implementation
+  scan: weekly
+  fetch: atom
+  feed_url: 'https://www.gov.uk/search/all.atom?organisations[]=office-of-financial-sanctions-implementation'
+  fetch_note: Official GOV.UK Atom feed for the OFSI organisation. Guidance is kept. General-licence
+    notices, licence collections and monetary-penalty notices are dropped.
+  drop:
+  - id: licence
+    pattern: '(?i)(/government/collections/|general licence)'
+  - id: penalty
+    pattern: '(?i)monetary penalty'
+  - id: speech
+    pattern: '(?i)\b(speech by|speech at|speech to|keynote)\b'
+- id: SRC-IC3
+  authority: FBI Internet Crime Complaint Center (IC3)
+  type: law_enforcement
+  jurisdiction: US
+  url: https://www.ic3.gov/PSA
+  scan: weekly
+  fetch: rss
+  feed_url: https://www.ic3.gov/PSA/rss
+  fetch_note: Official public-service-announcement RSS. The FBI national press-release feed answers
+    scripted clients with a Cloudflare challenge and is not ingested.
+- id: SRC-SFC
+  authority: Hong Kong Securities and Futures Commission
+  type: regulator
+  jurisdiction: HK
+  url: https://www.sfc.hk/en/News-and-announcements/News
+  scan: weekly
+  fetch: rss
+  feed_url: https://www.sfc.hk/en/RSS-Feeds/Press-releases
+  fetch_note: Official press-release RSS from the SFC RSS feeds page.
+  drop:
+  - id: speech
+    pattern: '(?i)\b(new speech|speech by|speech at|speech to|keynote)\b'
+  - id: ban
+    pattern: '(?i)\bbans?\b'
+  - id: corporate
+    pattern: '(?i)\b(welcomes|appoint)\b'
+- id: SRC-DIA
+  authority: New Zealand Department of Internal Affairs (AML/CFT)
+  type: regulator
+  jurisdiction: NZ
+  url: https://www.dia.govt.nz/AML-CFT-News
+  scan: weekly
+  fetch: html
+  feed_url: https://www.dia.govt.nz/AML-CFT-News
+  html_item_tag: li
+  fetch_note: No RSS. The AML/CFT news page is a server-rendered list; each list item is one update.
+    Undated navigation links are ignored.
+- id: SRC-NZFIU
+  authority: New Zealand Police Financial Intelligence Unit
+  type: fiu
+  jurisdiction: NZ
+  url: https://www.police.govt.nz/advice-services/businesses-and-organisations/nz-financial-intelligence-unit-fiu/fiu-reports
+  scan: weekly
+  fetch: html
+  feed_url: https://www.police.govt.nz/advice-services/businesses-and-organisations/nz-financial-intelligence-unit-fiu/fiu-reports
+  html_item_tag: li
+  fetch_note: No FIU-specific RSS. This server-rendered page lists risk assessments, alerts and CASH
+    reports. The general New Zealand Police news RSS is a crime blotter and is not ingested.
 publications:
 - id: FINCEN-2026-A005
   source_id: SRC-FINCEN
@@ -323,20 +433,6 @@ publications:
   - IND-DOC-071
   - IND-TXN-170
   note: Guide dated November 2021; landing page last updated 27 Mar 2026.
-- id: FINTRAC-2026-SB002
-  source_id: SRC-FINTRAC
-  title: Special Bulletin on money laundering associated with extortion directed at Canada's South Asian
-    diaspora (FINTRAC-2026-SB002)
-  url: https://fintrac-canafe.canada.ca/intel/bulletins/csad-dsac-eng.pdf
-  published: 2026-04
-  retrieved: '2026-11-27'
-  snapshot:
-    sha256: 9e1d8b6e731424de166a2437409ae0a429747f72b385c0292c360c07299f17b9
-    of: extracted_text
-  status: extracted
-  indicators:
-  - IND-TXN-172
-  - IND-TXN-173
 - id: NASC-2026-PCSUPPORT
   source_id: SRC-NASC
   title: 'Scam alert: Microsoft pop-up IT support scams'
@@ -550,17 +646,6 @@ queue:
   source_id: SRC-FINCEN
   url: https://www.fincen.gov/resources/advisoriesbulletinsfact-sheets
   published: '2026-10-30'
-  status: identified_not_extracted
-- title: FINTRAC Special Bulletin on human trafficking risks associated with major international sporting
-    and entertainment events
-  source_id: SRC-FINTRAC
-  url: https://fintrac-canafe.canada.ca/intel/bulletins/sport-eng.pdf
-  published: '2026-05-28'
-  status: identified_not_extracted
-- title: FINTRAC updated money laundering indicators for online child sexual exploitation
-  source_id: SRC-FINTRAC
-  url: https://fintrac-canafe.canada.ca/new-neuf/nr/2025-11-27-eng
-  published: '2025-11-27'
   status: identified_not_extracted
 - title: 'AUSTRAC: Combating the sexual exploitation of children for financial gain activity indicators
     report'

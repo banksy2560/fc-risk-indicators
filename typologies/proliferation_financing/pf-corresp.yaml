@@ -30,7 +30,6 @@ typology:
   - payments
   sources:
   - FATF, Guidance on Counter Proliferation Financing (2018) [unverified]
-  - Wolfsberg Group, Correspondent Banking Due Diligence Questionnaire (CBDDQ) [unverified]
   - FATF, Guidance on Correspondent Banking Services (2016) [unverified]
   indicators:
   - ref: IND-CUS-048

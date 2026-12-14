@@ -1,6 +1,6 @@
 # Reverse index (generated, do not edit)
 
-123 typologies, 719 canonical indicators, 179 canonical controls.
+123 typologies, 717 canonical indicators, 179 canonical controls.
 
 ## Most reused controls
 
@@ -14,12 +14,12 @@
 | CTL-005 | Beneficial ownership identification and verification | 29 | 23 |
 | CTL-012 | Source of funds verification | 29 | 27 |
 | CTL-029 | Sanctions and restricted-party screening | 29 | 28 |
-| CTL-045 | Geographic and corridor-based monitoring | 29 | 32 |
+| CTL-045 | Geographic and corridor-based monitoring | 28 | 31 |
 | CTL-103 | Funds hold, freeze and recall procedure | 27 | 25 |
-| CTL-170 | Front-line recognition and conversation training | 27 | 47 |
+| CTL-170 | Front-line recognition and conversation training | 27 | 46 |
 | CTL-040 | Pass-through and rapid movement detection | 27 | 21 |
 | CTL-046 | Third-party payer and depositor controls | 27 | 20 |
-| CTL-042 | Profile-versus-activity deviation monitoring | 26 | 36 |
+| CTL-042 | Profile-versus-activity deviation monitoring | 26 | 35 |
 | CTL-051 | Mule account detection model | 26 | 26 |
 | CTL-023 | Risk-based enhanced due diligence | 25 | 30 |
 | CTL-145 | Blockchain analytics and wallet attribution | 25 | 48 |
@@ -27,8 +27,8 @@
 | CTL-014 | Periodic and event-driven KYC refresh | 22 | 31 |
 | CTL-011 | Purpose and intended nature of relationship | 21 | 20 |
 | CTL-112 | Third-party and intermediary due diligence | 21 | 26 |
-| CTL-093 | Specialist investigation and suspicious activity reporting | 20 | 55 |
 | CTL-123 | Trade document review and consistency checking | 20 | 22 |
+| CTL-093 | Specialist investigation and suspicious activity reporting | 19 | 54 |
 | CTL-097 | Information sharing and public-private partnership | 19 | 20 |
 | CTL-124 | Price and value benchmarking | 19 | 15 |
 

@@ -36,7 +36,7 @@ FR-SCOMP, FR-XBMULE, OP-MKTABUSE, XC-COMPLICITFI, ML-SHAMLEGAL, ML-SPORTS, ML-FR
 Maker/checker pending for 33 new indicators (`review.state: unreviewed`), 6 new typologies (ML-CUCKOO, OP-PAYTEXT, OP-SCAMBLE, CY-GUARANTEE, SANC-SETTLE, FR-RECOV), 1 new control (CTL-178) and new links in FR-SCOMP, FR-IMP, FR-VULN, SANC-CRYPTO, ML-TBML, OP-GAMBLE, ML-CASINO, CY-PAYFAC, OP-EXTORT. See [CHANGELOG.md](CHANGELOG.md).
 - Check that the AUSTRAC cuckoo smurfing (2021) and payment text field (2021) guides are still current; their landing pages were updated in March 2026.
 - CTL-178 partly fills the FR-SCOMP telecoms/infrastructure-spend control gap above; confirm or refine.
-- IND-TXN-173 (spend near incident locations) is weak on its own; consider whether to keep it.
+- IND-TXN-172 and IND-TXN-173 were removed in December 2026. Their only evidence was a FINTRAC bulletin, and Canada is outside the key-market scope.
 - SANC-SETTLE is drawn from one source (FinCEN); add UK, EU or Australian sanctions authority material before approval.
 
 ## Added by monthly fallback scan 2026-12-01 (AI-drafted, unreviewed, sources retrieved)

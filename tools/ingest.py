@@ -18,6 +18,16 @@ ingest/new/YYYY-MM-DD.json. A source that fails is appended to
 ingest/quarantine/YYYY-MM-DD.json and does not fail the run. --dry-run fetches
 and prints the same counts and does not write those files.
 
+A source with enabled: false is skipped. Optional html_item_class or
+html_item_tag limits an HTML listing to those elements (a teaser, or each
+list item) instead of the generic card rules.
+
+Registry prefilter.keep is a list of regular expressions. A source drop list
+is id/pattern pairs matched against the title and URL. A keep hit retains the
+item. Anything else that matches a drop pattern is counted, recorded as seen,
+and left out of the pull request. --score JSON applies that filter to an
+existing ingest/new file and prints the counts.
+
 A source may set transport: curl. That fetch uses curl over HTTP/2 with a
 browser User-Agent. Ordinary HTTP/1.1 clients (including requests) are stalled
 by some edges, including Akamai in front of austrac.gov.au. When transport is
@@ -57,7 +67,7 @@ TRACKING = {
 SKIP_LINK = {
     "english", "french", "français", "spanish", "español", "deutsch", "german",
     "download", "pdf", "read more", "read more.", "home", "news", "more", "here",
-    "full story", "view", "click here",
+    "full story", "view", "click here", "read the report",
 }
 MONTHS = {}
 for _i, _name in enumerate(
@@ -69,7 +79,8 @@ MONTHS["sept"] = 9
 ITEM_CLASS = re.compile(r"views-row|arch__item|feed-item|search-result|publication-item", re.I)
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 SKIP_TREE = {"script", "style", "noscript", "svg", "nav", "header", "footer"}
-ISO_RE = re.compile(r"\b(20\d{2})-(\d{2})-(\d{2})\b")
+# A trailing T is the time separator in 2026-11-05T08:54:09Z (FATF teaser dates).
+ISO_RE = re.compile(r"\b(20\d{2})-(\d{2})-(\d{2})(?=\b|T)")
 DMY_NAME = re.compile(r"\b(\d{1,2})\s+([A-Za-z]{3,9})\.?\s+(20\d{2})\b")
 MDY_NAME = re.compile(r"\b([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(20\d{2})\b")
 NUM_DATE = re.compile(r"\b(\d{1,2})[/-](\d{1,2})[/-](20\d{2})\b")
@@ -476,7 +487,7 @@ def _block_texts(node):
 
 
 def _attr_date(node, host):
-    for key in ("data-iso-date", "datetime"):
+    for key in ("data-iso-date", "datetime", "data-cmp-data-layer"):
         if node.attrs.get(key):
             found = parse_date(node.attrs[key], host)
             if found:
@@ -488,8 +499,15 @@ def _attr_date(node, host):
     return None
 
 
-def _qualifies(node):
+def _qualifies(node, item_class="", item_tag=""):
     if not node.has_a:
+        return False
+    if item_class or item_tag:
+        classes = (node.attrs.get("class") or "").split()
+        if item_class and item_class in classes:
+            return True
+        if item_tag and node.tag == item_tag:
+            return True
         return False
     cls = node.attrs.get("class") or ""
     if ITEM_CLASS.search(cls) or node.tag in {"tr", "article"}:
@@ -499,12 +517,12 @@ def _qualifies(node):
     return False
 
 
-def _collect(node, out):
+def _collect(node, out, item_class="", item_tag=""):
     child_hit = False
     for child in node.children:
-        if _collect(child, out):
+        if _collect(child, out, item_class, item_tag):
             child_hit = True
-    if _qualifies(node) and not child_hit:
+    if _qualifies(node, item_class, item_tag) and not child_hit:
         out.append(node)
         return True
     return child_hit
@@ -525,13 +543,13 @@ def _class_text(node, needle):
     return ""
 
 
-def parse_html(text, page_url, title_class=""):
+def parse_html(text, page_url, title_class="", item_class="", item_tag=""):
     parser = ListingHTML()
     parser.feed(text)
     parser.close()
     annotate(parser.root)
     blocks = []
-    _collect(parser.root, blocks)
+    _collect(parser.root, blocks, item_class, item_tag)
     host = host_of(page_url)
     page = normalise_url(page_url)
     items = []
@@ -556,14 +574,18 @@ def parse_html(text, page_url, title_class=""):
         texts = [clean_title(t) for t in _block_texts(block)]
         texts = [t for t in texts if t and not parse_date(t, host) and t.casefold() not in SKIP_LINK]
         titled = _class_text(block, title_class)
+        long_labels = [label for _url, label in ranked if len(label) >= 12]
+        link_title = max(long_labels, key=len) if long_labels else ""
         if titled:
             title = titled
         elif heading and len(heading) >= 12:
             title = heading
+        elif (item_class or item_tag) and link_title:
+            title = link_title
         elif texts:
             title = max(texts, key=len)
         else:
-            title = next((label for _u, label in ranked if len(label) >= 12), "")
+            title = link_title
         title = clean_title(title)
         if len(title) < 12 or title.casefold() in SKIP_LINK:
             continue
@@ -663,6 +685,89 @@ def write_seen(path, meta, items):
     write_json(path, body)
 
 
+def compile_patterns(patterns, label):
+    compiled = []
+    for index, raw in enumerate(patterns or []):
+        if isinstance(raw, dict):
+            name = str(raw.get("id") or f"rule-{index + 1}")
+            pattern = str(raw.get("pattern") or "")
+        else:
+            name = f"rule-{index + 1}"
+            pattern = str(raw)
+        if not pattern:
+            raise SystemExit(f"empty {label} pattern ({name})")
+        try:
+            compiled.append((name, re.compile(pattern)))
+        except re.error as exc:
+            raise SystemExit(f"bad {label} pattern {pattern!r}: {exc}") from exc
+    return compiled
+
+
+def load_registry(root):
+    registry_path = Path(root) / "sources" / "registry.yaml"
+    if not registry_path.exists():
+        raise SystemExit(f"missing {registry_path}")
+    registry = yaml.safe_load(registry_path.read_text(encoding="utf-8")) or {}
+    prefilter = registry.get("prefilter") if isinstance(registry.get("prefilter"), dict) else {}
+    keep = compile_patterns(prefilter.get("keep") or [], "prefilter.keep")
+    return registry, keep
+
+
+def source_drops(source):
+    return compile_patterns(source.get("drop") or [], f"{source.get('id') or '?'} drop")
+
+
+def prefilter_reason(item, drop_patterns, keep_patterns):
+    """Return the drop-rule id, or None when the item should reach the pull request."""
+    blob = f"{item.get('title') or ''}\n{item.get('url') or ''}"
+    if any(pattern.search(blob) for _name, pattern in keep_patterns):
+        return None
+    for name, pattern in drop_patterns:
+        if pattern.search(blob):
+            return name
+    return None
+
+
+def score_files(root, paths):
+    """Apply the registry pre-filter to saved ingest/new files. Writes nothing."""
+    registry, keep = load_registry(root)
+    sources = {source.get("id"): source for source in (registry.get("sources") or []) if source.get("id")}
+    active = {}
+    for source_id, source in sources.items():
+        if source.get("enabled") is False:
+            continue
+        active[source_id] = source_drops(source)
+    for path in paths:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        items = data.get("items") or []
+        passed, filtered, removed = [], [], []
+        reasons = {}
+        for item in items:
+            source_id = item.get("source_id") or "?"
+            if source_id not in active:
+                removed.append(item)
+                continue
+            reason = prefilter_reason(item, active[source_id], keep)
+            if reason:
+                filtered.append(item)
+                reasons[f"{source_id} {reason}"] = reasons.get(f"{source_id} {reason}", 0) + 1
+            else:
+                passed.append(item)
+        print(f"{path}: {len(items)} items, filter kept {len(passed)}, filter dropped {len(filtered)}, source no longer active {len(removed)}")
+        for key in sorted(reasons):
+            print(f"    {reasons[key]:3}  {key}")
+        if removed:
+            counts = {}
+            for item in removed:
+                counts[item.get("source_id") or "?"] = counts.get(item.get("source_id") or "?", 0) + 1
+            for source_id in sorted(counts):
+                print(f"    {counts[source_id]:3}  {source_id} source removed")
+        print("  kept:")
+        for item in passed:
+            print(f"    {(item.get('source_id') or '?'):12}  {(item.get('title') or '')[:110]}")
+    return 0
+
+
 def pr_body(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     items = data.get("items") or []
@@ -689,10 +794,7 @@ def pr_body(path):
 
 def ingest(root, dry_run=False):
     root = Path(root)
-    registry_path = root / "sources" / "registry.yaml"
-    if not registry_path.exists():
-        raise SystemExit(f"missing {registry_path}")
-    registry = yaml.safe_load(registry_path.read_text(encoding="utf-8")) or {}
+    registry, keep_patterns = load_registry(root)
     sources = registry.get("sources") or []
     today = datetime.now(timezone.utc).date()
     day = today.isoformat()
@@ -701,6 +803,7 @@ def ingest(root, dry_run=False):
     seeded = meta["_meta"]["seeded_sources"]
     new_items = []
     failures = []
+    filtered_counts = {}
     session = requests.Session()
     session.max_redirects = 5
 
@@ -711,6 +814,10 @@ def ingest(root, dry_run=False):
         authority = source.get("authority") or source_id
         method = (source.get("fetch") or "").strip().lower()
         feed_url = (source.get("feed_url") or "").strip()
+        if source.get("enabled") is False:
+            note = source.get("note") or "disabled"
+            print(f"{source_id:12} off     skipped  {note}")
+            continue
         if method == "manual":
             print(f"{source_id:12} manual  skipped  {source.get('fetch_note') or feed_url or source.get('url') or ''}")
             continue
@@ -728,7 +835,12 @@ def ingest(root, dry_run=False):
             if method in {"rss", "atom"}:
                 parsed = parse_feed(raw, response.url)
             elif method == "html":
-                parsed = parse_html(response.text, response.url, source.get("html_title_class") or "")
+                parsed = parse_html(
+                    response.text, response.url,
+                    source.get("html_title_class") or "",
+                    source.get("html_item_class") or "",
+                    source.get("html_item_tag") or "",
+                )
             else:
                 parsed = parse_json(raw, source, response.url)
         except FetchError as exc:
@@ -747,7 +859,8 @@ def ingest(root, dry_run=False):
             continue
 
         first = source_id not in seeded
-        added = fresh = 0
+        drop_patterns = source_drops(source)
+        added = fresh = filtered = 0
         for item in parsed:
             digest = item_hash(item["url"], item["title"])
             if digest in seen:
@@ -755,6 +868,13 @@ def ingest(root, dry_run=False):
             if first and on_or_before(item.get("published"), today):
                 seen[digest] = day
                 added += 1
+                continue
+            reason = prefilter_reason(item, drop_patterns, keep_patterns)
+            if reason:
+                seen[digest] = day
+                filtered += 1
+                key = f"{source_id} {reason}"
+                filtered_counts[key] = filtered_counts.get(key, 0) + 1
                 continue
             seen[digest] = day
             fresh += 1
@@ -770,7 +890,10 @@ def ingest(root, dry_run=False):
             })
         seeded[source_id] = seeded.get(source_id) or day
         label = "seed" if first else "scan"
-        print(f"{source_id:12} {method:6} ok    {label}  fetched {len(parsed):3}  seeded {added:3}  new {fresh:3}")
+        print(
+            f"{source_id:12} {method:6} ok    {label}  fetched {len(parsed):3}  "
+            f"seeded {added:3}  filtered {filtered:3}  new {fresh:3}"
+        )
         if dry_run:
             ordered = sorted(parsed, key=lambda item: item.get("published") or "", reverse=True)
             for item in ordered[:12]:
@@ -779,6 +902,11 @@ def ingest(root, dry_run=False):
             if len(ordered) > 12:
                 print(f"    ... {len(ordered) - 12} more")
 
+    if filtered_counts:
+        dropped = sum(filtered_counts.values())
+        print(f"prefilter dropped {dropped}")
+        for key in sorted(filtered_counts):
+            print(f"    {filtered_counts[key]:3}  {key}")
     if dry_run:
         print(f"seen={len(seen)} new={len(new_items)} quarantined={len(failures)}")
         print("dry-run: wrote nothing")
@@ -811,10 +939,13 @@ def main(argv):
     parser.add_argument("root", nargs="?", default=".", help="repository root")
     parser.add_argument("--dry-run", action="store_true", help="fetch and report without writing seen.json, ingest/new or quarantine")
     parser.add_argument("--pr-body", metavar="JSON", help="print a pull-request body for an ingest/new file and exit")
+    parser.add_argument("--score", nargs="+", metavar="JSON", help="apply the registry pre-filter to ingest/new files and exit")
     args = parser.parse_args(argv)
     if args.pr_body:
         pr_body(args.pr_body)
         return 0
+    if args.score:
+        return score_files(args.root, args.score)
     return ingest(args.root, dry_run=args.dry_run)
 
 

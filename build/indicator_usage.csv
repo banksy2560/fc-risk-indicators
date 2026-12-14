@@ -644,8 +644,6 @@ IND-TXN-168,Account expecting an overseas transfer instead receives domestic thi
 IND-TXN-169,One card or phone number used to make cash deposits into many unrelated accounts,transaction,high,1,ML-CUCKOO
 IND-TXN-170,Repeated very low-value payments to one recipient carrying messages,transaction,medium,1,OP-PAYTEXT
 IND-TXN-171,"High volume of small payments through phone-number payment aliases, quickly forwarded",transaction,high,2,OP-GAMBLE;OP-SCAMBLE
-IND-TXN-172,Recurring instalment-style payments to unknown parties following threats,transaction,medium,1,OP-EXTORT
-IND-TXN-173,"Spending on short-term lodging, car hire and fuel near incident locations far from the customer's base",transaction,low,1,OP-EXTORT
 IND-TXN-174,"Same-day large payments to a refinery or distributor for fuel exports, then matching inbound payments from unpermitted or newly formed firms",transaction,high,1,OP-FUELSMUG
 IND-TYP-001,Same external wallet used by multiple unrelated customers,typology_specific,high,2,CY-ATM;CY-UNHOSTED
 IND-TYP-002,Destination wallet linked to scam or fraud clusters,typology_specific,high,2,CY-ATM;FR-SCOMP

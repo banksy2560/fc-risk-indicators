@@ -97,45 +97,61 @@ FC.enter = (els, base) => {
   setTimeout(() => els.forEach(el => { el.classList.remove('enter'); el.style.animationDelay = ''; }), 400);
 };
 
-/* about page: play the diagram draw-in once when it scrolls into view */
+/* about page: reveal the diagram once as it scrolls into view (CSS keeps it visible for keyboard, reduced or no motion) */
 document.addEventListener('DOMContentLoaded', () => {
   const dia = $('#dia'); if (!dia) return;
-  if (!('IntersectionObserver' in window)) { dia.classList.add('on'); return; }
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { dia.classList.add('on'); io.disconnect(); } }, { threshold: .4 });
+  if (!('IntersectionObserver' in window) || !FC.motionOK()) { dia.classList.add('on'); return; }
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { dia.classList.add('on'); io.disconnect(); } }, { threshold: .1 });
   io.observe(dia);
+});
+
+/* sticky header: a hairline appears once content scrolls under it */
+document.addEventListener('DOMContentLoaded', () => {
+  const s = $('.stuck-sentinel'), top = $('.top');
+  if (!s || !top || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(es => top.classList.toggle('stuck', !es[es.length - 1].isIntersecting)).observe(s);
 });
 })();
 
-/* colour scheme: follow the system until the visitor chooses, then keep that choice on this browser only */
+/* colour scheme: System (follows the device; nothing stored), Light or Dark (kept on this browser under fc-theme) */
 document.addEventListener('DOMContentLoaded', () => {
-  const btn = document.getElementById('theme');
-  if (!btn) return;
+  const btn = document.getElementById('theme'), pop = document.getElementById('themepop');
+  if (!btn || !pop) return;
   const root = document.documentElement;
-  const meta = document.getElementById('theme-color');
-  const saved = () => { try { return localStorage.getItem('fc-theme'); } catch (e) { return null; } };
+  const NAME = { system: 'System', light: 'Light', dark: 'Dark' };
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const saved = () => { let s = null; try { s = localStorage.getItem('fc-theme'); } catch (e) {} return s === 'light' || s === 'dark' ? s : 'system'; };
   const sync = () => {
-    const dark = root.dataset.theme === 'dark';
-    if (meta) meta.setAttribute('content', dark ? '#161616' : '#ffffff');
-    btn.setAttribute('aria-pressed', String(dark));
-    btn.setAttribute('aria-label', dark ? 'Switch to light colour scheme' : 'Switch to dark colour scheme');
-    const lab = btn.querySelector('.theme-label');
-    if (lab) lab.textContent = dark ? 'Light' : 'Dark';
+    const mode = saved();
+    if (mode === 'system') root.removeAttribute('data-theme'); else root.dataset.theme = mode;
+    const dark = mode === 'dark' || (mode === 'system' && mq.matches);
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content',
+      mode === 'system' ? (/dark/.test(m.media) ? '#161616' : '#ffffff') : (dark ? '#161616' : '#ffffff')));
+    btn.dataset.mode = mode;
+    btn.setAttribute('aria-label', 'Colour scheme: ' + NAME[mode]);
+    btn.querySelector('.theme-label').textContent = NAME[mode];
+    pop.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === mode)));
+  };
+  const open = on => {
+    pop.hidden = !on; btn.setAttribute('aria-expanded', String(on));
+    if (on) (pop.querySelector('[aria-pressed="true"]') || pop.querySelector('button')).focus({ preventScroll: true });
   };
   sync();
-  btn.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('fc-theme', next); } catch (e) {}
-    sync();
+  btn.addEventListener('click', () => open(pop.hidden));
+  pop.addEventListener('click', e => {
+    const b = e.target.closest('button[data-set]'); if (!b) return;
+    try { if (b.dataset.set === 'system') localStorage.removeItem('fc-theme'); else localStorage.setItem('fc-theme', b.dataset.set); } catch (err) {}
+    sync(); open(false); btn.focus({ preventScroll: true });
   });
-  const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  const onScheme = () => {
-    const s = saved();
-    if (s === 'light' || s === 'dark') return;
-    root.dataset.theme = mq.matches ? 'dark' : 'light';
-    sync();
-  };
-  if (mq.addEventListener) mq.addEventListener('change', onScheme);
+  pop.addEventListener('keydown', e => {
+    const bs = Array.from(pop.querySelectorAll('button')), i = bs.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); bs[(i + (e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length].focus(); }
+  });
+  document.addEventListener('click', e => { if (!pop.hidden && !btn.parentNode.contains(e.target)) open(false); });
+  document.addEventListener('focusin', e => { if (!pop.hidden && !btn.parentNode.contains(e.target)) open(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { open(false); btn.focus(); } });
+  if (mq.addEventListener) mq.addEventListener('change', sync);
+  window.addEventListener('storage', e => { if (e.key === 'fc-theme') sync(); });
 });
 
 /* small-screen menu */
@@ -146,4 +162,5 @@ document.addEventListener('DOMContentLoaded', () => {
   b.addEventListener('click', () => set(!top.classList.contains('menu-open')));
   document.addEventListener('click', e => { if (!top.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('menu-open')) { set(false); b.focus(); } });
+  matchMedia('(min-width:761px)').addEventListener('change', e => { if (e.matches) set(false); });
 })();

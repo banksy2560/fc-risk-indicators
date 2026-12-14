@@ -13,9 +13,12 @@ const DEFAULT = 'ML-MULE', LIM = 8;
 /* a column folds to LIM items only when it would hide at least three; "Show all 9" never hides a single item */
 const folds = n => n > LIM + 2;
 const SEVR = { high: 0, medium: 1, low: 2 };
-const flat = () => window.matchMedia('(max-width:1000px)').matches;
+/* flat: the stacked phone layout (one column, a spine down the left with a tick to each item); matches the CSS breakpoint */
+const flat = () => window.matchMedia('(max-width:860px)').matches;
 const modal = () => window.matchMedia('(max-width:1099px)').matches;
 const pl = n => n + ' typolog' + (n === 1 ? 'y' : 'ies');
+/* scrolls jump instead of gliding for keyboard users, reduced motion and data-motion="off" */
+const calm = () => !FC.motionOK() || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- state + hash ---------- */
 let S = { mode: 't', id: DEFAULT, sel: null, want: '', from: '' };   // mode: t (typology) | i | c (reverse); from: the typology a reverse view was reached from
@@ -43,7 +46,7 @@ function applyHash() {
   else return false;
   return true;
 }
-const hashFor = s => '#' + s.id + (s.mode === 't' && s.sel ? '&sel=' + s.sel.id : '') + (s.mode !== 't' && s.from ? '&from=' + s.from : '') + (CB.on ? '&cb=' + CB.p + '~' + CB.c : '');
+const hashFor = s => '#' + s.id + (s.mode === 't' && s.sel ? '&sel=' + s.sel.id : '') + (s.mode !== 't' && s.from ? '&from=' + s.from : '') + (CB.on ? '&cb=' + (CB.c ? CB.p + '~' + CB.c : CB.p || 'any') : '');
 function writeHash(push) {
   const h = hashFor(S);
   if (location.hash === h) return;
@@ -52,14 +55,17 @@ function writeHash(push) {
 /* a reverse view remembers the typology it was reached from, so it can offer a way back (kept across reverse-to-reverse hops) */
 function go(mode, id, sel, push) {
   const from = mode === 't' ? '' : S.mode === 't' ? S.id : S.from || '';
-  S = { mode, id, sel: null, want: sel || '', from }; writeHash(push !== false); render();
+  S = { mode, id, sel: null, want: sel || '', from }; writeHash(push !== false); return render();
 }
 
 /* ---------- consumer bank filter + tab strip ---------- */
 const cbMatch = t => t.x || (t.cn.r && (!CB.p || t.cn.p.includes(CB.p)) && (!CB.c || t.cn.c.includes(CB.c)));
-function stripList() {
+function stripDomain() {
   const cur = S.mode === 't' && TM[S.id] ? TM[S.id].d : X.domains[0];
-  const d = dom === 'all' ? '' : (dom || (CB.on ? '' : cur));
+  return dom === 'all' ? '' : (dom || (CB.on ? '' : cur));
+}
+function stripList() {
+  const d = stripDomain();
   return X.T.filter(t => (!CB.on || cbMatch(t)) && (!d || t.d === d));
 }
 function paintControls() {
@@ -77,20 +83,39 @@ function paintControls() {
     $('#cbnote').textContent = spec + ' typolog' + (spec === 1 ? 'y' : 'ies') + ' relevant to ' + what + ', plus ' + all + ' that apply across all products. Tags are AI-inferred, not any institution\'s assessed exposure.';
   }
   const filters = $('#filters');
-  if (filters && CB.on) filters.open = true;
+  if (filters) { filters.hidden = S.mode !== 't'; if (CB.on) filters.open = true; }
 }
 function paintStrip() {
   const l = stripList();
   swrap.hidden = S.mode !== 't';
   const meta = $('#stripmeta');
-  if (meta) { meta.hidden = !l.length; meta.textContent = l.length ? (l.length + ' typolog' + (l.length === 1 ? 'y' : 'ies')) : ''; }
-  if (!l.length) { strip.innerHTML = '<span class="none">No typologies match this filter.</span>'; edges(); return; }
+  if (meta) {
+    const d = stripDomain();
+    meta.textContent = l.length ? pl(l.length) + (d ? ' in ' + (lab.dom[d] || d) : ' across all domains') + (CB.on ? ', consumer bank view' : '') : '';
+  }
+  if (!l.length) { strip.dataset.key = ''; strip.innerHTML = '<span class="none">No typologies match this filter.</span>'; edges(); return; }
   const on = S.mode === 't' ? S.id : '';
-  strip.innerHTML = l.map(t => '<button type="button" data-t="' + t.id + '" aria-pressed="' + (t.id === on) + '" tabindex="' + (t.id === on ? 0 : -1) + '">' + esc(t.n) + '</button>').join('');
-  if (!l.some(t => t.id === on)) { const f = $('button', strip); if (f) f.tabIndex = 0; }
+  /* the same list only moves the pressed state, so a focused tab keeps focus and the strip keeps its scroll */
+  const key = l.map(t => t.id).join(' '), same = strip.dataset.key === key;
+  const had = strip.contains(document.activeElement);
+  if (!same) {
+    strip.dataset.key = key;
+    strip.innerHTML = l.map(t => '<button type="button" data-t="' + t.id + '">' + esc(t.n) + '</button>').join('');
+  }
+  const bs = $$('button', strip);
+  bs.forEach(x => { const p = x.dataset.t === on; x.setAttribute('aria-pressed', String(p)); x.tabIndex = p ? 0 : -1; });
   const b = $('button[aria-pressed="true"]', strip);
-  if (b) strip.scrollLeft = Math.max(0, b.offsetLeft - strip.clientWidth / 2 + b.offsetWidth / 2);
+  if (!b && bs[0]) bs[0].tabIndex = 0;
+  if (b) stripTo(b, same);
+  if (had && !strip.contains(document.activeElement)) (b || bs[0]) && (b || bs[0]).focus({ preventScroll: true });
   edges();
+}
+/* centre a tab in the strip (horizontal only, never scrolls the page); lazy: only when it is not already fully in view */
+function stripTo(b, lazy) {
+  const sr = strip.getBoundingClientRect(), br = b.getBoundingClientRect();
+  if (sr.width < 2) return;
+  if (lazy && br.left >= sr.left + 24 && br.right <= sr.right - 24) return;
+  strip.scrollLeft = Math.max(0, strip.scrollLeft + br.left - sr.left - (sr.width - br.width) / 2);
 }
 /* the strip scrolls sideways with a hidden scrollbar: edge fades and prev/next buttons show that more tabs exist */
 const swrap = $('#stripwrap'), sprev = $('#sprev'), snext = $('#snext');
@@ -103,16 +128,8 @@ function edges() {
 }
 function pageStrip(dir) {
   if ((dir < 0 ? sprev : snext).getAttribute('aria-disabled') === 'true') return;
-  const calm = !FC.motionOK() || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  strip.scrollBy({ left: dir * Math.max(120, strip.clientWidth * 0.75), behavior: calm ? 'auto' : 'smooth' });
+  strip.scrollBy({ left: dir * Math.max(120, strip.clientWidth * 0.75), behavior: calm() ? 'auto' : 'smooth' });
 }
-const filtersEl = $('#filters');
-if (filtersEl) filtersEl.addEventListener('toggle', () => {
-  if (!filtersEl.open) return;
-  const b = $('button[aria-pressed="true"]', strip);
-  if (b) strip.scrollLeft = Math.max(0, b.offsetLeft - strip.clientWidth / 2 + b.offsetWidth / 2);
-  edges();
-});
 sprev.addEventListener('click', () => pageStrip(-1));
 snext.addEventListener('click', () => pageStrip(1));
 strip.addEventListener('scroll', edges, { passive: true });
@@ -209,7 +226,8 @@ function search(text) {
   const ts = toks.map(stem);
   const hits = [];
   CORPUS.forEach(d => { const s = scoreDoc(d, text, toks, ts); if (s) hits.push({ k: d.k, r: d.r, s, d }); });
-  hits.sort((a, b) => b.s - a.s || (b.r.u || 0) - (a.r.u || 0) || a.d.name.localeCompare(b.d.name));
+  // equal scores: a typology first (it is the richest view), then the most reused item, then by name
+  hits.sort((a, b) => b.s - a.s || (a.k === 't' ? 0 : 1) - (b.k === 't' ? 0 : 1) || (b.r.u || 0) - (a.r.u || 0) || a.d.name.localeCompare(b.d.name));
   // fill 12 slots by score, at most 6 per kind first so one kind does not crowd the others out
   const pick = [], per = { t: 0, i: 0, c: 0 };
   hits.forEach(h => { if (pick.length < MAXR && per[h.k] < 6) { pick.push(h); per[h.k]++; } });
@@ -223,7 +241,8 @@ let results = [], active = -1, more = 0;
 function runSearch() { const r = search(q.value); results = r.list; more = r.more; active = results.length ? 0 : -1; paintResults(); }
 function paintResults() {
   if (!results.length) {
-    qlist.hidden = !q.value.trim(); qlist.innerHTML = q.value.trim() ? '<li role="presentation" class="meta">' + (loadingText && !loadedText ? 'Searching descriptions...' : 'No match. Try fewer words.') + '</li>' : '';
+    const busy = loadingText && !loadedText;
+    qlist.hidden = !q.value.trim(); qlist.innerHTML = q.value.trim() ? '<li role="presentation" class="qempty">' + (busy ? 'Searching descriptions…' : '<span>No match. Try fewer words, or</span> <button type="button" class="linkbtn" data-browse>browse typologies</button>') + '</li>' : '';
     q.setAttribute('aria-expanded', String(!qlist.hidden)); q.removeAttribute('aria-activedescendant'); return;
   }
   let html = '';
@@ -237,7 +256,30 @@ function paintResults() {
   if (active >= 0) q.setAttribute('aria-activedescendant', 'qo' + active); else q.removeAttribute('aria-activedescendant');
 }
 function closeResults() { qlist.hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); active = -1; }
-function choose(n) { const x = results[n]; if (!x) return; q.value = ''; results = []; closeResults(); dom = ''; go(x.k, x.r.id); }
+/* after a choice the diagram may sit below the fold (on a phone, under the keyboard): bring it up.
+   Pointer users lose the keyboard; keyboard users land on the centre card. */
+function reveal(el) {
+  const r = el.getBoundingClientRect();
+  if (r.top < 0 || r.top > innerHeight * 0.45) el.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+}
+function choose(n) {
+  const x = results[n]; if (!x) return;
+  const kbd = FC.input === 'kbd';
+  q.value = ''; results = []; closeResults(); dom = '';
+  if (!kbd) q.blur();
+  const done = go(x.k, x.r.id);
+  reveal($('#linkage'));
+  Promise.resolve(done).then(() => { if (kbd) { const t = $('.typnode', view); if (t) t.focus({ preventScroll: true }); } });
+}
+async function browse() {
+  const kbd = FC.input === 'kbd';
+  q.value = ''; results = []; closeResults();
+  if (!kbd) q.blur();
+  if (S.mode !== 't') await go('t', S.from || DEFAULT);   // the strip lives in the typology view
+  reveal($('#linkage'));
+  const b = $('button[aria-pressed="true"]', strip) || $('button', strip);
+  if (b) { stripTo(b, true); if (kbd) b.focus({ preventScroll: true }); }
+}
 q.addEventListener('input', () => { loadSearch(); runSearch(); });
 q.addEventListener('focus', loadSearch, { once: true });
 q.addEventListener('keydown', e => {
@@ -247,9 +289,10 @@ q.addEventListener('keydown', e => {
   else if (e.key === 'Escape') { if (!qlist.hidden) { e.preventDefault(); closeResults(); } else q.value = ''; }
 });
 qlist.addEventListener('mousedown', e => e.preventDefault());
-qlist.addEventListener('click', e => { const li = e.target.closest('[data-n]'); if (li) choose(+li.dataset.n); });
+qlist.addEventListener('click', e => { if (e.target.closest('[data-browse]')) { browse(); return; } const li = e.target.closest('[data-n]'); if (li) choose(+li.dataset.n); });
 let blurT = 0;
-q.addEventListener('blur', () => { blurT = setTimeout(closeResults, 120); });
+q.addEventListener('blur', e => { if (e.relatedTarget && qlist.contains(e.relatedTarget)) return; blurT = setTimeout(closeResults, 120); });
+qlist.addEventListener('focusout', e => { if (!(e.relatedTarget && (qlist.contains(e.relatedTarget) || e.relatedTarget === q))) closeResults(); });
 q.addEventListener('focus', () => clearTimeout(blurT));
 q.addEventListener('input', () => clearTimeout(blurT));
 document.addEventListener('keydown', e => {
@@ -274,13 +317,33 @@ function openDrawer(kind, html, opts) {
   drawer.classList.add(kind === 'Indicator' ? 'c-i' : kind === 'Control' ? 'c-c' : 'c-t');
   const ht = $('h2', dbody); if (ht) ht.id = 'dtitle';   // names the drawer body region: "<kind> <title>"
   drawer.removeAttribute('inert'); drawer.setAttribute('aria-hidden', 'false');
+  placeDrawer();
   keepPlace(opts.from, () => { drawer.classList.add('open'); document.body.classList.add('drawer-open'); });
-  if (modal()) { drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-modal', 'true'); scrim.hidden = false; scrim.classList.add('open'); }
-  else { drawer.removeAttribute('role'); drawer.removeAttribute('aria-modal'); }
+  if (modal()) {
+    drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-modal', 'true'); scrim.hidden = false; scrim.classList.add('open');
+    if (opts.from && view.contains(opts.from)) clearOfSheet(opts.from);
+  } else { drawer.removeAttribute('role'); drawer.removeAttribute('aria-modal'); }
   if (opts.from) returnTo = opts.from;
   if (opts.focus || modal()) dbody.focus({ preventScroll: true });
   drawerOpen = true;
   requestAnimationFrame(() => drawLines(false, true));
+}
+/* wide screens: the drawer starts under the sticky header, which sits lower while the banner is still in view */
+const topbar = $('.top');
+function placeDrawer() {
+  if (modal() || !topbar) { drawer.style.removeProperty('--dtop'); return; }
+  drawer.style.setProperty('--dtop', Math.max(0, Math.round(topbar.getBoundingClientRect().bottom)) + 'px');
+}
+let pq = 0;
+addEventListener('scroll', () => { if (drawerOpen && !pq) pq = requestAnimationFrame(() => { pq = 0; placeDrawer(); }); }, { passive: true });
+addEventListener('resize', () => { if (drawerOpen) placeDrawer(); }, { passive: true });
+/* phone sheet: keep the tapped item visible above the sheet, between the header and the sheet's top edge */
+function clearOfSheet(el) {
+  const sh = Math.min(drawer.offsetHeight, innerHeight), hb = topbar ? Math.max(0, topbar.getBoundingClientRect().bottom) : 0;
+  const r = el.getBoundingClientRect(), room = innerHeight - sh;
+  if (r.top >= hb + 8 && r.bottom <= room - 8) return;
+  const want = Math.max(hb + 8, (hb + room - r.height) / 2);
+  window.scrollBy({ top: r.top - want, behavior: calm() ? 'auto' : 'smooth' });
 }
 function closeDrawer(restore) {
   if (!drawerOpen) return false;
@@ -289,13 +352,42 @@ function closeDrawer(restore) {
   keepPlace(at, () => { drawer.classList.remove('open'); scrim.classList.remove('open'); document.body.classList.remove('drawer-open'); });
   drawer.setAttribute('inert', ''); drawer.setAttribute('aria-hidden', 'true');
   setTimeout(() => { if (!drawerOpen) scrim.hidden = true; }, 240);
-  if (restore !== false && returnTo && document.contains(returnTo)) returnTo.focus();
+  if (restore !== false && returnTo && document.contains(returnTo)) returnTo.focus({ preventScroll: true });
   requestAnimationFrame(() => drawLines(false, true));
   return true;
 }
 drawer.setAttribute('inert', ''); drawer.setAttribute('aria-hidden', 'true'); scrim.hidden = true;
 $('#dclose').addEventListener('click', () => closeDrawer());
 scrim.addEventListener('click', () => closeDrawer());
+/* the page behind the sheet stays put: touch on the scrim cannot pan (CSS touch-action), the wheel is held here */
+scrim.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+/* phone sheet: drag the grabber row down to dismiss. The sheet follows the finger 1:1 (transform only); a short
+   flick or a drag past 30% of its height closes it, anything less springs back. Reduced motion: no tracking,
+   a clear downward swipe still closes. */
+const dhead = $('#dhead');
+let drag = null;
+dhead.addEventListener('pointerdown', e => {
+  if (!modal() || !drawerOpen || e.button !== 0 || e.target.closest('button')) return;
+  drag = { id: e.pointerId, y0: e.clientY, dy: 0, v: 0, ly: e.clientY, lt: e.timeStamp, still: calm() };
+  dhead.setPointerCapture(e.pointerId);
+  drawer.classList.add('dragging');
+});
+dhead.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dt = e.timeStamp - drag.lt;
+  if (dt > 0) { drag.v = 0.6 * ((e.clientY - drag.ly) / dt) + 0.4 * drag.v; drag.ly = e.clientY; drag.lt = e.timeStamp; }
+  drag.dy = e.clientY - drag.y0;
+  if (!drag.still) drawer.style.transform = 'translateY(' + (drag.dy > 0 ? drag.dy : drag.dy / 6) + 'px)';  // resists upward
+});
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  const out = e.type === 'pointerup' && (d.dy > drawer.offsetHeight * 0.3 || (d.dy > 12 && d.v > 0.45) || (d.still && d.dy > 48));
+  drawer.classList.remove('dragging');
+  drawer.style.transform = '';   // the CSS transition carries on from where the finger let go
+  if (out) closeDrawer();
+}
+['pointerup', 'pointercancel'].forEach(t => dhead.addEventListener(t, endDrag));
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || !qlist.hidden || document.activeElement === q) return;
   if (closeDrawer()) { e.preventDefault(); return; }
@@ -409,13 +501,12 @@ function colHtml(c, col) {
 function centerHtml(c) {
   const kind = c.k === 't' ? 'Typology' : KIND[c.k];
   return '<div class="col col-t"><button type="button" class="typnode c-' + c.k + '" data-k="center" data-id="' + c.id + '" data-col="m" aria-pressed="false" tabindex="0"><span class="k">' + kind + '<span class="id">' + c.id + '</span></span><span class="nm">' + esc(c.n) + '</span>' +
-    (c.ds ? '<p>' + esc(c.ds) + '</p>' : '') + '<span class="meta">' + (c.s ? sig(c.s) : '') + (c.t ? '<span>' + esc(lab.ct[c.t] || c.t) + '</span>' : '') + c.meta.map(m => '<span>' + esc(m) + '</span>').join('') + '</span></button></div>';
+    (c.ds ? '<span class="ds">' + esc(c.ds) + '</span>' : '') + '<span class="meta">' + (c.s ? sig(c.s) : '') + (c.t ? '<span>' + esc(lab.ct[c.t] || c.t) + '</span>' : '') + c.meta.map(m => '<span>' + esc(m) + '</span>').join('') + '</span>' +
+    '<span class="go" aria-hidden="true">Details<svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></span></button></div>';
 }
 function renderDiagram(first) {
   M = buildModel();
-  const foot = S.mode === 't' ? 'Connectors run from this typology to each indicator and each control. Select an indicator to trace the controls that mitigate it here, or a control to trace its indicators.' :
-    S.mode === 'i' ? 'Connectors run from this indicator to every typology it appears in, and to the controls linked with it there. Select one to trace just those links.' :
-      'Connectors run from this control to every typology that uses it, and to the indicators it mitigates there. Select one to trace just those links.';
+  const foot = 'Copy link keeps this view, including the selected item. Export CSV lists every link shown, one row per indicator and control pair.';
   const back = S.mode !== 't' && S.from && TM[S.from] ? '<p class="backrow"><a class="backlink" href="#' + S.from + '&sel=' + S.id + '" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>Back to ' + esc(TM[S.from].n) + '</a></p>' : '';
   view.innerHTML = back + '<div class="sheet' + (S.mode === 't' ? '' : ' rev') + '"><p class="cap" id="cap" aria-live="polite"></p><div class="bflow" id="flow"><svg class="lines" id="lines" aria-hidden="true"></svg>' +
     colHtml(M.L, 'l') + centerHtml(M.center) + colHtml(M.R, 'r') + '</div>' +
@@ -448,7 +539,7 @@ function select(sel, o) {
   const ok = sel && M && ((sel.k === M.L.k && M.L.items.some(i => i.id === sel.id)) || (sel.k === M.R.k && M.R.items.some(i => i.id === sel.id)));
   S.sel = ok ? sel : null;
   writeHash(false);
-  if (S.sel) { const rel = relSets(), side = S.sel.k === M.L.k ? 'r' : 'l'; if (rel) expandFor(side, rel[side]); }
+  if (S.sel) revealSel();
   const el = S.sel && $('.node[data-id="' + S.sel.id + '"]', view);
   if (S.sel) {
     const isTyp = S.mode === 't';
@@ -462,6 +553,12 @@ function revExtra() {
   const ts = [...rel.l];
   return '<h3>Together in ' + pl(ts.length) + '</h3><ul class="lst c-t">' + ts.map(t => '<li>' + MARK.t + '<a href="#' + t + '&sel=' + S.sel.id + '" data-go="t:' + t + ':' + S.sel.id + '">' + esc(TM[t].n) + '</a></li>').join('') + '</ul>' +
     '<p class="xref"><a href="#' + S.sel.id + '" data-go="' + S.sel.k + ':' + S.sel.id + '">Make this the centre of the view</a></p>';
+}
+/* the selected item and everything it links to must be visible: unfold either column if needed */
+function revealSel() {
+  const own = S.sel.k === M.L.k ? 'l' : 'r', other = own === 'l' ? 'r' : 'l', rel = relSets();
+  expandFor(own, new Set([S.sel.id]));
+  if (rel) expandFor(other, rel[other]);
 }
 function expandFor(side, set) {
   const col = side, items = (col === 'l' ? M.L : M.R).items;
@@ -489,8 +586,9 @@ function paintSel(withLines) {
   const cap = $('#cap');
   if (cap) {
     const who = S.sel || H;
-    if (!who) cap.textContent = S.mode === 't' ? 'Connectors run from this typology to each indicator and each control. Select one to trace its links.' : 'Connectors run from this ' + (S.mode === 'i' ? 'indicator' : 'control') + ' to the items around it. Select one to trace its links.';
-    else if (!rel) cap.textContent = '';
+    /* one line, always the same height, so selecting never moves the diagram */
+    if (!who) cap.innerHTML = '<span>' + (S.mode === 't' ? 'Select an indicator or a control to trace its links.' : 'Select an item to trace just its links.') + '</span>';
+    else if (!rel) cap.innerHTML = '<span></span>';
     else {
       const nm = ((who.k === M.L.k ? M.L : M.R).items.find(i => i.id === who.id) || {}).n;
       const n = who.k === M.L.k ? rel.r.size : rel.l.size, what = who.k === M.L.k ? M.R : M.L;
@@ -501,8 +599,11 @@ function paintSel(withLines) {
   if (withLines) drawLines(false);
 }
 
-/* ---------- connectors: typology out to each indicator and each control ---------- */
-const NS = 'http://www.w3.org/2000/svg', MAX_PKT = 8;
+/* ---------- connectors: typology out to each indicator and each control ----------
+   Wide: a curve from the card's edge to each item. Stacked (phone): one spine runs down a gutter left of the
+   lists, with a short tick into each item, so no line crosses any text. A spine segment is strong when a traced
+   item lies at or below it. Lines only fade in, once, when a view first appears; nothing loops. */
+const NS = 'http://www.w3.org/2000/svg', SPINE = 6, TICK_R = 6;
 function flowOK() {
   if (document.documentElement.dataset.motion === 'off') return false;
   return !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -514,37 +615,29 @@ function drawLines(animate, instant) {
   if (box.width < 2 || box.height < 2) return;
   const isFlat = flat();
   const vis = n => n && !n.hidden && n.offsetParent !== null;
-  const pt = (el, side) => {
-    const r = el.getBoundingClientRect();
-    const y = r.top + r.height / 2 - box.top;
-    if (isFlat && side === 'card') return [Math.max(8, r.left + 18 - box.left), r.bottom - box.top];
-    if (isFlat) return [Math.max(8, r.left + 8 - box.left), y];
-    return [(side === 'r' ? r.right : r.left) - box.left, y];
-  };
-  const curve = (a, b) => {
-    if (isFlat) {
-      const dy = Math.max(24, (b[1] - a[1]) * 0.45);
-      return 'M' + a[0] + ',' + a[1] + ' C' + a[0] + ',' + (a[1] + dy) + ' ' + b[0] + ',' + (b[1] - dy) + ' ' + b[0] + ',' + b[1];
-    }
-    const dx = (b[0] - a[0]) / 2;
-    return 'M' + a[0] + ',' + a[1] + ' C' + (a[0] + dx) + ',' + a[1] + ' ' + (b[0] - dx) + ',' + b[1] + ' ' + b[0] + ',' + b[1];
-  };
   const focus = focusSel(), rel = focus ? relFor(focus) : null, segs = [];
   const by = (col, id) => $('.node[data-col="' + col + '"][data-id="' + id + '"]', view);
-  const pushSpoke = (node, id, sideSet, toLeft) => {
-    if (!vis(node)) return;
-    const on = !rel || sideSet.has(id);
-    const a = pt(card, isFlat ? 'card' : (toLeft ? 'l' : 'r'));
-    const b = pt(node, isFlat ? 'node' : (toLeft ? 'r' : 'l'));
-    segs.push({ d: curve(a, b), strong: !!rel && on, dim: !!rel && !on });
-  };
-  M.L.items.forEach(it => pushSpoke(by('l', it.id), it.id, rel ? rel.l : new Set(), true));
-  M.R.items.forEach(it => pushSpoke(by('r', it.id), it.id, rel ? rel.r : new Set(), false));
-  if (flowOK()) {
-    const pool = segs.filter(s => rel ? s.strong : !s.dim);
-    const step = Math.max(1, Math.ceil(pool.length / MAX_PKT));
-    let n = 0;
-    pool.forEach((s, i) => { if (i % step === 0 && n < MAX_PKT) { s.pkt = true; n++; } });
+  const spokes = [];
+  M.L.items.forEach(it => { const n = by('l', it.id); if (vis(n)) spokes.push({ n, on: !rel || rel.l.has(it.id), left: true }); });
+  M.R.items.forEach(it => { const n = by('r', it.id); if (vis(n)) spokes.push({ n, on: !rel || rel.r.has(it.id), left: false }); });
+  if (isFlat) {
+    const cr = card.getBoundingClientRect();
+    let y = cr.bottom - box.top + 10;
+    const pts = spokes.map(s => { const r = s.n.getBoundingClientRect(); return { y: r.top + r.height / 2 - box.top, x: r.left - box.left, on: s.on }; }).sort((a, b) => a.y - b.y);
+    let last = -1; pts.forEach((p, i) => { if (rel && p.on) last = i; });
+    pts.forEach((p, i) => {
+      // spine segment from the previous tick down to this one, then a rounded tick into the item
+      const strongSeg = !!rel && i <= last;
+      segs.push({ d: 'M' + SPINE + ',' + y + ' V' + (p.y - TICK_R), strong: strongSeg, dim: !!rel && !strongSeg });
+      segs.push({ d: 'M' + SPINE + ',' + (p.y - TICK_R) + ' Q' + SPINE + ',' + p.y + ' ' + (SPINE + TICK_R) + ',' + p.y + ' H' + Math.max(SPINE + TICK_R, p.x), strong: !!rel && p.on, dim: !!rel && !p.on });
+      y = p.y - TICK_R;
+    });
+  } else {
+    const pt = (el, side) => { const r = el.getBoundingClientRect(); return [(side === 'r' ? r.right : r.left) - box.left, r.top + r.height / 2 - box.top]; };
+    spokes.forEach(s => {
+      const a = pt(card, s.left ? 'l' : 'r'), b = pt(s.n, s.left ? 'r' : 'l'), dx = (b[0] - a[0]) / 2;
+      segs.push({ d: 'M' + a[0] + ',' + a[1] + ' C' + (a[0] + dx) + ',' + a[1] + ' ' + (b[0] - dx) + ',' + b[1] + ' ' + b[0] + ',' + b[1], strong: !!rel && s.on, dim: !!rel && !s.on });
+    });
   }
   svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
   svg.setAttribute('width', box.width);
@@ -552,42 +645,17 @@ function drawLines(animate, instant) {
   const key = (focus ? focus.id : 'all') + '|' + S.id + S.mode + ex.l + ex.r + (isFlat ? 'f' : 'w') + segs.length;
   if (instant && svg.dataset.key === key) {
     $$('path', svg).forEach((p, i) => { if (segs[i]) p.setAttribute('d', segs[i].d); });
-    $$('animateMotion', svg).forEach((m, i) => { const s = segs.filter(x => x.pkt)[i]; if (s) m.setAttribute('path', s.d); });
     return;
   }
   svg.dataset.key = key;
   svg.replaceChildren();
   const draw = animate && !instant && flowOK() && FC.input !== 'kbd';
-  segs.forEach((s, i) => {
+  segs.forEach(s => {
     const p = document.createElementNS(NS, 'path');
     p.setAttribute('d', s.d);
-    p.setAttribute('class', 'ln' + (s.strong ? ' strong' : '') + (s.dim ? ' dim' : ''));
+    p.setAttribute('class', 'ln' + (s.strong ? ' strong' : '') + (s.dim ? ' dim' : '') + (draw ? ' draw' : ''));
     svg.appendChild(p);
-    if (draw) {
-      let len = 0;
-      try { len = p.getTotalLength(); } catch (e) { len = 0; }
-      if (len > 1) {
-        p.style.strokeDasharray = String(len);
-        p.style.strokeDashoffset = String(len);
-        p.style.transitionDelay = Math.min(i, 10) * 40 + 'ms';
-        p.classList.add('draw');
-      }
-    }
-    if (s.pkt) {
-      const c = document.createElementNS(NS, 'circle');
-      c.setAttribute('r', '2.4');
-      c.setAttribute('class', 'pkt' + (s.strong ? ' strong' : ''));
-      const m = document.createElementNS(NS, 'animateMotion');
-      m.setAttribute('dur', '6.5s');
-      m.setAttribute('repeatCount', 'indefinite');
-      m.setAttribute('calcMode', 'linear');
-      m.setAttribute('path', s.d);
-      m.setAttribute('begin', (0.35 + (i % MAX_PKT) * 0.45) + 's');
-      c.appendChild(m);
-      svg.appendChild(c);
-    }
   });
-  if (draw) requestAnimationFrame(() => $$('path.draw', svg).forEach(p => { p.style.strokeDashoffset = '0'; }));
 }
 let ro = null, rq = 0;
 function relayout() { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => drawLines(false, true)); }
@@ -615,9 +683,10 @@ async function render(first) {
     const k = kindOf(want);
     if (k !== 't' && ((k === M.L.k && M.L.items.some(i => i.id === want)) || (k === M.R.k && M.R.items.some(i => i.id === want)))) {
       S.sel = { k, id: want }; writeHash(false);   // the address names the selection it is showing
-      const rel = relSets(), side = k === M.L.k ? 'r' : 'l'; if (rel) expandFor(side, rel[side]);
+      revealSel();
       paintSel(true);
-      const el = $('.node[data-id="' + want + '"]', view); if (el && !flat()) el.scrollIntoView({ block: 'nearest' });
+      /* bring the item named in the address into view; on a phone the stacked list is long, so centre it */
+      const el = $('.node[data-id="' + want + '"]', view); if (el) el.scrollIntoView({ block: flat() ? 'center' : 'nearest' });
     }
   }
 }
@@ -661,7 +730,8 @@ view.addEventListener('click', e => {
   const nd = e.target.closest('.node');
   if (nd) {
     if (nd.dataset.k === 't') { go('t', nd.dataset.id, S.id, true); return; }  // reverse view: open that typology with this item selected
-    select({ k: nd.dataset.k, id: nd.dataset.id });
+    // a selected item whose drawer was closed reopens it; with the drawer open, a second press clears the selection
+    select({ k: nd.dataset.k, id: nd.dataset.id }, { open: !drawerOpen && !!S.sel && S.sel.id === nd.dataset.id });
     return;
   }
   const b = e.target.closest('#bdet, #bcopy, #bcsv'); if (!b) return;

@@ -6,7 +6,7 @@ scripts: linkage.js
 -->
 <div class="wrap home">
 <header class="intro">
- <h1 id="hero-h">Financial crime red flags, linked to controls.</h1>
+ <h1 class="pagetitle" id="hero-h">Financial crime red flags, linked to controls.</h1>
  <p class="hero-sub">Search a typology, an indicator, or a control.</p>
  <form class="finder" role="search" onsubmit="return false">
   <div class="field grow">
@@ -21,8 +21,16 @@ scripts: linkage.js
 </header>
 <div id="linkage">
 <h2 class="sectitle" id="sectitle">Typology</h2>
+<div class="stripwrap" id="stripwrap">
+ <p class="stripmeta" id="stripmeta" aria-live="polite"></p>
+ <div class="striprow">
+  <button type="button" class="sbtn" id="sprev" aria-label="Scroll typology tabs back" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+  <div class="tabs-ix" id="strip" role="group" aria-label="Typologies"></div>
+  <button type="button" class="sbtn" id="snext" aria-label="Scroll typology tabs forward" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+ </div>
+</div>
 <details class="filters" id="filters">
- <summary>Filters and typology list</summary>
+ <summary>Filters</summary>
  <div class="filterrow">
   <div class="field"><label for="dom">Domain</label><select id="dom"></select></div>
   <div class="field field-chk"><label class="chk"><input type="checkbox" id="cbon"> Consumer bank view</label></div>
@@ -32,14 +40,6 @@ scripts: linkage.js
   <div class="field"><label for="cbc">Channel</label><select id="cbc"></select></div>
   <p class="cbnote" id="cbnote"></p>
  </div>
- <div class="stripwrap" id="stripwrap">
-  <p class="stripmeta" id="stripmeta" aria-live="polite"></p>
-  <div class="striprow">
-   <button type="button" class="sbtn" id="sprev" aria-label="Scroll typology tabs back" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
-   <div class="tabs-ix" id="strip" role="group" aria-label="Typologies"></div>
-   <button type="button" class="sbtn" id="snext" aria-label="Scroll typology tabs forward" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
-  </div>
- </div>
 </details>
 <div class="sheetwrap" id="sheetwrap">
  <div id="view"><p class="loading">Loading the catalogue…</p></div>
@@ -47,7 +47,7 @@ scripts: linkage.js
 </div>
 </div>
 <aside id="drawer" class="drawer" aria-label="Details">
- <div class="drawer-head"><span class="eyebrow" id="dkind"></span><button type="button" class="x" id="dclose" aria-label="Close details">Close <kbd class="kh" aria-hidden="true">Esc</kbd></button></div>
+ <div class="drawer-head" id="dhead"><span class="grab" aria-hidden="true"></span><span class="eyebrow" id="dkind"></span><button type="button" class="x" id="dclose" aria-label="Close details">Close <kbd class="kh" aria-hidden="true">Esc</kbd></button></div>
  <div class="drawer-body" id="dbody" tabindex="-1" role="region" aria-labelledby="dkind dtitle"></div>
  <p class="drawer-foot" aria-hidden="true">In the diagram, <kbd>&larr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>&rarr;</kbd> move between items, <kbd>Enter</kbd> traces one, <kbd>Esc</kbd> closes.</p>
 </aside>

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Local static server for site/ that mimics Vercel cleanUrls (/about -> about.html) and the redirects in site/vercel.json.
+"""Local static server for site/ that mimics Vercel cleanUrls (/about -> about.html), the redirects in site/vercel.json
+and the 404 page (site/404.html) for unknown paths.
 Usage: python3 tools/serve_site.py [port]   (default 8000)"""
 import http.server, os, sys, functools, json
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
@@ -19,6 +20,18 @@ class H(http.server.SimpleHTTPRequestHandler):
         if not os.path.exists(p) and os.path.exists(p + '.html'):
             return p + '.html'
         return p
+    def send_error(self, code, message=None, explain=None):
+        # like Vercel: a miss gets site/404.html with status 404
+        page = os.path.join(ROOT, '404.html')
+        if code != 404 or not os.path.exists(page):
+            return super().send_error(code, message, explain)
+        body = open(page, 'rb').read()
+        self.send_response(404)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        if self.command != 'HEAD':
+            self.wfile.write(body)
     def end_headers(self):
         self.send_header('Cache-Control', 'no-cache')
         super().end_headers()

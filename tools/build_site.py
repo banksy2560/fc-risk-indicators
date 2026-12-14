@@ -22,6 +22,7 @@ import yaml
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SITE = os.path.join(ROOT, 'site')
 SRC = os.path.join(ROOT, 'tools', 'site_src')
+BASE_URL = 'https://fc-risk-indicators.vercel.app'  # canonical, og:url and og:image
 
 DOMAINS = [
     ('money_laundering', 'Money laundering'), ('terrorist_financing', 'Terrorist financing'),
@@ -54,6 +55,7 @@ OVERRIDE = {
     'real_assets': 'Real assets (property, art, vessels, commodities)', 'company_formation_services': 'Company formation services',
     'transaction_account': 'Transaction account', 'savings_deposit': 'Savings and deposits', 'credit_card': 'Credit card',
     'trade_finance': 'Trade finance', 'merchant_services': 'Merchant services', 'card': 'Card', 'cash': 'Cash', 'cheque': 'Cheque',
+    'bnpl_cash_like': 'BNPL and cash-like credit',
 }
 
 
@@ -368,7 +370,10 @@ def main():
         page = layout
         nav = meta.get('nav', '')
         page = re.sub(r' data-nav="([^"]*)"', lambda mm: ' aria-current="page"' if mm.group(1) == nav else '', page)
-        vals = {'{{TITLE}}': meta['title'], '{{DESC}}': meta['description'], '{{PAGE}}': name,
+        url = BASE_URL + ('/' if name == 'index' else '/' + name)
+        canon = ('<meta name="robots" content="noindex">' if meta.get('noindex') else
+                 '<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">' % (url, url))
+        vals = {'{{CANON}}': canon, '{{BASE}}': BASE_URL, '{{TITLE}}': meta['title'], '{{DESC}}': meta['description'], '{{PAGE}}': name,
                 '{{SCRIPTS}}': scripts, '{{DVER}}': dver,
                 '{{N_TYP}}': str(len(typ)), '{{N_IND}}': str(len(ind)), '{{N_CTL}}': str(len(ctl)), '{{BODY}}': raw[m.end():]}
         for _ in range(2):

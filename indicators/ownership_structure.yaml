@@ -120,6 +120,33 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - bribery_corruption/BC-FBRIBE
+  - cross_cutting/XC-OWNERSHIP
+  - fraud/FR-BEC
+  - fraud/FR-PROC
+  - other_predicate/OP-FUELSMUG
+  - other_predicate/OP-MKTABUSE
+  - proliferation_financing/PF-DUALUSE
+  evidence:
+  - source_id: SRC-FINCEN
+    authority: FinCEN (US Treasury)
+    source_type: fiu
+    publication: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
+    url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
+    published: '2026-06-30'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
+      of: pdf_bytes
+    excerpt: 'con pocos o ningún gasto empresarial, operaciones o presencia online.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
 - id: IND-OWN-007
   name: Newly formed entity with vague purpose and large flows
   description: Recently incorporated entity or group of entities with generic business descriptions shows
@@ -603,3 +630,42 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-07-ingest
+- id: IND-OWN-032
+  name: 'Small, newly formed company shares its name with a foreign company or trades abroad with no local subsidiary'
+  description: 'A recently formed small company or sole trader in oil and gas, freight or logistics has the same name as a company in a neighbouring country, or operates there without a local subsidiary, and moves large volumes that its profile does not explain.'
+  category: ownership_structure
+  severity: medium
+  detection_type:
+  - kyc_review
+  - transaction_monitoring
+  data_sources:
+  - company_registry
+  - customer_records
+  - wire_transfer_data
+  false_positive_notes: 'Cross-border family businesses and start-ups often share names with related firms or trade abroad before setting up subsidiaries.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - other_predicate/OP-FUELSMUG
+  evidence:
+  - source_id: SRC-FINCEN
+    authority: FinCEN (US Treasury)
+    source_type: fiu
+    publication: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
+    url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
+    published: '2026-06-30'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
+      of: pdf_bytes
+    excerpt: 'Un cliente es una pequeña SRL estadounidense recientemente establecida en petróleo y gas natural, transporte de mercancías o logística y/o empresa individual que comparte nombre con una empresa mexicana'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-14-ingest

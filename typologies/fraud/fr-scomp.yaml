@@ -61,6 +61,7 @@ typology:
     Scam Centers (FIN-2026-Alert005) (2026-09-03) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Scam-Centers.pdf>
     [agent-retrieved 2026-11-27]
   - 'UNODC, UNODC global human trafficking report: trafficking to run scam operations proliferates worldwide as technology transforms how traffickers recruit, control and exploit victims (2026-11-30) <https://www.unodc.org/unodc/en/press/releases/2026/November/unodc-global-human-trafficking-report_-trafficking-to-run-scam-operations-proliferates-worldwide-as-technology-transforms-how-traffickers-recruit--control-and-exploit-victims.html> [agent-retrieved 2026-12-07]'
+  - 'UK National Crime Agency, Luxury London properties forfeited following two further Unexplained Wealth Orders (2026-12-08) <https://www.nationalcrimeagency.gov.uk/news/luxury-london-properties-forfeited-following-two-further-unexplained-wealth-orders> [agent-retrieved 2026-12-14]'
   indicators:
   - ref: IND-BEH-079
     context: Recruited or complicit account holders receive victim funds and quickly convert to stablecoins
@@ -192,3 +193,12 @@ typology:
     - CTL-093
     references:
     - 'UNODC, UNODC global human trafficking report: trafficking to run scam operations proliferates worldwide as technology transforms how traffickers recruit, control and exploit victims (2026-11-30) <https://www.unodc.org/unodc/en/press/releases/2026/November/unodc-global-human-trafficking-report_-trafficking-to-run-scam-operations-proliferates-worldwide-as-technology-transforms-how-traffickers-recruit--control-and-exploit-victims.html> [agent-retrieved 2026-12-07]'
+  - ref: IND-PRD-001
+    context: 'Luxury property in a major foreign city is bought outright, without a mortgage, by a person later convicted abroad, with funds alleged to be laundered proceeds of overseas scam centres.'
+    false_positive_context: 'Wealthy foreign buyers often buy property without a mortgage.'
+    controls:
+    - CTL-013
+    - CTL-032
+    - CTL-043
+    references:
+    - 'UK National Crime Agency, Luxury London properties forfeited following two further Unexplained Wealth Orders (2026-12-08) <https://www.nationalcrimeagency.gov.uk/news/luxury-london-properties-forfeited-following-two-further-unexplained-wealth-orders> [agent-retrieved 2026-12-14]'

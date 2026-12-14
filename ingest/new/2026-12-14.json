@@ -1,0 +1,664 @@
+{
+  "date": "2026-12-14",
+  "generated": "2026-12-14T08:55:51Z",
+  "items": [
+    {
+      "source_id": "SRC-AUSTRAC",
+      "authority": "AUSTRAC, incl. Fintel Alliance financial crime guides",
+      "title": "Entain ordered to pay $185 million penalty for wide-ranging money laundering failures",
+      "url": "https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures",
+      "published": "2026-12-10",
+      "hash": "02fefcf939b00188d3689c6146967e618a6545e5855e8404293762fc4af48bdc",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "a84df7d84e0623d56586398a3167ce6d90f7ccfd1a5b10d456172b6256525345",
+        "of": "response_body",
+        "bytes": 153330
+      }
+    },
+    {
+      "source_id": "SRC-FINCEN",
+      "authority": "FinCEN (US Treasury)",
+      "title": "Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México",
+      "url": "https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf",
+      "published": "2026-12-11",
+      "hash": "4c38a11b9679d3a397f01e4c5af0eba514525e62b51411dee75135ac2605e093",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "a68e63e1d71f7efdfb6ff3cb290c4d882b9a5d26d42307681327febb84274000",
+        "of": "response_body",
+        "bytes": 46108
+      }
+    },
+    {
+      "source_id": "SRC-FINCEN",
+      "authority": "FinCEN (US Treasury)",
+      "title": "FinCEN Further Extends FBAR Deadline for Certain Financial Professionals",
+      "url": "https://www.fincen.gov/sites/default/files/100/FinCEN-Notice-FBAR-Extended-Filing-Date.pdf",
+      "published": "2026-12-11",
+      "hash": "65ad539d3bd574ba89bdaf45d12197cb48bf5be02282f847cc19901dd53cf8b1",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "a68e63e1d71f7efdfb6ff3cb290c4d882b9a5d26d42307681327febb84274000",
+        "of": "response_body",
+        "bytes": 46108
+      }
+    },
+    {
+      "source_id": "SRC-FINTRAC",
+      "authority": "FINTRAC (Canada)",
+      "title": "News release: Money laundering — Major police strike by the SPVM in Quebec",
+      "url": "https://spvm.qc.ca/en/Communiques/Details/16278",
+      "published": "2026-12-09",
+      "hash": "41228800c208d3e0148c4a274dcfbda6254d9cbac5984d957ceb42997dce9b19",
+      "fetch": "atom",
+      "snapshot": {
+        "sha256": "d4c2b4255286bdcb0c3fe7d9487b57fdd5fa082360d202fd6f1ab3331ac5d4a1",
+        "of": "response_body",
+        "bytes": 251991
+      }
+    },
+    {
+      "source_id": "SRC-ASIC",
+      "authority": "ASIC",
+      "title": "26-316MR ASIC disqualifies Jody Elliss from managing corporations for two years and six months",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-316mr-asic-disqualifies-jody-elliss-from-managing-corporations-for-two-years-and-six-months",
+      "published": null,
+      "hash": "9430d851d270d33da00d1503a23c69a54b5050a7ce90271716f6f4dbfc37e44a",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "a7ade09e494d852d14dc1b91bf31eb44b877628b2dcfdd8cc6d60e6d79f38b1c",
+        "of": "response_body",
+        "bytes": 19531
+      }
+    },
+    {
+      "source_id": "SRC-ASIC",
+      "authority": "ASIC",
+      "title": "26-314MR ASIC consults on refreshed managed fund guidance to tackle private credit weaknesses",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-314mr-asic-consults-on-refreshed-managed-fund-guidance-to-tackle-private-credit-weaknesses",
+      "published": null,
+      "hash": "2963749c50388547bcede72f1ea737afdfca51e72787b32274c9f1d0e66c230f",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "a7ade09e494d852d14dc1b91bf31eb44b877628b2dcfdd8cc6d60e6d79f38b1c",
+        "of": "response_body",
+        "bytes": 19531
+      }
+    },
+    {
+      "source_id": "SRC-ASIC",
+      "authority": "ASIC",
+      "title": "26-315MR Harmful debt collection practices are hitting vulnerable Australians",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-315mr-harmful-debt-collection-practices-are-hitting-vulnerable-australians",
+      "published": null,
+      "hash": "918b5f473665937bbdf3efc818c88471ccc79ae22c41e5c5bc712670e9a376ec",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "a7ade09e494d852d14dc1b91bf31eb44b877628b2dcfdd8cc6d60e6d79f38b1c",
+        "of": "response_body",
+        "bytes": 19531
+      }
+    },
+    {
+      "source_id": "SRC-ASIC",
+      "authority": "ASIC",
+      "title": "26-313MR ASIC suspends AFS licence of Millinium Capital Managers Limited",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-313mr-asic-suspends-afs-licence-of-millinium-capital-managers-limited",
+      "published": null,
+      "hash": "17d7a1c7ad0a61a15bb37428fd9a007e237c40f20e723209ecab29cea23762a4",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "a7ade09e494d852d14dc1b91bf31eb44b877628b2dcfdd8cc6d60e6d79f38b1c",
+        "of": "response_body",
+        "bytes": 19531
+      }
+    },
+    {
+      "source_id": "SRC-ASIC",
+      "authority": "ASIC",
+      "title": "26-312MR ASIC bans former Pulse Markets director Robert Fogarty for five years",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-312mr-asic-bans-former-pulse-markets-director-robert-fogarty-for-five-years",
+      "published": null,
+      "hash": "71ad1cfedc2ef6b4366550f180c8c458b3fbde5db9445bda366ebd829c5b4981",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "a7ade09e494d852d14dc1b91bf31eb44b877628b2dcfdd8cc6d60e6d79f38b1c",
+        "of": "response_body",
+        "bytes": 19531
+      }
+    },
+    {
+      "source_id": "SRC-ASIC",
+      "authority": "ASIC",
+      "title": "26-311MR Charge against director of WA tiling business discontinued",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-311mr-charge-against-director-of-wa-tiling-business-discontinued",
+      "published": null,
+      "hash": "0240eef1e8adae55ec813c1a309d791e19cd4b7799a704e42579a02e924796c1",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "a7ade09e494d852d14dc1b91bf31eb44b877628b2dcfdd8cc6d60e6d79f38b1c",
+        "of": "response_body",
+        "bytes": 19531
+      }
+    },
+    {
+      "source_id": "SRC-ASIC",
+      "authority": "ASIC",
+      "title": "26-310MR Four large proprietary companies pay $792,000 for financial reporting failures",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-310mr-four-large-proprietary-companies-pay-792-000-for-financial-reporting-failures",
+      "published": null,
+      "hash": "22036bafaa1110976d36e165e50e6b0488097be687ac6693e0c8314f04bdd5ac",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "a7ade09e494d852d14dc1b91bf31eb44b877628b2dcfdd8cc6d60e6d79f38b1c",
+        "of": "response_body",
+        "bytes": 19531
+      }
+    },
+    {
+      "source_id": "SRC-NCA",
+      "authority": "UK National Crime Agency",
+      "title": "Cyber exercise mimicking real-life incident puts experts through their paces",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/cyber-exercise-mimicking-real-life-incident-puts-experts-through-their-paces",
+      "published": "2026-12-11",
+      "hash": "09d4095529e99a01b5950dc3f31cb50920ac08980151c9257136c6a58ec0dcc9",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "275d4d2c7fd64a2429ef34840b5efdc8ec4fbebc89d72009f95d1e9edb7b357d",
+        "of": "response_body",
+        "bytes": 18318
+      }
+    },
+    {
+      "source_id": "SRC-NCA",
+      "authority": "UK National Crime Agency",
+      "title": "Arrest made in NCA people smuggling investigation",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/arrest-made-in-nca-people-smuggling-investigation",
+      "published": "2026-12-10",
+      "hash": "d4a23b3abe217b9e8a62b09fcf33242d3a086a94dbfe711a092c6b6926f15c21",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "275d4d2c7fd64a2429ef34840b5efdc8ec4fbebc89d72009f95d1e9edb7b357d",
+        "of": "response_body",
+        "bytes": 18318
+      }
+    },
+    {
+      "source_id": "SRC-NCA",
+      "authority": "UK National Crime Agency",
+      "title": "Man hid cannabis in specially built concealment in ferry smuggling attempt",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/man-hid-cannabis-in-specially-built-concealment-in-ferry-smuggling-attempt",
+      "published": "2026-12-09",
+      "hash": "653e393ac6b8dddebae999b233ebc486a542ab730a76caf83f0b75b9d3b6d2bb",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "275d4d2c7fd64a2429ef34840b5efdc8ec4fbebc89d72009f95d1e9edb7b357d",
+        "of": "response_body",
+        "bytes": 18318
+      }
+    },
+    {
+      "source_id": "SRC-NCA",
+      "authority": "UK National Crime Agency",
+      "title": "Two more men charged over ‘Mexican’ meth conspiracy plot",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/two-more-men-charged-over-mexican-meth-conspiracy-plot",
+      "published": "2026-12-09",
+      "hash": "1092c03aa95e2d8c357fee1dc2c155ef0d46474465a7b0dbf909ae02063a1aa3",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "275d4d2c7fd64a2429ef34840b5efdc8ec4fbebc89d72009f95d1e9edb7b357d",
+        "of": "response_body",
+        "bytes": 18318
+      }
+    },
+    {
+      "source_id": "SRC-NCA",
+      "authority": "UK National Crime Agency",
+      "title": "Luxury London properties forfeited following two further Unexplained Wealth Orders",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/luxury-london-properties-forfeited-following-two-further-unexplained-wealth-orders",
+      "published": "2026-12-08",
+      "hash": "a2ccb7b4279cd350afef36dbb8bbecc8bf132c02fe2a56a36eb884344858fa40",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "275d4d2c7fd64a2429ef34840b5efdc8ec4fbebc89d72009f95d1e9edb7b357d",
+        "of": "response_body",
+        "bytes": 18318
+      }
+    },
+    {
+      "source_id": "SRC-NCA",
+      "authority": "UK National Crime Agency",
+      "title": "New national operation launched to tackle organised drug facilitated sexual assault",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/new-national-operation-launched-to-tackle-organised-drug-facilitated-sexual-assault",
+      "published": "2026-12-08",
+      "hash": "831d317aa112ed3ef4b76a25de6b25247939857fb68cbb15b74c65dcb74573e6",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "275d4d2c7fd64a2429ef34840b5efdc8ec4fbebc89d72009f95d1e9edb7b357d",
+        "of": "response_body",
+        "bytes": 18318
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "High Court freezes assets of Hunter Jones",
+      "url": "https://www.fca.org.uk/news/press-releases/high-court-freezes-assets-hunter-jones",
+      "published": "2026-12-11",
+      "hash": "e8519f063346e5713bc56cb8444071ee6a96d13a01cc391f5e89310cb21f31d3",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "614a53847514a723a351f4191c40ab8d3fa3c8e3eadfec12e600155d1a1d8727",
+        "of": "response_body",
+        "bytes": 66446
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "Grosvenor Funding Ltd and Grosvenor Funding (North West) Limited refused Annex 1 registration",
+      "url": "https://www.fca.org.uk/news/news-stories/grosvenor-funding-ltd-and-grosvenor-funding-north-west-limited-refused-annex-1-registration",
+      "published": "2026-12-11",
+      "hash": "59849a6c2c522af21fb96eef0e4bee3ba3865d207e9d5be0335cbaaaae7092ba",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "614a53847514a723a351f4191c40ab8d3fa3c8e3eadfec12e600155d1a1d8727",
+        "of": "response_body",
+        "bytes": 66446
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "FCA confirms changes to listing rules for closed-ended investment funds",
+      "url": "https://www.fca.org.uk/news/press-releases/fca-confirms-changes-listing-rules-closed-ended-investment-funds",
+      "published": "2026-12-11",
+      "hash": "37684d26db6c49d1d60ac1b0da8462216cf57166fbc675d65d226a65e639d015",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "614a53847514a723a351f4191c40ab8d3fa3c8e3eadfec12e600155d1a1d8727",
+        "of": "response_body",
+        "bytes": 66446
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "Making fca.org.uk simpler, clearer and easier to use",
+      "url": "https://www.fca.org.uk/news/blogs/making-fca-org-simpler-clearer-and-easier-use",
+      "published": "2026-12-10",
+      "hash": "1f4df1e4870903747776dedfb17e5f5eb312b87b340128d15ed08c701b5ac156",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "614a53847514a723a351f4191c40ab8d3fa3c8e3eadfec12e600155d1a1d8727",
+        "of": "response_body",
+        "bytes": 66446
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "Home and travel insurance: update on our commitments",
+      "url": "https://www.fca.org.uk/news/statements/home-travel-insurance-update-commitments",
+      "published": "2026-12-09",
+      "hash": "18b592916f1118c1adaf18a8879abb99f0516b392b1aa23651cbbe5eeefbf2bf",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "614a53847514a723a351f4191c40ab8d3fa3c8e3eadfec12e600155d1a1d8727",
+        "of": "response_body",
+        "bytes": 66446
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "FCA and Bank of England set out path to transform UK wholesale markets through tokenisation",
+      "url": "https://www.fca.org.uk/news/press-releases/fca-bank-england-transform-uk-wholesale-markets-tokenisation",
+      "published": "2026-12-07",
+      "hash": "656cc3c0f10e87e2a68bbf54111ac9ffad65912ab5b15e14809dbcc04b3f1815",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "614a53847514a723a351f4191c40ab8d3fa3c8e3eadfec12e600155d1a1d8727",
+        "of": "response_body",
+        "bytes": 66446
+      }
+    },
+    {
+      "source_id": "SRC-EUROPOL",
+      "authority": "Europol (IOCTA and threat assessments)",
+      "title": "Europol leads major Referral Action Day against online hate speech across Europe",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/europol-leads-major-referral-action-day-against-online-hate-speech-across-europe",
+      "published": null,
+      "hash": "866e10b9ffa9b1166bae67f6834383cf58ac1d06c1f66b2a312fd7df4206eb9c",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "d631ad9bd58f28c718c3a133b426e5bf82ccb6df1c6bafdace62e0b0944d66d9",
+        "of": "response_body",
+        "bytes": 6684
+      }
+    },
+    {
+      "source_id": "SRC-EUROPOL",
+      "authority": "Europol (IOCTA and threat assessments)",
+      "title": "Major Europol-coordinated operation dismantles hazardous waste trafficking network across Europe",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/major-europol-coordinated-operation-dismantles-hazardous-waste-trafficking-network-across-europe",
+      "published": null,
+      "hash": "d9f937a42063da284cf8df617000febb6e6ae99977a93c35777c7ff1a3212e5f",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "d631ad9bd58f28c718c3a133b426e5bf82ccb6df1c6bafdace62e0b0944d66d9",
+        "of": "response_body",
+        "bytes": 6684
+      }
+    },
+    {
+      "source_id": "SRC-EUROPOL",
+      "authority": "Europol (IOCTA and threat assessments)",
+      "title": "New EU-wide system helps police identify suspects known across borders",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders",
+      "published": null,
+      "hash": "52293b7c3e0f95add92551f4aad6d451c7a8c84c3f5aa08f2d365dd65adf996e",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "d631ad9bd58f28c718c3a133b426e5bf82ccb6df1c6bafdace62e0b0944d66d9",
+        "of": "response_body",
+        "bytes": 6684
+      }
+    },
+    {
+      "source_id": "SRC-EUROPOL",
+      "authority": "Europol (IOCTA and threat assessments)",
+      "title": "Global efforts intensify: Project MEDUSA steps up action against drug-facilitated sexual abuse",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/global-efforts-intensify-project-medusa-steps-action-against-drug-facilitated-sexual-abuse",
+      "published": null,
+      "hash": "e291e64ea75fa08dd137ce69103ad7738b184a89c0752dd96a909853d9444c81",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "d631ad9bd58f28c718c3a133b426e5bf82ccb6df1c6bafdace62e0b0944d66d9",
+        "of": "response_body",
+        "bytes": 6684
+      }
+    },
+    {
+      "source_id": "SRC-EBA",
+      "authority": "European Banking Authority",
+      "title": "New EU-wide repository brings together financial education initiatives from national financial authorities",
+      "url": "https://www.eba.europa.eu/publications-and-media/press-releases/new-eu-wide-repository-brings-together-financial-education-initiatives-national-financial",
+      "published": "2026-12-09",
+      "hash": "9550d93b05d2312ab87926f310fb95fb9c25b921eed4e5cab5f662a182515d4b",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "7d332c1a1646592dc135c00e19bd40c01874b1f09656f924f36a44425d424f75",
+        "of": "response_body",
+        "bytes": 11284
+      }
+    },
+    {
+      "source_id": "SRC-EBA",
+      "authority": "European Banking Authority",
+      "title": "The EBA finds current regulatory framework effective in managing residual credit losses",
+      "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-finds-current-regulatory-framework-effective-managing-residual-credit-losses",
+      "published": "2026-12-09",
+      "hash": "97acd3e1bca293b05cb1ec0db7e741e0bbae922ffb74883cd43a98bbca1e5476",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "7d332c1a1646592dc135c00e19bd40c01874b1f09656f924f36a44425d424f75",
+        "of": "response_body",
+        "bytes": 11284
+      }
+    },
+    {
+      "source_id": "SRC-EBA",
+      "authority": "European Banking Authority",
+      "title": "The EBA updates consumer factsheet on key tips for consumers when choosing online banking services",
+      "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-updates-consumer-factsheet-key-tips-consumers-when-choosing-online-banking-services",
+      "published": "2026-12-08",
+      "hash": "f66fa3e6acf53eb574f058348406391fa462f810a62dfecc623b070917254b90",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "7d332c1a1646592dc135c00e19bd40c01874b1f09656f924f36a44425d424f75",
+        "of": "response_body",
+        "bytes": 11284
+      }
+    },
+    {
+      "source_id": "SRC-EBA",
+      "authority": "European Banking Authority",
+      "title": "​The EBA proposes simplifying regulatory notification requirements for competent authorities",
+      "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-proposes-simplifying-regulatory-notification-requirements-competent-authorities",
+      "published": "2026-12-08",
+      "hash": "ab098d02d32d111c136c893f7f698240130ed9771c2bc98d8385d4431af91570",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "7d332c1a1646592dc135c00e19bd40c01874b1f09656f924f36a44425d424f75",
+        "of": "response_body",
+        "bytes": 11284
+      }
+    },
+    {
+      "source_id": "SRC-EBA",
+      "authority": "European Banking Authority",
+      "title": "The EBA publishes roadmap for the delivery of its mandates under the revised Bank Recovery and Resolution Directive (BRRD3)",
+      "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-roadmap-delivery-its-mandates-under-revised-bank-recovery-and-resolution-directive",
+      "published": "2026-12-07",
+      "hash": "d7017857f929796ccd4b3927fef932eda64c95d08e260877583325aeb46a6f6b",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "7d332c1a1646592dc135c00e19bd40c01874b1f09656f924f36a44425d424f75",
+        "of": "response_body",
+        "bytes": 11284
+      }
+    },
+    {
+      "source_id": "SRC-EBA",
+      "authority": "European Banking Authority",
+      "title": "The EBA consults on Guidelines on supervisory and resolution data requests",
+      "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-consults-guidelines-supervisory-and-resolution-data-requests",
+      "published": "2026-12-07",
+      "hash": "98e5c947a3da8e615701b5db696e685061a05062f797de2e079a9a7b51f44d07",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "7d332c1a1646592dc135c00e19bd40c01874b1f09656f924f36a44425d424f75",
+        "of": "response_body",
+        "bytes": 11284
+      }
+    },
+    {
+      "source_id": "SRC-MAS",
+      "authority": "Monetary Authority of Singapore",
+      "title": "MAS Introduces Simplified Advisory Framework to Facilitate Purchase of Basic Insurance Protection",
+      "url": "https://www.mas.gov.sg/news/media-releases/2026/mas-introduces-simplified-advisory-framework-to-facilitate-purchase-of-basic-insurance-protection",
+      "published": null,
+      "hash": "0f5e62daacd5f81700140c4b8651d4b0b14681ae4726d18ba3329c1de9ef94ad",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "c7ffe02fdf54b4013ac98f64b951a416ca921fb568d77de57cc78769ed76fb39",
+        "of": "response_body",
+        "bytes": 39150
+      }
+    },
+    {
+      "source_id": "SRC-MAS",
+      "authority": "Monetary Authority of Singapore",
+      "title": "Response to ST Forum Letter \"Take 5-cent coins out of circulation\" – The Straits Times, 11 Dec 2026",
+      "url": "https://www.mas.gov.sg/news/letters/2026/response-to-st-forum-letter-on-withdrawing-the-5-cent-coin-from-circulation",
+      "published": null,
+      "hash": "b2c313688903680b9d453ce2564b05568de206346d4708501f0b95cfb12f03c8",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "c7ffe02fdf54b4013ac98f64b951a416ca921fb568d77de57cc78769ed76fb39",
+        "of": "response_body",
+        "bytes": 39150
+      }
+    },
+    {
+      "source_id": "SRC-MAS",
+      "authority": "Monetary Authority of Singapore",
+      "title": "MAS and NFRA Strengthen Longstanding Partnership at 14th Supervisory Roundtable",
+      "url": "https://www.mas.gov.sg/news/media-releases/2026/mas-and-nfra-strengthen-longstanding-partnership-at-14th-supervisory-roundtable",
+      "published": null,
+      "hash": "86d58e38bf524bdfed0cba1f315fe81392a6be32d3173f70387e3310bf2a2702",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "c7ffe02fdf54b4013ac98f64b951a416ca921fb568d77de57cc78769ed76fb39",
+        "of": "response_body",
+        "bytes": 39150
+      }
+    },
+    {
+      "source_id": "SRC-MAS",
+      "authority": "Monetary Authority of Singapore",
+      "title": "Joint Statement by the Monetary Authority of Singapore (MAS) and the Singapore Police Force (SPF)",
+      "url": "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2026/joint-statement-by-mas-and-spf",
+      "published": null,
+      "hash": "63ba9c50678f443aeb7c3577a1f6f7601cca824cdb83b05c54fb435063cfe184",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "c7ffe02fdf54b4013ac98f64b951a416ca921fb568d77de57cc78769ed76fb39",
+        "of": "response_body",
+        "bytes": 39150
+      }
+    },
+    {
+      "source_id": "SRC-HKMA",
+      "authority": "Hong Kong Monetary Authority",
+      "title": "Revised Supervisory Policy Manual (SPM) Modules CR-S-5 on “Credit Card Business” and RR-1 on “Reputation Risk Management”",
+      "url": "https://brdr.hkma.gov.hk/eng/doc-ldg/current/20261106-2-EN",
+      "published": "2026-12-08",
+      "hash": "1222aa94431b53aa1bac02fa83ae79d4c2da555d6ee8393d4bf022f8be96ff65",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "017d525647af1ae97e2557f48c40524c09e6b14b1add95c2bac9fc3d4450eb50",
+        "of": "response_body",
+        "bytes": 92269
+      }
+    },
+    {
+      "source_id": "SRC-HKMA",
+      "authority": "Hong Kong Monetary Authority",
+      "title": "Circular on Offshore RMB 7-day Liquidity Tender Facility",
+      "url": "https://brdr.hkma.gov.hk/eng/doc-ldg/current/20261202-2-EN",
+      "published": "2026-12-07",
+      "hash": "3ee1c4e761bc5ec75f1bd6595d87657858d3ed4bad5e604449e7ed4bf0dbd739",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "017d525647af1ae97e2557f48c40524c09e6b14b1add95c2bac9fc3d4450eb50",
+        "of": "response_body",
+        "bytes": 92269
+      }
+    },
+    {
+      "source_id": "SRC-HKMA",
+      "authority": "Hong Kong Monetary Authority",
+      "title": "Circular on Adoption of “iAM Smart” Step-up Authentication",
+      "url": "https://brdr.hkma.gov.hk/eng/doc-ldg/current/20261204-4-EN",
+      "published": "2026-12-04",
+      "hash": "ca4a59a5f5456eca19433b3218b0ace3c82f9db9668bfdaddeaeb3aaafdd84c7",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "017d525647af1ae97e2557f48c40524c09e6b14b1add95c2bac9fc3d4450eb50",
+        "of": "response_body",
+        "bytes": 92269
+      }
+    },
+    {
+      "source_id": "SRC-HKMA",
+      "authority": "Hong Kong Monetary Authority",
+      "title": "SFC and HKMA joint product survey 2026",
+      "url": "https://brdr.hkma.gov.hk/eng/doc-ldg/current/20261202-1-EN",
+      "published": "2026-12-04",
+      "hash": "d56eef80ce3fe7e7f9424aa09e068640f3bbe1adc334efb4ef245890f3f4984f",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "017d525647af1ae97e2557f48c40524c09e6b14b1add95c2bac9fc3d4450eb50",
+        "of": "response_body",
+        "bytes": 92269
+      }
+    },
+    {
+      "source_id": "SRC-UNODC",
+      "authority": "UNODC",
+      "title": "Myanmar opium poppy cultivation reaches new high as production holds steady",
+      "url": "https://www.unodc.org/unodc/en/press/releases/2026/December/myanmar-opium-poppy-cultivation-reaches-new-high-as-production-holds-steady.html",
+      "published": "2026-12-10",
+      "hash": "371dac2dfc19c510da9b09cc0edca6c1c60ec3bf0e7a076d4b36318a1ebab6cc",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "4b227941dfbd586743d8a0a31d7933db7e02894c347c2f102317c4605e18b0bb",
+        "of": "response_body",
+        "bytes": 38110
+      }
+    },
+    {
+      "source_id": "SRC-UNODC",
+      "authority": "UNODC",
+      "title": "UNODC launches initiative to strengthen cyber resilience among youth in Mozambique",
+      "url": "https://www.unodc.org/unodc/en/press/releases/2026/December/unodc-launches-initiative-to-strengthen-cyber-resilience-among-youth-in-mozambique.html",
+      "published": "2026-12-07",
+      "hash": "55943e7a1ceda6774f88c0b0944b7b01836e8e9161a37e6f3faeab086f4227b1",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "4b227941dfbd586743d8a0a31d7933db7e02894c347c2f102317c4605e18b0bb",
+        "of": "response_body",
+        "bytes": 38110
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Counter Terrorism Designations and Designation Update; Issuance of Amended Venezuela-related General License and Frequently Asked Question",
+      "url": "https://ofac.treasury.gov/recent-actions/20261210",
+      "published": "2026-12-10",
+      "hash": "9e4d6871bbb1cd516c24151f1d0b9696f2bf1923d1891f444f7d2ccca6c827ed",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "852139df9f684e3c1c546b0e60995db8bb8784a00c392543271a911ce5be232d",
+        "of": "response_body",
+        "bytes": 43983
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Counter Terrorism and Counter Narcotics Designations",
+      "url": "https://ofac.treasury.gov/recent-actions/20261209",
+      "published": "2026-12-09",
+      "hash": "2a563505e60d30dc6c4bfd906674f8a43846c3ecf0bf82f2591b1414bd5152f0",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "852139df9f684e3c1c546b0e60995db8bb8784a00c392543271a911ce5be232d",
+        "of": "response_body",
+        "bytes": 43983
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals",
+      "url": "https://ofac.treasury.gov/recent-actions/20261208",
+      "published": "2026-12-08",
+      "hash": "57cd3a9b1e29f5eaf5e93fa53fd503b38a8f9d728291ab8df63bcc43f2ff1a2e",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "852139df9f684e3c1c546b0e60995db8bb8784a00c392543271a911ce5be232d",
+        "of": "response_body",
+        "bytes": 43983
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Designations Updates; Designations Removals",
+      "url": "https://ofac.treasury.gov/recent-actions/20261207",
+      "published": "2026-12-07",
+      "hash": "1a702ec5854469930e5b5d48899d52c10aad70eb281441d3863452d10ca9f908",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "852139df9f684e3c1c546b0e60995db8bb8784a00c392543271a911ce5be232d",
+        "of": "response_body",
+        "bytes": 43983
+      }
+    }
+  ]
+}

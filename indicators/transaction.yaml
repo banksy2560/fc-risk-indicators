@@ -21,6 +21,36 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - cross_cutting/XC-TXN-BEHAVIOUR
+  - cyber_enabled/CY-ATOMULE
+  - cyber_enabled/CY-MIXER
+  - fraud/FR-APP
+  - fraud/FR-XBMULE
+  - money_laundering/ML-MULE
+  - money_laundering/ML-NPO
+  - money_laundering/ML-SHELL
+  - other_predicate/OP-FUELSMUG
+  - terrorist_financing/TF-NPO
+  evidence:
+  - source_id: SRC-FINCEN
+    authority: FinCEN (US Treasury)
+    source_type: fiu
+    publication: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
+    url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
+    published: '2026-06-30'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
+      of: pdf_bytes
+    excerpt: 'antes de transferir inmediatamente los fondos a compañías estadounidenses de petróleo y gas natural (es decir, actuando como cuenta de paso).'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
 - id: IND-TXN-002
   name: Rapid movement offshore or to crypto after receipt
   description: Incoming funds are quickly sent abroad or converted to virtual assets soon after being
@@ -2819,6 +2849,7 @@ indicators:
   confidence: unassessed
   taxonomy_nodes:
   - sanctions/SANC-SETTLE
+  - other_predicate/OP-FUELSMUG
   evidence:
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
@@ -2833,6 +2864,18 @@ indicators:
     excerpt: A customer engaged in international trade, import/export, or shipping using stablecoins to
       make large purchases or engage in a high volume of transactions, especially to pay for commodities
       not usually traded using digital assets
+    extraction_confidence: high
+  - source_id: SRC-FINCEN
+    authority: FinCEN (US Treasury)
+    source_type: fiu
+    publication: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
+    url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
+    published: '2026-06-30'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
+      of: pdf_bytes
+    excerpt: 'Un cliente es una empresa estadounidense del sector del petróleo y gas natural que recibe pagos de activos digitales de empresas mexicanas cuando transacciones energéticas similares normalmente se realizarían mediante sistemas fiduciarios tradicionales'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3132,3 +3175,40 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-11-27-scan
+- id: IND-TXN-174
+  name: 'Same-day large payments to a refinery or distributor for fuel exports, then matching inbound payments from unpermitted or newly formed firms'
+  description: 'A fuel trading customer sends many large wires to a major refinery or fuel distributor for exports in a single day, then receives equivalent amounts from a foreign buyer without an import permit or from small, recently formed oil, freight or logistics companies.'
+  category: transaction
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - wire_transfer_data
+  - counterparty_data
+  false_positive_notes: 'Traders prepay suppliers and are paid by customers on short cycles; check that buyers are permitted importers and that export documents match.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - other_predicate/OP-FUELSMUG
+  evidence:
+  - source_id: SRC-FINCEN
+    authority: FinCEN (US Treasury)
+    source_type: fiu
+    publication: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
+    url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
+    published: '2026-06-30'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
+      of: pdf_bytes
+    excerpt: 'envía una cantidad y volumen significativos de transferencias bancarias grandes a un distribuidor o refinería de combustible importante de EE. UU. para exportaciones de combustible a México en un solo día y que posteriormente recibe transferencias bancarias equivalentes de una empresa mexicana sin permiso SENER'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-14-ingest

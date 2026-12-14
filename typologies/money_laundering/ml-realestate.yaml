@@ -56,6 +56,7 @@ typology:
     [agent-reviewed]
   - 'FATF, Guidance for a Risk-Based Approach: Real Estate Sector (2022) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-rba-real-estate-sector.html>
     [agent-reviewed]'
+  - 'UK National Crime Agency, Luxury London properties forfeited following two further Unexplained Wealth Orders (2026-12-08) <https://www.nationalcrimeagency.gov.uk/news/luxury-london-properties-forfeited-following-two-further-unexplained-wealth-orders> [agent-retrieved 2026-12-14]'
   indicators:
   - ref: IND-CUS-001
     legacy_id: ML-REALESTATE-001
@@ -128,3 +129,12 @@ typology:
     controls:
     - CTL-027
     - CTL-025
+  - ref: IND-PRD-001
+    context: 'A non-resident buys high-value property outright with no mortgage, using funds from abroad whose source is not established.'
+    false_positive_context: 'Overseas buyers and cash buyers are common in prime property markets.'
+    controls:
+    - CTL-013
+    - CTL-027
+    - CTL-032
+    references:
+    - 'UK National Crime Agency, Luxury London properties forfeited following two further Unexplained Wealth Orders (2026-12-08) <https://www.nationalcrimeagency.gov.uk/news/luxury-london-properties-forfeited-following-two-further-unexplained-wealth-orders> [agent-retrieved 2026-12-14]'

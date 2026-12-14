@@ -16,6 +16,29 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - bribery_corruption/BC-KLEPTO
+  - fraud/FR-SCOMP
+  - money_laundering/ML-REALESTATE
+  evidence:
+  - source_id: SRC-NCA
+    authority: UK National Crime Agency
+    source_type: law_enforcement
+    publication: 'Luxury London properties forfeited following two further Unexplained Wealth Orders'
+    url: https://www.nationalcrimeagency.gov.uk/news/luxury-london-properties-forfeited-following-two-further-unexplained-wealth-orders
+    published: '2026-12-08'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: df45a478e0d3628b3e6f6fd4507fe31c198fdd8aca1101fa7cf38c5c7f7cdbab
+      of: extracted_text
+    excerpt: 'The NCA alleged that the property was purchased using laundered money from overseas scam centres.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
 - id: IND-PRD-002
   name: Non-face-to-face relationship
   description: Customer is onboarded and serviced without any in-person contact.
@@ -1177,3 +1200,41 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-11-27-scan
+- id: IND-PRD-072
+  name: 'Cash paid into online betting accounts through retail-outlet QR or barcode deposits without identifying the depositor'
+  description: 'An online wagering or gaming account is funded with cash paid in at newsagents or other retail outlets by scanning a QR code or barcode, where the operator does not identify who made the deposit.'
+  category: product_channel
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - customer_behaviour
+  data_sources:
+  - deposit_channel_records
+  - account_transactions
+  false_positive_notes: 'Retail cash deposit channels serve customers without cards or bank accounts; the concern is volume, frequency or mismatch with the account holder.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - money_laundering/ML-CASINO
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Entain ordered to pay $185 million penalty for wide-ranging money laundering failures'
+    url: https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures
+    published: '2026-12-10'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: 3d9a2af174cb5137baf056549ef52e2f7d1ac5195a923421c3fe08c655cb2157
+      of: extracted_text
+    excerpt: 'customers were able to deposit cash using QR codes at retail outlets like newsagents, but Entain did not have appropriate measures in place to identify who the depositor was.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-14-ingest

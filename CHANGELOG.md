@@ -2,6 +2,33 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-14: weekly ingest review (PR #14)
+Scope: only the 47 items in `ingest/new/2026-12-14.json` on pull request #14 (branch `ingest/2026-12-14`). No broad web search. AI-drafted and unreviewed. Snapshot hashes are SHA-256 of the extracted page text retrieved on 2026-12-14, or of the PDF bytes for the FinCEN alert and the HKMA circular.
+
+Added
+- 1 typology: OP-FUELSMUG (cross-border fuel smuggling and fuel excise evasion, or fiscal fuel theft), from the Spanish translation of FinCEN FIN-2026-Alert003 (30 Jun 2026; listed by the ingest on 11 Dec 2026). The English alert was not already in the repo. Excerpts are verbatim Spanish; the English alert is the official version.
+- 7 canonical indicators: IND-BEH-129 (high-risk gambling customer recruited as a paid affiliate or referrer), IND-BEH-130 (high-risk relationships kept for commercial value despite known criminal links), IND-PRD-072 (cash paid into betting accounts by retail-outlet QR code without identifying the depositor), IND-TYP-071 (fuel sale payments from a foreign buyer without an import permit), IND-TXN-174 (same-day payments to a refinery for fuel exports, then matching inbound payments from unpermitted or newly formed firms), IND-DOC-072 (fuel declared as waste oils, lubricants, additives or other goods outside excise), IND-OWN-032 (small new company shares a name with a foreign company or trades abroad with no local subsidiary).
+- 1 control: CTL-179 (third-party transfer lock on remotely opened accounts until authoritative identity re-verification), from the HKMA circular on iAM Smart step-up authentication (4 Dec 2026).
+- 17 typology-indicator links: 11 in OP-FUELSMUG (4 new indicators and IND-TYP-053, IND-TXN-166, IND-TXN-001, IND-OWN-006, IND-GEO-046, IND-CUS-003, IND-BEH-026), 2 in ML-CASINO (IND-BEH-129, IND-PRD-072), 1 in XC-INSTITUTIONAL (IND-BEH-130), 1 in EC-WASTE (IND-DOC-052), 1 in FR-SCOMP (IND-PRD-001) and 1 in ML-REALESTATE (IND-PRD-001).
+
+Updated
+- Evidence and review blocks added to existing indicators: IND-BEH-029 (AUSTRAC: board and senior management oversight failures); IND-TYP-053, IND-TXN-166, IND-TXN-001, IND-OWN-006, IND-GEO-046, IND-CUS-003 and IND-BEH-026 (FinCEN fuel alert); IND-DOC-052 (Europol hazardous waste network; description widened to cover shipments declared as leaving for treatment abroad that never leave); IND-PRD-001 (NCA: scam-centre money used to buy London property without a mortgage).
+- CTL-179 added to the IND-TXN-011 link in CY-NEOBANK and the IND-DOC-016 link in CY-SYNTHID, with the HKMA circular as a reference and a source on both typologies.
+- New sources: AUSTRAC Entain penalty on ML-CASINO and XC-INSTITUTIONAL (and a reference on the IND-BEH-029 link); Europol waste release on EC-WASTE; NCA UWO release on FR-SCOMP and ML-REALESTATE.
+- `sources/registry.yaml`: 5 publications recorded. `build/` and `site/` regenerated.
+
+Screened, nothing extracted
+- FinCEN FBAR deadline extension, OFAC recent actions (7-10 Dec 2026; designation lists and general licences), MAS 5-cent coin letter, MAS simplified insurance advice framework and MAS-NFRA roundtable, HKMA RMB liquidity facility, credit card and reputation risk SPM revisions and the SFC-HKMA product survey, and EBA prudential, resolution and data items (7-9 Dec 2026) have no financial crime indicators.
+- MAS/SPF joint statement (4 Dec 2026) is a conviction of a former REIT manager CEO for failing to disclose material information to the exchange. It is listed-company disclosure misconduct with no financial crime red flag for this library.
+- EBA online banking consumer factsheet (8 Dec 2026) and the EBA financial education repository give consumer tips (verify a provider is authorised, be wary of sponsored influencer content) with no indicator an institution can monitor; unregistered operators are already covered in FR-PONZ.
+- FINTRAC/SPVM money laundering search of a Quebec jewellery business (page dated 8 Dec 2026, in French) gives no method details. NCA people smuggling arrest (9 Dec 2026), cannabis ferry concealment, meth conspiracy charges, drug-facilitated sexual assault operation and cyber exercise, and Europol hate-speech, MEDUSA and suspect-identification items report operations only; HT-SMUGGLE and OP-DRUGS already cover them.
+- FCA: Hunter Jones asset freeze (11 Dec 2026) is an unauthorised loan-note promotion case already covered by FR-PONZ; the Grosvenor Funding refusal of Annex 1 registration (bridging lenders) states no red flags; listing rules, tokenisation, home and travel insurance and the website blog have no financial crime content.
+- ASIC: debt collection report REP 850 (26-315MR) is consumer conduct; the Millinium AFS licence suspension (26-313MR) is for missed audit and financial-report lodgements; the other ASIC items (bans, a disqualification, a discontinued charge, reporting penalties, managed fund consultation) have no new red flags.
+- UNODC Myanmar opium survey (10 Dec 2026) is cultivation data with no financial indicators; UNODC Mozambique youth cyber resilience has none.
+- Not fetched by the ingest (quarantined on 2026-12-14): FATF (HTTP 403), NASC / Scamwatch and DFAT (no publications parsed).
+
+Primary sources: AUSTRAC, Entain ordered to pay $185 million penalty (10 Dec 2026); FinCEN FIN-2026-Alert003, Spanish translation (30 Jun 2026); Europol, hazardous waste trafficking network (10 Dec 2026); UK NCA, Luxury London properties forfeited following two further UWOs (8 Dec 2026); HKMA, Circular on Adoption of iAM Smart Step-up Authentication (4 Dec 2026).
+
 ## 2026-12-07: weekly ingest review (PR #13)
 Scope: only the 45 items in `ingest/new/2026-12-07.json` on pull request #13 (branch `ingest/2026-12-07`). No broad web search. AI-drafted and unreviewed. Snapshot hashes are SHA-256 of the extracted page text retrieved on 2026-12-07.
 

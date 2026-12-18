@@ -2,6 +2,31 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-18: identity takeover, money mules and online child sexual exploitation
+
+Scope: two verified research briefings (identity takeover, identity cloning and money muling; financial indicators of online child sexual exploitation). Indicators were added only where the pattern was not already in the catalogue and a primary document was retrieved on this date. No new statistic was written that is not in a retrieved page or PDF. AUSTRAC HTML and the FATF OCSE report returned HTTP/2 errors or HTTP 403, so those URLs are tagged `[agent-reviewed]` and are not given excerpts. SRC-FINTRAC and SRC-AUSPAYPLUS are registered with `enabled: false` so the weekly key-market ingest does not start scanning them.
+
+Added
+- 1 typology: HT-SEXTORT (financially motivated sexual extortion), from FinCEN FIN-2025-NTC2 (8 Sep 2025) and the sextortion section of the FINTRAC Project Shadow alert (Nov 2025). Live-streaming, recorded material, travel and child-like dolls stay on HT-OCSE.
+- 26 canonical indicators: IND-TXN-175 to IND-TXN-185, IND-BEH-131 to IND-BEH-135, IND-PRD-073 to IND-PRD-075, IND-GEO-047, IND-GEO-048, IND-CPT-068 to IND-CPT-071, IND-CUS-057.
+- 34 typology-indicator links: 18 new links on HT-OCSE, 7 on HT-SEXTORT (including existing IND-TXN-001 and IND-TXN-055), 4 on ML-MULE (including existing IND-CPT-060), 3 on CY-ATOMULE, 1 on FR-XBMULE and 1 on FR-ATO.
+
+Updated
+- FR-ATO, FR-IDT, CY-SYNTHID and CY-ATOMULE cite the FinCEN identity-trend press release (18 Dec 2026). It reports account takeover as the fastest-growing identity-related fraud typology. It does not list new operational red flags, so no indicator was drafted from it.
+- FR-ATO links IND-BEH-132 (customer continues after a Confirmation of Payee no-match), from the Australian Payments Plus note of 8 Jul 2026.
+- ML-MULE cites the FCA multi-firm review (23 Sep 2026) and the AUSTRAC international-student mule page. The AUSTRAC page was not retrieved. Context on IND-CUS-002 and IND-BEH-020 records the student and pre-travel pattern without a new indicator. IND-TXN-002 now carries the FCA finding that crypto cash-outs were fewer and larger in value.
+- HT-OCSE description now covers travel and child-like dolls and points to HT-SEXTORT. Context on IND-TXN-091 and IND-TXN-004 was widened from the FINTRAC alert. IND-PRD-056 is linked for privacy coins and instant exchanges.
+
+Already in the catalogue, so not given a new id
+- Identity takeover and cloning: virtual-camera and injection checks (IND-DOC-016, IND-DOC-005), synthetic or thin-file identities (IND-DOC-009, IND-DOC-006), shared devices and addresses (IND-BEH-012, IND-GEO-011), remote-access tools (IND-BEH-007), unfamiliar logins (IND-BEH-008), credential stuffing (IND-BEH-009), SIM swap (IND-BEH-010), contact change then payment (IND-BEH-011, IND-CUS-014), wallet provisioning (IND-PRD-029), new payee and drain (IND-TXN-064), pass-through (IND-TXN-001), many victims to one account (IND-TXN-003, IND-CPT-007), overseas access (IND-PRD-048) and fraud recalls (IND-CPT-060).
+- Session-cookie replay, behavioural-biometric shift, limit-increase-then-payee, savings-offset sweep, and probe-then-sweep were in the identity briefing but not in a document retrieved this run, so they were not added as new canonical indicators.
+
+Not extracted
+- AUSTRAC child sexual exploitation guide (Dec 2022), the 2026 activity-indicators page, the international-student mule page, and the FATF OCSE report (HTTP 403). Dollar bands and corridor statistics that appear only in those documents were not copied in. FINTRAC's "often below CAD 200" is used where that sentence was on the retrieved alert.
+- Egmont IEWG report: URL cited as `[agent-reviewed]` on HT-OCSE. No separate indicators.
+
+Primary sources retrieved 2026-12-18: UK FCA, Money mules: mule activity and cashing out findings (23 Sep 2026); FINTRAC Project Shadow operational alert (Nov 2025); FinCEN FIN-2025-NTC2 (8 Sep 2025); Australian Payments Plus, Confirmation of Payee anniversary note (8 Jul 2026); FinCEN press release on identity-related suspicious activity (18 Dec 2026).
+
 ## 2026-12-14: key-market ingest scope
 The weekly scan now reads only Australia, the UK, the US, Hong Kong, Singapore, New Zealand, Interpol, FATF, UNODC and Europol. Canada (FINTRAC), Egmont, the EBA, Wolfsberg and DFAT were removed. A title/URL pre-filter drops routine notices before they reach the pull request. Details are in the pull request.
 

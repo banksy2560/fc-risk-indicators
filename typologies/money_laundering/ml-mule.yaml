@@ -47,6 +47,12 @@ typology:
   - Europol, EU Money Mule Action (EMMA) campaign press releases [replacement suggested, unverified]
   - FATF, Money Laundering from Fraud typology guidance (general) [too vague, unverified]
   - FinCEN, advisories on money mule activity (general) [too vague, unverified]
+  - 'UK FCA, Money mules: mule activity and cashing out findings (2026-09-23) <https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings>
+    [agent-retrieved 2026-12-18]'
+  - 'UK FCA, Firms crack down on money mules but need to do more (2026-09-23) <https://www.fca.org.uk/news/press-releases/firms-crack-down-money-mules-need-do-more>
+    [agent-retrieved 2026-12-18]'
+  - 'AUSTRAC, Combating the exploitation of international students as money mules <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/combating-exploitation-international-students-money-mules>
+    [agent-reviewed]'
   indicators:
   - ref: IND-TXN-001
     legacy_id: ML-MULE-001
@@ -59,7 +65,8 @@ typology:
     - CTL-103
   - ref: IND-BEH-020
     legacy_id: ML-MULE-002
-    context: Account shows little history then abruptly receives many payments unrelated to the profile.
+    context: Account shows little history then abruptly receives many payments unrelated to the profile,
+      including a quiet student or temporary-visa account that becomes active shortly before overseas travel.
     name_in_typology: New or recently opened account with sudden high activity
     false_positive_context: Students or new arrivals may receive lump sums such as loans or grants.
     controls:
@@ -68,8 +75,12 @@ typology:
   - ref: IND-CUS-002
     legacy_id: ML-MULE-003
     context: Young, unemployed or newly arrived customers with high flows inconsistent with their stated
-      circumstances.
+      circumstances. AUSTRAC has separate guidance on international students recruited as money mules.
+      Profile, visa status or nationality alone is not a ground for suspicion.
     name_in_typology: Account holder profile matches common recruitment demographics
+    references:
+    - 'AUSTRAC, Combating the exploitation of international students as money mules <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/combating-exploitation-international-students-money-mules>
+      [agent-reviewed]'
     false_positive_context: Profile alone is not suspicious and must not drive discrimination.
     controls:
     - CTL-042
@@ -108,8 +119,14 @@ typology:
     - CTL-073
   - ref: IND-TXN-002
     legacy_id: ML-MULE-008
-    context: Funds exit via overseas transfers, gift cards or crypto purchases after receipt.
+    context: Funds exit via overseas transfers, gift cards or crypto purchases after receipt. The FCA's
+      September 2026 review found crypto cash-outs were fewer but larger in value, and that higher-value
+      international cash-outs repeated the same destinations, including South Asia, West Africa and the
+      Middle East.
     name_in_typology: International transfers or cryptocurrency purchases following credits
+    references:
+    - 'UK FCA, Money mules: mule activity and cashing out findings (2026-09-23) <https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings>
+      [agent-retrieved 2026-12-18]'
     severity_in_typology: medium
     false_positive_context: International students and migrants send money abroad.
     controls:
@@ -123,3 +140,35 @@ typology:
     controls:
     - CTL-004
     - CTL-083
+  - ref: IND-TXN-175
+    context: In the FCA's review of 140 fraud cases, cash-out sat mainly between the second and fifth
+      mule account, and most often at the second. By then the payments had been broken into smaller amounts.
+    false_positive_context: Ordinary commercial payments also hop across a few accounts.
+    controls:
+    - CTL-051
+    - CTL-040
+    references:
+    - 'UK FCA, Money mules: mule activity and cashing out findings (2026-09-23) <https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings>
+      [agent-retrieved 2026-12-18]'
+  - ref: IND-BEH-131
+    context: The same account is used again for mule activity, or across more than one fraud type, before
+      the firm closes it. The FCA read that as organised infrastructure rather than a one-off.
+    false_positive_context: A customer can be victimised twice. Separate that from repeat complicit use.
+    controls:
+    - CTL-051
+    - CTL-048
+  - ref: IND-PRD-073
+    context: The most common cash-out in the FCA review was card spend, either many low-value payments
+      or higher-value payments to local shops, which can look like normal spending.
+    false_positive_context: Everyday card spend. Compare with a recent unexplained credit.
+    controls:
+    - CTL-051
+    - CTL-150
+  - ref: IND-CPT-060
+    context: More than one fraud recall or return against inbound credits on the same account. Use with
+      the repeat-use finding above. The FCA did not describe the recall channel itself. It described accounts
+      used more than once, including for fraud, before closure.
+    false_positive_context: Genuine payment disputes and duplicate recalls on one error.
+    controls:
+    - CTL-051
+    - CTL-103

@@ -1288,3 +1288,154 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-11-27-scan
+- id: IND-CPT-068
+  name: Unusually high payments to file-storage or website-hosting firms
+  description: "The customer makes excessive payments to online file-sharing, file-storage or website-hosting vendors."
+  category: counterparty
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - card_transactions
+  - merchant_data
+  false_positive_notes: "Businesses, students and creators pay for storage and hosting."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: Excessive payments to online file sharing and hosting vendors/platforms.
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-CPT-069
+  name: Repeated small payments to firms that process for adult or file-hosting merchants
+  description: Frequent low-value transfers go to payment service providers that serve higher-risk merchants in adult entertainment or in file sharing and hosting.
+  category: counterparty
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - external_intel
+  data_sources:
+  - payment_data
+  - merchant_data
+  false_positive_notes: Lawful adult entertainment and ordinary file hosting use the same processors.
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: "Frequent, low-value transfers, to payment service providers, particularly those serving high-risk merchants in the adult entertainment industry or file sharing and hosting vendors/providers."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-CPT-070
+  name: "Payments to webcam, dating or adult sites that include a chat function"
+  description: "The customer pays webcam or livestream platforms, dating platforms, or adult-entertainment sites, particularly those with chat or those suspected of hosting illegal content."
+  category: counterparty
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - external_intel
+  data_sources:
+  - card_transactions
+  - merchant_data
+  false_positive_notes: "Adults use dating, webcam and adult sites lawfully. Merchant category alone is a weak signal."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: "Purchases on webcam/livestreaming platforms, dating platforms, and/or websites offering adult entertainment, particularly those that have chat functions and those suspected to host illegal content."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-CPT-071
+  name: Money in from a creator platform and money out for a domain or for hosting
+  description: "The customer receives funds from a creator-content or subscription platform, or from a payment processor tied to such a site, and also pays for domain registration or website hosting."
+  category: counterparty
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - investigator_judgement
+  data_sources:
+  - account_transactions
+  - merchant_data
+  false_positive_notes: Independent creators and small businesses receive platform payouts and pay for their own sites.
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: "Receiving funds from creator-content streaming websites (e.g., subscription payments from these sites) that may be associated with child sexual abuse material."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing

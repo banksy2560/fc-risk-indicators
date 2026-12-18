@@ -2648,3 +2648,194 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-14-ingest
+- id: IND-BEH-131
+  name: Same account used again for muling and for more than one fraud type
+  description: "An account is used more than once for suspected mule activity before it is closed, or it is used across more than one scam or fraud type."
+  category: behavioural
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  - investigator_judgement
+  data_sources:
+  - case_notes
+  - account_transactions
+  false_positive_notes: A customer can be a repeat victim. Separate complicit repeat use from a second victimisation.
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - money_laundering/ML-MULE
+  - cyber_enabled/CY-ATOMULE
+  evidence:
+  - source_id: SRC-FCA
+    authority: UK Financial Conduct Authority
+    source_type: regulator
+    publication: "Money mules: mule activity and cashing out findings"
+    url: https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings
+    published: '2026-09-23'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: efb6e4db3d509656cb433f168b854c6e331c18c03fdaf5ca2333455d1d5980f0
+      of: extracted_text
+    excerpt: "Some accounts had been used multiple times for mule activity before firms shut them down, and there were accounts across multiple scam and fraud types."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-BEH-132
+  name: Customer continues a payment after a no-match on the payee name
+  description: "A payee-name check returns no match, or the customer is shown that the account name does not match, and the customer still submits the payment. Industry reporting shows many customers abandon the payment at a no-match result, so continuing is the exception."
+  category: behavioural
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  - customer_behaviour
+  data_sources:
+  - payee_data
+  - payment_data
+  false_positive_notes: "Trading names, joint accounts and recent name changes produce no-match results on genuine payments."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - fraud/FR-ATO
+  evidence:
+  - source_id: SRC-AUSPAYPLUS
+    authority: Australian Payments Plus
+    source_type: industry_body
+    publication: Businesses come on board as Confirmation of Payee enters its second year
+    url: https://www.auspayplus.com.au/businesses-come-on-board-as-confirmation-of-payee-enters-its-second-year
+    published: '2026-07-08'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: f49b7e792ad187f7174d81fb1726f30739c600e1af41611996eaa68a60d740ab
+      of: extracted_text
+    excerpt: "more than 570,000 payments were abandoned after customers received a \"no match\" result"
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-BEH-133
+  name: "Spend on VPN, encryption or tools that wipe online tracking"
+  description: "The customer pays vendors of VPNs, encryption, encrypted email, or software that clears online tracking or other anonymity tools, and the spend does not fit the occupation or the rest of the profile."
+  category: behavioural
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - investigator_judgement
+  data_sources:
+  - card_transactions
+  - kyc_file
+  false_positive_notes: Privacy tools are lawful and widely used. Occupation and other payments matter.
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: "Purchases at vendors that offer online encryption tools, virtual private network services, software to clear online tracking, or other tools or services for online privacy and anonymity, including encrypted email services."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-BEH-134
+  name: Repeated purchases on chat games known to be used by children
+  description: The customer repeatedly pays online gaming platforms that are known to be used by minors and that have chat functions.
+  category: behavioural
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - investigator_judgement
+  data_sources:
+  - card_transactions
+  - merchant_data
+  false_positive_notes: "Parents, relatives and adult players buy games and credits. This indicator is not a basis for suspicion on its own."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: Frequent purchases at online gaming platforms that are known to be frequented by minors and have chat functions.
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-BEH-135
+  name: Spend on screen-capture or livestream software that does not fit the job
+  description: "The customer pays for software that captures video from websites or other platforms, or for photography or video equipment, and that spend does not fit the stated occupation or expected business activity."
+  category: behavioural
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - investigator_judgement
+  data_sources:
+  - card_transactions
+  - kyc_file
+  false_positive_notes: "Creators, teachers, journalists and IT staff buy capture and video tools for work."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: Purchasing software for capturing video from websites and other online platforms from vendors.
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing

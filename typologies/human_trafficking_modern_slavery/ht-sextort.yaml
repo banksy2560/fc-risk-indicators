@@ -1,0 +1,120 @@
+typology:
+  id: HT-SEXTORT
+  name: Financially motivated sexual extortion
+  domain: human_trafficking_modern_slavery
+  description: A perpetrator obtains or threatens to publish intimate images and demands payment. Victims
+    are often minors or young adults, and payments are small, fast and made by peer-to-peer transfer,
+    prepaid card or virtual asset. Funds are often moved on through mule accounts, including by victims
+    who have been coerced to receive and forward payments. Indicators support reporting and safeguarding.
+    Staff must not ask for or view illegal images, and must not tell the customer that a suspicious matter
+    report was or will be made. No single indicator is conclusive.
+  exposure:
+    channels:
+    - mobile_app
+    - online_banking
+    payment_rails:
+    - fast_payments
+    - stored_value_wallet
+    - crypto_onramp_offramp
+    - card
+    customer_segments:
+    - student_youth
+    - retail
+    products:
+    - transaction_account
+    - prepaid_stored_value
+    - crypto_custody
+    - credit_card
+    basis: ai_inferred
+    rationale: Short runs of low peer-to-peer payments, gift cards and virtual assets by young customers,
+      and mule accounts that forward those funds.
+    consumer:
+      relevant: true
+      products:
+      - transaction_account
+      - credit_card
+      channels:
+      - mobile_app
+      - online_banking
+      basis: ai_inferred
+      rationale: Victims pay from everyday accounts and cards in the mobile app or internet banking.
+  sectors:
+  - banking
+  - payments
+  - fintech
+  - crypto
+  sources:
+  - 'FinCEN, Notice on Financially Motivated Sextortion (FIN-2025-NTC2, 2025-09-08) <https://www.fincen.gov/system/files/2025-09/FinCEN-Notice-FMS-508C.pdf>
+    [agent-retrieved 2026-12-18]'
+  - 'FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (Project
+    Shadow, 2025-11) <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved
+    2026-12-18]'
+  - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025-03-12) <https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Fatfgeneral/Online-child-sexual-exploitation.html>
+    [agent-reviewed]'
+  - 'AUSTRAC, AUSTRAC, AFP, ACCCE and industry partners team up to fight child exploitation (2023-04-20)
+    <https://www.austrac.gov.au/news-and-media/article/austrac-afp-accce-and-industry-partners-team-fight-child-exploitation>
+    [agent-reviewed]'
+  indicators:
+  - ref: IND-TXN-183
+    context: Victim side. A minor or young adult sends a short series of low, round peer-to-peer payments
+      to someone they have not paid before. FinCEN gives an example band of about USD 10 to 50, totalling
+      a few hundred dollars or less. The payee may sit in a jurisdiction named in the notice, with no
+      personal connection.
+    false_positive_context: Pocket money, shared costs and gifts. Age alone is not suspicious.
+    controls:
+    - CTL-037
+    - CTL-042
+    references:
+    - 'FinCEN, Notice on Financially Motivated Sextortion (FIN-2025-NTC2, 2025-09-08) <https://www.fincen.gov/system/files/2025-09/FinCEN-Notice-FMS-508C.pdf>
+      [agent-retrieved 2026-12-18]'
+  - ref: IND-TXN-184
+    context: The payment text pleads, threatens, or asks for pictures or videos to be deleted. FINTRAC
+      gives examples such as "delete the video" and "please stop". Often late at night or early morning,
+      while the extortion is under way.
+    false_positive_context: Informal notes. Read the words with the customer's age and the new payee.
+    controls:
+    - CTL-030
+    - CTL-068
+  - ref: IND-TXN-055
+    context: A minor or young customer buys virtual assets on a peer-to-peer platform and sends them to
+      an unhosted wallet with illicit-finance exposure, or to a wallet they have not used before, with
+      no apparent lawful purpose.
+    false_positive_context: First-time investors sending to their own wallet.
+    controls:
+    - CTL-145
+    - CTL-068
+    references:
+    - 'FinCEN, Notice on Financially Motivated Sextortion (FIN-2025-NTC2, 2025-09-08) <https://www.fincen.gov/system/files/2025-09/FinCEN-Notice-FMS-508C.pdf>
+      [agent-retrieved 2026-12-18]'
+  - ref: IND-PRD-075
+    context: Several uncharacteristic prepaid-card purchases, later redeemed in another jurisdiction.
+      FinCEN describes prepaid access cards, including gift cards, as a common way victims pay.
+    false_positive_context: Gifts and travel cards.
+    controls:
+    - CTL-150
+    - CTL-045
+  - ref: IND-TXN-001
+    context: Mule side, including a victim coerced to receive and forward funds. Several peer-to-peer
+      credits from people the customer has not dealt with before leave again quickly. FINTRAC also describes
+      a receiving account that takes one or two low-value payments from young senders and then moves
+      the balance by transfer, cash or gift card.
+    false_positive_context: Marketplace sales and collecting money for a group.
+    controls:
+    - CTL-051
+    - CTL-040
+  - ref: IND-TXN-185
+    context: The mule deposits or cashes several low-value money orders from distant people they have
+      not dealt with before.
+    false_positive_context: Genuine distant money orders.
+    controls:
+    - CTL-038
+    - CTL-042
+  - ref: IND-GEO-048
+    context: High volume of transfers to or from countries FinCEN ranked for sextortion subjects, with
+      no apparent purpose. The notice's ranked list is Cote d'Ivoire, the United States, the Philippines,
+      Monaco, Burkina Faso, the Dominican Republic, Kenya, Benin and Nigeria.
+    false_positive_context: Trade and family payments to those countries. A country name alone is not
+      suspicious.
+    controls:
+    - CTL-045
+    - CTL-042

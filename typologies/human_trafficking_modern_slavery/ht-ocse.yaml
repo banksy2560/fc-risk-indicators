@@ -2,25 +2,29 @@ typology:
   id: HT-OCSE
   name: Online Child Sexual Exploitation (Financial Indicators)
   domain: human_trafficking_modern_slavery
-  description: Financial footprints of the purchase, sale or live-streaming of child sexual abuse material
-    and related exploitation. Indicators are limited to payment patterns and account behaviour so that
-    institutions can file reports promptly; staff must never access, view or retain the material and should
-    escalate to specialist teams and law enforcement.
+  description: Financial footprints of paying for, or profiting from, live-streamed abuse, recorded
+    abuse material, travel to offend, and the purchase of child-like sex dolls. Financially motivated
+    sexual extortion is HT-SEXTORT. No single indicator is conclusive; FINTRAC states that indicators
+    must be read with the customer profile and other facts. Staff must never access, view or retain illegal
+    material, and should escalate to specialist teams and law enforcement.
   exposure:
     channels:
     - online_banking
     - mobile_app
+    - atm
     payment_rails:
     - cross_border_remittance
     - crypto_onramp_offramp
     - card
     - stored_value_wallet
+    - fast_payments
     customer_segments:
     - retail
     products:
     - transaction_account
     - crypto_custody
     - prepaid_stored_value
+    - credit_card
     basis: ai_inferred
     rationale: Small recurring payments to individuals or sites; wallets, crypto, remittance.
     consumer:
@@ -45,12 +49,26 @@ typology:
   - WeProtect Global Alliance, Global Threat Assessment (2023 edition; earlier 2019, 2021) <https://www.weprotect.org/global-threat-assessment-23/>
     [corrected, agent-reviewed]
   - UNODC and ECPAT public material on online child sexual exploitation [too vague, unverified]
+  - 'FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (Project
+    Shadow, 2025-11) <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved
+    2026-12-18]'
+  - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children for
+    financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
+    [agent-reviewed]'
+  - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025-03-12) <https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Fatfgeneral/Online-child-sexual-exploitation.html>
+    [agent-reviewed]'
+  - 'Egmont Group, Combatting child sexual abuse and exploitation through financial intelligence <https://egmontgroup.org/news/combatting-child-sexual-abuse-and-exploitation-the-iewg-project-report-is-now-available/>
+    [agent-reviewed]'
   indicators:
   - ref: IND-TXN-091
     legacy_id: HT-OCSE-001
     context: Small recurring transfers to individuals in jurisdictions of known high-risk, with references
-      to live shows or streaming.
+      to live shows or streaming. FINTRAC describes the same pattern as frequent low-value transfers,
+      often through a money-service app, sometimes several times in a day, often to the same beneficiary.
     false_positive_context: Remittances to family and creator payments are common.
+    references:
+    - 'FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (2025-11)
+      <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved 2026-12-18]'
     controls:
     - CTL-030
     - CTL-093
@@ -71,7 +89,9 @@ typology:
     - CTL-093
   - ref: IND-TXN-004
     legacy_id: HT-OCSE-004
-    context: Facilitator receives many micro-payments from unrelated senders.
+    context: A facilitator or seller receives many small payments from unrelated senders, including senders
+      in other countries, and may withdraw or forward the funds at once. FINTRAC also describes low-value
+      peer-to-peer receipts from mostly male payers abroad, with sexual or social-media references.
     name_in_typology: Pattern of many small payments from many accounts to one recipient
     severity_in_typology: medium
     false_positive_context: Content creators receive many small tips.
@@ -110,3 +130,132 @@ typology:
     controls:
     - CTL-032
     - CTL-103
+  - ref: IND-TXN-176
+    context: Core live-streaming payer pattern. Frequent low-value remittances to one or a few people in
+      a higher-risk jurisdiction, with no apparent family or other legitimate link. Often under CAD 200
+      and often via a money-service app.
+    false_positive_context: Genuine family and education payments to the same countries.
+    controls:
+    - CTL-045
+    - CTL-042
+    references:
+    - 'FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (2025-11)
+      <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved 2026-12-18]'
+  - ref: IND-TXN-177
+    context: The same low-value cross-border payments are sent late at night or early morning for the
+      sender, matching daytime for the recipient.
+    false_positive_context: Shift work and ordinary cross-border family payments.
+    controls:
+    - CTL-045
+    - CTL-037
+  - ref: IND-TXN-178
+    context: Payment text says school fees, family support or medical bills, but the size or the frequency
+      does not match that story.
+    false_positive_context: Short payment labels on genuine support.
+    controls:
+    - CTL-030
+    - CTL-042
+  - ref: IND-TXN-179
+    context: Flights, hotels or taxis cluster around the higher-risk-country transfers, or the travel is
+      longer or more frequent than the customer's usual pattern. FINTRAC links this to travel to offend
+      after online payments.
+    false_positive_context: Holidays and family visits.
+    controls:
+    - CTL-045
+    - CTL-042
+  - ref: IND-GEO-047
+    context: While in the higher-risk country the customer withdraws cash, uses the card, or buys jewellery
+      or clothing that does not fit the profile, or logs in from an IP address there.
+    false_positive_context: Tourism and gifts.
+    controls:
+    - CTL-045
+    - CTL-042
+  - ref: IND-BEH-133
+    context: Payments for VPNs, encryption or tracking-removal tools that do not fit the occupation, read
+      with the payment pattern rather than alone.
+    false_positive_context: Lawful privacy tools.
+    controls:
+    - CTL-042
+    - CTL-150
+  - ref: IND-CPT-068
+    context: Excessive payments to file-sharing or hosting firms, including on the seller side.
+    false_positive_context: Ordinary cloud storage and business hosting.
+    controls:
+    - CTL-150
+    - CTL-042
+  - ref: IND-TXN-180
+    context: Repeating virtual-asset payments to one address, or to addresses controlled by one party,
+      consistent with a subscription for abuse material.
+    false_positive_context: Lawful subscriptions and exchange batching.
+    controls:
+    - CTL-145
+    - CTL-037
+  - ref: IND-PRD-056
+    context: Frequent low-value use of privacy coins, mixers or instant exchanges. FINTRAC reports Bitcoin
+      as the main asset for this market and a rise in Monero, cited from Chainalysis.
+    false_positive_context: Lawful privacy use.
+    controls:
+    - CTL-145
+    - CTL-042
+    references:
+    - 'FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (2025-11)
+      <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved 2026-12-18]'
+  - ref: IND-PRD-074
+    context: Virtual assets bought or withdrawn with a prepaid or credit card.
+    false_positive_context: Ordinary card-funded crypto purchases.
+    controls:
+    - CTL-145
+    - CTL-150
+  - ref: IND-TXN-181
+    context: Low-value peer-to-peer memos use sexual language or name a social-media, file-sharing or
+      creator site.
+    false_positive_context: Lawful creator payments and informal notes.
+    controls:
+    - CTL-030
+    - CTL-042
+  - ref: IND-CPT-069
+    context: Repeated small payments to processors that serve adult-entertainment or file-hosting merchants.
+    false_positive_context: Lawful adult spend and ordinary hosting.
+    controls:
+    - CTL-150
+    - CTL-042
+  - ref: IND-CPT-070
+    context: Payments to webcam, livestream, dating or adult sites, especially those with chat.
+    false_positive_context: Lawful adult use of the same merchant categories.
+    controls:
+    - CTL-150
+    - CTL-042
+  - ref: IND-BEH-134
+    context: Repeated purchases on online games that minors use and that offer chat. Not sufficient alone.
+    false_positive_context: Parents and adult players.
+    controls:
+    - CTL-042
+    - CTL-150
+  - ref: IND-BEH-135
+    context: Seller-side or consumer-side payments for screen-capture or video software that do not fit
+      the occupation.
+    false_positive_context: Creators, teachers and IT staff.
+    controls:
+    - CTL-042
+    - CTL-150
+  - ref: IND-TXN-182
+    context: High-value payments to an overseas manufacturer of child-like sex dolls, often with unusual
+      freight, and sometimes with clothing or accessory purchases. FINTRAC names China and Japan as frequent
+      manufacturing locations and Chinese-based shippers as a common route.
+    false_positive_context: Lawful adult products and ordinary freight.
+    controls:
+    - CTL-042
+    - CTL-150
+  - ref: IND-CPT-071
+    context: Seller receives subscription or creator-platform funds and also pays for a domain or for hosting.
+    false_positive_context: Independent creators.
+    controls:
+    - CTL-042
+    - CTL-150
+  - ref: IND-CUS-057
+    context: Repeated toy or children's clothing purchases by a customer with no known dependants, together
+      with other concerning spend. FINTRAC lists this both for child-like dolls and for luring.
+    false_positive_context: Gifts and incomplete dependant records. Family status alone is not suspicious.
+    controls:
+    - CTL-042
+    - CTL-023

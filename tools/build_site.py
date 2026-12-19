@@ -375,7 +375,7 @@ def main():
                  '<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">' % (url, url))
         vals = {'{{CANON}}': canon, '{{BASE}}': BASE_URL, '{{TITLE}}': meta['title'], '{{DESC}}': meta['description'], '{{PAGE}}': name,
                 '{{SCRIPTS}}': scripts, '{{DVER}}': dver,
-                '{{N_TYP}}': str(len(typ)), '{{N_IND}}': str(len(ind)), '{{N_CTL}}': str(len(ctl)), '{{BODY}}': raw[m.end():]}
+                '{{N_TYP}}': f'{len(typ):,}', '{{N_IND}}': f'{len(ind):,}', '{{N_CTL}}': f'{len(ctl):,}', '{{BODY}}': raw[m.end():]}
         for _ in range(2):
             for k, v in vals.items():
                 page = page.replace(k, v)

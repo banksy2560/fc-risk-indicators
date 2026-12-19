@@ -10,6 +10,9 @@ FC.MARK = { t: mk('t'), i: mk('i'), c: mk('c') };
 FC.KIND = { t: 'Typology', i: 'Indicator', c: 'Control' };
 FC.SEV = { low: 'Low', medium: 'Medium', high: 'High' };
 FC.sig = s => s ? '<span class="sig" data-s="' + FC.esc(s) + '"><i aria-hidden="true"><b></b><b></b><b></b></i>' + FC.esc(FC.SEV[s] || s) + '<span class="sr"> signal strength</span></span>' : '';
+/* counts are grouped (1,284), never shown raw; a missing count reads as 0, never NaN */
+const NF = new Intl.NumberFormat('en-AU');
+FC.num = n => NF.format(Number(n) || 0);
 FC.kindOf = id => /^IND-/.test(id) ? 'i' : /^CTL-/.test(id) ? 'c' : 't';
 
 /* input mode: 'kbd' after any key press, 'ptr' after a pointer press. Keyboard-driven changes are never animated. */
@@ -89,8 +92,9 @@ FC.copy = async text => {
 };
 FC.tagCls = g => /unverified|untagged/.test(g) ? 'cite warn' : 'cite';
 
-/* Entrance on first render of a set: 200ms fade + 6px rise; delay = base + 30ms steps capped at 2 steps, so the
-   whole sequence ends within 300ms. Skipped for keyboard-driven renders and data-motion=off. */
+/* Entrance on first render of a set: a 200ms opacity fade (no rise: the linkage connectors are measured from the
+   node boxes while it plays, and a transform would misplace them); delay = base + 30ms steps capped at 2 steps, so
+   the whole sequence ends within 300ms. Skipped for keyboard-driven renders and data-motion=off. */
 FC.enter = (els, base) => {
   if (!FC.motionOK()) return;
   els.forEach((el, k) => { el.style.animationDelay = (base + Math.min(k, 2) * 30) + 'ms'; el.classList.add('enter'); });

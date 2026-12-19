@@ -13,6 +13,9 @@ Q.profiles.forEach(p => PROF[p.id] = p);
 const QBY = {}; Q.questions.forEach(q => QBY[q.id] = q);
 const Q01 = Q.questions.find(q => q.id === 'Q01'), Q02 = Q.questions.find(q => q.id === 'Q02');
 const BASELINE_SEG = 'retail';   // true of every consumer product, so it does not count as a segment overlap
+/* "1 control", "1,284 indicators": a grouped count and its noun */
+const nOf = (n, w) => FC.num(n) + ' ' + w + (n === 1 ? '' : 's');
+const typs = n => FC.num(n) + ' typolog' + (n === 1 ? 'y' : 'ies');
 
 /* ---------- state ---------- */
 const S = { a: new Set(), x: new Set(), i: new Set(), p: '', g: false };
@@ -114,7 +117,7 @@ function compute() {
 }
 
 /* ---------- questions panel ---------- */
-const optHtml = (q, o, cls) => '<label class="opt' + (cls || '') + '"><input type="' + (q.ty === 'multi' ? 'checkbox' : 'radio') + '" name="' + q.id + '" value="' + o.id + '"' + (S.a.has(o.id) ? ' checked' : '') + '><span>' + esc(o.l) + '</span></label>';
+const optHtml = (q, o, cls) => '<label class="opt' + (cls || '') + '"><input type="' + (q.ty === 'multi' ? 'checkbox' : 'radio') + '" name="' + q.id + '" value="' + o.id + '"' + (S.a.has(o.id) ? ' checked' : '') + '><span dir="auto">' + esc(o.l) + '</span></label>';
 const stepH = (n, t) => '<h2><span class="stepn">' + n + '</span><span>' + esc(t) + '</span></h2>';
 function stepsHtml() {
   const prod = product(), chs = channels(), cids = chs.map(c => c.id);
@@ -124,7 +127,7 @@ function stepsHtml() {
   if (!prod || !chs.length) return h + '<p class="qh">Choose a product and at least one channel to see the questions that apply.</p></section>';
   const vis = visQs(prod.id, cids), bySec = {};
   vis.forEach(q => (bySec[q.s] = bySec[q.s] || []).push(q));
-  h += '<p class="qh">' + vis.length + ' questions apply to ' + esc(lab.cp[prod.id]) + ' via ' + esc(chs.map(c => lab.cc[c.id]).join(', ').toLowerCase()) + '. Skip any you are unsure about.</p>' +
+  h += '<p class="qh">' + nOf(vis.length, 'question') + ' appl' + (vis.length === 1 ? 'ies' : 'y') + ' to ' + esc(lab.cp[prod.id]) + ' via ' + esc(chs.map(c => lab.cc[c.id]).join(', ').toLowerCase()) + '. Skip any you are unsure about.</p>' +
     '<p class="qprog" id="qprog">' + progHtml(progress()) + '</p>';
   Q.sections.filter(s => bySec[s.id]).forEach(s => {
     h += '<h3 class="qsub">' + esc(s.t) + '</h3>' + bySec[s.id].map(q => '<fieldset class="q" data-q="' + q.id + '"><legend>' + esc(q.t) + ' <span class="qtype">' + (q.ty === 'multi' ? 'Select all that apply' : 'Select one') + '</span></legend>' +
@@ -157,11 +160,11 @@ function chipsFor(r, C) {
    the card itself says when it is excluded, so there is no aria-pressed. */
 function card(t, inner, kind, hid) {
   const off = S.x.has(t.id), nm = '<span class="sr"> ' + esc(t.n) + '</span>';
-  return '<article class="mcard' + (off ? ' off' : '') + '" data-t="' + t.id + '"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span class="nm">' + esc(t.n) + '</span></h4><div class="acts">' +
+  return '<article class="mcard' + (off ? ' off' : '') + '" data-t="' + t.id + '"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span class="nm" dir="auto">' + esc(t.n) + '</span></h4><div class="acts">' +
     '<a class="btn quiet sm" href="/#' + t.id + '" data-focus="open-' + t.id + '">Open linkage' + nm + '</a>' +
     (kind === 'manual' ? '<button type="button" class="btn quiet sm sub" data-rm="' + t.id + '" data-focus="rm-' + t.id + '">Remove' + nm + '</button>' :
       kind === 'plain' ? '' : '<button type="button" class="btn quiet sm sub" data-tog="' + t.id + '" data-focus="tog-' + t.id + '">' + (off ? 'Include' : 'Exclude') + nm + '</button>') +
-    '</div></div><p class="dom">' + (off ? '<b class="offtag">Excluded from export</b> ' : '') + esc(lab.dom[t.d] || '') + ' · ' + t.ni + ' indicators · ' + t.nc + ' controls</p>' + (inner ? '<div class="why">' + inner + '</div>' : '') + '</article>';
+    '</div></div><p class="dom">' + (off ? '<b class="offtag">Excluded from export</b> ' : '') + esc(lab.dom[t.d] || '') + ' · ' + nOf(t.ni, 'indicator') + ' · ' + nOf(t.nc, 'control') + '</p>' + (inner ? '<div class="why">' + inner + '</div>' : '') + '</article>';
 }
 /* each tier shows its first FEW cards; the rest sit behind a "Show all N" button (state kept in ui.open) */
 const FEW = 5;
@@ -212,7 +215,7 @@ function renderResults() {
   if (!C.prod) h += '<p class="note">Choose a product (step 1) to start.' + (TRY && !hasAnswers() ? '</p><p class="note try">Or see it working first: <button type="button" class="linkbtn" data-try="' + esc(TRY.id) + '" data-focus="try">Load the ' + esc(TRY.n.replace(/^Illustrative /i, 'illustrative ')) + '</button> (an example, not a real product; Reset clears it).' : '') + '</p>';
   else if (!C.chs.length) h += '<p class="note">Tick at least one channel (step 2).</p>';
   else {
-    h += '<p class="fitnote">' + C.matched.length + ' typologies are linked to ' + esc(lab.cp[C.prod.id]) + ' via ' + esc(C.chs.map(c => lab.cc[c.id]).join(', ').toLowerCase()) + '. Tiers show how specific the overlap with your answers is, not how risky anything is.</p>';
+    h += '<p class="fitnote">' + typs(C.matched.length) + (C.matched.length === 1 ? ' is' : ' are') + ' linked to ' + esc(lab.cp[C.prod.id]) + ' via ' + esc(C.chs.map(c => lab.cc[c.id]).join(', ').toLowerCase()) + '. Tiers show how specific the overlap with your answers is, not how risky anything is.</p>';
     h += group('strong', 'Strong fit', 'Product, channel, and both payment rails and customer segments overlap your answers.', by('strong'), C) +
       group('possible', 'Possible fit', 'Product and channel match, and either payment rails or customer segments overlap.', by('possible'), C) +
       group('base', 'Base fit', 'Linked to this product and channel only; no extra overlap with your answers.', by('base'), C);
@@ -220,7 +223,7 @@ function renderResults() {
   const manual = [...S.i].map(id => X.TM[id]).filter(t => t && !C.matched.some(r => r.t.id === t.id) && !t.x);
   /* the heading stays a real heading outside the disclosure; the summary only names what opens */
   if (manual.length) h += '<section class="tier" aria-labelledby="tier-man-h"><h3 id="tier-man-h">Added by you <span class="n">(' + manual.length + ')</span></h3><details data-g="man" open><summary>List the ' + manual.length + ' typolog' + (manual.length === 1 ? 'y' : 'ies') + ' you added</summary><div class="rows">' + manual.map(t => card(t, '', 'manual')).join('') + '</div></details></section>';
-  h += '<section class="tier" aria-labelledby="tier-across-h"><h3 id="tier-across-h">Applies across all products <span class="n">(' + C.across.length + ')</span></h3><p class="note">Cross-cutting typologies are not tied to one product or channel, so they are listed apart from the ranking.</p><details data-g="across"' + (ui.open.across ? ' open' : '') + '><summary>Show the ' + C.across.length + ' cross-cutting typologies</summary><div class="rows">' + C.across.map(t => card(t, '')).join('') + '</div></details></section>';
+  h += '<section class="tier" aria-labelledby="tier-across-h"><h3 id="tier-across-h">Applies across all products <span class="n">(' + C.across.length + ')</span></h3><p class="note">Cross-cutting typologies are not tied to one product or channel, so they are listed apart from the ranking.</p><details data-g="across"' + (ui.open.across ? ' open' : '') + '><summary>Show the ' + FC.num(C.across.length) + ' cross-cutting typolog' + (C.across.length === 1 ? 'y' : 'ies') + '</summary><div class="rows">' + C.across.map(t => card(t, '')).join('') + '</div></details></section>';
   const excl = [...S.x].map(id => X.TM[id]).filter(Boolean);
   if (excl.length) h += '<p class="note xnote">Excluded by you: ' + excl.length + '. Excluded cards are dimmed and left out of the export.</p>';
   const shown = new Set([...C.matched.map(r => r.t.id), ...C.across.map(t => t.id), ...manual.map(t => t.id)]);
@@ -312,7 +315,7 @@ function gridHtml() {
     const body = groups.map(x => {
       const cards = x.ts.map(t => {
         const hid = fold && !all && k++ >= GFOLD;
-        return '<article class="mcard"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span class="nm">' + esc(t.n) + '</span></h4><div class="acts"><a class="btn quiet sm" href="/#' + t.id + '">Open linkage<span class="sr"> ' + esc(t.n) + '</span></a></div></div><p class="dom">' + t.ni + ' indicators · ' + t.nc + ' controls</p></article>';
+        return '<article class="mcard"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span class="nm" dir="auto">' + esc(t.n) + '</span></h4><div class="acts"><a class="btn quiet sm" href="/#' + t.id + '">Open linkage<span class="sr"> ' + esc(t.n) + '</span></a></div></div><p class="dom">' + nOf(t.ni, 'indicator') + ' · ' + nOf(t.nc, 'control') + '</p></article>';
       });
       const allHid = cards.every(h => h.startsWith('<article class="mcard" hidden'));
       return '<section class="gdom"' + (allHid ? ' hidden' : '') + '><h3 class="gdh">' + esc(lab.dom[x.d] || x.d) + ' <span class="n">(' + x.ts.length + ')</span></h3><div class="rows">' + cards.join('') + '</div></section>';
@@ -405,14 +408,18 @@ function applyTab() {
 }
 /* the grid tab ignores the example profile and answers, so their controls step aside there, and the heading and lede
    say what is shown */
-const H1 = $('h1.pagetitle'), H1T = H1 ? H1.textContent : '', DOCT = document.title;
-const LEDE = $('.wrap > .lede'), LEDEH = LEDE ? LEDE.innerHTML : '';
+const H1 = $('h1.pagetitle'), DOCT = document.title;
+const LEDE = $('.wrap > .lede');
+const GH1 = 'Typologies by product and channel';
 const GLEDE = 'Every consumer product against every channel. Each cell counts the typologies linked to that pair in the catalogue; select one to list them. The grid does not use your answers.';
+/* both versions of the heading and of the lede share one grid cell and the inactive one is hidden (visibility, so it
+   is not read out), so each keeps the height of the taller version and switching tabs never moves the tab row */
+const pair = (el, a) => { if (!el) return null; el.innerHTML = '<span class="swap"><span>' + el.innerHTML + '</span><span>' + esc(a) + '</span></span>'; return el.firstChild; };
+const H1P = pair(H1, GH1), LEDEP = pair(LEDE, GLEDE);
 function barFor() {
   const g = S.g;
   $('#prof').closest('.field').hidden = g; $('#reset').hidden = g; $('#profnote').hidden = g;
-  if (H1) H1.textContent = g ? 'Typologies by product and channel' : H1T;
-  if (LEDE) { if (g) LEDE.textContent = GLEDE; else if (LEDE.innerHTML !== LEDEH) LEDE.innerHTML = LEDEH; }
+  [H1P, LEDEP].forEach(p => { if (p) p.dataset.on = g ? '2' : '1'; });
   document.title = g ? 'Product by channel grid | ' + DOCT : DOCT;
 }
 function setTab(g) { S.g = g; save(); applyTab(); }

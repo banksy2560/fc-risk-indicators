@@ -359,7 +359,7 @@ fieldset.q legend{font-weight:600;line-height:var(--lh-snug);padding:0;margin-bo
 #qcol{scroll-margin-top:80px}
 #qcol:focus{outline:0}
 /* results */
-.res{position:sticky;top:80px;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;padding:0 0 var(--s-3) var(--s-2)}
+.res{position:sticky;top:80px;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;padding:0 var(--s-1) var(--s-3) var(--s-2)}
 @media (min-width:1001px){
   .res.more-below{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 56px),transparent)}
   .res .tally{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 0 var(--s-4);padding:var(--s-2) 0 var(--s-3);border-bottom:var(--hair) solid var(--rule)}
@@ -372,11 +372,13 @@ fieldset.q legend{font-weight:600;line-height:var(--lh-snug);padding:0;margin-bo
 .res .tally{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4);margin:var(--s-2) 0 var(--s-4)}
 .res .tally .tl{flex:1 1 14rem;min-width:0}
 .res .tally p{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.res .tally p>span{white-space:nowrap}
 .res .tally .tsub{font-weight:400;font-size:var(--t-footnote);color:var(--ink-3)}
 .res .tally .acts{margin-left:auto}
 .res .tally .packhint{flex:1 1 100%;font-weight:400;font-size:var(--t-footnote);color:var(--ink-3)}
 @media (max-width:560px){.res .tally .acts{margin-left:0;flex:1 1 100%}.res .tally .acts .btn{width:100%}}
 .res .xnote{margin-top:var(--s-3)}
+.res .try .linkbtn{font-size:inherit}
 .res .packnote{margin-top:var(--s-4)}
 .tier{margin-top:var(--s-5)}
 .tier>h3{font-size:var(--t-body);font-weight:600;margin-bottom:6px}
@@ -417,7 +419,7 @@ fieldset.q legend{font-weight:600;line-height:var(--lh-snug);padding:0;margin-bo
 .gkey{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-1) var(--s-2);color:var(--ink-3);font-size:var(--t-footnote);font-variant-numeric:tabular-nums;margin:var(--s-2) 0 var(--s-3)}
 .gkey i{display:block;width:96px;height:12px;border:var(--hair) solid var(--rule);background:linear-gradient(to right,transparent,color-mix(in srgb,var(--accent) 36%,transparent))}
 .gsel{color:var(--ink-2);margin-top:var(--s-4)}
-.glist{margin-top:var(--s-6);scroll-margin-top:80px}
+.glist{margin-top:var(--s-6);scroll-margin-top:80px;max-width:48rem}
 .glist:focus{outline:0}
 .glist h2{font-size:var(--t-title3);font-weight:600;line-height:var(--lh-snug);letter-spacing:-.01em;margin-bottom:var(--s-2)}
 .glist>.acts{margin:0 0 var(--s-3)}
@@ -433,6 +435,8 @@ fieldset.q legend{font-weight:600;line-height:var(--lh-snug);padding:0;margin-bo
 .pmdock #dockprog:empty{display:none}
 .pmdock .btn{min-height:44px;padding-inline:var(--s-3)}
 @media (min-width:1001px){.pmdock{display:none!important}}
+/* narrow phones: trimmed padding lets "Internet", "network" and "(variable)" fit whole, so headings break only between words */
+@media (max-width:400px){.gtab thead th:not(:first-child){padding-inline:1px}.gtab tbody th{padding-right:var(--s-1)}}
 @media (max-width:1000px){body.has-dock main{padding-bottom:88px}body.has-dock .toast{bottom:calc(72px + var(--sab))}}
 #results{scroll-margin-top:80px}
 @media (max-width:1000px){#results{scroll-margin-top:40px}}

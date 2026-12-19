@@ -167,7 +167,9 @@ const moreText = (all, n, title) => all ? 'Show fewer' : 'Show all ' + n + ' ' +
 function group(key, title, blurb, items, C) {
   if (!items.length) return '';
   const all = !!ui.open[key], fold = items.length > FEW + 1, id = 'tier-' + key;
-  return '<section class="tier" data-g="' + key + '" aria-labelledby="' + id + '-h"><h3 id="' + id + '-h">' + esc(title) + ' <span class="n">(' + items.length + ')</span></h3><p class="note">' + blurb + '</p>' +
+  /* the heading counts what goes into the pack, as the tally does; exclusions are named beside it so the two reconcile */
+  const xn = items.filter(r => S.x.has(r.t.id)).length;
+  return '<section class="tier" data-g="' + key + '" aria-labelledby="' + id + '-h"><h3 id="' + id + '-h">' + esc(title) + ' <span class="n">(' + (items.length - xn) + (xn ? ', plus ' + xn + ' excluded' : '') + ')</span></h3><p class="note">' + blurb + '</p>' +
     '<div id="' + id + '">' + items.map((r, n) => card(r.t, chipsFor(r, C), '', fold && n >= FEW && !all)).join('') + '</div>' +
     (fold ? '<button type="button" class="more tmore" data-tmore="' + key + '" data-title="' + esc(title) + '" data-n="' + items.length + '" aria-controls="' + id + '" aria-expanded="' + all + '" data-focus="tmore-' + key + '">' + esc(moreText(all, items.length, title)) + '</button>' : '') + '</section>';
 }
@@ -179,13 +181,25 @@ function tallyText(C) {
   const xn = C.matched.filter(r => S.x.has(r.t.id)).length + C.across.filter(t => S.x.has(t.id)).length;
   return 'Strong ' + n('strong') + ' · Possible ' + n('possible') + ' · Base ' + n('base') + (xn ? ' · ' + xn + ' excluded' : '');
 }
+/* the pack line reconciles the tally with the export: ranked typologies plus cross-cutting plus added, less exclusions */
+function packText(C) {
+  const inc = included(C), k = t => inc.filter(o => o.tier === t).length;
+  const fit = inc.length - k('across_all') - k('manual'), plus = [k('across_all') + ' cross-cutting'];
+  if (k('manual')) plus.push(k('manual') + ' added by you');
+  return inc.length + ' typolog' + (inc.length === 1 ? 'y goes' : 'ies go') + ' in the pack: these ' + fit + ', plus ' + plus.join(' and ') + '.';
+}
+/* tally parts wrap only between parts, never inside "Base 3" */
+const tallyHtml = tally => tally.split(' · ').map(x => '<span>' + esc(x) + '</span>').join(' · ');
 function renderResults() {
   const C = compute(), box = $('#results'), ok = !!(C.prod && C.chs.length), tally = tallyText(C), prog = progText(progress());
+  /* one filled button per view: the export is filled only once it can run, so a blank page does not lead with a dead control */
   let h = '<h2>Relevant typologies</h2><button type="button" class="linkbtn backq" data-backq data-focus="backq">Back to questions</button>' +
-    '<div class="tally"><div class="tl"><p>' + tally + '</p>' + (prog ? '<p class="tsub">' + prog + '</p>' : '') + '</div><div class="acts"><button type="button" class="btn pri" id="pack" data-focus="pack"' + (ok ? '' : ' disabled aria-describedby="packhint"') + '>Export product pack (CSV)</button></div>' +
+    '<div class="tally"><div class="tl"><p>' + tallyHtml(tally) + '</p>' + (prog ? '<p class="tsub">' + prog + '</p>' : '') + (ok ? '<p class="tsub" id="packsum">' + packText(C) + '</p>' : '') + '</div><div class="acts"><button type="button" class="btn' + (ok ? ' pri' : '') + '" id="pack" data-focus="pack"' + (ok ? ' aria-describedby="packsum"' : ' disabled aria-describedby="packhint"') + '>Export product pack (CSV)</button></div>' +
     (ok ? '' : '<p class="packhint" id="packhint">Choose a product and at least one channel to export a pack.</p>') + '</div>';
   const by = k => C.matched.filter(r => r.tier === k);
-  if (!C.prod) h += '<p class="note">Choose a product (step 1) to start.</p>';
+  /* a blank page offers one illustrative example, so the results can be seen working in one step */
+  const TRY = Q.profiles[0];
+  if (!C.prod) h += '<p class="note">Choose a product (step 1) to start.' + (TRY && !hasAnswers() ? '</p><p class="note try">Or see it working first: <button type="button" class="linkbtn" data-try="' + esc(TRY.id) + '" data-focus="try">Load the ' + esc(TRY.n.replace(/^Illustrative /i, 'illustrative ')) + '</button> (an example, not a real product; Reset clears it).' : '') + '</p>';
   else if (!C.chs.length) h += '<p class="note">Tick at least one channel (step 2).</p>';
   else {
     h += '<p class="fitnote">' + C.matched.length + ' typologies are linked to ' + esc(lab.cp[C.prod.id]) + ' via ' + esc(C.chs.map(c => lab.cc[c.id]).join(', ').toLowerCase()) + '. Tiers show how specific the overlap with your answers is, not how risky anything is.</p>';
@@ -209,7 +223,7 @@ function renderResults() {
   if (ui.animate && C.matched.length) { ui.animate = false; FC.enter($$('.tier .mcard:not([hidden])', box).slice(0, 12), 0); }
   /* the one page live region announces the tally, not the whole results panel */
   const live = $('#pmlive'); if (live && live.textContent !== tally) live.textContent = tally;
-  const dk = $('#docktally'); if (dk) dk.innerHTML = tally.split(' · ').map(x => '<span>' + esc(x) + '</span>').join(' · ');   // wraps only between parts
+  const dk = $('#docktally'); if (dk) dk.innerHTML = tallyHtml(tally);   // wraps only between parts
   const dq = $('#dockprog'); if (dq) dq.textContent = prog;
   const qp = $('#qprog'); if (qp) qp.textContent = prog;
   $$('#steps .clr', root).forEach(b => { b.hidden = !QBY[b.dataset.clr].o.some(o => S.a.has(o.id)); });
@@ -441,6 +455,10 @@ root.addEventListener('click', e => {
   }
   if (t.id === 'forgetbtn') { try { localStorage.removeItem(KEY); } catch (e) {} SAVED = ''; hideResume(); focusFirst('#prof'); FC.toast('Saved answers forgotten'); return; }
   if (t.id === 'dismissbtn') { SAVED = ''; hideResume(); focusFirst('#prof'); return; }
+  if (t.dataset.try) {
+    const sel = $('#prof'); sel.value = t.dataset.try; sel.dispatchEvent(new Event('change', { bubbles: true }));
+    focusFirst('#step1 input:checked'); return;
+  }
   if (t.dataset.tog) { const id = t.dataset.tog; S.x.has(id) ? S.x.delete(id) : S.x.add(id); changed(); }
   else if (t.dataset.rm) { S.i.delete(t.dataset.rm); changed(); focusFirst('#addsel'); }
   else if (t.dataset.clr) { const q = t.dataset.clr; QBY[q].o.forEach(o => S.a.delete(o.id)); changed(true); focusFirst('input[name="' + q + '"]'); }

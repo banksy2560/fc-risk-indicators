@@ -113,20 +113,21 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 })();
 
-/* theme (colour scheme): System (follows the device; nothing stored), Light or Dark (kept on this browser under fc-theme) */
+/* theme (colour scheme): Dark by default. Light, Dark or System (follow the device) are kept on this browser under
+   fc-theme; with nothing stored the site is dark. The inline script in <head> applies it before first paint. */
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.getElementById('theme'), pop = document.getElementById('themepop');
   if (!btn || !pop) return;
   const root = document.documentElement;
   const NAME = { system: 'System', light: 'Light', dark: 'Dark' };
+  const COL = { light: '#f8fafc', dark: '#07090e' };
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  const saved = () => { let s = null; try { s = localStorage.getItem('fc-theme'); } catch (e) {} return s === 'light' || s === 'dark' ? s : 'system'; };
+  const saved = () => { let s = null; try { s = localStorage.getItem('fc-theme'); } catch (e) {} return s === 'light' || s === 'system' ? s : 'dark'; };
   const sync = () => {
     const mode = saved();
-    if (mode === 'system') root.removeAttribute('data-theme'); else root.dataset.theme = mode;
-    const dark = mode === 'dark' || (mode === 'system' && mq.matches);
+    root.dataset.theme = mode;
     document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content',
-      mode === 'system' ? (/dark/.test(m.media) ? '#161616' : '#ffffff') : (dark ? '#161616' : '#ffffff')));
+      mode === 'system' ? (/dark/.test(m.media) ? COL.dark : COL.light) : COL[mode]));
     btn.dataset.mode = mode;
     btn.querySelector('.theme-label').textContent = NAME[mode] + ' theme';
     pop.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === mode)));
@@ -139,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
   btn.addEventListener('click', () => open(pop.hidden));
   pop.addEventListener('click', e => {
     const b = e.target.closest('button[data-set]'); if (!b) return;
-    try { if (b.dataset.set === 'system') localStorage.removeItem('fc-theme'); else localStorage.setItem('fc-theme', b.dataset.set); } catch (err) {}
+    try { localStorage.setItem('fc-theme', b.dataset.set); } catch (err) {}
     sync(); open(false); btn.focus({ preventScroll: true });
   });
   pop.addEventListener('keydown', e => {

@@ -36,8 +36,15 @@
 :root[data-theme="light"]{color-scheme:light}
 :root[data-theme="system"]{color-scheme:light dark}
 @media (pointer:coarse){:root{--tap:44px}}
-/* metric-matched fallback keeps layout still while the web font loads */
-@font-face{font-family:"Public Sans Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:107.8%;ascent-override:88.1%;descent-override:20.9%;line-gap-override:0%}
+/* metric-matched fallback keeps layout still while the web font loads. One face per weight band, because Public Sans
+   widens with weight and Arial does not: size-adjust is the measured average-width ratio at 400 / 500 / 600 / 700 / 800
+   (heavy bands use Arial Bold, since headings set font-synthesis:none); ascent and descent keep Public Sans' line box
+   (0.95 / 0.225 em) at every band. Regenerate if the font file changes. */
+@font-face{font-family:"Public Sans Fallback";src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Liberation Sans");font-weight:100 449;size-adjust:104.4%;ascent-override:91.0%;descent-override:21.6%;line-gap-override:0%}
+@font-face{font-family:"Public Sans Fallback";src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Liberation Sans");font-weight:450 549;size-adjust:105.1%;ascent-override:90.4%;descent-override:21.4%;line-gap-override:0%}
+@font-face{font-family:"Public Sans Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Liberation Sans Bold");font-weight:550 649;size-adjust:98.0%;ascent-override:96.9%;descent-override:23.0%;line-gap-override:0%}
+@font-face{font-family:"Public Sans Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Liberation Sans Bold");font-weight:650 749;size-adjust:99.2%;ascent-override:95.8%;descent-override:22.7%;line-gap-override:0%}
+@font-face{font-family:"Public Sans Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Liberation Sans Bold");font-weight:750 900;size-adjust:100.4%;ascent-override:94.6%;descent-override:22.4%;line-gap-override:0%}
 
 /* ---------- base ---------- */
 *{box-sizing:border-box}
@@ -75,7 +82,9 @@ kbd.kh{display:none}
 .headline{font-size:var(--t-body);font-weight:var(--w-strong);line-height:var(--lh-snug)}
 .footnote{font-size:var(--t-footnote);line-height:var(--lh-snug)}
 .caption{font-size:var(--t-caption);line-height:var(--lh-snug);color:var(--ink-3)}
-.lede{max-width:60ch;color:var(--ink-2);font-size:1.125rem;line-height:var(--lh-body);margin:0 0 var(--s-6)}
+/* measures in the first screen use em, not ch: ch is the width of "0" in whichever font is showing, so a ch measure
+   changes when Public Sans replaces the fallback and the text rewraps (36.7em and 37.9em equal 60ch and 62ch in Public Sans) */
+.lede{max-width:36.7em;color:var(--ink-2);font-size:1.125rem;line-height:var(--lh-body);margin:0 0 var(--s-6)}
 .eyebrow{font-size:var(--t-footnote);font-weight:400;color:var(--ink-3)}
 
 /* ---------- controls ---------- */
@@ -172,6 +181,9 @@ html:not(.js) .themepick{display:none}
 .theme svg,.themepop svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .theme svg{display:none}
 .theme[data-mode="system"] .i-sys,.theme[data-mode="light"] .i-sun,.theme[data-mode="dark"] .i-moon{display:block}
+/* the label keeps the width of the longest one, so the button does not resize when the theme changes */
+.theme-label{display:inline-flex;flex-direction:column;align-items:center}
+.theme-label::after{content:"System theme";height:0;overflow:hidden;visibility:hidden}
 .themepop{position:absolute;top:calc(100% + var(--s-2));right:0;z-index:45;min-width:13rem;padding:var(--s-1);background:var(--panel);border:var(--hair) solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-pop)}
 .themepop-h{margin:0;padding:var(--s-2) var(--s-3) var(--s-1);color:var(--ink-3);font-size:var(--t-caption);line-height:var(--lh-snug)}
 .themepop button{display:flex;align-items:center;gap:var(--s-3);width:100%;overflow-wrap:normal;min-height:44px;padding:0 var(--s-3);border:0;border-radius:var(--radius-sm);background:none;color:var(--ink);text-align:left;font-size:var(--t-footnote)}
@@ -186,7 +198,7 @@ html:not(.js) .themepick{display:none}
 .site-footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-4) var(--s-7);align-items:start}
 .foot-brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:var(--w-display);letter-spacing:-.02em;margin:0 0 var(--s-2)}
 .foot-brand svg{width:18px;height:18px;color:var(--accent)}
-.site-footer p{max-width:62ch}
+.site-footer p{max-width:37.9em}
 .foot-links{display:flex;flex-wrap:wrap;gap:0 var(--s-5);margin:0}
 .foot-links a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink-2);text-decoration:none}
 @media (hover:hover) and (pointer:fine){.foot-links a:hover{color:var(--ink);text-decoration:underline}}
@@ -247,7 +259,7 @@ html:not(.js) .themepick{display:none}
 .cbnote{flex:1 1 100%;color:var(--ink-3);font-size:var(--t-footnote)}
 #linkage,#view{scroll-margin-top:calc(72px + var(--sat))}
 @media (max-width:760px){#linkage,#view{scroll-margin-top:calc(64px + var(--sat))}}
-#view{min-height:max(640px,100dvh - 120px)}
+#view{min-height:max(640px,100svh - 120px)}
 /* the strip scrolls sideways: no scrollbar, tabs snap to the edge, and the edge that hides more tabs fades out.
    Tabs are rounded rows; the open one is filled. Weight never changes, so selecting does not move the strip. */
 .tabs-ix{--ml:0px;--mr:0px;flex:1 1 auto;min-width:0;display:flex;gap:var(--s-1);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:var(--s-6);-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--ml) / 3),#000 var(--ml),#000 calc(100% - var(--mr)),transparent calc(100% - var(--mr) / 3));mask-image:linear-gradient(90deg,transparent calc(var(--ml) / 3),#000 var(--ml),#000 calc(100% - var(--mr)),transparent calc(100% - var(--mr) / 3))}
@@ -259,6 +271,10 @@ html:not(.js) .themepick{display:none}
 @media (hover:hover) and (pointer:fine){.tabs-ix button:not([aria-pressed="true"]):hover{color:var(--ink);background:color-mix(in srgb,var(--panel-2) 55%,var(--panel))}}
 .tabs-ix button:focus-visible{outline-offset:-2px}
 .tabs-ix .none{color:var(--ink-3);padding:10px var(--s-3);font-size:var(--t-footnote)}
+/* the strip row and the count line hold their height before linkage.js fills them, so Filters and the diagram do not drop */
+.tabs-ix{min-height:44px}
+.stripmeta:empty::before{content:"\200b"}
+.stripmeta{justify-self:stretch}
 .sbtn{flex:none;display:none;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--radius-sm);background:none;color:var(--ink)}
 .stripwrap.ovf .sbtn{display:grid}
 .sbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -428,6 +444,13 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .pmtabs button:focus-visible{outline-offset:-2px}
 .pmtabs button:active{opacity:.6;transition-duration:0s}
 @media (hover:hover) and (pointer:fine){.pmtabs button[aria-selected="false"]:hover{color:var(--ink);background:var(--panel-2)}}
+/* product mapper heading and lede: both tab versions stacked in one cell (see barFor in product.js) */
+.swap{display:grid}
+.swap>*{grid-area:1/1}
+.swap[data-on="1"]>:nth-child(2),.swap[data-on="2"]>:nth-child(1){visibility:hidden}
+/* the mapper renders after its data arrives: the placeholder holds at least the first screen, so the footer is not
+   shown and then pushed away (the rendered mapper is always taller than this) */
+.pm>.loading{min-height:max(640px,100svh - 360px)}
 /* saved-answers banner: a panel, the words on the left, one primary action and two quiet ones on the right */
 .resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3) var(--s-5);margin:0 0 var(--s-5);padding:var(--s-4) var(--s-5);background:var(--panel);border:var(--hair) solid var(--line);border-radius:var(--radius-lg);color:var(--ink-2)}
 .resume p{flex:1 1 26rem;margin:0;max-width:62ch}
@@ -560,6 +583,9 @@ fieldset.q legend{font-weight:var(--w-strong);line-height:var(--lh-snug);padding
 .pmdock .dtxt{flex:1 1 9rem;min-width:0}
 .pmdock .btn{flex:none}
 .pmdock p{margin:0;font-size:var(--t-caption);line-height:var(--lh-snug);font-variant-numeric:tabular-nums}
+/* phones where the buttons sit beside the text: the tally can wrap to two lines as its counts grow ("Base 9" to
+   "Base 10"), so the text column always holds three lines and the dock and its buttons do not move while answering */
+@media (min-width:348px) and (max-width:480px){.pmdock .dtxt{min-height:calc(3 * var(--lh-snug) * var(--t-caption))}}
 .pmdock #docktally{font-weight:var(--w-strong);color:var(--ink)}
 .pmdock #docktally span{white-space:nowrap}
 .pmdock #dockprog{color:var(--ink-3)}

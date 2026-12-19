@@ -405,14 +405,18 @@ function applyTab() {
 }
 /* the grid tab ignores the example profile and answers, so their controls step aside there, and the heading and lede
    say what is shown */
-const H1 = $('h1.pagetitle'), H1T = H1 ? H1.textContent : '', DOCT = document.title;
-const LEDE = $('.wrap > .lede'), LEDEH = LEDE ? LEDE.innerHTML : '';
+const H1 = $('h1.pagetitle'), DOCT = document.title;
+const LEDE = $('.wrap > .lede');
+const GH1 = 'Typologies by product and channel';
 const GLEDE = 'Every consumer product against every channel. Each cell counts the typologies linked to that pair in the catalogue; select one to list them. The grid does not use your answers.';
+/* both versions of the heading and of the lede share one grid cell and the inactive one is hidden (visibility, so it
+   is not read out), so each keeps the height of the taller version and switching tabs never moves the tab row */
+const pair = (el, a) => { if (!el) return null; el.innerHTML = '<span class="swap"><span>' + el.innerHTML + '</span><span>' + esc(a) + '</span></span>'; return el.firstChild; };
+const H1P = pair(H1, GH1), LEDEP = pair(LEDE, GLEDE);
 function barFor() {
   const g = S.g;
   $('#prof').closest('.field').hidden = g; $('#reset').hidden = g; $('#profnote').hidden = g;
-  if (H1) H1.textContent = g ? 'Typologies by product and channel' : H1T;
-  if (LEDE) { if (g) LEDE.textContent = GLEDE; else if (LEDE.innerHTML !== LEDEH) LEDE.innerHTML = LEDEH; }
+  [H1P, LEDEP].forEach(p => { if (p) p.dataset.on = g ? '2' : '1'; });
   document.title = g ? 'Product by channel grid | ' + DOCT : DOCT;
 }
 function setTab(g) { S.g = g; save(); applyTab(); }

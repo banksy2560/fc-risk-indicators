@@ -89,8 +89,9 @@ FC.copy = async text => {
 };
 FC.tagCls = g => /unverified|untagged/.test(g) ? 'cite warn' : 'cite';
 
-/* Entrance on first render of a set: 200ms fade + 6px rise; delay = base + 30ms steps capped at 2 steps, so the
-   whole sequence ends within 300ms. Skipped for keyboard-driven renders and data-motion=off. */
+/* Entrance on first render of a set: a 200ms opacity fade (no rise: the linkage connectors are measured from the
+   node boxes while it plays, and a transform would misplace them); delay = base + 30ms steps capped at 2 steps, so
+   the whole sequence ends within 300ms. Skipped for keyboard-driven renders and data-motion=off. */
 FC.enter = (els, base) => {
   if (!FC.motionOK()) return;
   els.forEach((el, k) => { el.style.animationDelay = (base + Math.min(k, 2) * 30) + 'ms'; el.classList.add('enter'); });

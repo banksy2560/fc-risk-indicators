@@ -56,6 +56,9 @@ button{cursor:pointer}
 input,select,textarea{font-size:1rem}
 a,button,summary,label,select,input,[role=button],.node{touch-action:manipulation}
 button,.node,.tabs-ix button,.seg,summary,.menu,.theme,.gcell,.btn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* more controls: search options, choice tiles and the sheet's drag row (a long press there must drag, not select) */
+#qlist li[role=option]{touch-action:manipulation}
+#qlist li[role=option],.opt.pcard,.drawer-head{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .sr,.sectitle{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:var(--s-3);top:-60px;background:var(--ink);color:var(--on-ink);padding:var(--s-2) var(--s-4);border-radius:var(--radius-sm);font-weight:var(--w-strong);z-index:100;text-decoration:none}
 .skip:focus{top:calc(var(--s-2) + var(--sat))}
@@ -247,7 +250,7 @@ html:not(.js) .themepick{display:none}
 .cbnote{flex:1 1 100%;color:var(--ink-3);font-size:var(--t-footnote)}
 #linkage,#view{scroll-margin-top:calc(72px + var(--sat))}
 @media (max-width:760px){#linkage,#view{scroll-margin-top:calc(64px + var(--sat))}}
-#view{min-height:max(640px,100dvh - 120px)}
+#view{min-height:max(640px,100svh - 120px)}
 /* the strip scrolls sideways: no scrollbar, tabs snap to the edge, and the edge that hides more tabs fades out.
    Tabs are rounded rows; the open one is filled. Weight never changes, so selecting does not move the strip. */
 .tabs-ix{--ml:0px;--mr:0px;flex:1 1 auto;min-width:0;display:flex;gap:var(--s-1);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:var(--s-6);-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--ml) / 3),#000 var(--ml),#000 calc(100% - var(--mr)),transparent calc(100% - var(--mr) / 3));mask-image:linear-gradient(90deg,transparent calc(var(--ml) / 3),#000 var(--ml),#000 calc(100% - var(--mr)),transparent calc(100% - var(--mr) / 3))}
@@ -421,7 +424,7 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 /* A working tool on the dark ground: steps and results are lifted panels with hairlines, choices are rounded tiles,
    counts are figures. Labels stay in sentence case; colour comes from tokens only, so Light reads as designed too. */
 /* view switch: a rounded track; the selected view is a lifted segment with a 3:1 edge */
-.pmtabs{display:flex;gap:var(--s-1);width:fit-content;max-width:100%;margin:var(--s-2) 0 var(--s-5);padding:var(--s-1);background:var(--panel);border:var(--hair) solid var(--line);border-radius:var(--radius);overflow-x:auto;scrollbar-width:none}
+.pmtabs{display:flex;gap:var(--s-1);width:fit-content;max-width:100%;margin:var(--s-2) 0 var(--s-5);padding:var(--s-1);background:var(--panel);border:var(--hair) solid var(--line);border-radius:var(--radius);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 .pmtabs::-webkit-scrollbar{display:none}
 .pmtabs button{flex:0 1 auto;min-width:0;min-height:var(--tap);padding:var(--s-1) var(--s-4);border:var(--hair) solid transparent;border-radius:var(--radius-sm);background:none;color:var(--ink-2);font-size:var(--t-footnote);font-weight:var(--w-strong);line-height:var(--lh-tight);transition:opacity var(--d-press) var(--ease-out),background-color var(--d-dim) var(--ease-out),color var(--d-dim) var(--ease-out)}
 .pmtabs button[aria-selected="true"]{background:var(--panel-2);border-color:var(--rule-strong);color:var(--ink)}
@@ -577,7 +580,7 @@ fieldset.q legend{font-weight:var(--w-strong);line-height:var(--lh-snug);padding
 }
 /* narrow phones: trimmed padding lets "Internet", "network" and "(variable)" fit whole, so headings break only between words */
 @media (max-width:400px){.gtab{border-spacing:3px}.gtab thead th:not(:first-child){padding-inline:1px}.gtab tbody th{padding-right:var(--s-1);padding-left:2px}}
-@media (max-width:1000px){body.has-dock main{padding-bottom:96px}body.has-dock .toast{bottom:calc(80px + var(--sab))}}
+@media (max-width:1000px){body.has-dock main{padding-bottom:calc(96px + var(--sab))}body.has-dock .toast{bottom:calc(80px + var(--sab))}}
 @media (prefers-reduced-motion:reduce){.qbar i{transition:none}}
 #results{scroll-margin-top:80px}
 @media (max-width:1000px){#results{scroll-margin-top:40px}}
@@ -649,8 +652,8 @@ fieldset.q legend{font-weight:var(--w-strong);line-height:var(--lh-snug);padding
 @keyframes fadein{from{opacity:0}}
 @keyframes dropin{from{opacity:0;transform:translateY(-4px)}}
 .enter{animation:enter var(--d-enter) var(--ease-out) backwards}
-/* linkage connectors fade in once (no stroke drawing) */
-.ln.draw,.pt.draw{animation:fadein var(--d-reveal) var(--ease-out) backwards}
+/* linkage connectors fade in with the nodes when a view appears (no stroke drawing); 200ms, as it runs on every switch */
+.ln.draw,.pt.draw{animation:fadein var(--d-enter) var(--ease-out) backwards}
 /* About diagram: boxes fade in, then the connectors are revealed once from the typology outwards with clip-path */
 html.js .dia .dn{opacity:0;transition:opacity var(--d-enter) var(--ease-out)}
 html.js .dia .dl{clip-path:inset(0 0 0 100%);transition:clip-path var(--d-reveal) var(--ease-out) 120ms}
@@ -661,6 +664,15 @@ html.js .dia .c-c{transition-delay:120ms}
 html.js .dia.on .dn{opacity:1}
 html.js .dia.on .dl{clip-path:inset(0)}
 .node:active,.btn:not(:disabled):active,.seg button:active,.tabs-ix button:active,summary:active,.top nav a:active,.theme:active,.menu:active,.backlink:active,.linkbtn:active,.more-btn:active,.more:active,.themepop button:active{opacity:.6;transition-duration:0s}
+/* press feedback for the remaining tappables: the instant dip on press, the 100ms return on release */
+.typnode:active,.sbtn:not([aria-disabled="true"]):active,.drawer .x:active,.toast button:active{opacity:.6;transition-duration:0s}
+.opt:active,#qlist li[role=option]:active{background:var(--panel-2);transition-duration:0s}
+/* toast: rises 8px as it fades in (nothing appears from nowhere), sinks back as it fades out; a transition, so a
+   new toast mid-exit retargets instead of restarting */
+.toast{transform:translate(-50%,8px);transition:opacity var(--d-dim) var(--ease-out),transform var(--d-enter) var(--ease-out)}
+.toast.on{transform:translateX(-50%)}
+/* the scrim fades in with the sheet (220ms), out with it (160ms) */
+.scrim.open{transition-duration:var(--d-open)}
 /* menu and theme popover: short drop-in for pointer users only */
 html.js .top.menu-open nav,.themepop{animation:dropin var(--d-enter) var(--ease-out)}
 @media (prefers-reduced-motion:reduce){
@@ -671,8 +683,8 @@ html.js .top.menu-open nav,.themepop{animation:dropin var(--d-enter) var(--ease-
   html.js .dia .dl{clip-path:none;opacity:0;transition:opacity var(--d-enter) linear}
   html.js .dia.on .dl{opacity:1}
   html.js .top.menu-open nav,.themepop{animation-name:fadein}
+  .toast,.toast.on{transform:translateX(-50%)}
   summary::before,.menu i,.menu i::before,.menu i::after{transition:none}
-  .node:active,.btn:active{opacity:1}
 }
 :root[data-motion="off"] *,:root[data-motion="off"] *::before,:root[data-motion="off"] *::after,
 :root[data-input="kbd"] *,:root[data-input="kbd"] *::before,:root[data-input="kbd"] *::after{animation:none!important;transition:none!important}

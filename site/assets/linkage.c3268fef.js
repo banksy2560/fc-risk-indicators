@@ -16,7 +16,9 @@ const SEVR = { high: 0, medium: 1, low: 2 };
 /* flat: the stacked phone layout (one column, a spine down the left with a tick to each item); matches the CSS breakpoint */
 const flat = () => window.matchMedia('(max-width:860px)').matches;
 const modal = () => window.matchMedia('(max-width:1099px)').matches;
-const pl = n => n + ' typolog' + (n === 1 ? 'y' : 'ies');
+const pl = n => FC.num(n) + ' typolog' + (n === 1 ? 'y' : 'ies');
+/* "1 control", "2 controls": a count and its noun, the figure grouped (1,284) */
+const cnt = (n, w) => FC.num(n) + ' ' + w + (n === 1 ? '' : 's');
 /* scrolls jump instead of gliding for keyboard users, reduced motion and data-motion="off" */
 const calm = () => !FC.motionOK() || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -103,7 +105,7 @@ function paintStrip() {
   const had = strip.contains(document.activeElement);
   if (!same) {
     strip.dataset.key = key;
-    strip.innerHTML = l.map(t => '<button type="button" data-t="' + t.id + '">' + esc(t.n) + '</button>').join('');
+    strip.innerHTML = l.map(t => '<button type="button" data-t="' + t.id + '" dir="auto"' + (t.n.length > 40 ? ' title="' + esc(t.n) + '"' : '') + '>' + esc(t.n) + '</button>').join('');
   }
   const bs = $$('button', strip);
   bs.forEach(x => { const p = x.dataset.t === on; x.setAttribute('aria-pressed', String(p)); x.tabIndex = p ? 0 : -1; });
@@ -252,7 +254,7 @@ function paintResults() {
   results.forEach((x, n) => {
     const where = x.k === 't' ? esc(lab.dom[x.r.d] || '') : 'in ' + pl(x.r.u);
     const why = x.s < 600 ? '<span class="why">' + (x.desc ? 'Matches ' + (x.k === 't' ? 'description or context' : 'description') + ': ' + x.desc : 'Matches description') + '</span>' : '';
-    html += '<li role="option" id="qo' + n + '" data-n="' + n + '" class="c-' + x.k + '" aria-selected="' + (n === active) + '" aria-label="' + esc(KIND[x.k] + ': ' + x.r.n + (x.s < 600 ? ', matches description' : '')) + '">' + MARK[x.k] + '<span class="rt"><span class="rn">' + esc(x.r.n) + '</span><span class="meta" aria-hidden="true"><span class="kind">' + KIND[x.k] + '</span><span class="where">' + where + '</span></span>' + why + '</span></li>';
+    html += '<li role="option" id="qo' + n + '" data-n="' + n + '" class="c-' + x.k + '" aria-selected="' + (n === active) + '" aria-label="' + esc(KIND[x.k] + ': ' + x.r.n + (x.s < 600 ? ', matches description' : '')) + '">' + MARK[x.k] + '<span class="rt"><span class="rn" dir="auto">' + esc(x.r.n) + '</span><span class="meta" aria-hidden="true"><span class="kind">' + KIND[x.k] + '</span><span class="where">' + where + '</span></span>' + why + '</span></li>';
   });
   if (more > 0) html += '<li role="presentation" class="meta more">' + more + ' more. Add a word to narrow the search.</li>';
   qlist.innerHTML = html; qlist.hidden = false; q.setAttribute('aria-expanded', 'true');
@@ -414,18 +416,20 @@ function alsoList(kind, id, excl) {
   const all = (kind === 'i' ? X.indTyps[id] : X.ctlTyps[id]) || [];
   const rest = all.filter(t => t !== excl).sort((a, b) => TM[a].n.localeCompare(TM[b].n));
   if (!rest.length) return '<h3>Reuse</h3><p class="quiet">Used only in this typology.</p>';
-  const mkl = t => '<li>' + MARK.t + '<a href="#' + t + '&sel=' + id + '" data-go="t:' + t + ':' + id + '">' + esc(TM[t].n) + '</a></li>';
+  const mkl = t => '<li>' + MARK.t + '<a href="#' + t + '&sel=' + id + '" data-go="t:' + t + ':' + id + '" dir="auto">' + esc(TM[t].n) + '</a></li>';
   return '<h3>Also used in ' + pl(rest.length) + '</h3><ul class="lst c-t">' + rest.slice(0, 6).map(mkl).join('') + '</ul>' +
-    (rest.length > 6 ? '<details><summary>Show the other ' + (rest.length - 6) + '</summary><ul class="lst c-t">' + rest.slice(6).map(mkl).join('') + '</ul></details>' : '') +
+    (rest.length > 6 ? '<details><summary>Show the other ' + FC.num(rest.length - 6) + '</summary><ul class="lst c-t">' + rest.slice(6).map(mkl).join('') + '</ul></details>' : '') +
     '<p class="xref"><a href="#' + id + '" data-go="' + kind + ':' + id + '">See all ' + pl(all.length) + ' for this ' + (kind === 'i' ? 'indicator' : 'control') + '</a></p>';
 }
+/* a control's type and implementation as tags; a missing value is left out, never an empty tag */
+const ctlTags = c => { const t = [lab.ct[c.t] || c.t, lab.im[c.im] || c.im].filter(Boolean); return t.length ? '<p>' + t.map(v => '<span class="chip">' + esc(v) + '</span>').join(' ') + '</p>' : ''; };
 const chips = (arr, map) => '<div class="chips">' + arr.map(v => '<span class="chip">' + esc((map && map[v]) || v) + '</span>').join('') + '</div>';
 const prov = '<p class="prov">AI-drafted and unreviewed.</p>';
 /* signal strength reads as a labelled value, never a bare "High" */
 const sigLine = s => s ? '<p class="sigline">Signal strength: <b>' + esc(FC.SEV[s] || s) + '</b> <span class="quiet">(indicative, not a risk score)</span></p>' : '';
 function drawerTyp(d) {
   const cn = d.cn, g = ['ch', 'rl', 'sg', 'pr'].filter(s => d.e[s].length).map(s => '<p class="dimlabel">' + esc(lab.dim[s]) + '</p>' + chips(d.e[s], lab.tag[s])).join('');
-  return '<h2>' + esc(d.n) + '</h2><p class="did">' + esc(d.id) + ' <span aria-hidden="true">&middot;</span> ' + esc(lab.dom[d.d] || d.d) + '</p>' + prov + '<p>' + esc(d.ds) + '</p>' +
+  return '<h2 dir="auto">' + esc(d.n) + '</h2><p class="did">' + esc(d.id) + ' <span aria-hidden="true">&middot;</span> ' + esc(lab.dom[d.d] || d.d) + '</p>' + prov + (d.ds ? '<p>' + esc(d.ds) + '</p>' : '') +
     ((d.st.length || d.sc.length) ? '<h3>Stage and sectors</h3>' + chips(d.st.concat(d.sc), lab.sec) : '') +
     '<h3>Sources</h3>' + srcList(d.src) +
     '<details><summary>Where it typically shows up <span class="illus">AI-inferred</span></summary>' +
@@ -434,26 +438,26 @@ function drawerTyp(d) {
 }
 function drawerInd(n) {
   const ctls = n.c.map(c => cur.ctl.find(x => x.id === c));
-  return '<h2>' + esc(n.n) + '</h2><p class="did">' + n.id + '</p>' + prov + (n.cn ? '<p class="quiet">Catalogue name: ' + esc(n.cn) + '</p>' : '') +
+  return '<h2 dir="auto">' + esc(n.n) + '</h2><p class="did">' + n.id + '</p>' + prov + (n.cn ? '<p class="quiet">Catalogue name: ' + esc(n.cn) + '</p>' : '') +
     sigLine(n.s) +
     (n.cx ? '<h3>How it shows up in this typology</h3><p>' + esc(n.cx) + '</p>' : '') +
-    '<h3>What it is</h3><p>' + esc(n.ds) + '</p>' + (n.fp ? '<h3>Possible false positives</h3><p>' + esc(n.fp) + '</p>' : '') +
-    '<h3>Mitigated here by ' + ctls.length + ' control' + (ctls.length === 1 ? '' : 's') + '</h3><ul class="lst c-c">' + ctls.map(c => '<li>' + MARK.c + '<button type="button" class="linkbtn" data-pick="c:' + c.id + '">' + esc(c.n) + '</button></li>').join('') + '</ul>' +
+    (n.ds ? '<h3>What it is</h3><p>' + esc(n.ds) + '</p>' : '') + (n.fp ? '<h3>Possible false positives</h3><p>' + esc(n.fp) + '</p>' : '') +
+    '<h3>Mitigated here by ' + cnt(ctls.length, 'control') + '</h3><ul class="lst c-c">' + ctls.map(c => '<li>' + MARK.c + '<button type="button" class="linkbtn" data-pick="c:' + c.id + '" dir="auto">' + esc(c.n) + '</button></li>').join('') + '</ul>' +
     alsoList('i', n.id, cur.id);
 }
 function drawerCtl(c) {
   const inds = cur.ind.filter(i => i.c.includes(c.id));
-  return '<h2>' + esc(c.n) + '</h2><p class="did">' + c.id + '</p>' + prov + '<p><span class="chip">' + esc(lab.ct[c.t] || c.t) + '</span> <span class="chip">' + esc(lab.im[c.im] || c.im) + '</span></p>' +
-    '<h3>What it is</h3><p>' + esc(c.ds) + '</p>' +
-    '<h3>Mitigates here: ' + inds.length + ' indicator' + (inds.length === 1 ? '' : 's') + '</h3><ul class="lst c-i">' + inds.map(i => '<li>' + MARK.i + '<button type="button" class="linkbtn" data-pick="i:' + i.id + '">' + esc(i.n) + '</button></li>').join('') + '</ul>' +
+  return '<h2 dir="auto">' + esc(c.n) + '</h2><p class="did">' + c.id + '</p>' + prov + ctlTags(c) +
+    (c.ds ? '<h3>What it is</h3><p>' + esc(c.ds) + '</p>' : '') +
+    '<h3>Mitigates here: ' + cnt(inds.length, 'indicator') + '</h3><ul class="lst c-i">' + inds.map(i => '<li>' + MARK.i + '<button type="button" class="linkbtn" data-pick="i:' + i.id + '" dir="auto">' + esc(i.n) + '</button></li>').join('') + '</ul>' +
     alsoList('c', c.id, cur.id);
 }
 async function drawerCanon(kind, id, extra) {
   const r = await FC.getJSON('/data/' + kind + '/' + id + '.json'), n = (kind === 'i' ? X.indTyps[id] : X.ctlTyps[id]).length;
-  const head = kind === 'i' ? '<h2>' + esc(r.n) + '</h2><p class="did">' + id + '</p>' + prov + sigLine(r.s) :
-    '<h2>' + esc(r.n) + '</h2><p class="did">' + id + '</p>' + prov + '<p><span class="chip">' + esc(lab.ct[r.t] || r.t) + '</span> <span class="chip">' + esc(lab.im[r.im] || r.im) + '</span></p>';
-  return head + '<h3>What it is</h3><p>' + esc(r.ds) + '</p>' + (kind === 'i' && r.fp ? '<h3>Possible false positives</h3><p>' + esc(r.fp) + '</p>' : '') +
-    (kind === 'c' && r.aka.length ? '<h3>Also known as</h3><p>' + esc(r.aka.join('; ')) + '</p>' : '') +
+  const head = kind === 'i' ? '<h2 dir="auto">' + esc(r.n) + '</h2><p class="did">' + id + '</p>' + prov + sigLine(r.s) :
+    '<h2 dir="auto">' + esc(r.n) + '</h2><p class="did">' + id + '</p>' + prov + ctlTags(r);
+  return head + (r.ds ? '<h3>What it is</h3><p>' + esc(r.ds) + '</p>' : '') + (kind === 'i' && r.fp ? '<h3>Possible false positives</h3><p>' + esc(r.fp) + '</p>' : '') +
+    (kind === 'c' && r.aka && r.aka.length ? '<h3>Also known as</h3><p>' + esc(r.aka.join('; ')) + '</p>' : '') +
     '<h3>Reuse</h3><p>Appears in ' + pl(n) + '. How it shows up differs by typology: open one to read its context.</p>' + (extra || '');
 }
 dbody.addEventListener('click', e => {
@@ -474,7 +478,7 @@ function buildModel() {
     return { L: { k: 'i', title: 'Indicators', sub: 'what you would observe', items: inds.map(i => ({ id: i.id, n: i.n, s: i.s, u: i.u, cn: canon(IM, i) })) },
       R: { k: 'c', title: 'Controls', sub: 'what mitigates', items: ctls.map(c => ({ id: c.id, n: c.n, t: c.t, u: c.u, cn: canon(CM, c) })) },
       edges: inds.flatMap(i => i.c.map(c => [i.id, c])),
-      center: { k: 't', id: d.id, n: d.n, ds: typSentence(d.ds), meta: [d.ind.length + ' indicators', d.ctl.length + ' controls', d.src.length + ' sources'] } };
+      center: { k: 't', id: d.id, n: d.n, ds: typSentence(d.ds), meta: [cnt(d.ind.length, 'indicator'), cnt(d.ctl.length, 'control'), cnt(d.src.length, 'source')] } };
   }
   const id = S.id, ts = (S.mode === 'i' ? X.indTyps[id] : X.ctlTyps[id]).slice().sort((a, b) => X.domains.indexOf(TM[a].d) - X.domains.indexOf(TM[b].d) || TM[a].n.localeCompare(TM[b].n));
   const edges = [], seen = {};
@@ -496,26 +500,26 @@ function nodeHtml(it, k, col, idx, fold) {
   const hid = fold && idx >= LIM && !ex[col];
   let sub = '<span class="id">' + it.id + '</span>';
   if (k === 't' && it.d) sub += '<span>' + esc(lab.dom[it.d] || '') + '</span>';
-  return '<button type="button" class="node c-' + k + (fold && idx >= LIM ? ' extra' : '') + '" data-k="' + k + '" data-id="' + it.id + '" data-col="' + col + '" aria-pressed="false" tabindex="-1"' + (hid ? ' hidden' : '') + '><span class="nm">' + esc(it.n) + '</span><span class="sub">' + sub + '</span></button>';
+  return '<button type="button" class="node c-' + k + (fold && idx >= LIM ? ' extra' : '') + '" data-k="' + k + '" data-id="' + it.id + '" data-col="' + col + '" aria-pressed="false" tabindex="-1"' + (hid ? ' hidden' : '') + '><span class="nm" dir="auto">' + esc(it.n) + '</span><span class="sub">' + sub + '</span></button>';
 }
 function colHtml(c, col) {
   const n = c.items.length, fold = folds(n), shown = ex[col] || !fold ? n : LIM;
-  return '<div class="col col-' + (col === 'l' ? 'i' : 'c') + ' c-' + c.k + '" role="group" aria-label="' + esc(c.title) + '"><h3>' + esc(c.title) + ' <span class="ct" data-ct="' + col + '">' + (shown < n ? shown + ' of ' + n : n) + '</span></h3><p class="colnote">' + esc(c.sub) + '</p><div class="nodes">' +
-    c.items.map((it, k) => nodeHtml(it, c.k, col, k, fold)).join('') + '</div>' +
-    (fold ? '<button type="button" class="more-btn" data-more="' + col + '" aria-expanded="' + !!ex[col] + '">' + (ex[col] ? 'Show fewer' : 'Show all ' + n) + '</button>' : '') + '</div>';
+  return '<div class="col col-' + (col === 'l' ? 'i' : 'c') + ' c-' + c.k + '" role="group" aria-label="' + esc(c.title) + '"><h3>' + esc(c.title) + ' <span class="ct" data-ct="' + col + '">' + (shown < n ? shown + ' of ' + FC.num(n) : FC.num(n)) + '</span></h3><p class="colnote">' + esc(c.sub) + '</p><div class="nodes">' +
+    (n ? c.items.map((it, k) => nodeHtml(it, c.k, col, k, fold)).join('') : '<p class="colempty">None linked to this typology yet.</p>') + '</div>' +
+    (fold ? '<button type="button" class="more-btn" data-more="' + col + '" aria-expanded="' + !!ex[col] + '">' + (ex[col] ? 'Show fewer' : 'Show all ' + FC.num(n)) + '</button>' : '') + '</div>';
 }
 function centerHtml(c) {
   const kind = c.k === 't' ? 'Typology' : KIND[c.k];
-  return '<div class="col col-t"><button type="button" class="typnode c-' + c.k + '" data-k="center" data-id="' + c.id + '" data-col="m" aria-pressed="false" tabindex="0"><span class="k">' + kind + '<span class="id">' + c.id + '</span></span><span class="nm">' + esc(c.n) + '</span>' +
+  return '<div class="col col-t"><button type="button" class="typnode c-' + c.k + '" data-k="center" data-id="' + c.id + '" data-col="m" aria-pressed="false" tabindex="0"><span class="k">' + kind + '<span class="id">' + c.id + '</span></span><span class="nm" dir="auto">' + esc(c.n) + '</span>' +
     (c.ds ? '<span class="ds">' + esc(c.ds) + '</span>' : '') +
     ((c.s || c.t) ? '<span class="qual">' + (c.s ? '<span class="sig">Signal strength: ' + esc(FC.SEV[c.s] || c.s) + ' <span class="quiet">(not a risk score)</span></span>' : '') + (c.t ? '<span>' + esc(lab.ct[c.t] || c.t) + '</span>' : '') + '</span>' : '') +
-    '<span class="meta">' + c.meta.map(m => { const p = m.match(/^(\d+) (.*)$/); return p ? '<span><b>' + p[1] + '</b> ' + esc(p[2]) + '</span>' : '<span>' + esc(m) + '</span>'; }).join('') + '</span>' +
+    '<span class="meta">' + c.meta.map(m => { const p = m.match(/^([\d,]+) (.*)$/); return p ? '<span><b>' + p[1] + '</b> ' + esc(p[2]) + '</span>' : '<span>' + esc(m) + '</span>'; }).join('') + '</span>' +
     '<span class="go" aria-hidden="true">Details<svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></span></button></div>';
 }
 function renderDiagram(first) {
   M = buildModel();
   const foot = 'Copy link keeps this view, including the selected item. Export CSV lists every link shown, one row per indicator and control pair.';
-  const back = S.mode !== 't' && S.from && TM[S.from] ? '<p class="backrow"><a class="backlink" href="#' + S.from + '&sel=' + S.id + '" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>Back to ' + esc(TM[S.from].n) + '</a></p>' : '';
+  const back = S.mode !== 't' && S.from && TM[S.from] ? '<p class="backrow"><a class="backlink" href="#' + S.from + '&sel=' + S.id + '" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg><span>Back to <bdi>' + esc(TM[S.from].n) + '</bdi></span></a></p>' : '';
   view.innerHTML = back + '<div class="sheet' + (S.mode === 't' ? '' : ' rev') + '"><p class="cap" id="cap" aria-live="polite"></p><div class="bflow" id="flow"><svg class="lines" id="lines" aria-hidden="true"></svg>' +
     colHtml(M.L, 'l') + centerHtml(M.center) + colHtml(M.R, 'r') + '</div>' +
     '<div class="sheet-foot"><p>' + foot + '</p><div class="acts"><button type="button" class="btn" id="bdet">Details</button><button type="button" class="btn" id="bcopy">Copy link</button><button type="button" class="btn" id="bcsv">Export CSV</button></div></div></div>';
@@ -559,7 +563,7 @@ function select(sel, o) {
 function revExtra() {
   const rel = relSets(); if (!rel) return '';
   const ts = [...rel.l];
-  return '<h3>Together in ' + pl(ts.length) + '</h3><ul class="lst c-t">' + ts.map(t => '<li>' + MARK.t + '<a href="#' + t + '&sel=' + S.sel.id + '" data-go="t:' + t + ':' + S.sel.id + '">' + esc(TM[t].n) + '</a></li>').join('') + '</ul>' +
+  return '<h3>Together in ' + pl(ts.length) + '</h3><ul class="lst c-t">' + ts.map(t => '<li>' + MARK.t + '<a href="#' + t + '&sel=' + S.sel.id + '" data-go="t:' + t + ':' + S.sel.id + '" dir="auto">' + esc(TM[t].n) + '</a></li>').join('') + '</ul>' +
     '<p class="xref"><a href="#' + S.sel.id + '" data-go="' + S.sel.k + ':' + S.sel.id + '">Make this the centre of the view</a></p>';
 }
 /* the selected item and everything it links to must be visible: unfold either column if needed */
@@ -578,8 +582,8 @@ function setExpanded(col, on) {
   const items = (col === 'l' ? M.L : M.R).items, fold = folds(items.length);
   $$('.node[data-col="' + col + '"]', view).forEach((n, k) => { n.hidden = fold && k >= LIM && !on; });
   const b = $('[data-more="' + col + '"]', view);
-  if (b) { b.textContent = on ? 'Show fewer' : 'Show all ' + items.length; b.setAttribute('aria-expanded', String(on)); }
-  const c = $('[data-ct="' + col + '"]', view); if (c) c.textContent = on || !fold ? items.length : LIM + ' of ' + items.length;
+  if (b) { b.textContent = on ? 'Show fewer' : 'Show all ' + FC.num(items.length); b.setAttribute('aria-expanded', String(on)); }
+  const c = $('[data-ct="' + col + '"]', view); if (c) c.textContent = on || !fold ? FC.num(items.length) : LIM + ' of ' + FC.num(items.length);
 }
 function paintSel(withLines) {
   const focus = focusSel(), rel = focus ? relFor(focus) : null;
@@ -596,14 +600,17 @@ function paintSel(withLines) {
     const who = S.sel || H;
     /* one line, always the same height, so selecting never moves the diagram */
     cap.classList.toggle('on', !!(who && rel));
-    if (!who) cap.innerHTML = '<span>' + (S.mode === 't' ? 'Select an indicator or a control to trace its links.' : 'Select an item to trace just its links.') + '</span>';
+    if (!who) {
+      const hint = !M.L.items.length && !M.R.items.length ? 'Nothing to trace: no indicators or controls are linked yet.' : S.mode === 't' ? 'Select an indicator or a control to trace its links.' : 'Select an item to trace just its links.';
+      cap.innerHTML = '<span title="' + hint + '">' + hint + '</span>';   // the hint can truncate on a 320px screen
+    }
     else if (!rel) cap.innerHTML = '<span></span>';
     else {
       const nm = ((who.k === M.L.k ? M.L : M.R).items.find(i => i.id === who.id) || {}).n;
       const n = who.k === M.L.k ? rel.r.size : rel.l.size, what = who.k === M.L.k ? M.R : M.L;
       const word = n === 1 ? what.title.toLowerCase().replace(/ies$/, 'y').replace(/s$/, '') : what.title.toLowerCase();
       /* only the name truncates on a narrow screen; the count stays readable */
-      cap.innerHTML = '<span class="tr"><b class="who">' + esc(nm) + '</b><span class="rest">&nbsp;links to <b>' + n + '</b> ' + word + ' here.</span></span>' + (S.sel ? ' <button type="button" class="linkbtn" data-clear>Clear</button>' : '');
+      cap.innerHTML = '<span class="tr"><b class="who" dir="auto" title="' + esc(nm) + '">' + esc(nm) + '</b><span class="rest">&nbsp;links to <b>' + FC.num(n) + '</b> ' + word + ' here.</span></span>' + (S.sel ? ' <button type="button" class="linkbtn" data-clear>Clear</button>' : '');
     }
   }
   if (withLines) drawLines(false);

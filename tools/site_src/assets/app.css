@@ -259,6 +259,8 @@ html:not(.js) .themepick{display:none}
 @media (hover:hover) and (pointer:fine){.tabs-ix button:not([aria-pressed="true"]):hover{color:var(--ink);background:color-mix(in srgb,var(--panel-2) 55%,var(--panel))}}
 .tabs-ix button:focus-visible{outline-offset:-2px}
 .tabs-ix .none{color:var(--ink-3);padding:10px var(--s-3);font-size:var(--t-footnote)}
+/* a very long typology name truncates in its tab (a long name is also the tab's title; the card and drawer show it whole) */
+.tabs-ix button{max-width:min(22rem,100%);overflow:hidden;text-overflow:ellipsis}
 .sbtn{flex:none;display:none;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--radius-sm);background:none;color:var(--ink)}
 .stripwrap.ovf .sbtn{display:grid}
 .sbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -291,6 +293,7 @@ html:not(.js) .themepick{display:none}
 .bflow .col>h3 .ct{margin-left:auto;font-weight:400;font-size:var(--t-footnote);color:var(--ink-3);font-variant-numeric:tabular-nums}
 .colnote{margin:0;padding:0 var(--s-4) var(--s-3) var(--s-5);border-bottom:var(--hair) solid var(--rule);color:var(--ink-3);font-size:var(--t-footnote)}
 .nodes{display:flex;flex-direction:column;gap:2px;padding:6px}
+.colempty{margin:0;padding:10px var(--s-3) 10px var(--s-4);color:var(--ink-3);font-size:var(--t-footnote)}
 /* rows: rounded, filled on hover and when selected; the selected row carries a short accent bar. Nothing changes
    size or weight on select, so names never rewrap. */
 .node{position:relative;display:block;width:100%;text-align:left;background:none;border:0;border-radius:var(--radius-sm);padding:10px var(--s-3) 10px var(--s-4);color:inherit;font:inherit;cursor:pointer;line-height:var(--lh-snug)}
@@ -577,6 +580,9 @@ fieldset.q legend{font-weight:var(--w-strong);line-height:var(--lh-snug);padding
 }
 /* narrow phones: trimmed padding lets "Internet", "network" and "(variable)" fit whole, so headings break only between words */
 @media (max-width:400px){.gtab{border-spacing:3px}.gtab thead th:not(:first-child){padding-inline:1px}.gtab tbody th{padding-right:var(--s-1);padding-left:2px}}
+/* below ~340px the table would chop "Everyday" and "Internet" mid-word: it keeps that width and the panel scrolls sideways */
+.gtab{min-width:21.25rem}
+.gscroll{position:relative}   /* keeps the table's visually hidden labels inside the scroller */
 @media (max-width:1000px){body.has-dock main{padding-bottom:96px}body.has-dock .toast{bottom:calc(80px + var(--sab))}}
 @media (prefers-reduced-motion:reduce){.qbar i{transition:none}}
 #results{scroll-margin-top:80px}

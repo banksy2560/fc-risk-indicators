@@ -372,9 +372,12 @@ const dhead = $('#dhead');
 let drag = null;
 dhead.addEventListener('pointerdown', e => {
   if (!modal() || !drawerOpen || e.button !== 0 || e.target.closest('button')) return;
-  drag = { id: e.pointerId, y0: e.clientY, dy: 0, v: 0, ly: e.clientY, lt: e.timeStamp, still: calm() };
+  // grabbed while it is still sliding up: start from where it is now, not from fully open
+  const still = calm(), y = still ? 0 : new DOMMatrix(getComputedStyle(drawer).transform).m42;
+  drag = { id: e.pointerId, y0: e.clientY - y, dy: y, y, v: 0, ly: e.clientY, lt: e.timeStamp, still };
   dhead.setPointerCapture(e.pointerId);
   drawer.classList.add('dragging');
+  if (!still) drawer.style.transform = 'translateY(' + y + 'px)';
 });
 dhead.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return;
@@ -386,7 +389,7 @@ dhead.addEventListener('pointermove', e => {
 function endDrag(e) {
   if (!drag || e.pointerId !== drag.id) return;
   const d = drag; drag = null;
-  const out = e.type === 'pointerup' && (d.dy > drawer.offsetHeight * 0.3 || (d.dy > 12 && d.v > 0.45) || (d.still && d.dy > 48));
+  const out = e.type === 'pointerup' && ((d.dy > drawer.offsetHeight * 0.3 && d.dy > d.y + 4) || (d.dy > 12 && d.v > 0.45) || (d.still && d.dy > 48));
   drawer.classList.remove('dragging');
   drawer.style.transform = '';   // the CSS transition carries on from where the finger let go
   if (out) closeDrawer();

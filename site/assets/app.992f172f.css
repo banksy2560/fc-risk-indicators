@@ -81,7 +81,7 @@ kbd.kh{display:none}
 /* ---------- controls ---------- */
 /* Buttons. Secondary (.btn): panel fill, hairline. Primary (.btn.pri): ink fill (white on dark, near-black on light),
    one per view. Tertiary (.btn.quiet, .linkbtn, .more-btn, .more): link-coloured text. Size modifier .btn.sm. */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:var(--tap);padding:var(--s-1) var(--s-4);border:var(--hair) solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--ink);font-size:var(--t-footnote);font-weight:var(--w-strong);line-height:var(--lh-tight);text-align:center;text-decoration:none;vertical-align:middle;transition:opacity var(--d-press) var(--ease-out),background-color var(--d-dim) var(--ease-out),border-color var(--d-dim) var(--ease-out)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:var(--tap);padding:var(--s-1) var(--s-4);border:var(--hair) solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--ink);font-size:var(--t-footnote);font-weight:var(--w-strong);line-height:var(--lh-tight);text-align:center;text-decoration:none;vertical-align:middle;transition:opacity var(--d-press) var(--ease-out),background-color var(--d-dim) var(--ease-out),border-color var(--d-dim) var(--ease-out),transform var(--d-press) var(--ease-out)}
 .btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .btn.quiet,.linkbtn,.more-btn,.more{border-color:transparent;background:none;color:var(--link);font-weight:var(--w-strong)}
 .btn.quiet{padding-inline:var(--s-2)}
@@ -307,7 +307,7 @@ html:not(.js) .themepick{display:none}
 .bflow .more-btn{width:100%;margin:0;padding:0 var(--s-5);min-height:48px;border-top:var(--hair) solid var(--rule);border-radius:0 0 var(--radius-lg) var(--radius-lg);font-size:var(--t-footnote)}
 .bflow .more-btn:focus-visible{outline-offset:-2px}
 /* the typology card: the most lifted surface on the page, a heavy name, one sentence, its counts as figures */
-.typnode{display:block;width:100%;text-align:left;background:light-dark(var(--panel),var(--panel-2));border:var(--hair) solid var(--line);border-radius:var(--radius-lg);padding:var(--s-5);color:inherit;cursor:pointer;transition:border-color var(--d-dim) var(--ease-out)}
+.typnode{display:block;width:100%;text-align:left;background:light-dark(var(--panel),var(--panel-2));border:var(--hair) solid var(--line);border-radius:var(--radius-lg);padding:var(--s-5);color:inherit;cursor:pointer;transition:border-color var(--d-dim) var(--ease-out),transform var(--d-press) var(--ease-out)}
 .typnode .k{display:flex;gap:var(--s-3);align-items:baseline;color:var(--ink-3);font-size:var(--t-footnote)}
 .typnode .k .id{margin-left:auto;font-variant-numeric:tabular-nums}
 .typnode .nm{display:block;font-family:var(--display);font-weight:var(--w-display);font-size:clamp(1.5rem,1.1rem + .8vw,2rem);line-height:var(--lh-tight);letter-spacing:-.03em;margin:var(--s-3) 0 var(--s-3);text-wrap:balance}
@@ -377,6 +377,7 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .drawer .src .cite{margin-left:var(--s-1)}
 .scrim{position:fixed;inset:0;z-index:45;background:var(--scrim);opacity:0;pointer-events:none;touch-action:none;transition:opacity var(--d-close) var(--ease-out)}
 .scrim.open{opacity:1;pointer-events:auto}
+@starting-style{.scrim.open{opacity:0}}
 @media (max-width:1099px){
   /* bottom sheet: a light scrim keeps the traced items readable above it; a grabber row drags it down to close */
   .drawer{top:auto;left:0;right:0;width:auto;max-height:56dvh;padding-top:0;border:var(--hair) solid var(--line);border-bottom:0;border-radius:var(--radius-lg) var(--radius-lg) 0 0;transform:translateY(100%)}
@@ -663,6 +664,17 @@ html.js .dia.on .dl{clip-path:inset(0)}
 .node:active,.btn:not(:disabled):active,.seg button:active,.tabs-ix button:active,summary:active,.top nav a:active,.theme:active,.menu:active,.backlink:active,.linkbtn:active,.more-btn:active,.more:active,.themepop button:active{opacity:.6;transition-duration:0s}
 /* menu and theme popover: short drop-in for pointer users only */
 html.js .top.menu-open nav,.themepop{animation:dropin var(--d-enter) var(--ease-out)}
+/* the theme popover grows out of its trigger (top right), not from its centre */
+@keyframes popin{from{opacity:0;transform:translateY(-4px) scale(.97)}}
+.themepop{animation-name:popin;transform-origin:100% 0}
+/* press feedback where it was missing; buttons and the centre card also give a little under the finger */
+.drawer .x:active,.sbtn:not([aria-disabled="true"]):active{opacity:.6;transition-duration:0s}
+.btn:not(:disabled):active{transform:scale(.97)}
+.typnode:active{transform:scale(.985);transition-duration:0s}
+.opt:not(:has(input:checked)):active{background:var(--panel-2);transition-duration:0s}
+/* toast rises into place and sinks back out the same way; a transition, so a quick second toast never restarts it */
+.toast{transform:translate(-50%,var(--s-2));transition:opacity var(--d-dim) var(--ease-out),transform var(--d-enter) var(--ease-out)}
+.toast.on{transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){
   .enter{animation:none}
   .ln,.ln.draw,.drawer,.scrim{transition:none;animation:none}
@@ -673,6 +685,9 @@ html.js .top.menu-open nav,.themepop{animation:dropin var(--d-enter) var(--ease-
   html.js .top.menu-open nav,.themepop{animation-name:fadein}
   summary::before,.menu i,.menu i::before,.menu i::after{transition:none}
   .node:active,.btn:active{opacity:1}
+  .btn:not(:disabled):active,.typnode:active{transform:none}
+  .toast{transform:translateX(-50%)}
+  .scrim{transition:opacity var(--d-dim) linear}
 }
 :root[data-motion="off"] *,:root[data-motion="off"] *::before,:root[data-motion="off"] *::after,
 :root[data-input="kbd"] *,:root[data-input="kbd"] *::before,:root[data-input="kbd"] *::after{animation:none!important;transition:none!important}

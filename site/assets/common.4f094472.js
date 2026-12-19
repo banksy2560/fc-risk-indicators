@@ -10,6 +10,9 @@ FC.MARK = { t: mk('t'), i: mk('i'), c: mk('c') };
 FC.KIND = { t: 'Typology', i: 'Indicator', c: 'Control' };
 FC.SEV = { low: 'Low', medium: 'Medium', high: 'High' };
 FC.sig = s => s ? '<span class="sig" data-s="' + FC.esc(s) + '"><i aria-hidden="true"><b></b><b></b><b></b></i>' + FC.esc(FC.SEV[s] || s) + '<span class="sr"> signal strength</span></span>' : '';
+/* counts are grouped (1,284), never shown raw; a missing count reads as 0, never NaN */
+const NF = new Intl.NumberFormat('en-AU');
+FC.num = n => NF.format(Number(n) || 0);
 FC.kindOf = id => /^IND-/.test(id) ? 'i' : /^CTL-/.test(id) ? 'c' : 't';
 
 /* input mode: 'kbd' after any key press, 'ptr' after a pointer press. Keyboard-driven changes are never animated. */

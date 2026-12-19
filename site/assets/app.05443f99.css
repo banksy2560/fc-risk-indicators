@@ -472,50 +472,63 @@ fieldset.q legend{font-weight:600;line-height:var(--lh-snug);padding:0;margin-bo
 @media (max-width:1000px){#results{scroll-margin-top:40px}}
 #results:focus{outline:0}
 
-/* ---------- about ---------- */
-.prose{padding-top:var(--s-2)}
-.prose>*{max-width:42rem}
+/* ---------- about ----------
+   A page head (title, lede, links to each section), then one section per topic: on wide screens the heading sits in
+   a left column and stays in view while its text and panels run on the right; one column on phones. Definition
+   tables, the citation legend, the diagram and the status statement are lifted panels with hairlines. */
+.prose{padding-bottom:var(--s-5)}
+.ab-head{padding-bottom:var(--s-7)}
+.ab-head .pagetitle{margin-bottom:var(--s-5)}
 .prose .lede,.notfound .lede{font-size:var(--t-title3);line-height:var(--lh-snug);max-width:36rem}
-.prose h2{font-family:var(--display);font-size:var(--t-title2);font-weight:var(--w-head);line-height:var(--lh-tight);letter-spacing:var(--tr-head);text-wrap:balance;margin:var(--s-8) 0 var(--s-4);scroll-margin-top:80px}
-.prose h3{font-size:var(--t-title3);font-weight:600;line-height:var(--lh-snug);letter-spacing:-.01em;margin:var(--s-6) 0 var(--s-3)}
+/* on this page: one row of quiet links, directly above the sections it points to */
+.toc{display:flex;flex-wrap:wrap;gap:0 var(--s-5);font-size:var(--t-footnote)}
+.toc a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink-2);font-weight:var(--w-strong);text-decoration:none}
+@media (hover:hover) and (pointer:fine){.toc a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.3em}}
+.ab-sec{border-top:var(--hair) solid var(--rule);padding:var(--s-7) 0}
+.ab-body{min-width:0;max-width:42rem;color:var(--ink-2)}
+.ab-body strong{color:var(--ink);font-weight:var(--w-strong)}
+.prose h2{font-family:var(--display);font-size:clamp(1.625rem,1.1rem + 1.2vw,2.125rem);font-weight:var(--w-display);line-height:var(--lh-tight);letter-spacing:var(--tr-display);color:var(--ink);text-wrap:balance;max-width:16em;margin:0 0 var(--s-5);scroll-margin-top:calc(var(--head-h) + var(--s-5))}
+.prose h3{font-size:var(--t-title3);font-weight:var(--w-head);line-height:var(--lh-snug);letter-spacing:var(--tr-head);color:var(--ink);margin:var(--s-7) 0 var(--s-3)}
 .prose p,.prose ul,.prose ol,.prose dl{margin:0 0 var(--s-4)}
+.ab-body>:last-child{margin-bottom:0}
 .prose ul,.prose ol{padding-left:1.25rem;list-style:disc}
 .prose ol{list-style:decimal}
 .prose li{margin-bottom:var(--s-2)}
 .prose li::marker{color:var(--ink-3)}
-.prose ul.legendlist{list-style:none;padding:0}
-/* on this page: a row of links under the lede; beside the text on wide screens, where it stays in view */
-.toc{display:flex;flex-wrap:wrap;gap:0 var(--s-5);margin:0 0 var(--s-2);font-size:var(--t-footnote)}
-.toc a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--rule-strong)}
-@media (hover:hover) and (pointer:fine){.toc a:hover{color:var(--ink);text-decoration-color:currentColor}}
-@media (min-width:1100px){
-  .prose .toc{float:right;position:sticky;top:calc(64px + var(--s-6));width:13rem;margin:var(--s-2) 0 0 var(--s-6);flex-direction:column;border-left:var(--hair) solid var(--rule);padding-left:var(--s-4)}
-  .toc a{min-height:36px;text-decoration:none}
-  .toc a:hover{text-decoration:underline}
+.prose ol li::marker{font-weight:var(--w-strong);font-variant-numeric:tabular-nums}
+@media (min-width:1000px){
+  .ab-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42rem);gap:var(--s-8);align-items:start;padding:var(--s-8) 0}
+  .prose h2{position:sticky;top:calc(var(--head-h) + var(--s-6));max-width:11em;margin:0}
 }
-.prose .notice p{margin:0 0 var(--s-2)}
+/* status statement: a lifted panel; the draft line is set in the warning colour, as in the banner */
+.prose .notice{max-width:none;margin:0;padding:var(--s-5);border-color:var(--line);border-radius:var(--radius-lg);background:var(--panel);color:var(--ink-2)}
+.prose .notice>p:first-child strong{color:var(--warn)}
+.prose .notice p{margin:0 0 var(--s-3);color:var(--ink)}
 .prose .notice ul{margin:0}
-.prose .notice li{margin-bottom:var(--s-1)}
+.prose .notice li{margin-bottom:var(--s-2)}
 .prose .notice li:last-child{margin-bottom:0}
-.defs{border-top:var(--hair) solid var(--rule)}
-.defs div{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:var(--s-1) var(--s-4);padding:var(--s-3) 0;border-bottom:var(--hair) solid var(--rule)}
-.defs dt{font-weight:600}
+/* panels: fit definitions and the citation legend */
+.defs,.prose ul.legendlist{background:var(--panel);border:var(--hair) solid var(--rule);border-radius:var(--radius-lg);padding:0 var(--s-5);margin:var(--s-5) 0;list-style:none}
+.defs div{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,1fr);gap:var(--s-1) var(--s-5);align-items:baseline;padding:var(--s-4) 0;border-top:var(--hair) solid var(--rule)}
+.defs div:first-child,.legendlist li:first-child{border-top:0}
+.defs dt{color:var(--ink);font-weight:var(--w-head)}
 .defs dd{margin:0}
 @media (max-width:480px){.defs div{grid-template-columns:minmax(0,1fr)}}
-.legendlist li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:var(--s-1) var(--s-4);align-items:baseline;padding:var(--s-3) 0;margin:0;border-top:var(--hair) solid var(--rule)}
-.legendlist li:last-child{border-bottom:var(--hair) solid var(--rule)}
+.legendlist li{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:var(--s-2) var(--s-5);align-items:baseline;padding:var(--s-4) 0;margin:0;border-top:var(--hair) solid var(--rule)}
 .legendlist .tags{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-2)}
 .legendlist .cite{white-space:normal}
 @media (max-width:640px){.legendlist li{grid-template-columns:minmax(0,1fr)}}
-.dia{margin:var(--s-5) 0 var(--s-5)}
+/* diagram: drawn inside a panel; boxes are raised tiles, the typology is the one ink tile */
+.dia{margin:var(--s-6) 0;padding:var(--s-5);scroll-margin-top:calc(var(--head-h) + var(--s-5));background:var(--panel);border:var(--hair) solid var(--rule);border-radius:var(--radius-lg)}
 .dia svg{width:100%;height:auto;display:block}
-.dia figcaption{margin-top:var(--s-3)}
-.dia .dl path{fill:none;stroke:var(--accent);stroke-width:1.25}
-.dia .dn rect{fill:var(--bg);stroke:var(--rule-strong);stroke-width:1}
-.dia .dn.c-t rect{stroke:var(--ink)}
-.dia .dn text{font:400 14px var(--ui);fill:var(--ink)}
-.dia .dn.c-t text{font:700 17px var(--display);letter-spacing:-.01em}
+.dia figcaption{margin-top:var(--s-4)}
+.dia .dl path{fill:none;stroke:var(--accent);stroke-width:1.5}
+.dia .dn rect{fill:var(--panel-2);stroke:var(--line);stroke-width:1}
+.dia .dn.c-t rect{fill:var(--ink);stroke:var(--ink)}
+.dia .dn text{font:500 14px var(--ui);fill:var(--ink)}
+.dia .dn.c-t text{font:800 17px var(--display);letter-spacing:-.02em;fill:var(--bg)}
 .dia .dia-n{display:none}
+@media (max-width:760px){.dia{padding:var(--s-4) var(--s-3)}}
 
 /* ---------- motion ----------
    Only transform, opacity and clip-path animate. Keyboard-driven changes never animate. Reduced motion keeps
@@ -610,7 +623,17 @@ html.js .top.menu-open nav,.themepop{animation:dropin var(--d-enter) var(--ease-
   .top,.site-footer,.toast,.skip,.menu,.themepick{position:static}
   .themepick,.menu,.skip{display:none}
 }
-/* ---------- 404 ---------- */
-.notfound{padding-top:var(--s-7);padding-bottom:var(--s-8)}
-.notfound .pagetitle{margin-top:var(--s-6)}
+/* ---------- 404 ----------
+   Large title and the one primary action on the left, the other two pages as a panel of rows on the right. */
+.notfound{display:grid;gap:var(--s-7);padding-top:clamp(var(--s-7),12vh,8rem);padding-bottom:clamp(var(--s-8),12vh,8rem)}
+.notfound .pagetitle{font-size:clamp(2.75rem,1.4rem + 5.2vw,5.5rem);line-height:1;max-width:8em;margin:0 0 var(--s-5)}
+.notfound .lede{margin:0 0 var(--s-6)}
+.nf-more{display:flex;flex-direction:column;align-self:end;background:var(--panel);border:var(--hair) solid var(--rule);border-radius:var(--radius-lg);overflow:hidden}
+.nf-more a{display:grid;gap:var(--s-1);padding:var(--s-5);color:var(--ink);text-decoration:none;transition:background-color var(--d-dim) var(--ease-out)}
+.nf-more a+a{border-top:var(--hair) solid var(--rule)}
+.nf-t{font-size:var(--t-title3);font-weight:var(--w-head);letter-spacing:var(--tr-head);line-height:var(--lh-snug);color:var(--link)}
+.nf-d{color:var(--ink-2);font-size:var(--t-footnote);line-height:var(--lh-snug)}
+@media (hover:hover) and (pointer:fine){.nf-more a:hover{background:var(--panel-2)}.nf-more a:hover .nf-t{text-decoration:underline;text-underline-offset:.2em}}
+.nf-more a:active{opacity:.6;transition-duration:0s}
+@media (min-width:900px){.notfound{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--s-8);align-items:end}}
 @media (max-width:389px){.banner{font-size:var(--t-caption)}}

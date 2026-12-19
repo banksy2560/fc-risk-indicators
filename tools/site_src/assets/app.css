@@ -173,25 +173,23 @@ html:not(.js) .themepick{display:none}
 .acts{display:flex;gap:var(--s-2) var(--s-3);flex-wrap:wrap;align-items:center}
 
 /* ---------- linkage (home) ---------- */
-.intro .pagetitle{margin-bottom:0}
-.hero-sub{margin-top:var(--s-4);color:var(--ink-2);font-size:var(--t-title3);line-height:var(--lh-snug);max-width:36rem}
-.hero-stats{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-5);margin:var(--s-5) 0 var(--s-2);color:var(--ink-2)}
-.hero-stats div{display:flex;gap:6px;align-items:baseline}
-.hero-stats dd{margin:0;order:-1;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.hero-stats dt{font-weight:400}
-.finder{margin:var(--s-5) 0 0}
+/* the tool starts in the first screen: a one-line title where it fits, the catalogue size in the line that says what to do */
+.intro .pagetitle{margin-bottom:0;max-width:none}
+.hero-sub{margin-top:var(--s-3);color:var(--ink-2);font-size:var(--t-title3);line-height:var(--lh-snug);max-width:36rem}
+.hero-sub b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.finder{margin:var(--s-4) 0 var(--s-5)}
 .combo{position:relative}
 #qlist{position:absolute;z-index:40;left:0;right:0;top:calc(100% + var(--s-2));background:var(--bg);border:var(--hair) solid var(--rule-strong);max-height:min(60dvh,420px);overflow:auto;overscroll-behavior:contain;padding:var(--s-1) 0}
 #qlist li{padding:10px var(--s-3)}
 #qlist li[role=presentation]{color:var(--ink-3);font-size:var(--t-footnote)}
-#qlist li[role=option]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-1) var(--s-4);align-items:baseline;cursor:pointer}
+#qlist li[role=option]{display:flex;flex-direction:column;gap:2px;cursor:pointer}
 #qlist li[aria-selected=true]{background:var(--surface-2)}
 #qlist .rt{min-width:0}
 #qlist .rn{display:block;line-height:var(--lh-snug)}
 #qlist .why{display:block;color:var(--ink-3);font-size:var(--t-footnote);line-height:var(--lh-snug)}
 #qlist .why mark{background:none;color:var(--ink);font-weight:600}
-#qlist .meta{text-align:right;color:var(--ink-3);font-size:var(--t-caption)}
-#qlist .kind,#qlist .where{display:block}
+#qlist .meta{display:flex;flex-wrap:wrap;gap:0 var(--s-2);color:var(--ink-3);font-size:var(--t-caption);line-height:var(--lh-snug)}
+#qlist .kind{color:var(--ink-2);font-weight:600}
 #qlist li.qempty{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s-1);text-align:left;color:var(--ink-2);font-size:var(--t-footnote)}
 #qlist .qempty .linkbtn{min-height:var(--tap)}
 .filters{margin:0 0 var(--s-4)}
@@ -209,10 +207,10 @@ html:not(.js) .themepick{display:none}
 .stripmeta{margin:0;min-height:calc(var(--t-footnote) * 1.6);color:var(--ink-3);font-size:var(--t-footnote)}
 .striprow{display:flex;align-items:center;gap:var(--s-2);min-width:0}
 /* the strip scrolls sideways: no scrollbar, tabs snap to the edge, and the edge that hides more tabs fades out */
-.tabs-ix{--ml:0px;--mr:0px;flex:1 1 auto;min-width:0;min-height:56px;display:flex;gap:var(--s-2) var(--s-5);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:var(--s-6);padding:var(--s-1) 0 var(--s-2);-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--ml),#000 calc(100% - var(--mr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--ml),#000 calc(100% - var(--mr)),transparent)}
+.tabs-ix{--ml:0px;--mr:0px;flex:1 1 auto;min-width:0;min-height:56px;display:flex;gap:var(--s-2) var(--s-5);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:var(--s-6);padding:var(--s-1) 0 var(--s-2);-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--ml) / 3),#000 var(--ml),#000 calc(100% - var(--mr)),transparent calc(100% - var(--mr) / 3));mask-image:linear-gradient(90deg,transparent calc(var(--ml) / 3),#000 var(--ml),#000 calc(100% - var(--mr)),transparent calc(100% - var(--mr) / 3))}
 .tabs-ix::-webkit-scrollbar{display:none}
-.stripwrap.fl .tabs-ix{--ml:var(--s-6)}
-.stripwrap.fr .tabs-ix{--mr:var(--s-6)}
+.stripwrap.fl .tabs-ix{--ml:var(--s-7)}
+.stripwrap.fr .tabs-ix{--mr:var(--s-7)}
 /* phones: the strip runs edge to edge and is swiped; the paging arrows are for pointers */
 @media (pointer:coarse) and (max-width:760px){
   .stripwrap.ovf .striprow .sbtn{display:none}
@@ -234,6 +232,12 @@ html:not(.js) .themepick{display:none}
 .cap>span{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .cap .linkbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:44px;padding:0 var(--s-2)}
 .cap b{color:var(--ink);font-weight:600}
+.cap>.tr{display:flex}
+.cap .who{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.cap .rest{flex:none}
+/* stacked layout: the list is long, so the trace summary and its Clear stay in view under the header while an item is traced */
+@media (max-width:860px){.cap.on{position:sticky;top:64px;z-index:20;background:var(--bg);border-bottom:var(--hair) solid var(--rule)}}
+@media (max-width:760px){.cap.on{top:56px}}
 .bflow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,.8fr) minmax(0,1fr);gap:0 clamp(var(--s-6),4vw,var(--s-8));align-items:start}
 .bflow .col{min-width:0;position:relative;z-index:1}
 .bflow .col>h3{display:flex;align-items:baseline;gap:var(--s-2);font-size:var(--t-body);font-weight:600;margin-bottom:2px}
@@ -291,6 +295,7 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .drawer .quiet{color:var(--ink-2)}
 .drawer .did{color:var(--ink-3);font-size:var(--t-footnote);margin:0 0 var(--s-2)}
 .drawer .prov{color:var(--ink-2);margin:0 0 var(--s-4)}
+.drawer .sigline b{font-weight:600}
 .drawer .dimlabel{margin:var(--s-4) 0 var(--s-1);color:var(--ink-3);font-size:var(--t-footnote)}
 .drawer ul.lst{display:flex;flex-direction:column}
 .drawer ul.lst li{padding:0}
@@ -512,8 +517,7 @@ html.js .top.menu-open nav,.themepop{animation:dropin var(--d-enter) var(--ease-
   /* phones: a compact hero so the diagram starts in the first screen */
   .intro .pagetitle{font-size:1.75rem;margin-top:var(--s-4)}
   .hero-sub{margin-top:var(--s-2);font-size:var(--t-body)}
-  .finder{margin-top:var(--s-3)}
-  .hero-stats{margin:var(--s-3) 0 var(--s-2);font-size:var(--t-footnote)}
+  .finder{margin:var(--s-2) 0 var(--s-4)}
   .banner .wrap{padding-top:var(--s-2);padding-bottom:0;column-gap:var(--s-2)}
   .top .wrap{column-gap:var(--s-1);min-height:56px}
   .menu{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--ink);margin-right:-10px;transition:opacity var(--d-press) var(--ease-out)}

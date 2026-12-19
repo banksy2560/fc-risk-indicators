@@ -2,7 +2,7 @@
    Reverse mode: an indicator or control in the centre, the typologies it appears in on the left. */
 (async function () {
 'use strict';
-const { $, $$, esc, MARK, KIND, sig, kindOf } = FC;
+const { $, $$, esc, MARK, KIND, kindOf } = FC;
 let X;
 try { X = await FC.loadIndex(); } catch (e) { FC.fail(); return; }
 const { TM, IM, CM } = X;
@@ -78,9 +78,11 @@ function paintControls() {
   if ($('#cbp').options.length === 0) { $('#cbp').innerHTML = po; $('#cbc').innerHTML = co; }
   $('#cbp').value = CB.p; $('#cbc').value = CB.c;
   if (CB.on) {
-    const spec = X.T.filter(t => !t.x && t.cn.r && (!CB.p || t.cn.p.includes(CB.p)) && (!CB.c || t.cn.c.includes(CB.c))).length, all = X.T.filter(t => t.x).length;
+    /* counted within the domain the strip shows, so the two numbers add up to the strip's count */
+    const d = stripDomain(), inD = X.T.filter(t => !d || t.d === d);
+    const spec = inD.filter(t => !t.x && t.cn.r && (!CB.p || t.cn.p.includes(CB.p)) && (!CB.c || t.cn.c.includes(CB.c))).length, all = inD.filter(t => t.x).length;
     const what = (CB.p ? lab.cp[CB.p] : 'any product') + ' via ' + (CB.c ? lab.cc[CB.c] : 'any channel');
-    $('#cbnote').textContent = spec + ' typolog' + (spec === 1 ? 'y' : 'ies') + ' relevant to ' + what + ', plus ' + all + ' that apply across all products. Tags are AI-inferred, not any institution\'s assessed exposure.';
+    $('#cbnote').textContent = (d ? 'In ' + (lab.dom[d] || d) + ': ' : '') + spec + ' typolog' + (spec === 1 ? 'y' : 'ies') + ' relevant to ' + what + ', plus ' + all + ' that apply across all products. Tags are AI-inferred, not any institution\'s assessed exposure.';
   }
   const filters = $('#filters');
   if (filters) { filters.hidden = S.mode !== 't'; if (CB.on) filters.open = true; }
@@ -249,7 +251,7 @@ function paintResults() {
   results.forEach((x, n) => {
     const where = x.k === 't' ? esc(lab.dom[x.r.d] || '') : 'in ' + pl(x.r.u);
     const why = x.s < 600 ? '<span class="why">' + (x.desc ? 'Matches ' + (x.k === 't' ? 'description or context' : 'description') + ': ' + x.desc : 'Matches description') + '</span>' : '';
-    html += '<li role="option" id="qo' + n + '" data-n="' + n + '" class="c-' + x.k + '" aria-selected="' + (n === active) + '" aria-label="' + esc(KIND[x.k] + ': ' + x.r.n + (x.s < 600 ? ', matches description' : '')) + '">' + MARK[x.k] + '<span class="rt"><span class="rn">' + esc(x.r.n) + '</span>' + why + '</span><span class="meta" aria-hidden="true"><span class="kind">' + KIND[x.k] + '</span><span class="where">' + where + '</span></span></li>';
+    html += '<li role="option" id="qo' + n + '" data-n="' + n + '" class="c-' + x.k + '" aria-selected="' + (n === active) + '" aria-label="' + esc(KIND[x.k] + ': ' + x.r.n + (x.s < 600 ? ', matches description' : '')) + '">' + MARK[x.k] + '<span class="rt"><span class="rn">' + esc(x.r.n) + '</span><span class="meta" aria-hidden="true"><span class="kind">' + KIND[x.k] + '</span><span class="where">' + where + '</span></span>' + why + '</span></li>';
   });
   if (more > 0) html += '<li role="presentation" class="meta more">' + more + ' more. Add a word to narrow the search.</li>';
   qlist.innerHTML = html; qlist.hidden = false; q.setAttribute('aria-expanded', 'true');
@@ -339,7 +341,8 @@ addEventListener('scroll', () => { if (drawerOpen && !pq) pq = requestAnimationF
 addEventListener('resize', () => { if (drawerOpen) placeDrawer(); }, { passive: true });
 /* phone sheet: keep the tapped item visible above the sheet, between the header and the sheet's top edge */
 function clearOfSheet(el) {
-  const sh = Math.min(drawer.offsetHeight, innerHeight), hb = topbar ? Math.max(0, topbar.getBoundingClientRect().bottom) : 0;
+  const cap = flat() && $('#cap.on', view);   // the stuck trace summary covers the strip under the header
+  const sh = Math.min(drawer.offsetHeight, innerHeight), hb = (topbar ? Math.max(0, topbar.getBoundingClientRect().bottom) : 0) + (cap ? cap.offsetHeight : 0);
   const r = el.getBoundingClientRect(), room = innerHeight - sh;
   if (r.top >= hb + 8 && r.bottom <= room - 8) return;
   const want = Math.max(hb + 8, (hb + room - r.height) / 2);
@@ -417,9 +420,11 @@ function alsoList(kind, id, excl) {
 }
 const chips = (arr, map) => '<div class="chips">' + arr.map(v => '<span class="chip">' + esc((map && map[v]) || v) + '</span>').join('') + '</div>';
 const prov = '<p class="prov">AI-drafted and unreviewed.</p>';
+/* signal strength reads as a labelled value, never a bare "High" */
+const sigLine = s => s ? '<p class="sigline">Signal strength: <b>' + esc(FC.SEV[s] || s) + '</b> <span class="quiet">(indicative, not a risk score)</span></p>' : '';
 function drawerTyp(d) {
   const cn = d.cn, g = ['ch', 'rl', 'sg', 'pr'].filter(s => d.e[s].length).map(s => '<p class="dimlabel">' + esc(lab.dim[s]) + '</p>' + chips(d.e[s], lab.tag[s])).join('');
-  return '<h2>' + esc(d.n) + '</h2><p class="did">' + esc(d.id) + '</p>' + prov + '<p class="quiet">' + esc(lab.dom[d.d] || d.d) + '</p><p>' + esc(d.ds) + '</p>' +
+  return '<h2>' + esc(d.n) + '</h2><p class="did">' + esc(d.id) + ' <span aria-hidden="true">&middot;</span> ' + esc(lab.dom[d.d] || d.d) + '</p>' + prov + '<p>' + esc(d.ds) + '</p>' +
     ((d.st.length || d.sc.length) ? '<h3>Stage and sectors</h3>' + chips(d.st.concat(d.sc), lab.sec) : '') +
     '<h3>Sources</h3>' + srcList(d.src) +
     '<details><summary>Where it typically shows up <span class="illus">AI-inferred</span></summary>' +
@@ -429,7 +434,7 @@ function drawerTyp(d) {
 function drawerInd(n) {
   const ctls = n.c.map(c => cur.ctl.find(x => x.id === c));
   return '<h2>' + esc(n.n) + '</h2><p class="did">' + n.id + '</p>' + prov + (n.cn ? '<p class="quiet">Catalogue name: ' + esc(n.cn) + '</p>' : '') +
-    '<p>' + sig(n.s) + '</p><p class="quiet">Signal strength is indicative, not a risk score.</p>' +
+    sigLine(n.s) +
     (n.cx ? '<h3>How it shows up in this typology</h3><p>' + esc(n.cx) + '</p>' : '') +
     '<h3>What it is</h3><p>' + esc(n.ds) + '</p>' + (n.fp ? '<h3>Possible false positives</h3><p>' + esc(n.fp) + '</p>' : '') +
     '<h3>Mitigated here by ' + ctls.length + ' control' + (ctls.length === 1 ? '' : 's') + '</h3><ul class="lst c-c">' + ctls.map(c => '<li>' + MARK.c + '<button type="button" class="linkbtn" data-pick="c:' + c.id + '">' + esc(c.n) + '</button></li>').join('') + '</ul>' +
@@ -444,7 +449,7 @@ function drawerCtl(c) {
 }
 async function drawerCanon(kind, id, extra) {
   const r = await FC.getJSON('/data/' + kind + '/' + id + '.json'), n = (kind === 'i' ? X.indTyps[id] : X.ctlTyps[id]).length;
-  const head = kind === 'i' ? '<h2>' + esc(r.n) + '</h2><p class="did">' + id + '</p>' + prov + '<p>' + sig(r.s) + '</p><p class="quiet">Signal strength is indicative, not a risk score.</p>' :
+  const head = kind === 'i' ? '<h2>' + esc(r.n) + '</h2><p class="did">' + id + '</p>' + prov + sigLine(r.s) :
     '<h2>' + esc(r.n) + '</h2><p class="did">' + id + '</p>' + prov + '<p><span class="chip">' + esc(lab.ct[r.t] || r.t) + '</span> <span class="chip">' + esc(lab.im[r.im] || r.im) + '</span></p>';
   return head + '<h3>What it is</h3><p>' + esc(r.ds) + '</p>' + (kind === 'i' && r.fp ? '<h3>Possible false positives</h3><p>' + esc(r.fp) + '</p>' : '') +
     (kind === 'c' && r.aka.length ? '<h3>Also known as</h3><p>' + esc(r.aka.join('; ')) + '</p>' : '') +
@@ -501,7 +506,7 @@ function colHtml(c, col) {
 function centerHtml(c) {
   const kind = c.k === 't' ? 'Typology' : KIND[c.k];
   return '<div class="col col-t"><button type="button" class="typnode c-' + c.k + '" data-k="center" data-id="' + c.id + '" data-col="m" aria-pressed="false" tabindex="0"><span class="k">' + kind + '<span class="id">' + c.id + '</span></span><span class="nm">' + esc(c.n) + '</span>' +
-    (c.ds ? '<span class="ds">' + esc(c.ds) + '</span>' : '') + '<span class="meta">' + (c.s ? sig(c.s) : '') + (c.t ? '<span>' + esc(lab.ct[c.t] || c.t) + '</span>' : '') + c.meta.map(m => '<span>' + esc(m) + '</span>').join('') + '</span>' +
+    (c.ds ? '<span class="ds">' + esc(c.ds) + '</span>' : '') + '<span class="meta">' + (c.s ? '<span class="sig">Signal strength: ' + esc(FC.SEV[c.s] || c.s) + '</span>' : '') + (c.t ? '<span>' + esc(lab.ct[c.t] || c.t) + '</span>' : '') + c.meta.map(m => '<span>' + esc(m) + '</span>').join('') + '</span>' +
     '<span class="go" aria-hidden="true">Details<svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></span></button></div>';
 }
 function renderDiagram(first) {
@@ -587,13 +592,15 @@ function paintSel(withLines) {
   if (cap) {
     const who = S.sel || H;
     /* one line, always the same height, so selecting never moves the diagram */
+    cap.classList.toggle('on', !!(who && rel));
     if (!who) cap.innerHTML = '<span>' + (S.mode === 't' ? 'Select an indicator or a control to trace its links.' : 'Select an item to trace just its links.') + '</span>';
     else if (!rel) cap.innerHTML = '<span></span>';
     else {
       const nm = ((who.k === M.L.k ? M.L : M.R).items.find(i => i.id === who.id) || {}).n;
       const n = who.k === M.L.k ? rel.r.size : rel.l.size, what = who.k === M.L.k ? M.R : M.L;
       const word = n === 1 ? what.title.toLowerCase().replace(/ies$/, 'y').replace(/s$/, '') : what.title.toLowerCase();
-      cap.innerHTML = '<span><b>' + esc(nm) + '</b> links to <b>' + n + '</b> ' + word + ' here.</span>' + (S.sel ? ' <button type="button" class="linkbtn" data-clear>Clear</button>' : '');
+      /* only the name truncates on a narrow screen; the count stays readable */
+      cap.innerHTML = '<span class="tr"><b class="who">' + esc(nm) + '</b><span class="rest">&nbsp;links to <b>' + n + '</b> ' + word + ' here.</span></span>' + (S.sel ? ' <button type="button" class="linkbtn" data-clear>Clear</button>' : '');
     }
   }
   if (withLines) drawLines(false);

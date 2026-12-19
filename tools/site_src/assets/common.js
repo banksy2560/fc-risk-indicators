@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 })();
 
-/* colour scheme: System (follows the device; nothing stored), Light or Dark (kept on this browser under fc-theme) */
+/* theme (colour scheme): System (follows the device; nothing stored), Light or Dark (kept on this browser under fc-theme) */
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.getElementById('theme'), pop = document.getElementById('themepop');
   if (!btn || !pop) return;
@@ -128,8 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content',
       mode === 'system' ? (/dark/.test(m.media) ? '#161616' : '#ffffff') : (dark ? '#161616' : '#ffffff')));
     btn.dataset.mode = mode;
-    btn.setAttribute('aria-label', 'Colour scheme: ' + NAME[mode]);
-    btn.querySelector('.theme-label').textContent = NAME[mode];
+    btn.querySelector('.theme-label').textContent = NAME[mode] + ' theme';
     pop.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === mode)));
   };
   const open = on => {

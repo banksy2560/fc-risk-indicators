@@ -90,6 +90,7 @@ function paintControls() {
 function paintStrip() {
   const l = stripList();
   swrap.hidden = S.mode !== 't';
+  if (picker) picker.hidden = S.mode !== 't';   // the picker panel holds the strip and the filters, typology view only
   const meta = $('#stripmeta');
   if (meta) {
     const d = stripDomain();
@@ -120,7 +121,7 @@ function stripTo(b, lazy) {
   strip.scrollLeft = Math.max(0, strip.scrollLeft + br.left - sr.left - (sr.width - br.width) / 2);
 }
 /* the strip scrolls sideways with a hidden scrollbar: edge fades and prev/next buttons show that more tabs exist */
-const swrap = $('#stripwrap'), sprev = $('#sprev'), snext = $('#snext');
+const picker = $('#picker'), swrap = $('#stripwrap'), sprev = $('#sprev'), snext = $('#snext');
 function edges() {
   const max = strip.scrollWidth - strip.clientWidth, x = Math.abs(strip.scrollLeft);
   const l = max > 1 && x > 1, r = max > 1 && x < max - 1;
@@ -506,7 +507,9 @@ function colHtml(c, col) {
 function centerHtml(c) {
   const kind = c.k === 't' ? 'Typology' : KIND[c.k];
   return '<div class="col col-t"><button type="button" class="typnode c-' + c.k + '" data-k="center" data-id="' + c.id + '" data-col="m" aria-pressed="false" tabindex="0"><span class="k">' + kind + '<span class="id">' + c.id + '</span></span><span class="nm">' + esc(c.n) + '</span>' +
-    (c.ds ? '<span class="ds">' + esc(c.ds) + '</span>' : '') + '<span class="meta">' + (c.s ? '<span class="sig">Signal strength: ' + esc(FC.SEV[c.s] || c.s) + '</span>' : '') + (c.t ? '<span>' + esc(lab.ct[c.t] || c.t) + '</span>' : '') + c.meta.map(m => '<span>' + esc(m) + '</span>').join('') + '</span>' +
+    (c.ds ? '<span class="ds">' + esc(c.ds) + '</span>' : '') +
+    ((c.s || c.t) ? '<span class="qual">' + (c.s ? '<span class="sig">Signal strength: ' + esc(FC.SEV[c.s] || c.s) + ' <span class="quiet">(not a risk score)</span></span>' : '') + (c.t ? '<span>' + esc(lab.ct[c.t] || c.t) + '</span>' : '') + '</span>' : '') +
+    '<span class="meta">' + c.meta.map(m => { const p = m.match(/^(\d+) (.*)$/); return p ? '<span><b>' + p[1] + '</b> ' + esc(p[2]) + '</span>' : '<span>' + esc(m) + '</span>'; }).join('') + '</span>' +
     '<span class="go" aria-hidden="true">Details<svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></span></button></div>';
 }
 function renderDiagram(first) {
@@ -607,9 +610,10 @@ function paintSel(withLines) {
 }
 
 /* ---------- connectors: typology out to each indicator and each control ----------
-   Wide: a curve from the card's edge to each item. Stacked (phone): one spine runs down a gutter left of the
-   lists, with a short tick into each item, so no line crosses any text. A spine segment is strong when a traced
-   item lies at or below it. Lines only fade in, once, when a view first appears; nothing loops. */
+   Wide: a curve from the card's edge to the edge of the column panel, level with each item, ending in a small port.
+   Stacked (phone): one spine runs down a gutter left of the panels, with a short tick to each item's row, so no line
+   crosses any text. A spine segment is strong when a traced item lies at or below it. Lines only fade in, once,
+   when a view first appears; nothing loops. */
 const NS = 'http://www.w3.org/2000/svg', SPINE = 6, TICK_R = 6;
 function flowOK() {
   if (document.documentElement.dataset.motion === 'off') return false;
@@ -622,7 +626,9 @@ function drawLines(animate, instant) {
   if (box.width < 2 || box.height < 2) return;
   const isFlat = flat();
   const vis = n => n && !n.hidden && n.offsetParent !== null;
-  const focus = focusSel(), rel = focus ? relFor(focus) : null, segs = [];
+  const focus = focusSel(), rel = focus ? relFor(focus) : null, segs = [], dots = [];
+  /* x of a column panel's outer edge (the line meets the panel's hairline, not the text inside it) */
+  const edgeX = (n, side) => { const r = n.closest('.col').getBoundingClientRect(); return (side === 'r' ? r.right : r.left) - box.left; };
   const by = (col, id) => $('.node[data-col="' + col + '"][data-id="' + id + '"]', view);
   const spokes = [];
   M.L.items.forEach(it => { const n = by('l', it.id); if (vis(n)) spokes.push({ n, on: !rel || rel.l.has(it.id), left: true }); });
@@ -630,28 +636,36 @@ function drawLines(animate, instant) {
   if (isFlat) {
     const cr = card.getBoundingClientRect();
     let y = cr.bottom - box.top + 10;
-    const pts = spokes.map(s => { const r = s.n.getBoundingClientRect(); return { y: r.top + r.height / 2 - box.top, x: r.left - box.left, on: s.on }; }).sort((a, b) => a.y - b.y);
+    const pts = spokes.map(s => { const r = s.n.getBoundingClientRect(); return { y: r.top + r.height / 2 - box.top, x: edgeX(s.n, 'l'), on: s.on }; }).sort((a, b) => a.y - b.y);
     let last = -1; pts.forEach((p, i) => { if (rel && p.on) last = i; });
     pts.forEach((p, i) => {
       // spine segment from the previous tick down to this one, then a rounded tick into the item
       const strongSeg = !!rel && i <= last;
       segs.push({ d: 'M' + SPINE + ',' + y + ' V' + (p.y - TICK_R), strong: strongSeg, dim: !!rel && !strongSeg });
       segs.push({ d: 'M' + SPINE + ',' + (p.y - TICK_R) + ' Q' + SPINE + ',' + p.y + ' ' + (SPINE + TICK_R) + ',' + p.y + ' H' + Math.max(SPINE + TICK_R, p.x), strong: !!rel && p.on, dim: !!rel && !p.on });
+      dots.push({ x: Math.max(SPINE + TICK_R, p.x), y: p.y, strong: !!rel && p.on, dim: !!rel && !p.on });
       y = p.y - TICK_R;
     });
   } else {
     const pt = (el, side) => { const r = el.getBoundingClientRect(); return [(side === 'r' ? r.right : r.left) - box.left, r.top + r.height / 2 - box.top]; };
+    const hub = { l: false, r: false };
     spokes.forEach(s => {
-      const a = pt(card, s.left ? 'l' : 'r'), b = pt(s.n, s.left ? 'r' : 'l'), dx = (b[0] - a[0]) / 2;
-      segs.push({ d: 'M' + a[0] + ',' + a[1] + ' C' + (a[0] + dx) + ',' + a[1] + ' ' + (b[0] - dx) + ',' + b[1] + ' ' + b[0] + ',' + b[1], strong: !!rel && s.on, dim: !!rel && !s.on });
+      const a = pt(card, s.left ? 'l' : 'r'), b = [edgeX(s.n, s.left ? 'r' : 'l'), pt(s.n, 'l')[1]], dx = (b[0] - a[0]) / 2;
+      const st = !!rel && s.on, dm = !!rel && !s.on;
+      segs.push({ d: 'M' + a[0] + ',' + a[1] + ' C' + (a[0] + dx) + ',' + a[1] + ' ' + (b[0] - dx) + ',' + b[1] + ' ' + b[0] + ',' + b[1], strong: st, dim: dm });
+      dots.push({ x: b[0], y: b[1], strong: st, dim: dm });
+      const side = s.left ? 'l' : 'r'; if (!hub[side]) hub[side] = { x: a[0], y: a[1], strong: false };
+      if (st) hub[side].strong = true;
     });
+    ['l', 'r'].forEach(k => { if (hub[k]) dots.push({ x: hub[k].x, y: hub[k].y, strong: hub[k].strong, dim: !!rel && !hub[k].strong, hub: true }); });
   }
   svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
   svg.setAttribute('width', box.width);
   svg.setAttribute('height', box.height);
-  const key = (focus ? focus.id : 'all') + '|' + S.id + S.mode + ex.l + ex.r + (isFlat ? 'f' : 'w') + segs.length;
+  const key = (focus ? focus.id : 'all') + '|' + S.id + S.mode + ex.l + ex.r + (isFlat ? 'f' : 'w') + segs.length + '.' + dots.length;
   if (instant && svg.dataset.key === key) {
     $$('path', svg).forEach((p, i) => { if (segs[i]) p.setAttribute('d', segs[i].d); });
+    $$('circle', svg).forEach((c, i) => { if (dots[i]) { c.setAttribute('cx', dots[i].x); c.setAttribute('cy', dots[i].y); } });
     return;
   }
   svg.dataset.key = key;
@@ -662,6 +676,13 @@ function drawLines(animate, instant) {
     p.setAttribute('d', s.d);
     p.setAttribute('class', 'ln' + (s.strong ? ' strong' : '') + (s.dim ? ' dim' : '') + (draw ? ' draw' : ''));
     svg.appendChild(p);
+  });
+  /* ports: where a line meets a panel, and the hub point on each side of the card; drawn after the lines */
+  dots.forEach(o => {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', o.x); c.setAttribute('cy', o.y); c.setAttribute('r', o.hub ? 3.5 : 2.5);
+    c.setAttribute('class', 'pt' + (o.hub ? ' hub' : '') + (o.strong ? ' strong' : '') + (o.dim ? ' dim' : '') + (draw ? ' draw' : ''));
+    svg.appendChild(c);
   });
 }
 let ro = null, rq = 0;

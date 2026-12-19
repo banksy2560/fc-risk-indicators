@@ -90,6 +90,8 @@ function progress() {
   return { done: vs.filter(q => q.o.some(o => S.a.has(o.id))).length, of: vs.length };
 }
 const progText = pg => pg ? pg.done + ' of ' + pg.of + ' questions answered' : '';
+/* step 3 progress: the words, then a short meter of the same fraction (decorative, so hidden from assistive tech) */
+const progHtml = pg => pg ? '<span id="qprogt">' + progText(pg) + '</span><span class="qbar" aria-hidden="true"><i style="--p:' + (pg.of ? (pg.done / pg.of).toFixed(3) : 0) + '"></i></span>' : '';
 const baseSet = (p, c) => X.T.filter(t => !t.x && t.cn.r && t.cn.p.includes(p) && t.cn.c.includes(c));
 function compute() {
   const prod = product(), chs = channels(), C = { prod, chs, matched: [], across: X.T.filter(t => t.x), tags: { rl: new Set(), sg: new Set() }, why: { rl: {}, sg: {} } };
@@ -123,7 +125,7 @@ function stepsHtml() {
   const vis = visQs(prod.id, cids), bySec = {};
   vis.forEach(q => (bySec[q.s] = bySec[q.s] || []).push(q));
   h += '<p class="qh">' + vis.length + ' questions apply to ' + esc(lab.cp[prod.id]) + ' via ' + esc(chs.map(c => lab.cc[c.id]).join(', ').toLowerCase()) + '. Skip any you are unsure about.</p>' +
-    '<p class="qprog" id="qprog">' + progText(progress()) + '</p>';
+    '<p class="qprog" id="qprog">' + progHtml(progress()) + '</p>';
   Q.sections.filter(s => bySec[s.id]).forEach(s => {
     h += '<h3 class="qsub">' + esc(s.t) + '</h3>' + bySec[s.id].map(q => '<fieldset class="q" data-q="' + q.id + '"><legend>' + esc(q.t) + ' <span class="qtype">' + (q.ty === 'multi' ? 'Select all that apply' : 'Select one') + '</span></legend>' +
       (q.h ? '<p class="qh">' + esc(q.h) + '</p>' : '') + q.o.map(o => optHtml(q, o)).join('') +
@@ -159,7 +161,7 @@ function card(t, inner, kind, hid) {
     '<a class="btn quiet sm" href="/#' + t.id + '" data-focus="open-' + t.id + '">Open linkage' + nm + '</a>' +
     (kind === 'manual' ? '<button type="button" class="btn quiet sm sub" data-rm="' + t.id + '" data-focus="rm-' + t.id + '">Remove' + nm + '</button>' :
       kind === 'plain' ? '' : '<button type="button" class="btn quiet sm sub" data-tog="' + t.id + '" data-focus="tog-' + t.id + '">' + (off ? 'Include' : 'Exclude') + nm + '</button>') +
-    '</div></div><p class="dom">' + (off ? '<b class="offtag">Excluded from export</b> | ' : '') + esc(lab.dom[t.d] || '') + ' | ' + t.ni + ' indicators | ' + t.nc + ' controls</p>' + (inner ? '<div class="why">' + inner + '</div>' : '') + '</article>';
+    '</div></div><p class="dom">' + (off ? '<b class="offtag">Excluded from export</b> ' : '') + esc(lab.dom[t.d] || '') + ' · ' + t.ni + ' indicators · ' + t.nc + ' controls</p>' + (inner ? '<div class="why">' + inner + '</div>' : '') + '</article>';
 }
 /* each tier shows its first FEW cards; the rest sit behind a "Show all N" button (state kept in ui.open) */
 const FEW = 5;
@@ -170,7 +172,7 @@ function group(key, title, blurb, items, C) {
   /* the heading counts what goes into the pack, as the tally does; exclusions are named beside it so the two reconcile */
   const xn = items.filter(r => S.x.has(r.t.id)).length;
   return '<section class="tier" data-g="' + key + '" aria-labelledby="' + id + '-h"><h3 id="' + id + '-h">' + esc(title) + ' <span class="n">(' + (items.length - xn) + (xn ? ', plus ' + xn + ' excluded' : '') + ')</span></h3><p class="note">' + blurb + '</p>' +
-    '<div id="' + id + '">' + items.map((r, n) => card(r.t, chipsFor(r, C), '', fold && n >= FEW && !all)).join('') + '</div>' +
+    '<div class="rows" id="' + id + '">' + items.map((r, n) => card(r.t, chipsFor(r, C), '', fold && n >= FEW && !all)).join('') + '</div>' +
     (fold ? '<button type="button" class="more tmore" data-tmore="' + key + '" data-title="' + esc(title) + '" data-n="' + items.length + '" aria-controls="' + id + '" aria-expanded="' + all + '" data-focus="tmore-' + key + '">' + esc(moreText(all, items.length, title)) + '</button>' : '') + '</section>';
 }
 /* the tally counts what goes into the pack: excluded typologies leave their tier and are counted apart */
@@ -188,13 +190,21 @@ function packText(C) {
   if (k('manual')) plus.push(k('manual') + ' added by you');
   return inc.length + ' typolog' + (inc.length === 1 ? 'y goes' : 'ies go') + ' in the pack: these ' + fit + ', plus ' + plus.join(' and ') + '.';
 }
+/* the tally panel shows the same counts as figures: label first for screen readers, the number drawn above it */
+function statsHtml(C) {
+  if (!C.prod || !C.chs.length) return '<p class="tnone">' + esc(tallyText(C)) + '</p>';
+  const n = k => C.matched.filter(r => r.tier === k && !S.x.has(r.t.id)).length;
+  const xn = C.matched.filter(r => S.x.has(r.t.id)).length + C.across.filter(t => S.x.has(t.id)).length;
+  const st = (l, v, cls) => '<div' + (cls ? ' class="' + cls + '"' : '') + '><dt>' + l + '</dt><dd>' + v + '</dd></div>';
+  return '<dl class="stats">' + st('Strong fit', n('strong')) + st('Possible fit', n('possible')) + st('Base fit', n('base')) + (xn ? st('Excluded', xn, 'sx') : '') + '</dl>';
+}
 /* tally parts wrap only between parts, never inside "Base 3" */
 const tallyHtml = tally => tally.split(' · ').map(x => '<span>' + esc(x) + '</span>').join(' · ');
 function renderResults() {
   const C = compute(), box = $('#results'), ok = !!(C.prod && C.chs.length), tally = tallyText(C), prog = progText(progress());
   /* one filled button per view: the export is filled only once it can run, so a blank page does not lead with a dead control */
   let h = '<h2>Relevant typologies</h2><button type="button" class="linkbtn backq" data-backq data-focus="backq">Back to questions</button>' +
-    '<div class="tally"><div class="tl"><p>' + tallyHtml(tally) + '</p>' + (prog ? '<p class="tsub">' + prog + '</p>' : '') + (ok ? '<p class="tsub" id="packsum">' + packText(C) + '</p>' : '') + '</div><div class="acts"><button type="button" class="btn' + (ok ? ' pri' : '') + '" id="pack" data-focus="pack"' + (ok ? ' aria-describedby="packsum"' : ' disabled aria-describedby="packhint"') + '>Export product pack (CSV)</button></div>' +
+    '<div class="tally"><div class="tl">' + statsHtml(C) + (prog ? '<p class="tsub">' + prog + '</p>' : '') + (ok ? '<p class="tsub" id="packsum">' + packText(C) + '</p>' : '') + '</div><div class="acts"><button type="button" class="btn' + (ok ? ' pri' : '') + '" id="pack" data-focus="pack"' + (ok ? ' aria-describedby="packsum"' : ' disabled aria-describedby="packhint"') + '>Export product pack (CSV)</button></div>' +
     (ok ? '' : '<p class="packhint" id="packhint">Choose a product and at least one channel to export a pack.</p>') + '</div>';
   const by = k => C.matched.filter(r => r.tier === k);
   /* a blank page offers one illustrative example, so the results can be seen working in one step */
@@ -209,8 +219,8 @@ function renderResults() {
   }
   const manual = [...S.i].map(id => X.TM[id]).filter(t => t && !C.matched.some(r => r.t.id === t.id) && !t.x);
   /* the heading stays a real heading outside the disclosure; the summary only names what opens */
-  if (manual.length) h += '<section class="tier" aria-labelledby="tier-man-h"><h3 id="tier-man-h">Added by you <span class="n">(' + manual.length + ')</span></h3><details data-g="man" open><summary>List the ' + manual.length + ' typolog' + (manual.length === 1 ? 'y' : 'ies') + ' you added</summary>' + manual.map(t => card(t, '', 'manual')).join('') + '</details></section>';
-  h += '<section class="tier" aria-labelledby="tier-across-h"><h3 id="tier-across-h">Applies across all products <span class="n">(' + C.across.length + ')</span></h3><p class="note">Cross-cutting typologies are not tied to one product or channel, so they are listed apart from the ranking.</p><details data-g="across"' + (ui.open.across ? ' open' : '') + '><summary>Show the ' + C.across.length + ' cross-cutting typologies</summary>' + C.across.map(t => card(t, '')).join('') + '</details></section>';
+  if (manual.length) h += '<section class="tier" aria-labelledby="tier-man-h"><h3 id="tier-man-h">Added by you <span class="n">(' + manual.length + ')</span></h3><details data-g="man" open><summary>List the ' + manual.length + ' typolog' + (manual.length === 1 ? 'y' : 'ies') + ' you added</summary><div class="rows">' + manual.map(t => card(t, '', 'manual')).join('') + '</div></details></section>';
+  h += '<section class="tier" aria-labelledby="tier-across-h"><h3 id="tier-across-h">Applies across all products <span class="n">(' + C.across.length + ')</span></h3><p class="note">Cross-cutting typologies are not tied to one product or channel, so they are listed apart from the ranking.</p><details data-g="across"' + (ui.open.across ? ' open' : '') + '><summary>Show the ' + C.across.length + ' cross-cutting typologies</summary><div class="rows">' + C.across.map(t => card(t, '')).join('') + '</div></details></section>';
   const excl = [...S.x].map(id => X.TM[id]).filter(Boolean);
   if (excl.length) h += '<p class="note xnote">Excluded by you: ' + excl.length + '. Excluded cards are dimmed and left out of the export.</p>';
   const shown = new Set([...C.matched.map(r => r.t.id), ...C.across.map(t => t.id), ...manual.map(t => t.id)]);
@@ -225,7 +235,8 @@ function renderResults() {
   const live = $('#pmlive'); if (live && live.textContent !== tally) live.textContent = tally;
   const dk = $('#docktally'); if (dk) dk.innerHTML = tallyHtml(tally);   // wraps only between parts
   const dq = $('#dockprog'); if (dq) dq.textContent = prog;
-  const qp = $('#qprog'); if (qp) qp.textContent = prog;
+  const qp = $('#qprog'), pg = progress();
+  if (qp) { const qt = $('#qprogt', qp), qi = $('.qbar i', qp); if (qt && qi && pg) { qt.textContent = prog; qi.style.setProperty('--p', pg.of ? (pg.done / pg.of).toFixed(3) : 0); } else qp.innerHTML = progHtml(pg); }
   $$('#steps .clr', root).forEach(b => { b.hidden = !QBY[b.dataset.clr].o.some(o => S.a.has(o.id)); });
   const dp = $('#dockpack'); if (dp) dp.disabled = !ok;
   dockOk = ok; dock(); fade();
@@ -301,10 +312,10 @@ function gridHtml() {
     const body = groups.map(x => {
       const cards = x.ts.map(t => {
         const hid = fold && !all && k++ >= GFOLD;
-        return '<article class="mcard"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span class="nm">' + esc(t.n) + '</span></h4><div class="acts"><a class="btn quiet sm" href="/#' + t.id + '">Open linkage<span class="sr"> ' + esc(t.n) + '</span></a></div></div><p class="dom">' + t.ni + ' indicators | ' + t.nc + ' controls</p></article>';
+        return '<article class="mcard"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span class="nm">' + esc(t.n) + '</span></h4><div class="acts"><a class="btn quiet sm" href="/#' + t.id + '">Open linkage<span class="sr"> ' + esc(t.n) + '</span></a></div></div><p class="dom">' + t.ni + ' indicators · ' + t.nc + ' controls</p></article>';
       });
       const allHid = cards.every(h => h.startsWith('<article class="mcard" hidden'));
-      return '<section class="gdom"' + (allHid ? ' hidden' : '') + '><h3 class="gdh">' + esc(lab.dom[x.d] || x.d) + ' <span class="n">(' + x.ts.length + ')</span></h3>' + cards.join('') + '</section>';
+      return '<section class="gdom"' + (allHid ? ' hidden' : '') + '><h3 class="gdh">' + esc(lab.dom[x.d] || x.d) + ' <span class="n">(' + x.ts.length + ')</span></h3><div class="rows">' + cards.join('') + '</div></section>';
     }).join('');
     h += '<div class="glist" id="glist" tabindex="-1"><h2>' + esc(lab.cp[p]) + ' via ' + esc(lab.cc[c]) + ' <span class="n">(' + l.length + ')</span></h2>' +
       '<p class="acts"><button type="button" class="btn quiet sm" data-backgrid data-focus="backgrid">Back to grid</button><a class="btn sm" href="/#cb=' + p + '~' + c + '">Browse in the linkage view</a><button type="button" class="btn sm" data-assess="' + p + '~' + c + '">Assess this product</button></p>' +

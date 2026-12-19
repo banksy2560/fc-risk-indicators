@@ -32,6 +32,7 @@ indicators:
   - money_laundering/ML-SHELL
   - other_predicate/OP-FUELSMUG
   - terrorist_financing/TF-NPO
+  - human_trafficking_modern_slavery/HT-SEXTORT
   evidence:
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
@@ -65,8 +66,34 @@ indicators:
   false_positive_notes: Genuine international payments or planned crypto purchases by established customers.
   status: draft
   provenance: ai_drafted
-  evidence_basis: ai_draft_unreviewed
+  evidence_basis: regulator_typology
   confidence: unassessed
+  taxonomy_nodes:
+  - money_laundering/ML-MULE
+  - other_predicate/OP-MKTABUSE
+  - fraud/FR-BEC
+  - fraud/FR-SCOMP
+  evidence:
+  - source_id: SRC-FCA
+    authority: UK Financial Conduct Authority
+    source_type: regulator
+    publication: 'Money mules: mule activity and cashing out findings'
+    url: https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings
+    published: '2026-09-23'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: efb6e4db3d509656cb433f168b854c6e331c18c03fdaf5ca2333455d1d5980f0
+      of: extracted_text
+    excerpt: Crypto cash-outs were lower in volume but larger in value, suggest more selective use as a
+      deliberate laundering route.
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
 - id: IND-TXN-003
   name: Account receiving funds from multiple apparent fraud victims
   description: A new or low-activity account receives payments from several unrelated individuals who
@@ -987,8 +1014,33 @@ indicators:
   false_positive_notes: Legitimate first-time investors.
   status: draft
   provenance: ai_drafted
-  evidence_basis: ai_draft_unreviewed
+  evidence_basis: regulator_typology
   confidence: unassessed
+  taxonomy_nodes:
+  - cyber_enabled/CY-RANSOM
+  - human_trafficking_modern_slavery/HT-SEXTORT
+  evidence:
+  - source_id: SRC-FINCEN
+    authority: FinCEN (US Treasury)
+    source_type: fiu
+    publication: FinCEN Notice on Financially Motivated Sextortion (FIN-2025-NTC2)
+    url: https://www.fincen.gov/system/files/2025-09/FinCEN-Notice-FMS-508C.pdf
+    published: '2025-09-08'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 77e3968de8faaa979e7958d1e3056b5d477a0ead95401ff20999ff3743fb4598
+      of: pdf_bytes
+    excerpt: purchases CVC through a P2P platform and subsequently transfers the CVC to an unhosted CVC
+      wallet with exposure to illicit finance risk based on blockchain analytics or to a CVC wallet with
+      whom the customer has had no prior transaction relationship
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
 - id: IND-TXN-056
   name: Large transfers to or from unhosted wallets without ownership proof
   description: High-value transfers involve self-hosted addresses where the customer has not demonstrated
@@ -3128,3 +3180,420 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-14-ingest
+- id: IND-TXN-175
+  name: Cash-out concentrated between the second and fifth mule account
+  description: "Fraud proceeds move through more than one mule account and are cashed out mainly between the second and fifth account in the chain, often once the payments have been split into smaller amounts."
+  category: transaction
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - account_transactions
+  - payment_data
+  false_positive_notes: Ordinary multi-hop supplier payments and marketplace settlements can cross several accounts.
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - money_laundering/ML-MULE
+  - fraud/FR-XBMULE
+  - cyber_enabled/CY-ATOMULE
+  evidence:
+  - source_id: SRC-FCA
+    authority: UK Financial Conduct Authority
+    source_type: regulator
+    publication: "Money mules: mule activity and cashing out findings"
+    url: https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings
+    published: '2026-09-23'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: efb6e4db3d509656cb433f168b854c6e331c18c03fdaf5ca2333455d1d5980f0
+      of: extracted_text
+    excerpt: "cashing out activity was mainly concentrated between the second and fifth mule accounts, with the highest concentration at the second mule account."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-TXN-176
+  name: Small repeated remittances to one or two people abroad with no apparent family link
+  description: "An adult customer sends frequent low-value transfers, often below CAD 200 and often through a money-service app, to one or a few personal recipients in a jurisdiction assessed as higher risk for child sexual exploitation, with no apparent family or other legitimate connection. Sex, age or nationality alone is not a ground for suspicion."
+  category: transaction
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  - investigator_judgement
+  data_sources:
+  - remittance_data
+  - payment_references
+  - kyc_file
+  false_positive_notes: "Family support, education payments and diaspora remittances are common and lawful. Look for repetition, the absence of a credible link, and other indicators together."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: "Frequent transfers of low-value funds by a male to one or a few recipients, often female, located in a jurisdiction(s) at high-risk for child sexual exploitation, in a short timeframe and who has no apparent familial or other legitimate connection to the recipient."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-TXN-177
+  name: Cross-border payments timed to the recipient daytime
+  description: "Low-value cross-border transfers cluster in the late evening or early morning for the sender, consistent with daytime for a recipient in another time zone, and often go to a younger recipient."
+  category: transaction
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - remittance_data
+  - payment_timestamps
+  false_positive_notes: "Shift workers, travellers and people paying family in another time zone send at these hours."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: "Frequent transfers of low-value funds by a male (usually aged over 40), to younger recipients, often female, in a jurisdiction(s) at high-risk for child sexual exploitation through online banking or money services business, including digital platforms, often in the late evening/early morning hours."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-TXN-178
+  name: Support-style remittance references that do not match the amounts sent
+  description: "The payment text refers to school expenses, family support, medical bills, allowances or a similar support purpose, but the amounts are smaller, or the payments more frequent, than that description would imply."
+  category: transaction
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - payment_references
+  - remittance_data
+  false_positive_notes: People use short labels such as family support for genuine help of varying size.
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: "Remittance information or transaction details that refer to expenses paid (such as school expenses, family support, medical bills, allowances, allotment) but does not align with the smaller amounts or frequency of the funds that were actually sent."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-TXN-179
+  name: Flights or hotels booked close to payments into a higher-risk country
+  description: "Flight, hotel or taxi charges fall shortly before or after transfers to a jurisdiction assessed as higher risk for child sexual exploitation, or the travel is longer or more frequent than expected for that customer."
+  category: transaction
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - investigator_judgement
+  data_sources:
+  - card_transactions
+  - remittance_data
+  false_positive_notes: "Ordinary holidays, family visits and business travel produce the same merchants."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: "Travel related expenses (e.g., flight bookings, hotel and taxi charges) that occur closely before or after transfers to a jurisdiction at high-risk for child sexual exploitation."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-TXN-180
+  name: Recurring virtual-asset payments to one address or one controller
+  description: "Small virtual-asset payments repeat to one address, or to a group of addresses controlled by the same party, in a pattern consistent with a subscription."
+  category: transaction
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - external_intel
+  data_sources:
+  - blockchain_analytics
+  - withdrawal_addresses
+  false_positive_notes: "Legitimate subscriptions, payroll and exchange batching also pay one address repeatedly."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: "Re-occurring, virtual currency payments to one address, or a group of addresses controlled by the same individual or entity, for the possible subscription of child sexual abuse material."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-TXN-181
+  name: Peer-to-peer memos that are sexual or name a social-media or file-sharing site
+  description: "Frequent low-value peer-to-peer transfers carry sexually explicit words, a social-media name, or a reference to a file-sharing or creator-streaming site, including sites said to host artificially generated material."
+  category: transaction
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - payment_references
+  - account_transactions
+  false_positive_notes: Adults pay lawful creators and use informal language. Slang and namesakes need a second indicator.
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: "Frequent, low-value transfers, to or through peer-to-peer funds transfer platforms, often with sexually explicit references, references to social media platforms, and/or references to file sharing and creator-content streaming websites, including those hosting artificial intelligence generated material."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-TXN-182
+  name: High-value payments to an overseas child-like doll manufacturer with unusual freight
+  description: "The customer pays a manufacturer of child-like sex dolls, often overseas and often alongside atypical shipping charges or purchases of clothing and accessories, in an amount that does not fit their income or the rest of the account."
+  category: transaction
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  - investigator_judgement
+  data_sources:
+  - card_transactions
+  - payment_references
+  false_positive_notes: Lawful adult products and ordinary freight can resemble a single purchase. Assess with profile and any other indicators.
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: High-value purchase(s) from sex doll manufacturer(s) that appears excessive or not in line with expected income.
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-TXN-183
+  name: Young customer sends several small round peer-to-peer payments to a new person
+  description: "A minor or young adult sends a short series of low, round peer-to-peer payments, often tens of dollars and totalling a few hundred dollars or less, to a person they have not paid before. The recipient may be in a jurisdiction named in sextortion reporting, and the young customer may have no connection to that place. The receiving customer may move the funds on at once."
+  category: transaction
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  - customer_behaviour
+  data_sources:
+  - account_transactions
+  - payment_references
+  - kyc_file
+  false_positive_notes: "Pocket money, shared bills and gifts between young people are common. Age alone is not a ground for suspicion."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-SEXTORT
+  evidence:
+  - source_id: SRC-FINCEN
+    authority: FinCEN (US Treasury)
+    source_type: fiu
+    publication: FinCEN Notice on Financially Motivated Sextortion (FIN-2025-NTC2)
+    url: https://www.fincen.gov/system/files/2025-09/FinCEN-Notice-FMS-508C.pdf
+    published: '2025-09-08'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 77e3968de8faaa979e7958d1e3056b5d477a0ead95401ff20999ff3743fb4598
+      of: pdf_bytes
+    excerpt: "makes a series of P2P transfers that may be low, round dollar amounts (e.g., between $10-50) that are hundreds of dollars or less over a short period of time to an individual, or individuals, with whom the customer has no prior transaction relationship."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-TXN-184
+  name: Payment memo pleads or asks for pictures or videos to be deleted
+  description: "Payment text uses pleading or threatening language, or asks for pictures or videos to be deleted, often late at night or early in the morning."
+  category: transaction
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - payment_references
+  - payment_timestamps
+  false_positive_notes: "Customers reuse short notes. Read the words with the customer's age, the new payee and the speed of the payments."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-SEXTORT
+  evidence:
+  - source_id: SRC-FINCEN
+    authority: FinCEN (US Treasury)
+    source_type: fiu
+    publication: FinCEN Notice on Financially Motivated Sextortion (FIN-2025-NTC2)
+    url: https://www.fincen.gov/system/files/2025-09/FinCEN-Notice-FMS-508C.pdf
+    published: '2025-09-08'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 77e3968de8faaa979e7958d1e3056b5d477a0ead95401ff20999ff3743fb4598
+      of: pdf_bytes
+    excerpt: "payment memos with messages indicating extortion (e.g., “delete the pictures,” “please stop”) and typically occur during late night and early morning hours."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-TXN-185
+  name: Several money orders cashed from strangers who live far away
+  description: "The customer deposits or cashes several money orders, often a few hundred dollars or less, from people they have not dealt with before and who are far from the customer, with no apparent lawful purpose."
+  category: transaction
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - investigator_judgement
+  data_sources:
+  - payment_records
+  - kyc_file
+  false_positive_notes: Families and small businesses still use money orders for genuine distant payments.
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-SEXTORT
+  evidence:
+  - source_id: SRC-FINCEN
+    authority: FinCEN (US Treasury)
+    source_type: fiu
+    publication: FinCEN Notice on Financially Motivated Sextortion (FIN-2025-NTC2)
+    url: https://www.fincen.gov/system/files/2025-09/FinCEN-Notice-FMS-508C.pdf
+    published: '2025-09-08'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 77e3968de8faaa979e7958d1e3056b5d477a0ead95401ff20999ff3743fb4598
+      of: pdf_bytes
+    excerpt: deposits or cashes multiple money orders that may be hundreds of dollars or less from individuals with whom the customer previously had no interaction and who may be geographically distant from the customer’s location with no business or apparent lawful purpose.
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing

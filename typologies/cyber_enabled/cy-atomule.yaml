@@ -50,6 +50,11 @@ typology:
   - FATF, Illicit Financial Flows from Cyber-Enabled Fraud (2023) [unverified]
   - Europol, European Money Mule Action (EMMA) press releases (annual editions, e.g. EMMA 9, 2023) [replacement
     suggested, unverified]
+  - 'UK FCA, Money mules: mule activity and cashing out findings (2026-09-23) <https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings>
+    [agent-retrieved 2026-12-18]'
+  - 'FinCEN, Financial Trend Analysis: Identity-Related Suspicious Activity Trends in Bank Secrecy Act
+    Data, 2019-2025 (press release 2026-12-18) <https://home.treasury.gov/news/press-releases/sb0718>
+    [agent-retrieved 2026-12-18]'
   indicators:
   - ref: IND-BEH-011
     legacy_id: CY-ATOMULE-001
@@ -137,3 +142,24 @@ typology:
     - CTL-068
     - CTL-171
     - CTL-083
+  - ref: IND-TXN-175
+    context: Cash-out in the FCA review sat mainly between the second and fifth account, most often at
+      the second.
+    false_positive_context: Short commercial payment chains.
+    controls:
+    - CTL-051
+    - CTL-040
+  - ref: IND-BEH-131
+    context: The account is used again for mule activity, or for more than one fraud type, before it
+      is closed.
+    false_positive_context: Repeat victimisation rather than complicit reuse.
+    controls:
+    - CTL-051
+    - CTL-048
+  - ref: IND-PRD-073
+    context: Card payments were the most common cash-out, as many small transactions or larger payments
+      to local shops.
+    false_positive_context: Ordinary card spending after a legitimate credit.
+    controls:
+    - CTL-051
+    - CTL-150

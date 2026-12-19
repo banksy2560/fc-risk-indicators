@@ -53,6 +53,9 @@ typology:
   - UK Finance, Annual Fraud Report (specify year, e.g. 2025) <https://www.ukfinance.org.uk/> [corrected,
     agent-reviewed]
   - FinCEN, advisories on identity-related fraud (general) [too vague, unverified]
+  - 'FinCEN, Financial Trend Analysis: Identity-Related Suspicious Activity Trends in Bank Secrecy Act
+    Data, 2019-2025 (press release 2026-12-18) <https://home.treasury.gov/news/press-releases/sb0718>
+    [agent-retrieved 2026-12-18]'
   indicators:
   - ref: IND-DOC-006
     legacy_id: FR-IDT-001

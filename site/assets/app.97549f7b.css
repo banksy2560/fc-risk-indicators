@@ -492,13 +492,13 @@ fieldset.q legend{font-weight:var(--w-strong);line-height:var(--lh-snug);padding
 .res .tally .packhint{flex:1 1 100%;font-size:var(--t-footnote);line-height:var(--lh-snug);color:var(--ink-3)}
 @media (max-width:560px){.res .tally .acts .btn{width:100%}}
 /* the counts as figures, hairlines between them; label first in the markup, the number drawn above it */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,5.5rem),1fr));gap:var(--s-3) 0;margin:0 0 var(--s-3)}
-.stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px;min-width:0;padding:0 var(--s-4)}
-.stats>div:first-child{padding-left:0}
-.stats>div+div{border-left:var(--hair) solid var(--rule)}
-.stats dt{font-size:var(--t-footnote);line-height:var(--lh-snug);color:var(--ink-3)}
-.stats dd{margin:0;font-size:var(--t-title2);font-weight:var(--w-display);line-height:var(--lh-tight);letter-spacing:var(--tr-head);font-variant-numeric:tabular-nums;color:var(--ink)}
-.stats .sx dd{color:var(--ink-2)}
+.tstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,5.5rem),1fr));gap:var(--s-3) 0;margin:0 0 var(--s-3)}
+.tstats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px;min-width:0;padding:0 var(--s-4)}
+.tstats>div:first-child{padding-left:0}
+.tstats>div+div{border-left:var(--hair) solid var(--rule)}
+.tstats dt{font-size:var(--t-footnote);line-height:var(--lh-snug);color:var(--ink-3)}
+.tstats dd{margin:0;font-size:var(--t-title2);font-weight:var(--w-display);line-height:var(--lh-tight);letter-spacing:var(--tr-head);font-variant-numeric:tabular-nums;color:var(--ink)}
+.tstats .sx dd{color:var(--ink-2)}
 .res .xnote{margin-top:var(--s-4)}
 .res .try .linkbtn{font-size:inherit}
 .res .packnote{margin-top:var(--s-4);font-size:var(--t-footnote);line-height:var(--lh-snug)}

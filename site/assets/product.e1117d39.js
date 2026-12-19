@@ -196,7 +196,7 @@ function statsHtml(C) {
   const n = k => C.matched.filter(r => r.tier === k && !S.x.has(r.t.id)).length;
   const xn = C.matched.filter(r => S.x.has(r.t.id)).length + C.across.filter(t => S.x.has(t.id)).length;
   const st = (l, v, cls) => '<div' + (cls ? ' class="' + cls + '"' : '') + '><dt>' + l + '</dt><dd>' + v + '</dd></div>';
-  return '<dl class="stats">' + st('Strong fit', n('strong')) + st('Possible fit', n('possible')) + st('Base fit', n('base')) + (xn ? st('Excluded', xn, 'sx') : '') + '</dl>';
+  return '<dl class="tstats">' + st('Strong fit', n('strong')) + st('Possible fit', n('possible')) + st('Base fit', n('base')) + (xn ? st('Excluded', xn, 'sx') : '') + '</dl>';
 }
 /* tally parts wrap only between parts, never inside "Base 3" */
 const tallyHtml = tally => tally.split(' · ').map(x => '<span>' + esc(x) + '</span>').join(' · ');

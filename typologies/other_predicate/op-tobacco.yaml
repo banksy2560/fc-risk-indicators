@@ -43,6 +43,7 @@ typology:
   - WHO FCTC, Protocol to Eliminate Illicit Trade in Tobacco Products (2012) [corrected, unverified]
   - OECD and EUIPO, public material on illicit trade [replacement suggested, unverified]
   - World Customs Organization, public material on tobacco smuggling [replacement suggested, unverified]
+  - 'AUSTRAC, Your reporting makes a real world of difference (2026-12-15) <https://www.austrac.gov.au/news-and-media/article/your-reporting-makes-real-world-difference> [agent-retrieved 2026-12-21]'
   indicators:
   - ref: IND-TXN-125
     legacy_id: OP-TOBACCO-001
@@ -101,3 +102,12 @@ typology:
     controls:
     - CTL-125
     - CTL-097
+  - ref: IND-CUS-012
+    context: Retail tobacconists or linked merchants generate high EFTPOS or payment-platform sales revenue inconsistent with their stated business model, with funds transferred onward to accounts at other regulated businesses.
+    false_positive_context: High-turnover convenience stores or multi-site retailers can legitimately process high EFTPOS volumes; benchmark against peer store size and inventory.
+    controls:
+    - CTL-055
+    - CTL-057
+    - CTL-023
+    references:
+    - 'AUSTRAC, Your reporting makes a real world of difference (2026-12-15) <https://www.austrac.gov.au/news-and-media/article/your-reporting-makes-real-world-difference> [agent-retrieved 2026-12-21]'

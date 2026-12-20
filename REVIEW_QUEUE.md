@@ -62,6 +62,14 @@ Maker/checker pending for the new typology OP-FUELSMUG, 7 new indicators (IND-BE
 - IND-PRD-001 now has NCA evidence from a case where a foreign national convicted abroad bought London property without a mortgage. The NCA describes the funds as allegedly laundered; the UWO cases ended in settlements, not convictions in the UK.
 - IND-TYP-053, IND-TXN-001, IND-OWN-006, IND-CUS-003, IND-BEH-026, IND-BEH-029, IND-DOC-052 and IND-PRD-001 are v0.1 indicators. Their new `evidence` and `review` blocks cover only the new sources, not the original drafts. `taxonomy_nodes` on these indicators now list every typology that links them.
 
+## 2026-12-21 scan (PR #21)
+- Maker/checker review pending for 4 new canonical indicators (IND-BEH-131, IND-CPT-068, IND-TXN-175, IND-TYP-072), 1 new control (CTL-180), updated evidence blocks on 4 existing indicators (IND-CPT-019, IND-CUS-012, IND-TYP-038, IND-OWN-001) and 9 new typology-indicator links across PF-DPRKREV, FR-APP, FR-IMP, ML-PMLN, SANC-ENABLERS and OP-TOBACCO. See [CHANGELOG.md](CHANGELOG.md).
+- IND-BEH-131 and IND-CPT-068 (FBI IC3 I-121726-PSA, TraderTraitor CITA Lab campaign) are linked to PF-DPRKREV. Reviewers may also consider linking them to CY-ATO or OP-CYBERPROC if the repo expands to non-DPRK recruitment-lure crypto heists.
+- CTL-180 (endpoint detection and ban on executing external recruitment code on corporate or BYOD devices) is an information-security/endpoint control placed in `controls/data_and_technology.yaml`. Confirm whether it stays distinct from CTL-177 (privileged access and user-activity monitoring).
+- IND-TXN-175 (urgent transfer pitched just below daily bank limit after family-impersonation contact) references AUD 5,000 as an example from the Australian NASC alert; canonical wording is generalised to any daily transfer limit. Confirm it is distinct enough from IND-TXN-063 (first high-value payment to new payee under time pressure).
+- IND-TYP-072, IND-TYP-038 and IND-OWN-001 cite the Europol EFECTA 2026 press release (16 Dec 2026). Once the full EFECTA 2026 PDF is ingested or reviewed, consider replacing or supplementing the press-release excerpts with page-level report citations.
+- IND-CPT-019, IND-CUS-012, IND-TYP-038 and IND-OWN-001 are v0.1 indicators; their new `evidence` and `review` blocks cover only the 2026-12-21 sources, not the original v0.1 drafts.
+
 ## Data quality
 - Singleton indicators kept original wording and some generic default `detection_type` / `data_sources` / `false_positive_notes`.
 - All citations are unverified (see README).

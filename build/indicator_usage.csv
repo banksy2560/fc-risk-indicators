@@ -128,11 +128,12 @@ IND-BEH-126,"Gambler conceals identity or location with repeated VPN use, many d
 IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,behavioural,medium,1,ML-PENSION
 IND-BEH-129,High-risk gambling customer recruited as an affiliate or referrer and paid commissions,behavioural,high,1,ML-CASINO
 IND-BEH-130,High-risk relationships kept for commercial value despite known criminal links,behavioural,high,1,XC-INSTITUTIONAL
-IND-BEH-131,Same account used again for muling and for more than one fraud type,behavioural,high,2,CY-ATOMULE;ML-MULE
+IND-BEH-131,Unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified code,behavioural,high,1,PF-DPRKREV
 IND-BEH-132,Customer continues a payment after a no-match on the payee name,behavioural,high,1,FR-ATO
 IND-BEH-133,"Spend on VPN, encryption or tools that wipe online tracking",behavioural,medium,1,HT-OCSE
 IND-BEH-134,Repeated purchases on chat games known to be used by children,behavioural,medium,1,HT-OCSE
 IND-BEH-135,Spend on screen-capture or livestream software that does not fit the job,behavioural,medium,1,HT-OCSE
+IND-BEH-136,Same account used again for muling and for more than one fraud type,behavioural,high,2,CY-ATOMULE;ML-MULE
 IND-CPT-001,Customs broker or freight forwarder with unusually high disbursements,counterparty,medium,1,BC-FACILIT
 IND-CPT-002,Third party has no anti-bribery policy or refuses audit rights,counterparty,medium,1,BC-FACILIT
 IND-CPT-003,Intermediary introduced by official or customer insists on use,counterparty,high,1,BC-FACILIT
@@ -151,7 +152,7 @@ IND-CPT-015,Use of OTC desks or brokers with minimal due diligence for conversio
 IND-CPT-016,Intermediary or broker with no track record and aggressive marketing,counterparty,high,2,EC-CARBON;ML-PENSION
 IND-CPT-017,Seafood sales through traders with no traceability,counterparty,medium,1,EC-FISHING
 IND-CPT-018,Payments to public officials to obtain permits or bypass controls,counterparty,high,2,EC-LOGGING;EC-WILDLIFE
-IND-CPT-019,Beneficiary account name mismatch or no-match result,counterparty,medium,1,FR-APP
+IND-CPT-019,Beneficiary account name mismatch or no-match result,counterparty,medium,2,FR-APP;FR-IMP
 IND-CPT-020,Change of beneficiary bank details close to a payment,counterparty,high,1,FR-BEC
 IND-CPT-021,Merchant chargeback ratio above scheme thresholds,counterparty,high,1,FR-CNP
 IND-CPT-022,Transaction laundering through front merchants,counterparty,high,2,FR-BUST;FR-CNP
@@ -200,10 +201,11 @@ IND-CPT-064,Receiving exchange or remitter advertises 'no KYC' or claims false r
 IND-CPT-065,Payment provider rebrands to distance itself from a marketplace hit by enforcement or takedown,counterparty,medium,1,CY-GUARANTEE
 IND-CPT-066,Depositor names or contact details appear fictitious or are reused across many deposits,counterparty,medium,1,ML-CUCKOO
 IND-CPT-067,"Business spend on telecoms, numbers, hosting or computing capacity out of line with its profile",counterparty,medium,1,FR-SCOMP
-IND-CPT-068,Unusually high payments to file-storage or website-hosting firms,counterparty,medium,1,HT-OCSE
+IND-CPT-068,Purported recruiting or counterparty firm operates from a newly registered or lookalike domain with sparse digital footprint,counterparty,medium,1,PF-DPRKREV
 IND-CPT-069,Repeated small payments to firms that process for adult or file-hosting merchants,counterparty,medium,1,HT-OCSE
 IND-CPT-070,"Payments to webcam, dating or adult sites that include a chat function",counterparty,medium,1,HT-OCSE
 IND-CPT-071,Money in from a creator platform and money out for a domain or for hosting,counterparty,medium,1,HT-OCSE
+IND-CPT-072,Unusually high payments to file-storage or website-hosting firms,counterparty,medium,1,HT-OCSE
 IND-CUS-001,Wealth or spending inconsistent with known means,customer,high,6,BC-KLEPTO;ML-HVG;ML-PENSION;ML-PEP;ML-REALESTATE;TX-SKIM
 IND-CUS-002,Account activity inconsistent with declared occupation or income,customer,medium,6,CY-ATOMULE;CY-DARKNET;CY-MVTS;CY-NEOBANK;ML-MULE;ML-STRUCT
 IND-CUS-003,Adverse media on customer or associates,customer,high,9,BC-KLEPTO;EC-FISHING;EC-LOGGING;EC-WASTE;EC-WILDLIFE;HT-OCSE;OP-FUELSMUG;TF-LONEACTOR;XC-CUSTOMER
@@ -215,7 +217,7 @@ IND-CUS-008,One person holding multiple identities or accounts,customer,medium,4
 IND-CUS-009,Inconsistent or synthetic identity data at onboarding,customer,medium,4,OP-CYBERPROC;PF-DPRKREV;TF-CROWDFUND;TF-VASP
 IND-CUS-010,Newly established customer with rapid high-value activity,customer,high,5,CY-GIGPLAT;OP-MKTABUSE;SANC-OILCAP;TF-STATESPONSOR;TX-VATFRAUD
 IND-CUS-011,No evidence of real operations,customer,high,4,ML-PENSION;ML-SHELL;PF-DPRKREV;TX-TRANSFERPRICE
-IND-CUS-012,Business revenue inconsistent with staffing or operating costs,customer,medium,2,HT-TRAFFICK;TX-PAYROLL
+IND-CUS-012,Business revenue inconsistent with staffing or operating costs,customer,medium,3,HT-TRAFFICK;OP-TOBACCO;TX-PAYROLL
 IND-CUS-013,Cash-intensive business,customer,medium,2,OP-TOBACCO;XC-CUSTOMER
 IND-CUS-014,Recent change of contact or delivery details,customer,high,2,FR-ATO;FR-VULN
 IND-CUS-015,Accounts held via family members or associates,customer,high,1,BC-KLEPTO
@@ -660,7 +662,7 @@ IND-TXN-169,One card or phone number used to make cash deposits into many unrela
 IND-TXN-170,Repeated very low-value payments to one recipient carrying messages,transaction,medium,1,OP-PAYTEXT
 IND-TXN-171,"High volume of small payments through phone-number payment aliases, quickly forwarded",transaction,high,2,OP-GAMBLE;OP-SCAMBLE
 IND-TXN-174,"Same-day large payments to a refinery or distributor for fuel exports, then matching inbound payments from unpermitted or newly formed firms",transaction,high,1,OP-FUELSMUG
-IND-TXN-175,Cash-out concentrated between the second and fifth mule account,transaction,high,3,CY-ATOMULE;FR-XBMULE;ML-MULE
+IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,transaction,high,2,FR-APP;FR-IMP
 IND-TXN-176,Small repeated remittances to one or two people abroad with no apparent family link,transaction,high,1,HT-OCSE
 IND-TXN-177,Cross-border payments timed to the recipient daytime,transaction,medium,1,HT-OCSE
 IND-TXN-178,Support-style remittance references that do not match the amounts sent,transaction,medium,1,HT-OCSE
@@ -671,6 +673,7 @@ IND-TXN-182,High-value payments to an overseas child-like doll manufacturer with
 IND-TXN-183,Young customer sends several small round peer-to-peer payments to a new person,transaction,high,1,HT-SEXTORT
 IND-TXN-184,Payment memo pleads or asks for pictures or videos to be deleted,transaction,high,1,HT-SEXTORT
 IND-TXN-185,Several money orders cashed from strangers who live far away,transaction,medium,1,HT-SEXTORT
+IND-TXN-186,Cash-out concentrated between the second and fifth mule account,transaction,high,3,CY-ATOMULE;FR-XBMULE;ML-MULE
 IND-TYP-001,Same external wallet used by multiple unrelated customers,typology_specific,high,2,CY-ATM;CY-UNHOSTED
 IND-TYP-002,Destination wallet linked to scam or fraud clusters,typology_specific,high,2,CY-ATM;FR-SCOMP
 IND-TYP-003,Operator lacks effective transaction monitoring,typology_specific,medium,1,CY-ATM
@@ -708,7 +711,7 @@ IND-TYP-034,"Settlement via trade, invoices or gold",typology_specific,medium,1,
 IND-TYP-035,Vehicle purchased for cash and exported quickly,typology_specific,medium,1,ML-HVG
 IND-TYP-036,Circular trade or invoices among connected entities,typology_specific,high,1,ML-LOANBACK
 IND-TYP-037,Activities do not match stated objects,typology_specific,medium,1,ML-NPO
-IND-TYP-038,Complex use of multiple services for single flow,typology_specific,medium,1,ML-PMLN
+IND-TYP-038,Complex use of multiple services for single flow,typology_specific,medium,2,ML-PMLN;SANC-ENABLERS
 IND-TYP-039,Currency denomination or condition anomalies,typology_specific,low,1,ML-STRUCT
 IND-TYP-040,Phantom shipment indicators,typology_specific,high,1,ML-TBML
 IND-TYP-041,Bulk company formation for undisclosed clients,typology_specific,high,1,ML-TCSP
@@ -742,3 +745,4 @@ IND-TYP-068,"Royalty, licence or intangible-asset payments concentrated in a low
 IND-TYP-069,"Exposure to guarantee-marketplace wallets, tokens or shared infrastructure",typology_specific,high,2,CY-GUARANTEE;FR-SCOMP
 IND-TYP-070,Carrier secures freight loads at keen rates then subcontracts or reroutes them mid-transit,typology_specific,medium,1,FR-CARGO
 IND-TYP-071,Fuel sale payments come from a foreign buyer without the permit needed to import fuel,typology_specific,high,1,OP-FUELSMUG
+IND-TYP-072,Money laundering-as-a-service (MLaaS) infrastructure reused to facilitate sanctions circumvention,typology_specific,high,2,ML-PMLN;SANC-ENABLERS

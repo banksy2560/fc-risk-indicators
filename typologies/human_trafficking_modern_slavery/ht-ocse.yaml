@@ -177,7 +177,7 @@ typology:
     controls:
     - CTL-042
     - CTL-150
-  - ref: IND-CPT-068
+  - ref: IND-CPT-072
     context: Excessive payments to file-sharing or hosting firms, including on the seller side.
     false_positive_context: Ordinary cloud storage and business hosting.
     controls:

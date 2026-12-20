@@ -140,7 +140,7 @@ typology:
     controls:
     - CTL-004
     - CTL-083
-  - ref: IND-TXN-175
+  - ref: IND-TXN-186
     context: In the FCA's review of 140 fraud cases, cash-out sat mainly between the second and fifth
       mule account, and most often at the second. By then the payments had been broken into smaller amounts.
     false_positive_context: Ordinary commercial payments also hop across a few accounts.
@@ -150,7 +150,7 @@ typology:
     references:
     - 'UK FCA, Money mules: mule activity and cashing out findings (2026-09-23) <https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings>
       [agent-retrieved 2026-12-18]'
-  - ref: IND-BEH-131
+  - ref: IND-BEH-136
     context: The same account is used again for mule activity, or across more than one fraud type, before
       the firm closes it. The FCA read that as organised infrastructure rather than a one-off.
     false_positive_context: A customer can be victimised twice. Separate that from repeat complicit use.

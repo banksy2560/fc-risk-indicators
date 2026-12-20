@@ -40,6 +40,7 @@ typology:
   - FATF, Professional Money Laundering (2018) [unverified]
   - OFAC and UK government advisories on sanctions evasion enablers (general reference) [replacement suggested,
     unverified]
+  - 'Europol, Beyond money laundering: Europol exposes the financial architecture of organised crime (EFECTA 2026, 2026-12-16) <https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime> [agent-retrieved 2026-12-21]'
   indicators:
   - ref: IND-CPT-051
     legacy_id: SANC-ENABLERS-001
@@ -102,3 +103,22 @@ typology:
     controls:
     - CTL-116
     - CTL-002
+  - ref: IND-TYP-072
+    context: Organised MLaaS networks repurpose their parallel financial system, front companies and professional enablers to facilitate sanctions circumvention alongside predicate-crime laundering.
+    false_positive_context: Complex cross-border corporate structures with legitimate trade links require beneficial-ownership and sanctions corroboration.
+    controls:
+    - CTL-029
+    - CTL-048
+    - CTL-049
+    - CTL-023
+    references:
+    - 'Europol, Beyond money laundering: Europol exposes the financial architecture of organised crime (EFECTA 2026, 2026-12-16) <https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime> [agent-retrieved 2026-12-21]'
+  - ref: IND-TYP-038
+    context: Sanctions-evasion facilitators blend licit and illicit corporate structures, informal value transfer systems and crypto rails into a single parallel settlement flow.
+    false_positive_context: Legitimate multi-rail treasury and trade-finance flows.
+    controls:
+    - CTL-048
+    - CTL-029
+    - CTL-023
+    references:
+    - 'Europol, Beyond money laundering: Europol exposes the financial architecture of organised crime (EFECTA 2026, 2026-12-16) <https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime> [agent-retrieved 2026-12-21]'

@@ -2,13 +2,28 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-21: weekly ingest review (PR #21)
+Scope: only the 47 items in `ingest/new/2026-12-20.json` on pull request #21 (branch `ingest/2026-12-20`). No broad web search. AI-drafted and unreviewed. Snapshot hashes are SHA-256 of the extracted page text retrieved on 2026-12-21.
+
+Added
+- 4 canonical indicators: IND-BEH-131 (unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified code), IND-CPT-068 (purported recruiting or counterparty firm operates from a newly registered or lookalike domain with sparse digital footprint), IND-TXN-175 (urgent transfer pitched just below daily bank limit after family-impersonation contact), IND-TYP-072 (money laundering-as-a-service infrastructure reused to facilitate sanctions circumvention).
+- 1 control: CTL-180 (endpoint detection and ban on executing external recruitment code on corporate or BYOD devices), from FBI IC3 Alert I-121726-PSA (17 Dec 2026).
+- 9 typology-indicator links: 2 in PF-DPRKREV (IND-BEH-131, IND-CPT-068), 1 in FR-APP (IND-TXN-175), 2 in FR-IMP (IND-TXN-175, IND-CPT-019), 1 in ML-PMLN (IND-TYP-072), 2 in SANC-ENABLERS (IND-TYP-072, IND-TYP-038) and 1 in OP-TOBACCO (IND-CUS-012).
+
+Updated
+- Evidence and review blocks added to 4 existing v0.1 indicators from the new sources: IND-CPT-019 (NASC child-impersonation scam alert, 15 Dec 2026), IND-CUS-012 (AUSTRAC illicit tobacco payment-platform reporting cases, 15 Dec 2026), IND-TYP-038 and IND-OWN-001 (Europol EFECTA 2026 release, 16 Dec 2026).
+- Typology `sources` updated with `[agent-retrieved 2026-12-21]` citations on PF-DPRKREV, FR-APP, FR-IMP, ML-PMLN, SANC-ENABLERS and OP-TOBACCO.
+
+Skipped (no new financial crime indicator or typology content)
+- Routine regulatory/reform notices, market statistics, corporate/consumer announcements and individual enforcement or criminal notices without new indicator patterns (AUSTRAC reform/education/Pacific plenary notices, ASIC 26-318MR/319MR/320MR/321MR, NCA/AFP operational arrests and convictions, FCA Beauforce/Equifax/retail regulation notices, Europol fugitive/photo/Akira takedown notices, MAS MoU and individual prohibition order, OFSI minor guidance edits, SFC market data, DIA NZ reporting update).
+
 ## 2026-12-18: identity takeover, money mules and online child sexual exploitation
 
 Scope: two verified research briefings (identity takeover, identity cloning and money muling; financial indicators of online child sexual exploitation). Indicators were added only where the pattern was not already in the catalogue and a primary document was retrieved on this date. No new statistic was written that is not in a retrieved page or PDF. AUSTRAC HTML and the FATF OCSE report returned HTTP/2 errors or HTTP 403, so those URLs are tagged `[agent-reviewed]` and are not given excerpts. SRC-FINTRAC and SRC-AUSPAYPLUS are registered with `enabled: false` so the weekly key-market ingest does not start scanning them.
 
 Added
 - 1 typology: HT-SEXTORT (financially motivated sexual extortion), from FinCEN FIN-2025-NTC2 (8 Sep 2025) and the sextortion section of the FINTRAC Project Shadow alert (Nov 2025). Live-streaming, recorded material, travel and child-like dolls stay on HT-OCSE.
-- 26 canonical indicators: IND-TXN-175 to IND-TXN-185, IND-BEH-131 to IND-BEH-135, IND-PRD-073 to IND-PRD-075, IND-GEO-047, IND-GEO-048, IND-CPT-068 to IND-CPT-071, IND-CUS-057.
+- 26 canonical indicators: IND-TXN-176 to IND-TXN-186, IND-BEH-132 to IND-BEH-136, IND-PRD-073 to IND-PRD-075, IND-GEO-047, IND-GEO-048, IND-CPT-069 to IND-CPT-072, IND-CUS-057. IND-TXN-186, IND-BEH-136 and IND-CPT-072 were renumbered on 2026-12-20 because the weekly ingest on main had already used IND-TXN-175, IND-BEH-131 and IND-CPT-068.
 - 34 typology-indicator links: 18 new links on HT-OCSE, 7 on HT-SEXTORT (including existing IND-TXN-001 and IND-TXN-055), 4 on ML-MULE (including existing IND-CPT-060), 3 on CY-ATOMULE, 1 on FR-XBMULE and 1 on FR-ATO.
 
 Updated

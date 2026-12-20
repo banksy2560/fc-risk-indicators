@@ -142,14 +142,14 @@ typology:
     - CTL-068
     - CTL-171
     - CTL-083
-  - ref: IND-TXN-175
+  - ref: IND-TXN-186
     context: Cash-out in the FCA review sat mainly between the second and fifth account, most often at
       the second.
     false_positive_context: Short commercial payment chains.
     controls:
     - CTL-051
     - CTL-040
-  - ref: IND-BEH-131
+  - ref: IND-BEH-136
     context: The account is used again for mule activity, or for more than one fraud type, before it
       is closed.
     false_positive_context: Repeat victimisation rather than complicit reuse.

@@ -52,6 +52,7 @@ typology:
     [corrected, agent-reviewed]'
   - FATF, INTERPOL and Egmont Group, Illicit Financial Flows from Cyber-enabled Fraud (2023) [replacement
     suggested, unverified]
+  - 'National Anti-Scam Centre / Scamwatch (ACCC), Scam alert: Scammers pretending to be your child (2026-12-15) <https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-scammers-pretending-to-be-your-child> [agent-retrieved 2026-12-21]'
   indicators:
   - ref: IND-TXN-063
     legacy_id: FR-APP-001
@@ -169,3 +170,13 @@ typology:
     - CTL-094
     references:
     - UK Finance, Annual Fraud Report (published annually)
+  - ref: IND-TXN-175
+    context: 'Victim-side: after a "Hi Mum" / "Hey Dad" message claiming a broken or lost phone, the customer sends an urgent payment pitched just below their daily transfer limit (for example, just under AUD 5,000) to a third-party account, followed by further payment requests.'
+    false_positive_context: Genuine urgent family assistance near daily transfer limits; differentiate using payee-name mismatch and out-of-band call-back checks.
+    controls:
+    - CTL-068
+    - CTL-069
+    - CTL-071
+    - CTL-072
+    references:
+    - 'National Anti-Scam Centre / Scamwatch (ACCC), Scam alert: Scammers pretending to be your child (2026-12-15) <https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-scammers-pretending-to-be-your-child> [agent-retrieved 2026-12-21]'

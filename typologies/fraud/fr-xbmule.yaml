@@ -114,7 +114,7 @@ typology:
     - CTL-104
     - CTL-106
     - CTL-107
-  - ref: IND-TXN-175
+  - ref: IND-TXN-186
     context: The FCA's case review found cash-out concentrated between the second and fifth mule account,
       most often at the second, after the funds had been split into smaller payments.
     false_positive_context: Commercial payments also pass through a short chain of accounts.

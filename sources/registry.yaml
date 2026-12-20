@@ -653,8 +653,8 @@ publications:
   status: extracted
   indicators:
   - IND-TXN-002
-  - IND-TXN-175
-  - IND-BEH-131
+  - IND-TXN-186
+  - IND-BEH-136
   - IND-PRD-073
   note: Multi-firm review retrieved 2026-12-18. Cash-out concentrated between the second and fifth mule
     account. Card payments were the most common cash-out. Some accounts were used repeatedly and across
@@ -682,7 +682,7 @@ publications:
   - IND-BEH-135
   - IND-PRD-074
   - IND-GEO-047
-  - IND-CPT-068
+  - IND-CPT-072
   - IND-CPT-069
   - IND-CPT-070
   - IND-CPT-071

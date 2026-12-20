@@ -44,6 +44,7 @@ typology:
   - US State/Treasury/FBI, Guidance on the Democratic People's Republic of Korea Information Technology
     Workers (May 2022); US Government, Guidance on the North Korean Cyber Threat (April 2020) [replacement
     suggested, unverified]
+  - 'FBI Internet Crime Complaint Center (IC3), North Korean TraderTraitor Operated Fictitious Company "CITA Lab" to Target Blockchain and Cryptocurrency Company DevOps Employees (I-121726-PSA, 2026-12-17) <https://www.ic3.gov/PSA/2026/PSA261217> [agent-retrieved 2026-12-21]'
   indicators:
   - ref: IND-CUS-009
     legacy_id: PF-DPRKREV-001
@@ -110,3 +111,22 @@ typology:
     false_positive_context: Document quality varies.
     controls:
     - CTL-002
+  - ref: IND-BEH-131
+    context: State-linked cyber actors lure blockchain or crypto DevOps staff into fraudulent hiring code reviews requiring cloning and running a malware-laced Git repository to steal credentials and exfiltrate company virtual assets.
+    false_positive_context: Legitimate engineering interviews use coding tests, but not unsolicited execution of unverified repositories on corporate devices.
+    controls:
+    - CTL-180
+    - CTL-177
+    - CTL-082
+    - CTL-171
+    references:
+    - 'FBI Internet Crime Complaint Center (IC3), North Korean TraderTraitor Operated Fictitious Company "CITA Lab" to Target Blockchain and Cryptocurrency Company DevOps Employees (I-121726-PSA, 2026-12-17) <https://www.ic3.gov/PSA/2026/PSA261217> [agent-retrieved 2026-12-21]'
+  - ref: IND-CPT-068
+    context: Fictitious blockchain front company operated by state-linked actors uses newly registered or lookalike domains, sparse web content and simulated collaboration platforms to appear legitimate to targeted staff.
+    false_positive_context: Early-stage legitimate Web3 startups may have newly registered domains and thin public footprints.
+    controls:
+    - CTL-010
+    - CTL-082
+    - CTL-032
+    references:
+    - 'FBI Internet Crime Complaint Center (IC3), North Korean TraderTraitor Operated Fictitious Company "CITA Lab" to Target Blockchain and Cryptocurrency Company DevOps Employees (I-121726-PSA, 2026-12-17) <https://www.ic3.gov/PSA/2026/PSA261217> [agent-retrieved 2026-12-21]'

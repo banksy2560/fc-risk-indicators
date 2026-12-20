@@ -1,0 +1,664 @@
+{
+  "date": "2026-12-20",
+  "generated": "2026-12-20T23:03:28Z",
+  "items": [
+    {
+      "source_id": "SRC-AUSTRAC",
+      "authority": "AUSTRAC, incl. Fintel Alliance financial crime guides",
+      "title": "Know your customer: getting enhanced customer due diligence right",
+      "url": "https://www.austrac.gov.au/news-and-media/article/know-your-customer-getting-enhanced-customer-due-diligence-right",
+      "published": "2026-12-15",
+      "hash": "048f7167c22dff180f222df2917628be9d81bcc85da14c288b2efd1551e9c8e6",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "d133ce4763a389869ba80b96da2f1ea814884a47d5a553f825f29eb886eccdcc",
+        "of": "response_body",
+        "bytes": 152678
+      }
+    },
+    {
+      "source_id": "SRC-AUSTRAC",
+      "authority": "AUSTRAC, incl. Fintel Alliance financial crime guides",
+      "title": "What Pacific financial crime trends mean for your business",
+      "url": "https://www.austrac.gov.au/news-and-media/article/what-pacific-financial-crime-trends-mean-your-business",
+      "published": "2026-12-15",
+      "hash": "409aa98bf67cf8b49604b6013812db8786e39b186566f26a8a7a08da952f41cd",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "d133ce4763a389869ba80b96da2f1ea814884a47d5a553f825f29eb886eccdcc",
+        "of": "response_body",
+        "bytes": 152678
+      }
+    },
+    {
+      "source_id": "SRC-AUSTRAC",
+      "authority": "AUSTRAC, incl. Fintel Alliance financial crime guides",
+      "title": "Education resources to support your AML/CTF journey",
+      "url": "https://www.austrac.gov.au/news-and-media/article/education-resources-support-your-amlctf-journey",
+      "published": "2026-12-15",
+      "hash": "bf00cb57435219694ace9e1d1902d23e20413f8f3086276ed3e847437675b290",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "d133ce4763a389869ba80b96da2f1ea814884a47d5a553f825f29eb886eccdcc",
+        "of": "response_body",
+        "bytes": 152678
+      }
+    },
+    {
+      "source_id": "SRC-AUSTRAC",
+      "authority": "AUSTRAC, incl. Fintel Alliance financial crime guides",
+      "title": "A smarter way to report",
+      "url": "https://www.austrac.gov.au/news-and-media/article/smarter-way-report",
+      "published": "2026-12-15",
+      "hash": "4d58ebd4a926d7891a3228fd83fca5f11e27a35213660874a0df7f8c372df742",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "d133ce4763a389869ba80b96da2f1ea814884a47d5a553f825f29eb886eccdcc",
+        "of": "response_body",
+        "bytes": 152678
+      }
+    },
+    {
+      "source_id": "SRC-AUSTRAC",
+      "authority": "AUSTRAC, incl. Fintel Alliance financial crime guides",
+      "title": "New AML/CTF amendments: what you need to know",
+      "url": "https://www.austrac.gov.au/news-and-media/article/new-amlctf-amendments-what-you-need-know",
+      "published": "2026-12-15",
+      "hash": "3d3e4768c7700fd75835cd1132509e5e5d9cbae14dd8b4962ff03710acf31a46",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "d133ce4763a389869ba80b96da2f1ea814884a47d5a553f825f29eb886eccdcc",
+        "of": "response_body",
+        "bytes": 152678
+      }
+    },
+    {
+      "source_id": "SRC-AUSTRAC",
+      "authority": "AUSTRAC, incl. Fintel Alliance financial crime guides",
+      "title": "What’s new in our guidance",
+      "url": "https://www.austrac.gov.au/news-and-media/article/whats-new-our-guidance",
+      "published": "2026-12-15",
+      "hash": "0810a5f279644b975d02530f56e785856dbcbba93df04b066a95bfd3345e31ce",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "d133ce4763a389869ba80b96da2f1ea814884a47d5a553f825f29eb886eccdcc",
+        "of": "response_body",
+        "bytes": 152678
+      }
+    },
+    {
+      "source_id": "SRC-AUSTRAC",
+      "authority": "AUSTRAC, incl. Fintel Alliance financial crime guides",
+      "title": "Tranche 2 enrolment initiative: from expectations to action",
+      "url": "https://www.austrac.gov.au/news-and-media/article/tranche-2-enrolment-initiative-expectations-action",
+      "published": "2026-12-15",
+      "hash": "a1b9327c4eaaedbe401b261d809c612a5aae68901df347d9129fa72ddf97ee70",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "d133ce4763a389869ba80b96da2f1ea814884a47d5a553f825f29eb886eccdcc",
+        "of": "response_body",
+        "bytes": 152678
+      }
+    },
+    {
+      "source_id": "SRC-AUSTRAC",
+      "authority": "AUSTRAC, incl. Fintel Alliance financial crime guides",
+      "title": "Six months into reform: building a stronger AML/CTF system together",
+      "url": "https://www.austrac.gov.au/news-and-media/article/six-months-reform-building-stronger-amlctf-system-together",
+      "published": "2026-12-15",
+      "hash": "27b3d51568d0af0f64ffb9523b40f8ede0e59b287f6bbfc3d55b4f732414430b",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "d133ce4763a389869ba80b96da2f1ea814884a47d5a553f825f29eb886eccdcc",
+        "of": "response_body",
+        "bytes": 152678
+      }
+    },
+    {
+      "source_id": "SRC-AUSTRAC",
+      "authority": "AUSTRAC, incl. Fintel Alliance financial crime guides",
+      "title": "Looking back at our 2025–26 regulatory priorities",
+      "url": "https://www.austrac.gov.au/news-and-media/article/looking-back-our-2025-26-regulatory-priorities",
+      "published": "2026-12-15",
+      "hash": "e93e88688ad6419a80d725159ecab0735ed2c2382c048282d20b587cdc1b7f3e",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "d133ce4763a389869ba80b96da2f1ea814884a47d5a553f825f29eb886eccdcc",
+        "of": "response_body",
+        "bytes": 152678
+      }
+    },
+    {
+      "source_id": "SRC-AUSTRAC",
+      "authority": "AUSTRAC, incl. Fintel Alliance financial crime guides",
+      "title": "Your reporting makes a real world of difference",
+      "url": "https://www.austrac.gov.au/news-and-media/article/your-reporting-makes-real-world-difference",
+      "published": "2026-12-15",
+      "hash": "67d9dc42da9e5073f00bfeb83541a40de4ba8103471991d77dbb5d14552483a6",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "d133ce4763a389869ba80b96da2f1ea814884a47d5a553f825f29eb886eccdcc",
+        "of": "response_body",
+        "bytes": 152678
+      }
+    },
+    {
+      "source_id": "SRC-ASIC",
+      "authority": "ASIC",
+      "title": "26-321MR Financial services directors Jody Elliss and Adam Gillett charged over two year market manipulation conspiracy",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-321mr-financial-services-directors-jody-elliss-and-adam-gillett-charged-over-two-year-market-manipulation-conspiracy",
+      "published": "2026-12-18",
+      "hash": "ff0c903704e01172d50b25668e2108ea18236d483bc8c24950019bd6fac664df",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "6379de727f46ba43545a945fe365cbae0af5fd9034dfaa42fd49f1ff32848e32",
+        "of": "response_body",
+        "bytes": 19343
+      }
+    },
+    {
+      "source_id": "SRC-ASIC",
+      "authority": "ASIC",
+      "title": "26-320MR Federal Court orders Telstra Super to pay $5.41 million for complaints handling failures",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-320mr-federal-court-orders-telstra-super-to-pay-541-million-for-complaints-handling-failures",
+      "published": "2026-12-18",
+      "hash": "66333a15584fe81b5a87923a7b033cf95756c09369ceae4d87b0585e39ea9e11",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "6379de727f46ba43545a945fe365cbae0af5fd9034dfaa42fd49f1ff32848e32",
+        "of": "response_body",
+        "bytes": 19343
+      }
+    },
+    {
+      "source_id": "SRC-ASIC",
+      "authority": "ASIC",
+      "title": "26-319MR ASIC appoints Morgan Stanley to sell more than 265 million shares in DGR Global Limited",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-319mr-asic-appoints-morgan-stanley-to-sell-more-than-265-million-shares-in-dgr-global-limited",
+      "published": "2026-12-17",
+      "hash": "f39c7b8fef7a9d3ef616ff02f1ad9324d2e90383f3cae30f58aab73a81498b2e",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "6379de727f46ba43545a945fe365cbae0af5fd9034dfaa42fd49f1ff32848e32",
+        "of": "response_body",
+        "bytes": 19343
+      }
+    },
+    {
+      "source_id": "SRC-ASIC",
+      "authority": "ASIC",
+      "title": "26-318MR Accountant Vittorio Letizia found guilty in Genesis Minerals insider trading case",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-318mr-accountant-vittorio-letizia-found-guilty-in-genesis-minerals-insider-trading-case",
+      "published": "2026-12-16",
+      "hash": "a5e6db95a6258c9b5930a519111d440a65a7726a721af570576ee41c9f1df836",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "6379de727f46ba43545a945fe365cbae0af5fd9034dfaa42fd49f1ff32848e32",
+        "of": "response_body",
+        "bytes": 19343
+      }
+    },
+    {
+      "source_id": "SRC-NASC",
+      "authority": "National Anti-Scam Centre / Scamwatch (ACCC)",
+      "title": "Scam alert: Scammers pretending to be your child",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-scammers-pretending-to-be-your-child",
+      "published": "2026-12-15",
+      "hash": "0189320c519c3ebe824e4aa2844e87c6d666a0fa59bcd453cd15618d57e659f2",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "4a7dc614748755aaeee5a4aff0ee5511565bb06f2c74da2d6143675da5ddbd09",
+        "of": "response_body",
+        "bytes": 13273
+      }
+    },
+    {
+      "source_id": "SRC-NCA",
+      "authority": "UK National Crime Agency",
+      "title": "International week of activity targets live distant child abuse",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/international-week-of-activity-targets-live-distant-child-abuse",
+      "published": "2026-12-18",
+      "hash": "1327a3b5797d9ffabaeb62d3abb2da8b8deaaef02f7fcf2b8d43630ee039fdce",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "2bcd76765b6cae8ea4e1e19b8b5cb79d8075cf01e528898460d02485ff3329b0",
+        "of": "response_body",
+        "bytes": 17719
+      }
+    },
+    {
+      "source_id": "SRC-NCA",
+      "authority": "UK National Crime Agency",
+      "title": "Man who attempted to smuggle 17 migrants into the UK on a yacht is jailed",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/man-who-attempted-to-smuggle-17-migrants-into-the-uk-on-a-yacht-is-jailed",
+      "published": "2026-12-16",
+      "hash": "17091680ee724853034342acb1855a9b962a19f4ac13cef5ffb3bca21ffd8a28",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "2bcd76765b6cae8ea4e1e19b8b5cb79d8075cf01e528898460d02485ff3329b0",
+        "of": "response_body",
+        "bytes": 17719
+      }
+    },
+    {
+      "source_id": "SRC-NCA",
+      "authority": "UK National Crime Agency",
+      "title": "Operation Stovewood: Convicted Rotherham rapist arrested in Spain",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/operation-stovewood-convicted-rotherham-rapist-arrested-in-spain",
+      "published": "2026-12-16",
+      "hash": "f1388d4985f138d4464589ebc014b6dc4971d88f45a62d84664e6a2c39393e03",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "2bcd76765b6cae8ea4e1e19b8b5cb79d8075cf01e528898460d02485ff3329b0",
+        "of": "response_body",
+        "bytes": 17719
+      }
+    },
+    {
+      "source_id": "SRC-NCA",
+      "authority": "UK National Crime Agency",
+      "title": "Op Stovewood: Three men convicted for raping girls in the 2000s",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/op-stovewood-three-men-convicted-for-raping-girls-in-the-2000s",
+      "published": "2026-12-16",
+      "hash": "c5ef40cdd4c4793c030ffa7d9cc72a7e8b288f51c09aaaa7f7fb22b5aa9ce2ff",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "2bcd76765b6cae8ea4e1e19b8b5cb79d8075cf01e528898460d02485ff3329b0",
+        "of": "response_body",
+        "bytes": 17719
+      }
+    },
+    {
+      "source_id": "SRC-NCA",
+      "authority": "UK National Crime Agency",
+      "title": "Two drivers arrested after migrants found hidden in vans",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/two-drivers-arrested-after-migrants-found-hidden-in-vans",
+      "published": "2026-12-15",
+      "hash": "49d74bb8297241abf7164cc276ccc06340c3a76e45895f127d7fc85663958c9b",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "2bcd76765b6cae8ea4e1e19b8b5cb79d8075cf01e528898460d02485ff3329b0",
+        "of": "response_body",
+        "bytes": 17719
+      }
+    },
+    {
+      "source_id": "SRC-NCA",
+      "authority": "UK National Crime Agency",
+      "title": "Gang members convicted over Channel boat crossings",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/gang-members-convicted-over-channel-boat-crossings",
+      "published": "2026-12-14",
+      "hash": "0e97d9ba12ddb6f920e0d146a73f736dc36150cd5e67aa2602155d6ef8bb0a4c",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "2bcd76765b6cae8ea4e1e19b8b5cb79d8075cf01e528898460d02485ff3329b0",
+        "of": "response_body",
+        "bytes": 17719
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "FCA secures court order to shut down Beauforce Corporation Limited",
+      "url": "https://www.fca.org.uk/news/news-stories/fca-secures-court-order-shut-down-beauforce-corporation-limited",
+      "published": "2026-12-18",
+      "hash": "90e2615ed219615dab0b54000f8687aa864426ccd5508efaa30ac41c08c0202b",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "ea4786c6e6abeb545a2072ceaa8373257dcdc56d06fa57e82068fcfd0dba5ff0",
+        "of": "response_body",
+        "bytes": 63554
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "FCA fines Equifax £781,000 over failures to protect consumer credit data",
+      "url": "https://www.fca.org.uk/news/press-releases/fca-fines-equifax-failures-protect-consumer-credit-data",
+      "published": "2026-12-18",
+      "hash": "d8e744d2034a9a5168d04ad202b742d437e855951fedd9dde4c031e28f45512f",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "ea4786c6e6abeb545a2072ceaa8373257dcdc56d06fa57e82068fcfd0dba5ff0",
+        "of": "response_body",
+        "bytes": 63554
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "FCA acts to support consumers affected by invalid latent defects insurance",
+      "url": "https://www.fca.org.uk/news/statements/fca-acts-support-consumers-affected-invalid-latent-defects-insurance",
+      "published": "2026-12-18",
+      "hash": "992f013c88d6d6620a4166d295f2bb9de16daf4b994d076a389a7152f275e236",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "ea4786c6e6abeb545a2072ceaa8373257dcdc56d06fa57e82068fcfd0dba5ff0",
+        "of": "response_body",
+        "bytes": 63554
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "Making mortgages fit real lives, for all of life",
+      "url": "https://www.fca.org.uk/news/blogs/making-mortgages-fit-real-lives-all-life",
+      "published": "2026-12-17",
+      "hash": "c7aac40d7188581bba25877579d1e810c907f346ba624f1f96f2240e150d7963",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "ea4786c6e6abeb545a2072ceaa8373257dcdc56d06fa57e82068fcfd0dba5ff0",
+        "of": "response_body",
+        "bytes": 63554
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "FCA confirms changes to help widen access to home ownership",
+      "url": "https://www.fca.org.uk/news/press-releases/fca-confirms-changes-help-widen-access-home-ownership",
+      "published": "2026-12-17",
+      "hash": "23985fcbdd28f3b477ede9bf3071980d213cf1da662584389fd3a9b3dd3cd320",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "ea4786c6e6abeb545a2072ceaa8373257dcdc56d06fa57e82068fcfd0dba5ff0",
+        "of": "response_body",
+        "bytes": 63554
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "FCA will not defend motor finance scheme legal challenges and sets out no scheme plans",
+      "url": "https://www.fca.org.uk/news/statements/fca-not-defend-motor-finance-scheme-legal-challenges-sets-out-no-scheme-plans",
+      "published": "2026-12-15",
+      "hash": "7521f88f82bebb0b65da893323deafb703d115f857de49f97bf1fa7047bab4e0",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "ea4786c6e6abeb545a2072ceaa8373257dcdc56d06fa57e82068fcfd0dba5ff0",
+        "of": "response_body",
+        "bytes": 63554
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "FCA makes investment costs clearer and simpler",
+      "url": "https://www.fca.org.uk/news/press-releases/fca-makes-investment-costs-clearer-and-simpler",
+      "published": "2026-12-14",
+      "hash": "3f85f3015d9d3272ef2586442d05587877812ebc6a1e0e28697ab1058770c0ad",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "ea4786c6e6abeb545a2072ceaa8373257dcdc56d06fa57e82068fcfd0dba5ff0",
+        "of": "response_body",
+        "bytes": 63554
+      }
+    },
+    {
+      "source_id": "SRC-EUROPOL",
+      "authority": "Europol (IOCTA and threat assessments)",
+      "title": "How Europe tracks down its wanted fugitives",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/how-europe-tracks-down-its-wanted-fugitives",
+      "published": null,
+      "hash": "d494c24c34afde732f2fd79e1f218b626230874e76fc2d1ad920f7ad7170e366",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "53aef084922b00ea45d5d5b5427840f32341f291f9f0ca0c8b07491778b07b0f",
+        "of": "response_body",
+        "bytes": 7168
+      }
+    },
+    {
+      "source_id": "SRC-EUROPOL",
+      "authority": "Europol (IOCTA and threat assessments)",
+      "title": "Beyond money laundering: Europol exposes the financial architecture of organised crime",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime",
+      "published": null,
+      "hash": "8e3af9ce05ebab78a80d1775cd40933816050c63cd1647598a5e1d68f136239c",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "53aef084922b00ea45d5d5b5427840f32341f291f9f0ca0c8b07491778b07b0f",
+        "of": "response_body",
+        "bytes": 7168
+      }
+    },
+    {
+      "source_id": "SRC-EUROPOL",
+      "authority": "Europol (IOCTA and threat assessments)",
+      "title": "One security in focus: Europol announces its 2026 photo competition winner",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/one-security-in-focus-europol-announces-its-2026-photo-competition-winner",
+      "published": null,
+      "hash": "7564e96f0e3a3afdbef84b4de1a133c29b06ab9ccccc02bc6a5e30de8c73ab1c",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "53aef084922b00ea45d5d5b5427840f32341f291f9f0ca0c8b07491778b07b0f",
+        "of": "response_body",
+        "bytes": 7168
+      }
+    },
+    {
+      "source_id": "SRC-EUROPOL",
+      "authority": "Europol (IOCTA and threat assessments)",
+      "title": "Ransomware group ‘Akira’ targeted in global operation",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/ransomware-group-akira-targeted-in-global-operation",
+      "published": null,
+      "hash": "da32f87a81e8ba90d271d2d08fb5c51a5d9c89b645f4a90f7bbf0424be2b43ec",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "53aef084922b00ea45d5d5b5427840f32341f291f9f0ca0c8b07491778b07b0f",
+        "of": "response_body",
+        "bytes": 7168
+      }
+    },
+    {
+      "source_id": "SRC-MAS",
+      "authority": "Monetary Authority of Singapore",
+      "title": "Monetary Authority of Singapore and FinDev Canada Sign MoU to Mobilise Capital for Climate Investments in Asia-Pacific",
+      "url": "https://www.mas.gov.sg/news/media-releases/2026/mas-and-findev-canada-sign-mou-to-mobilise-capital-for-climate-investments-in-asia-pacific",
+      "published": "2026-12-18",
+      "hash": "a800fdd612fe2cd269cb0a5d92470f500588aaa448bcd287583ae6ae6fd66780",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "d33911201465cf680c1145ebbcd2f457edb059c77fcc7a9be46cc24e44dc6ccb",
+        "of": "response_body",
+        "bytes": 39605
+      }
+    },
+    {
+      "source_id": "SRC-MAS",
+      "authority": "Monetary Authority of Singapore",
+      "title": "MAS Issues Prohibition Order against Mr Chan Chuen Tong",
+      "url": "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2026/mas-issues-prohibition-order-against-mr-chan-chuen-tong",
+      "published": "2026-12-15",
+      "hash": "10c1cd4b7c10dc2a031506587bb42653960bdebafa6336edf6a33865de7ec6c9",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "d33911201465cf680c1145ebbcd2f457edb059c77fcc7a9be46cc24e44dc6ccb",
+        "of": "response_body",
+        "bytes": 39605
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "AFP statement on the final report into the Royal Commission on Antisemitism and Social Cohesion",
+      "url": "https://www.afp.gov.au/news-centre/media-statement/afp-statement-final-report-royal-commission-antisemitism-and-social",
+      "published": "2026-12-18",
+      "hash": "cb0ac27c91dd0c98e0304591c78c996908b8e2e0cda232c0b934156155f29435",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f728fc57049a80a118f7e13428c6ea0a4ffc5ab6756f9fed4afa31d9aa451d4a",
+        "of": "response_body",
+        "bytes": 93399
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "WA man charged for allegedly paying children in Cambodia for sexual activity",
+      "url": "https://www.afp.gov.au/news-centre/media-release/wa-man-charged-allegedly-paying-children-cambodia-sexual-activity",
+      "published": "2026-12-18",
+      "hash": "4c5c903b01b2f6f4130108f696e8909b533598dddc6588e2b32a0c3a623db072",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f728fc57049a80a118f7e13428c6ea0a4ffc5ab6756f9fed4afa31d9aa451d4a",
+        "of": "response_body",
+        "bytes": 93399
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "Teenager charged over alleged violent extremist material offences",
+      "url": "https://www.afp.gov.au/news-centre/media-release/teenager-charged-over-alleged-violent-extremist-material-offences",
+      "published": "2026-12-17",
+      "hash": "4e3e80d0673e269e2c397ba43d663f520f9c41206354eda3eeeb824af8923f43",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f728fc57049a80a118f7e13428c6ea0a4ffc5ab6756f9fed4afa31d9aa451d4a",
+        "of": "response_body",
+        "bytes": 93399
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "AFP takes online reporting services offline in precautionary measure",
+      "url": "https://www.afp.gov.au/news-centre/media-statement/afp-takes-online-reporting-services-offline-precautionary-measure",
+      "published": "2026-12-16",
+      "hash": "0e7eac8eae5564fd21e3b034f49c8bd031a1a6695f061e698490cacb4dcf7766",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f728fc57049a80a118f7e13428c6ea0a4ffc5ab6756f9fed4afa31d9aa451d4a",
+        "of": "response_body",
+        "bytes": 93399
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "WA man jailed for attempting to procure child overseas for sexual activity",
+      "url": "https://www.afp.gov.au/news-centre/media-release/wa-man-jailed-attempting-procure-child-overseas-sexual-activity",
+      "published": "2026-12-16",
+      "hash": "a7c18ad3856d3710c9c5805d4bf088f32d520b6682373c732d81af2f06b195a3",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f728fc57049a80a118f7e13428c6ea0a4ffc5ab6756f9fed4afa31d9aa451d4a",
+        "of": "response_body",
+        "bytes": 93399
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "Children removed from harm, three men charged after child abuse investigation spanning three countries",
+      "url": "https://www.afp.gov.au/news-centre/media-release/children-removed-harm-three-men-charged-after-child-abuse-investigation",
+      "published": "2026-12-16",
+      "hash": "e89abf705c6db51a838aa7e999773158e660289d3da82ea9f26456dd2fcdca67",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f728fc57049a80a118f7e13428c6ea0a4ffc5ab6756f9fed4afa31d9aa451d4a",
+        "of": "response_body",
+        "bytes": 93399
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "Fourth man charged over alleged 14kg heroin import",
+      "url": "https://www.afp.gov.au/news-centre/media-release/fourth-man-charged-over-alleged-14kg-heroin-import",
+      "published": "2026-12-16",
+      "hash": "e2438b31a26e737c35e239275c27686f21c0e9bf8c66fe6e4db542a6ab92581e",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f728fc57049a80a118f7e13428c6ea0a4ffc5ab6756f9fed4afa31d9aa451d4a",
+        "of": "response_body",
+        "bytes": 93399
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "Queensland man who failed to appear at trial extradited from Western Australia",
+      "url": "https://www.afp.gov.au/news-centre/media-release/queensland-man-who-failed-appear-trial-extradited-western-australia",
+      "published": "2026-12-16",
+      "hash": "2006a2d3bf0f7221da0a41276eba7ad64240562e107d49f2096e39405156eadd",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f728fc57049a80a118f7e13428c6ea0a4ffc5ab6756f9fed4afa31d9aa451d4a",
+        "of": "response_body",
+        "bytes": 93399
+      }
+    },
+    {
+      "source_id": "SRC-OFSI",
+      "authority": "HM Treasury Office of Financial Sanctions Implementation (OFSI)",
+      "title": "Libya sanctions: guidance",
+      "url": "https://www.gov.uk/government/publications/libya-sanctions-guidance",
+      "published": "2026-12-16",
+      "hash": "0d15b241c549da98c6302b66585a9a32e491b481bbf462409ff5de53acf3ae9b",
+      "fetch": "atom",
+      "snapshot": {
+        "sha256": "f199b2bf5e07451d13b1bbdfddc9aeb7ca62db3c455ca02e2d40d2d5d4ed63a0",
+        "of": "response_body",
+        "bytes": 5130
+      }
+    },
+    {
+      "source_id": "SRC-OFSI",
+      "authority": "HM Treasury Office of Financial Sanctions Implementation (OFSI)",
+      "title": "Financial sanctions general guidance",
+      "url": "https://www.gov.uk/government/publications/financial-sanctions-general-guidance",
+      "published": "2026-12-15",
+      "hash": "f810378406585f5ca8febe9a1ede6f139022b36dc5fce5ec71c49be81c95088b",
+      "fetch": "atom",
+      "snapshot": {
+        "sha256": "f199b2bf5e07451d13b1bbdfddc9aeb7ca62db3c455ca02e2d40d2d5d4ed63a0",
+        "of": "response_body",
+        "bytes": 5130
+      }
+    },
+    {
+      "source_id": "SRC-IC3",
+      "authority": "FBI Internet Crime Complaint Center (IC3)",
+      "title": "North Korean TraderTraitor Operated Fictitious Company \"CITA Lab\" to Target Blockchain and Cryptocurrency Company DevOps Employees",
+      "url": "https://www.ic3.gov/PSA/2026/PSA261217",
+      "published": "2026-12-17",
+      "hash": "b75bc23f209f5790782879f4441c121ff4dac11144fb8a14c406636fe0b26760",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "584245b7ec3f05fc5b8d99e6c8981ae81a7645f9b461bbe4d838be8ab5f5f28a",
+        "of": "response_body",
+        "bytes": 1474
+      }
+    },
+    {
+      "source_id": "SRC-SFC",
+      "authority": "Hong Kong Securities and Futures Commission",
+      "title": "SFC shares latest data on Hong Kong’s 2026 markets",
+      "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR214",
+      "published": "2026-12-17",
+      "hash": "c879569a16460f58e9e5e79e25e873b0dd098f6186bd14d91fc3a46c2922adcf",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "71b9ccbec61cf21f63bbdeac56a8a7856a6940aab89965c6710843c6c2b87ed5",
+        "of": "response_body",
+        "bytes": 3387
+      }
+    },
+    {
+      "source_id": "SRC-DIA",
+      "authority": "New Zealand Department of Internal Affairs (AML/CFT)",
+      "title": "Update on prescribed transaction reporting and class exemptions",
+      "url": "https://www.dia.govt.nz/AML-CFT-Update-on-prescribed-transaction-reporting-and-class-exemptions",
+      "published": "2026-12-17",
+      "hash": "535b5bf30aff362a7b16cf3a3945ec5bb1228ba08d39fe0a3c0a17065d8d4f52",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f9d0f738741a19a3f3a86a40baf92f2fe469d317105de4b9b83c40c129769f63",
+        "of": "response_body",
+        "bytes": 11129
+      }
+    }
+  ]
+}

@@ -275,8 +275,32 @@ indicators:
     against peers.
   status: draft
   provenance: ai_drafted
-  evidence_basis: ai_draft_unreviewed
+  evidence_basis: regulator_typology
   confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-TRAFFICK
+  - tax_evasion/TX-PAYROLL
+  - other_predicate/OP-TOBACCO
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC, incl. Fintel Alliance financial crime guides
+    source_type: fiu
+    publication: 'Your reporting makes a real world of difference'
+    url: https://www.austrac.gov.au/news-and-media/article/your-reporting-makes-real-world-difference
+    published: '2026-12-15'
+    retrieved: '2026-12-21'
+    snapshot:
+      sha256: 92853e32905087b9ea4dc807dc7bd7ea70d099a2656125155b53a7c9ab725df4
+      of: extracted_text
+    excerpt: 'our analysis of reports from a regulated payment platform identified businesses whose revenue didn’t match their stated business models.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  updated_in: 2026-12-21-scan
 - id: IND-CUS-013
   name: Cash-intensive business
   description: Customer's business relies heavily on cash receipts, making revenue difficult to verify

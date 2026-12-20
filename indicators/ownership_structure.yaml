@@ -18,8 +18,34 @@ indicators:
     is non-disclosure of the principal.
   status: draft
   provenance: ai_drafted
-  evidence_basis: ai_draft_unreviewed
+  evidence_basis: regulator_typology
   confidence: unassessed
+  taxonomy_nodes:
+  - money_laundering/ML-SHELL
+  - money_laundering/ML-TCSP
+  - sanctions/SANC-OWNERSHIP
+  - tax_evasion/TX-OFFSHORE
+  - cross_cutting/XC-OWNERSHIP
+  evidence:
+  - source_id: SRC-EUROPOL
+    authority: Europol (IOCTA and threat assessments)
+    source_type: law_enforcement
+    publication: 'Beyond money laundering: Europol exposes the financial architecture of organised crime (EFECTA 2026)'
+    url: https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime
+    published: '2026-12-16'
+    retrieved: '2026-12-21'
+    snapshot:
+      sha256: 861c2e14307e7c6bb70c11f2b1fc681bace5a1d2a798473a1c3a3a305f53a246
+      of: extracted_text
+    excerpt: 'Criminal networks exploit differences between jurisdictions and ownership structures to retain control over wealth without appearing as its legal owners.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  updated_in: 2026-12-21-scan
 - id: IND-OWN-002
   name: Complex layered structure without commercial rationale
   description: Multiple tiers of entities, trusts or foundations, often across secrecy or low-transparency

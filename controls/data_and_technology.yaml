@@ -21,3 +21,17 @@ controls:
     anomalous user activity. It deters insider misuse and leakage of sensitive investigations and customer
     data.
   also_known_as: []
+- id: CTL-180
+  name: Endpoint detection and ban on executing external recruitment code on corporate or BYOD devices
+  family: data_and_technology
+  type: preventive
+  implementation: technology
+  effectiveness: high
+  description: Deploys endpoint detection and response (EDR) on corporate and permitted personal devices
+    and enforces policy and technical blocks prohibiting staff from downloading, cloning or executing
+    external code repositories during hiring or skills assessments, alongside multi-channel verification
+    of recruiting firms. Mitigates state-sponsored social-engineering compromise of technical staff to
+    exfiltrate virtual assets.
+  also_known_as:
+  - External recruitment code execution prohibition and EDR
+  - Developer endpoint malware containment

@@ -317,8 +317,31 @@ indicators:
   false_positive_notes: Typos, trading names or joint accounts producing benign mismatches.
   status: draft
   provenance: ai_drafted
-  evidence_basis: ai_draft_unreviewed
+  evidence_basis: regulator_typology
   confidence: unassessed
+  taxonomy_nodes:
+  - fraud/FR-APP
+  - fraud/FR-IMP
+  evidence:
+  - source_id: SRC-NASC
+    authority: National Anti-Scam Centre / Scamwatch (ACCC)
+    source_type: government
+    publication: 'Scam alert: Scammers pretending to be your child'
+    url: https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-scammers-pretending-to-be-your-child
+    published: '2026-12-15'
+    retrieved: '2026-12-21'
+    snapshot:
+      sha256: 5a8e7b6609788c5061750f88c7bf424ca59bb447c1960f74abfce2f0756bb554
+      of: extracted_text
+    excerpt: "They ask you to make a payment to an account that is in someone else's name."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  updated_in: 2026-12-21-scan
 - id: IND-CPT-020
   name: Change of beneficiary bank details close to a payment
   description: 'Victim-side: supplier payment details are altered shortly before an invoice is due, via
@@ -1288,3 +1311,42 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-11-27-scan
+- id: IND-CPT-068
+  name: 'Purported recruiting or counterparty firm operates from a newly registered or lookalike domain with sparse digital footprint'
+  description: 'A purported blockchain, cryptocurrency or investment firm approaching staff or counterparties uses a newly registered domain or a domain closely resembling a legitimate company, alongside sparse website content, minimal social media presence and simulated collaboration platforms, without verifiable presence in business registries or credible industry sources.'
+  category: counterparty
+  severity: medium
+  detection_type:
+  - investigator_judgement
+  - kyc_review
+  data_sources:
+  - domain_whois_data
+  - corporate_registry
+  - threat_intelligence
+  false_positive_notes: 'Genuine early-stage startups can have newly registered domains and small public footprints; corroborate through independent registries, investors and known industry contacts.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - proliferation_financing/PF-DPRKREV
+  evidence:
+  - source_id: SRC-IC3
+    authority: FBI Internet Crime Complaint Center (IC3)
+    source_type: law_enforcement
+    publication: 'North Korean TraderTraitor Operated Fictitious Company "CITA Lab" to Target Blockchain and Cryptocurrency Company DevOps Employees (Alert I-121726-PSA)'
+    url: https://www.ic3.gov/PSA/2026/PSA261217
+    published: '2026-12-17'
+    retrieved: '2026-12-21'
+    snapshot:
+      sha256: ae4fb8183c10c9677863cfb38eeaead78cf31294e608d6e244a644886167c5e1
+      of: extracted_text
+    excerpt: 'Newly registered domains, sparse website content, and minimal social media presence may indicate a fabricated entity.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-21-scan

@@ -3128,3 +3128,43 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-14-ingest
+- id: IND-TXN-175
+  name: 'Urgent transfer pitched just below daily bank limit after family-impersonation contact'
+  description: 'A retail customer initiates an urgent fast payment or bank transfer pitched just under a common daily transfer limit (for example, just under AUD 5,000) to an unfamiliar third-party account, often followed by rapid follow-on payment requests, after messaging contact from someone impersonating a child or family member claiming a lost or damaged phone and inability to access online banking.'
+  category: transaction
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  - customer_behaviour
+  data_sources:
+  - payment_data
+  - payee_check_results
+  - customer_interaction_logs
+  false_positive_notes: 'Customers legitimately send emergency funds near daily limits to family or payees; combine with new-payee status, account-name mismatch and scam-warning friction responses.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - fraud/FR-APP
+  - fraud/FR-IMP
+  evidence:
+  - source_id: SRC-NASC
+    authority: National Anti-Scam Centre / Scamwatch (ACCC)
+    source_type: government
+    publication: 'Scam alert: Scammers pretending to be your child'
+    url: https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-scammers-pretending-to-be-your-child
+    published: '2026-12-15'
+    retrieved: '2026-12-21'
+    snapshot:
+      sha256: 5a8e7b6609788c5061750f88c7bf424ca59bb447c1960f74abfce2f0756bb554
+      of: extracted_text
+    excerpt: 'The amount of money they ask for may be just under $5000, which is the daily transfer limit many people have on their bank account.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-21-scan

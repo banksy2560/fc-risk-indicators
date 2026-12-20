@@ -868,6 +868,10 @@ FR-APP,fraud,IND-TXN-029,Payment narrative or reference suggests safe-account or
 FR-APP,fraud,IND-CUS-029,Multiple prior scam alerts or repeat victimisation,medium,CTL-075,Trusted-contact and vulnerable-customer process,preventive,fraud_prevention_friction
 FR-APP,fraud,IND-CUS-029,Multiple prior scam alerts or repeat victimisation,medium,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
 FR-APP,fraud,IND-CUS-029,Multiple prior scam alerts or repeat victimisation,medium,CTL-094,Case management and cross-team escalation,governance,investigation_reporting
+FR-APP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
+FR-APP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-069,Payee name verification,preventive,fraud_prevention_friction
+FR-APP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-071,Cooling-off and delayed release for new payees,preventive,fraud_prevention_friction
+FR-APP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-072,Risk-based transaction and account limits,preventive,fraud_prevention_friction
 FR-ATO,fraud,IND-BEH-008,"Login from new device, country or emulator",high,CTL-090,Device intelligence and fingerprinting,detective,behavioural_device_analytics
 FR-ATO,fraud,IND-BEH-008,"Login from new device, country or emulator",high,CTL-073,Strong authentication and step-up,preventive,fraud_prevention_friction
 FR-ATO,fraud,IND-BEH-008,"Login from new device, country or emulator",high,CTL-091,Behavioural biometrics and session analytics,detective,behavioural_device_analytics
@@ -1074,6 +1078,13 @@ FR-IMP,fraud,IND-BEH-122,"Cash, bank cards, gold or other valuables handed to a 
 FR-IMP,fraud,IND-BEH-122,"Cash, bank cards, gold or other valuables handed to a courier at the customer's home",high,CTL-170,Front-line recognition and conversation training,preventive,training_culture
 FR-IMP,fraud,IND-BEH-007,Screen-sharing app installed at a fake support caller's request,high,CTL-091,Behavioural biometrics and session analytics,detective,behavioural_device_analytics
 FR-IMP,fraud,IND-BEH-007,Screen-sharing app installed at a fake support caller's request,high,CTL-170,Front-line recognition and conversation training,preventive,training_culture
+FR-IMP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
+FR-IMP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-069,Payee name verification,preventive,fraud_prevention_friction
+FR-IMP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-071,Cooling-off and delayed release for new payees,preventive,fraud_prevention_friction
+FR-IMP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-072,Risk-based transaction and account limits,preventive,fraud_prevention_friction
+FR-IMP,fraud,IND-CPT-019,Beneficiary account name mismatch or no-match result,medium,CTL-069,Payee name verification,preventive,fraud_prevention_friction
+FR-IMP,fraud,IND-CPT-019,Beneficiary account name mismatch or no-match result,medium,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
+FR-IMP,fraud,IND-CPT-019,Beneficiary account name mismatch or no-match result,medium,CTL-070,Out-of-band call-back verification,preventive,fraud_prevention_friction
 FR-INS,fraud,IND-TYP-025,Claim shortly after policy inception or increase in cover,high,CTL-084,"Income, affordability and underwriting verification",preventive,fraud_prevention_friction
 FR-INS,fraud,IND-TYP-025,Claim shortly after policy inception or increase in cover,high,CTL-085,Claims analytics and payment verification,detective,fraud_prevention_friction
 FR-INS,fraud,IND-TYP-025,Claim shortly after policy inception or increase in cover,high,CTL-083,Consortium and external intelligence data,detective,fraud_prevention_friction
@@ -1769,6 +1780,10 @@ ML-PMLN,money_laundering,IND-BEH-003,Customer lacks understanding of the transac
 ML-PMLN,money_laundering,IND-BEH-003,Customer lacks understanding of the transactions it executes,medium,CTL-170,Front-line recognition and conversation training,preventive,training_culture
 ML-PMLN,money_laundering,IND-PRD-046,Frequent use of cash couriers or exchange houses alongside bank flows,medium,CTL-024,Sector-tailored enhanced due diligence,preventive,enhanced_due_diligence
 ML-PMLN,money_laundering,IND-PRD-046,Frequent use of cash couriers or exchange houses alongside bank flows,medium,CTL-055,Declared turnover and cash-flow reconciliation,detective,transaction_monitoring
+ML-PMLN,money_laundering,IND-TYP-072,Money laundering-as-a-service (MLaaS) infrastructure reused to facilitate sanctions circumvention,high,CTL-029,Sanctions and restricted-party screening,preventive,screening
+ML-PMLN,money_laundering,IND-TYP-072,Money laundering-as-a-service (MLaaS) infrastructure reused to facilitate sanctions circumvention,high,CTL-048,Graph and network link analytics,detective,transaction_monitoring
+ML-PMLN,money_laundering,IND-TYP-072,Money laundering-as-a-service (MLaaS) infrastructure reused to facilitate sanctions circumvention,high,CTL-049,Shared-identifier clustering and entity linkage,detective,transaction_monitoring
+ML-PMLN,money_laundering,IND-TYP-072,Money laundering-as-a-service (MLaaS) infrastructure reused to facilitate sanctions circumvention,high,CTL-023,Risk-based enhanced due diligence,preventive,enhanced_due_diligence
 ML-REALESTATE,money_laundering,IND-CUS-001,Purchase price inconsistent with buyer's known means,high,CTL-013,Source of wealth corroboration,preventive,customer_due_diligence
 ML-REALESTATE,money_laundering,IND-CUS-001,Purchase price inconsistent with buyer's known means,high,CTL-043,Lifestyle and high-value purchase consistency review,detective,transaction_monitoring
 ML-REALESTATE,money_laundering,IND-OWN-003,Purchase through opaque company or trust,high,CTL-005,Beneficial ownership identification and verification,preventive,customer_due_diligence
@@ -2144,6 +2159,9 @@ OP-TOBACCO,other_predicate,IND-CPT-048,Illegal factory equipment or leaf purchas
 OP-TOBACCO,other_predicate,IND-TXN-126,Cross-border cash and remittance flows from retailers to overseas suppliers,medium,CTL-140,Trade-and-settlement reconciliation,detective,trade_and_supply_chain
 OP-TOBACCO,other_predicate,IND-BEH-105,Vehicle or container rental by small firms for bulk transport,low,CTL-125,Shipment tracking and logistics evidence,detective,trade_and_supply_chain
 OP-TOBACCO,other_predicate,IND-BEH-105,Vehicle or container rental by small firms for bulk transport,low,CTL-097,Information sharing and public-private partnership,governance,investigation_reporting
+OP-TOBACCO,other_predicate,IND-CUS-012,Business revenue inconsistent with staffing or operating costs,medium,CTL-055,Declared turnover and cash-flow reconciliation,detective,transaction_monitoring
+OP-TOBACCO,other_predicate,IND-CUS-012,Business revenue inconsistent with staffing or operating costs,medium,CTL-057,Merchant transaction and portfolio monitoring,detective,transaction_monitoring
+OP-TOBACCO,other_predicate,IND-CUS-012,Business revenue inconsistent with staffing or operating costs,medium,CTL-023,Risk-based enhanced due diligence,preventive,enhanced_due_diligence
 PF-CORRESP,proliferation_financing,IND-CUS-048,Respondent bank with presence or business in jurisdictions of proliferation concern,high,CTL-104,Correspondent respondent due diligence and risk rating,preventive,third_party_correspondent
 PF-CORRESP,proliferation_financing,IND-CUS-048,Respondent bank with presence or business in jurisdictions of proliferation concern,high,CTL-106,Periodic respondent review and volume monitoring,detective,third_party_correspondent
 PF-CORRESP,proliferation_financing,IND-CUS-048,Respondent bank with presence or business in jurisdictions of proliferation concern,high,CTL-016,"Account restriction, decline and exit policy",corrective,customer_due_diligence
@@ -2179,6 +2197,13 @@ PF-DPRKREV,proliferation_financing,IND-OWN-011,Entities and individuals linked t
 PF-DPRKREV,proliferation_financing,IND-CUS-011,Bank accounts opened for IT-services companies with minimal footprint,medium,CTL-010,Substance and physical presence verification,preventive,customer_due_diligence
 PF-DPRKREV,proliferation_financing,IND-CUS-011,Bank accounts opened for IT-services companies with minimal footprint,medium,CTL-157,Enterprise and product risk assessment,governance,governance_policy
 PF-DPRKREV,proliferation_financing,IND-DOC-053,Use of multiple identities or fabricated credentials in onboarding,medium,CTL-002,Identity and supporting document authentication,preventive,customer_due_diligence
+PF-DPRKREV,proliferation_financing,IND-BEH-131,Unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified code,high,CTL-180,Endpoint detection and ban on executing external recruitment code on corporate or BYOD devices,preventive,data_and_technology
+PF-DPRKREV,proliferation_financing,IND-BEH-131,Unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified code,high,CTL-177,Privileged access and user-activity monitoring,detective,data_and_technology
+PF-DPRKREV,proliferation_financing,IND-BEH-131,Unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified code,high,CTL-082,Threat intelligence and takedown,detective,fraud_prevention_friction
+PF-DPRKREV,proliferation_financing,IND-BEH-131,Unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified code,high,CTL-171,Typology-focused staff training,preventive,training_culture
+PF-DPRKREV,proliferation_financing,IND-CPT-068,Purported recruiting or counterparty firm operates from a newly registered or lookalike domain with sparse digital footprint,medium,CTL-010,Substance and physical presence verification,preventive,customer_due_diligence
+PF-DPRKREV,proliferation_financing,IND-CPT-068,Purported recruiting or counterparty firm operates from a newly registered or lookalike domain with sparse digital footprint,medium,CTL-082,Threat intelligence and takedown,detective,fraud_prevention_friction
+PF-DPRKREV,proliferation_financing,IND-CPT-068,Purported recruiting or counterparty firm operates from a newly registered or lookalike domain with sparse digital footprint,medium,CTL-032,Adverse media and enforcement screening,detective,screening
 PF-DUALUSE,proliferation_financing,IND-CUS-049,Customer or counterparty business inconsistent with technical goods traded,high,CTL-011,Purpose and intended nature of relationship,preventive,customer_due_diligence
 PF-DUALUSE,proliferation_financing,IND-CUS-049,Customer or counterparty business inconsistent with technical goods traded,high,CTL-133,Counterparty capacity and trade profile assessment,preventive,trade_and_supply_chain
 PF-DUALUSE,proliferation_financing,IND-CUS-049,Customer or counterparty business inconsistent with technical goods traded,high,CTL-130,Control-list and dual-use goods screening,preventive,trade_and_supply_chain
@@ -2279,6 +2304,13 @@ SANC-ENABLERS,sanctions,IND-TXN-133,Fee arrangements disproportionate to service
 SANC-ENABLERS,sanctions,IND-TXN-133,Fee arrangements disproportionate to services or paid by third parties,medium,CTL-046,Third-party payer and depositor controls,preventive,transaction_monitoring
 SANC-ENABLERS,sanctions,IND-DOC-061,Document or sanction-licence irregularities,high,CTL-116,Licence and regulatory status verification,preventive,third_party_correspondent
 SANC-ENABLERS,sanctions,IND-DOC-061,Document or sanction-licence irregularities,high,CTL-002,Identity and supporting document authentication,preventive,customer_due_diligence
+SANC-ENABLERS,sanctions,IND-TYP-072,Money laundering-as-a-service (MLaaS) infrastructure reused to facilitate sanctions circumvention,high,CTL-029,Sanctions and restricted-party screening,preventive,screening
+SANC-ENABLERS,sanctions,IND-TYP-072,Money laundering-as-a-service (MLaaS) infrastructure reused to facilitate sanctions circumvention,high,CTL-048,Graph and network link analytics,detective,transaction_monitoring
+SANC-ENABLERS,sanctions,IND-TYP-072,Money laundering-as-a-service (MLaaS) infrastructure reused to facilitate sanctions circumvention,high,CTL-049,Shared-identifier clustering and entity linkage,detective,transaction_monitoring
+SANC-ENABLERS,sanctions,IND-TYP-072,Money laundering-as-a-service (MLaaS) infrastructure reused to facilitate sanctions circumvention,high,CTL-023,Risk-based enhanced due diligence,preventive,enhanced_due_diligence
+SANC-ENABLERS,sanctions,IND-TYP-038,Complex use of multiple services for single flow,medium,CTL-048,Graph and network link analytics,detective,transaction_monitoring
+SANC-ENABLERS,sanctions,IND-TYP-038,Complex use of multiple services for single flow,medium,CTL-029,Sanctions and restricted-party screening,preventive,screening
+SANC-ENABLERS,sanctions,IND-TYP-038,Complex use of multiple services for single flow,medium,CTL-023,Risk-based enhanced due diligence,preventive,enhanced_due_diligence
 SANC-LUXURY,sanctions,IND-OWN-003,Purchase of high-value assets by newly formed entities with opaque owners,medium,CTL-005,Beneficial ownership identification and verification,preventive,customer_due_diligence
 SANC-LUXURY,sanctions,IND-OWN-003,Purchase of high-value assets by newly formed entities with opaque owners,medium,CTL-142,Asset registry cross-check,detective,trade_and_supply_chain
 SANC-LUXURY,sanctions,IND-OWN-003,Purchase of high-value assets by newly formed entities with opaque owners,medium,CTL-167,Sector and commodity risk policy,governance,governance_policy

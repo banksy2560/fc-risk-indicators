@@ -51,6 +51,7 @@ typology:
   - 'National Anti-Scam Centre / Scamwatch (ACCC), Scam alert: Microsoft pop-up IT support scams (2026-11-20)
     <https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-microsoft-pop-up-it-support-scams>
     [agent-retrieved 2026-12-01]'
+  - 'National Anti-Scam Centre / Scamwatch (ACCC), Scam alert: Scammers pretending to be your child (2026-12-15) <https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-scammers-pretending-to-be-your-child> [agent-retrieved 2026-12-21]'
   indicators:
   - ref: IND-BEH-069
     legacy_id: FR-IMP-001
@@ -184,3 +185,22 @@ typology:
     - 'National Anti-Scam Centre / Scamwatch (ACCC), Scam alert: Microsoft pop-up IT support scams (2026-11-20)
       <https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-microsoft-pop-up-it-support-scams>
       [agent-retrieved 2026-12-01]'
+  - ref: IND-TXN-175
+    context: 'Victim-side: scammer impersonating a child or family member via SMS or messaging avoids voice or video calls, asks about transfer limits, and induces an urgent payment just under the customer daily bank limit.'
+    false_positive_context: Legitimate family transfers made under time pressure.
+    controls:
+    - CTL-068
+    - CTL-069
+    - CTL-071
+    - CTL-072
+    references:
+    - 'National Anti-Scam Centre / Scamwatch (ACCC), Scam alert: Scammers pretending to be your child (2026-12-15) <https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-scammers-pretending-to-be-your-child> [agent-retrieved 2026-12-21]'
+  - ref: IND-CPT-019
+    context: 'Victim-side: family-impersonation scammer directs the victim to pay an urgent bill or expense into an account held in someone else’s name, producing a payee name mismatch.'
+    false_positive_context: Paying a legitimate third-party biller or friend on a relative’s behalf.
+    controls:
+    - CTL-069
+    - CTL-068
+    - CTL-070
+    references:
+    - 'National Anti-Scam Centre / Scamwatch (ACCC), Scam alert: Scammers pretending to be your child (2026-12-15) <https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-scammers-pretending-to-be-your-child> [agent-retrieved 2026-12-21]'

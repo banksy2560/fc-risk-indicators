@@ -2,6 +2,21 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-21: weekly ingest review (PR #21)
+Scope: only the 47 items in `ingest/new/2026-12-20.json` on pull request #21 (branch `ingest/2026-12-20`). No broad web search. AI-drafted and unreviewed. Snapshot hashes are SHA-256 of the extracted page text retrieved on 2026-12-21.
+
+Added
+- 4 canonical indicators: IND-BEH-131 (unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified code), IND-CPT-068 (purported recruiting or counterparty firm operates from a newly registered or lookalike domain with sparse digital footprint), IND-TXN-175 (urgent transfer pitched just below daily bank limit after family-impersonation contact), IND-TYP-072 (money laundering-as-a-service infrastructure reused to facilitate sanctions circumvention).
+- 1 control: CTL-180 (endpoint detection and ban on executing external recruitment code on corporate or BYOD devices), from FBI IC3 Alert I-121726-PSA (17 Dec 2026).
+- 9 typology-indicator links: 2 in PF-DPRKREV (IND-BEH-131, IND-CPT-068), 1 in FR-APP (IND-TXN-175), 2 in FR-IMP (IND-TXN-175, IND-CPT-019), 1 in ML-PMLN (IND-TYP-072), 2 in SANC-ENABLERS (IND-TYP-072, IND-TYP-038) and 1 in OP-TOBACCO (IND-CUS-012).
+
+Updated
+- Evidence and review blocks added to 4 existing v0.1 indicators from the new sources: IND-CPT-019 (NASC child-impersonation scam alert, 15 Dec 2026), IND-CUS-012 (AUSTRAC illicit tobacco payment-platform reporting cases, 15 Dec 2026), IND-TYP-038 and IND-OWN-001 (Europol EFECTA 2026 release, 16 Dec 2026).
+- Typology `sources` updated with `[agent-retrieved 2026-12-21]` citations on PF-DPRKREV, FR-APP, FR-IMP, ML-PMLN, SANC-ENABLERS and OP-TOBACCO.
+
+Skipped (no new financial crime indicator or typology content)
+- Routine regulatory/reform notices, market statistics, corporate/consumer announcements and individual enforcement or criminal notices without new indicator patterns (AUSTRAC reform/education/Pacific plenary notices, ASIC 26-318MR/319MR/320MR/321MR, NCA/AFP operational arrests and convictions, FCA Beauforce/Equifax/retail regulation notices, Europol fugitive/photo/Akira takedown notices, MAS MoU and individual prohibition order, OFSI minor guidance edits, SFC market data, DIA NZ reporting update).
+
 ## 2026-12-14: key-market ingest scope
 The weekly scan now reads only Australia, the UK, the US, Hong Kong, Singapore, New Zealand, Interpol, FATF, UNODC and Europol. Canada (FINTRAC), Egmont, the EBA, Wolfsberg and DFAT were removed. A title/URL pre-filter drops routine notices before they reach the pull request. Details are in the pull request.
 

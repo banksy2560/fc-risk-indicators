@@ -59,6 +59,7 @@ typology:
   - AUSTRAC, Shell companies, crypto and offshore transfers reveal the business of money laundering (2026-11-03)
     <https://www.austrac.gov.au/news-and-media/article/shell-companies-crypto-and-offshore-transfers-reveal-business-money-laundering>
     [agent-retrieved 2026-12-01]
+  - 'Europol, Beyond money laundering: Europol exposes the financial architecture of organised crime (EFECTA 2026, 2026-12-16) <https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime> [agent-retrieved 2026-12-21]'
   indicators:
   - ref: IND-OWN-010
     legacy_id: ML-PMLN-001
@@ -134,3 +135,13 @@ typology:
     controls:
     - CTL-024
     - CTL-055
+  - ref: IND-TYP-072
+    context: Specialised money laundering-as-a-service (MLaaS) networks combine licit and illicit structures across company formation, transaction execution and asset management, and reuse the same infrastructure to facilitate sanctions circumvention.
+    false_positive_context: Multi-jurisdictional corporate service providers legitimately serve varied commercial clients.
+    controls:
+    - CTL-029
+    - CTL-048
+    - CTL-049
+    - CTL-023
+    references:
+    - 'Europol, Beyond money laundering: Europol exposes the financial architecture of organised crime (EFECTA 2026, 2026-12-16) <https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime> [agent-retrieved 2026-12-21]'

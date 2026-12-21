@@ -19,9 +19,9 @@ CTL-010,Substance and physical presence verification,customer_due_diligence,prev
 CTL-011,Purpose and intended nature of relationship,customer_due_diligence,preventive,20,21,EC-WILDLIFE;HT-TRAFFICK;ML-CASHBIZ;ML-FUNNEL;ML-GATEKEEPER;ML-HAWALA;ML-INSSEC;ML-LOANBACK;ML-PMLN;ML-SHAMLEGAL;ML-SHELL;ML-TCSP;ML-THIRDPARTY;PF-DUALUSE;SANC-ENABLERS;TF-LONEACTOR;TX-SKIM;XC-CUSTOMER;XC-GEOGRAPHY;XC-PRODUCT;XC-TXN-BEHAVIOUR
 CTL-012,Source of funds verification,customer_due_diligence,preventive,27,29,CY-DARKNET;CY-DEFI;CY-MVTS;CY-NEOBANK;CY-NFTGAME;CY-RANSOM;EC-MINING;ML-BULKCASH;ML-CASHBIZ;ML-CASINO;ML-FREEPORT;ML-HVG;ML-LOANBACK;ML-NPO;ML-PENSION;ML-PEP;ML-REALESTATE;ML-SHAMLEGAL;ML-SHELL;ML-STRUCT;ML-THIRDPARTY;OP-GAMBLE;PF-DPRKREV;SANC-CRYPTO;SANC-LUXURY;TF-EXTORT;TX-OFFSHORE;XC-OWNERSHIP;XC-PRODUCT
 CTL-013,Source of wealth corroboration,customer_due_diligence,preventive,4,8,BC-KLEPTO;FR-SCOMP;ML-PENSION;ML-PEP;ML-REALESTATE;TX-SKIM;XC-CUSTOMER;XC-GEOGRAPHY
-CTL-014,Periodic and event-driven KYC refresh,customer_due_diligence,preventive,31,22,FR-ADV;FR-APP;FR-CARGO;FR-CHQ;FR-INSD;FR-LOAN;FR-PONZ;FR-TAX;FR-TFIN;FR-VULN;ML-CASHBIZ;ML-NPO;ML-PEP;ML-TCSP;ML-THIRDPARTY;SANC-DIVERSION;SANC-ENABLERS;TX-OFFSHORE;XC-CUSTOMER;XC-INSTITUTIONAL;XC-OWNERSHIP;XC-TXN-BEHAVIOUR
+CTL-014,Periodic and event-driven KYC refresh,customer_due_diligence,preventive,30,22,FR-ADV;FR-APP;FR-CARGO;FR-CHQ;FR-INSD;FR-LOAN;FR-PONZ;FR-TAX;FR-TFIN;FR-VULN;ML-CASHBIZ;ML-NPO;ML-PEP;ML-TCSP;ML-THIRDPARTY;SANC-DIVERSION;SANC-ENABLERS;TX-OFFSHORE;XC-CUSTOMER;XC-INSTITUTIONAL;XC-OWNERSHIP;XC-TXN-BEHAVIOUR
 CTL-015,Customer risk rating and classification,customer_due_diligence,preventive,5,3,TX-VATFRAUD;XC-CUSTOMER;XC-INSTITUTIONAL
-CTL-016,"Account restriction, decline and exit policy",customer_due_diligence,corrective,14,16,BC-FACILIT;EC-LOGGING;HT-FORCEDLAB;ML-CORRBANK;ML-GATEKEEPER;ML-HAWALA;ML-PEP;ML-TCSP;OP-PAYTEXT;PF-CORRESP;PF-DUALUSE;SANC-CRYPTO;SANC-DIVERSION;TF-HAWALA;XC-CUSTOMER;XC-INSTITUTIONAL
+CTL-016,"Account restriction, decline and exit policy",customer_due_diligence,corrective,13,15,BC-FACILIT;EC-LOGGING;HT-FORCEDLAB;ML-CORRBANK;ML-GATEKEEPER;ML-HAWALA;ML-PEP;ML-TCSP;OP-PAYTEXT;PF-CORRESP;PF-DUALUSE;SANC-CRYPTO;SANC-DIVERSION;TF-HAWALA;XC-CUSTOMER
 CTL-017,Dormant account reactivation controls,customer_due_diligence,preventive,3,3,ML-SHELL;TX-VATFRAUD;XC-TXN-BEHAVIOUR
 CTL-018,Signatory and mandate review,customer_due_diligence,preventive,4,4,ML-TCSP;ML-THIRDPARTY;XC-CHANNEL;XC-OWNERSHIP
 CTL-019,Introducer and reliance due diligence,customer_due_diligence,preventive,5,5,ML-CASINO;ML-PENSION;ML-TCSP;TX-OFFSHORE;XC-CHANNEL
@@ -33,14 +33,14 @@ CTL-177,Privileged access and user-activity monitoring,data_and_technology,detec
 CTL-180,Endpoint detection and ban on executing external recruitment code on corporate or BYOD devices,data_and_technology,preventive,1,1,PF-DPRKREV
 CTL-023,Risk-based enhanced due diligence,enhanced_due_diligence,preventive,34,28,CY-ATOMULE;CY-DARKNET;CY-DEFI;CY-GIGPLAT;CY-MIXER;CY-MVTS;CY-NEOBANK;CY-NFTGAME;CY-PAYFAC;CY-RANSOM;CY-SYNTHID;CY-UNHOSTED;HT-OCSE;ML-BULKCASH;ML-CORRBANK;ML-FREEPORT;ML-FUNNEL;ML-NPO;ML-PMLN;ML-REALESTATE;OP-TOBACCO;SANC-ENABLERS;TF-LONEACTOR;TX-TRANSFERPRICE;XC-COMPLICITFI;XC-CUSTOMER;XC-OWNERSHIP;XC-PRODUCT
 CTL-024,Sector-tailored enhanced due diligence,enhanced_due_diligence,preventive,18,16,EC-CARBON;EC-WASTE;ML-HVG;ML-PMLN;ML-THIRDPARTY;OP-ARMS;OP-ART;OP-DRUGS;OP-FUELSMUG;OP-GAMBLE;OP-TOBACCO;PF-DUALUSE;TF-HAWALA;TF-NPO;XC-GEOGRAPHY;XC-PRODUCT
-CTL-025,Senior management approval and risk acceptance,enhanced_due_diligence,governance,7,9,BC-KLEPTO;ML-CORRBANK;ML-GATEKEEPER;ML-PEP;ML-REALESTATE;SANC-OILCAP;XC-CUSTOMER;XC-INSTITUTIONAL;XC-ONBOARDING-DOC
+CTL-025,Senior management approval and risk acceptance,enhanced_due_diligence,governance,6,8,BC-KLEPTO;ML-CORRBANK;ML-GATEKEEPER;ML-PEP;ML-REALESTATE;SANC-OILCAP;XC-CUSTOMER;XC-ONBOARDING-DOC
 CTL-026,PEP enhanced measures,enhanced_due_diligence,preventive,6,4,BC-KLEPTO;ML-PEP;TF-STATESPONSOR;XC-CUSTOMER
 CTL-027,High-risk jurisdiction enhanced measures,enhanced_due_diligence,preventive,11,12,CY-GUARANTEE;ML-HAWALA;ML-REALESTATE;ML-SHELL;ML-SPORTS;ML-TCSP;PF-TRADEFIN;TF-HAWALA;TF-NPO;TF-VASP;TX-TRANSFERPRICE;XC-GEOGRAPHY
 CTL-067,Merchant onboarding and business verification,fraud_prevention_friction,preventive,11,6,CY-PAYFAC;FR-BUST;FR-CNP;OP-COUNTER;OP-GAMBLE;TX-SKIM
 CTL-068,Dynamic payment friction and scam warnings,fraud_prevention_friction,preventive,39,16,CY-ATM;CY-ATOMULE;CY-DEFI;CY-GIGPLAT;CY-RANSOM;FR-ADV;FR-APP;FR-IMP;FR-PONZ;FR-RECOV;FR-ROM;FR-SCOMP;FR-VULN;HT-SEXTORT;OP-CYBERPROC;TF-EXTORT
-CTL-069,Payee name verification,fraud_prevention_friction,preventive,13,11,BC-FACILIT;BC-KICKBACK;CY-ATOMULE;CY-GIGPLAT;CY-UNHOSTED;FR-APP;FR-ATO;FR-BEC;FR-CARGO;FR-IMP;FR-TAX
+CTL-069,Payee name verification,fraud_prevention_friction,preventive,12,10,BC-FACILIT;BC-KICKBACK;CY-ATOMULE;CY-GIGPLAT;CY-UNHOSTED;FR-APP;FR-BEC;FR-CARGO;FR-IMP;FR-TAX
 CTL-070,Out-of-band call-back verification,fraud_prevention_friction,preventive,16,12,BC-KICKBACK;FR-BEC;FR-IMP;FR-INS;FR-TFIN;FR-VULN;ML-GATEKEEPER;ML-MULE;ML-TCSP;OP-CYBERPROC;XC-CHANNEL;XC-ONBOARDING-DOC
-CTL-071,Cooling-off and delayed release for new payees,fraud_prevention_friction,preventive,9,7,BC-FBRIBE;FR-APP;FR-ATO;FR-IMP;FR-RECOV;FR-ROM;FR-VULN
+CTL-071,Cooling-off and delayed release for new payees,fraud_prevention_friction,preventive,8,7,BC-FBRIBE;FR-APP;FR-ATO;FR-IMP;FR-RECOV;FR-ROM;FR-VULN
 CTL-072,Risk-based transaction and account limits,fraud_prevention_friction,preventive,26,19,CY-ATM;CY-DEFI;CY-MVTS;CY-NFTGAME;CY-PREPAID;CY-RANSOM;CY-UNHOSTED;FR-APP;FR-IMP;ML-CASINO;ML-FUNNEL;ML-LOANBACK;ML-MULE;PF-DPRKREV;SANC-CRYPTO;TF-CROWDFUND;TF-LONEACTOR;TF-VASP;XC-PRODUCT
 CTL-073,Strong authentication and step-up,fraud_prevention_friction,preventive,18,12,CY-ATOMULE;CY-GIGPLAT;CY-MVTS;CY-NEOBANK;CY-SYNTHID;FR-ATO;FR-BEC;FR-IMP;ML-MULE;OP-CYBERPROC;TF-VASP;XC-CHANNEL
 CTL-074,Customer education and awareness,fraud_prevention_friction,preventive,21,14,FR-ADV;FR-APP;FR-CHQ;FR-IDT;FR-IMP;FR-INS;FR-PONZ;FR-ROM;FR-TAX;FR-VULN;ML-PENSION;OP-CYBERPROC;OP-SCAMBLE;TF-CROWDFUND
@@ -59,7 +59,6 @@ CTL-086,Independent verification of underlying transaction,fraud_prevention_fric
 CTL-087,Duplicate document and duplicate financing detection,fraud_prevention_friction,detective,4,4,EC-CARBON;FR-TFIN;ML-TBML;TX-VATFRAUD
 CTL-088,Account detail change monitoring and cool-down,fraud_prevention_friction,preventive,8,4,FR-ATO;FR-VULN;TF-CROWDFUND;XC-CUSTOMER
 CTL-089,Refund destination and validation controls,fraud_prevention_friction,preventive,9,5,FR-PROC;FR-TAX;ML-GATEKEEPER;ML-HVG;ML-INSSEC
-CTL-179,Third-party transfer lock on remotely opened accounts until authoritative identity re-verification,fraud_prevention_friction,preventive,2,2,CY-NEOBANK;CY-SYNTHID
 CTL-154,"Country, corridor and port risk rating framework",governance_policy,governance,13,12,EC-FISHING;EC-MINING;EC-WASTE;FR-XBMULE;ML-GATEKEEPER;ML-HAWALA;ML-SPORTS;PF-MARITIME;PF-TRADEFIN;SANC-DIVERSION;TX-TRANSFERPRICE;XC-GEOGRAPHY
 CTL-155,Three lines of defence accountability,governance_policy,governance,2,1,XC-INSTITUTIONAL
 CTL-156,Management information and board challenge,governance_policy,governance,1,1,XC-INSTITUTIONAL
@@ -86,7 +85,7 @@ CTL-100,Safeguarding and victim-centred referral protocol,investigation_reportin
 CTL-101,Prior-report cross-reference and feedback loop,investigation_reporting,detective,4,5,FR-XBMULE;PF-CORRESP;TF-FTF;TF-HAWALA;TF-LONEACTOR
 CTL-102,Suspicion escalation and reporting decision protocol,investigation_reporting,governance,7,6,PF-DUALUSE;SANC-ENABLERS;SANC-STRIPPING;TF-EXTORT;TF-FTF;TF-LONEACTOR
 CTL-174,Record retention and audit trail,record_keeping_audit,governance,3,3,ML-HAWALA;SANC-OILCAP;SANC-STRIPPING
-CTL-175,"Sampling, quality assurance and analytics audit",record_keeping_audit,detective,37,13,FR-INS;FR-INSD;FR-LOAN;FR-PROC;FR-TFIN;ML-CORRBANK;ML-HAWALA;ML-NPO;SANC-OILCAP;SANC-STRIPPING;XC-CHANNEL;XC-COMPLICITFI;XC-INSTITUTIONAL
+CTL-175,"Sampling, quality assurance and analytics audit",record_keeping_audit,detective,36,13,FR-INS;FR-INSD;FR-LOAN;FR-PROC;FR-TFIN;ML-CORRBANK;ML-HAWALA;ML-NPO;SANC-OILCAP;SANC-STRIPPING;XC-CHANNEL;XC-COMPLICITFI;XC-INSTITUTIONAL
 CTL-034,Aggregated ownership and control assessment,sanctions_specific,preventive,6,3,PF-DPRKREV;SANC-OWNERSHIP;SANC-SETTLE
 CTL-035,Embargoed-destination and geographic access restrictions,sanctions_specific,preventive,6,4,OP-ARMS;OP-ART;SANC-CRYPTO;XC-GEOGRAPHY
 CTL-036,Sanctions escalation and legal clearance,sanctions_specific,governance,8,8,OP-ARMS;OP-CYBERPROC;PF-CORRESP;PF-MARITIME;SANC-CRYPTO;SANC-OWNERSHIP;SANC-SETTLE;TF-EXTORT
@@ -144,7 +143,7 @@ CTL-142,Asset registry cross-check,trade_and_supply_chain,detective,12,10,EC-CAR
 CTL-143,Vessel due diligence and tracking analytics,trade_and_supply_chain,preventive,13,5,EC-FISHING;PF-MARITIME;PF-TRADEFIN;SANC-LUXURY;SANC-OILCAP
 CTL-144,Credit and certificate registry verification,trade_and_supply_chain,preventive,5,1,EC-CARBON
 CTL-169,Role-based financial crime training,training_culture,preventive,8,9,BC-FBRIBE;ML-GATEKEEPER;ML-INSSEC;ML-LOANBACK;OP-ARMS;OP-ART;TX-PAYROLL;TX-SKIM;XC-INSTITUTIONAL
-CTL-170,Front-line recognition and conversation training,training_culture,preventive,46,27,FR-ADV;FR-APP;FR-BEC;FR-CHQ;FR-IMP;FR-INS;FR-INSD;FR-PONZ;FR-RECOV;FR-ROM;FR-SCOMP;FR-TFIN;FR-VULN;HT-OCSE;HT-SMUGGLE;HT-TRAFFICK;ML-HVG;ML-MULE;ML-PENSION;ML-PMLN;ML-STRUCT;OP-CYBERPROC;OP-EXTORT;OP-SCAMBLE;TX-OFFSHORE;XC-CUSTOMER;XC-ONBOARDING-DOC
+CTL-170,Front-line recognition and conversation training,training_culture,preventive,46,26,FR-ADV;FR-APP;FR-BEC;FR-CHQ;FR-IMP;FR-INS;FR-INSD;FR-PONZ;FR-RECOV;FR-ROM;FR-SCOMP;FR-TFIN;FR-VULN;HT-OCSE;HT-SMUGGLE;HT-TRAFFICK;ML-HVG;ML-MULE;ML-PMLN;ML-STRUCT;OP-CYBERPROC;OP-EXTORT;OP-SCAMBLE;TX-OFFSHORE;XC-CUSTOMER;XC-ONBOARDING-DOC
 CTL-171,Typology-focused staff training,training_culture,preventive,14,11,CY-ATM;CY-ATOMULE;CY-DARKNET;CY-DEFI;CY-MIXER;CY-UNHOSTED;HT-TRAFFICK;OP-DRUGS;PF-DPRKREV;SANC-OWNERSHIP;TF-STATESPONSOR
 CTL-172,Analyst training on weak-signal combination,training_culture,preventive,3,3,HT-FORCEDLAB;TF-FTF;TF-LONEACTOR
 CTL-173,Sector and partner awareness outreach,training_culture,preventive,6,5,EC-MINING;EC-WASTE;HT-SMUGGLE;OP-TOBACCO;PF-DPRKREV

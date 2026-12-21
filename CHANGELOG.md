@@ -2,6 +2,32 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-22: corrections from the human-requested review of the 7, 14, 19 and 20 Dec batches
+Scope: fixes from a review of live AI-drafted entries, requested by the maintainer. Every touched entry stays `status: draft` and `review.state: unreviewed`. No new indicators.
+
+Removed
+- IND-BEH-132 (customer continues after a payee-name no-match): duplicate of IND-CPT-019, which already carries the FR-APP and FR-IMP links. The AusPayPlus note reports abandoned payments at one institution and did not support "continuing is the exception". Link on FR-ATO removed.
+- CTL-179 (third-party transfer lock on remotely opened accounts): the control had no evidence block and the cited HKMA circular of 4 Dec 2026 could not be found again. Removed from CY-NEOBANK and CY-SYNTHID, with the HKMA references. Restore only after a human retrieves the circular.
+- IND-BEH-130 merged into IND-BEH-029 (weak AML governance): its AUSTRAC excerpt is now a second evidence item on IND-BEH-029, whose description now also covers high-risk relationships kept for revenue. XC-INSTITUTIONAL link removed.
+
+Reworded
+- IND-TXN-177: removed the "daytime for the recipient" rationale, which FINTRAC does not give.
+- IND-GEO-048: the indicator now refers to jurisdictions named in sextortion reporting. FinCEN's list (US SAR subject locations, including the United States) moved to the HT-SEXTORT link context.
+- IND-CPT-071: now only the creator-platform payout flag. FINTRAC lists payouts and domain or hosting purchases as separate flags; hosting payments stay with IND-CPT-072.
+- IND-OWN-032: removed "or trades abroad with no local subsidiary", which comes from a separate FinCEN red flag; the description now follows the name-sharing red flag.
+- IND-BEH-129 and IND-PRD-072 renamed as wagering-operator patterns; `evidence_basis: case_study` because they come from one court penalty, not published red flags.
+
+Re-sourced
+- OP-FUELSMUG and its 11 linked indicators (IND-TYP-071, IND-TXN-174, IND-DOC-072, IND-OWN-032, IND-TYP-053, IND-TXN-166, IND-TXN-001, IND-OWN-006, IND-GEO-046, IND-CUS-003, IND-BEH-026) now cite the official English FIN-2026-Alert003 with English excerpts in place of the Spanish translation. Excerpts were checked against the PDF through a web reader; no snapshot hash, because the PDF could not be downloaded from this environment.
+- IND-TYP-072 now cites the full EFECTA 2026 report as its main source, alongside the press release.
+
+Relinked
+- IND-BEH-128 (super switch after an unsolicited AI call) moved from ML-PENSION to FR-IMP. ASIC treats this as possible misleading conduct, not money laundering or proven fraud.
+
+Not changed
+- IND-BEH-136 (formerly IND-BEH-131): its FCA excerpt is verbatim from the "What we found: the cell" section.
+- Optional overlaps (IND-PRD-074 / IND-PRD-056, IND-TXN-176 / IND-TXN-091), IND-TXN-185 and IND-PRD-073, and the FINTRAC scope question for the 19 Dec batch, are left for the maintainer.
+
 ## 2026-12-21: linkage visual polish and typology browsing
 The static site now opens in a light SaaS layout: slate ground, white panels, indigo accent, and the same self-hosted Public Sans. Typology browsing uses domain chips, an instant list filter, active-filter chips, and a grouped typology list instead of a horizontal tab strip. Indicator rows show signal strength and control rows show control type. Deep links, the unknown-hash not-found notice, `/product` and `/about` stay in place. Dark theme remains available.
 

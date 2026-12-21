@@ -1,6 +1,6 @@
 # Reverse index (generated, do not edit)
 
-124 typologies, 747 canonical indicators, 180 canonical controls.
+124 typologies, 745 canonical indicators, 179 canonical controls.
 
 ## Most reused controls
 
@@ -19,12 +19,12 @@
 | CTL-023 | Risk-based enhanced due diligence | 28 | 34 |
 | CTL-042 | Profile-versus-activity deviation monitoring | 28 | 53 |
 | CTL-103 | Funds hold, freeze and recall procedure | 27 | 25 |
-| CTL-170 | Front-line recognition and conversation training | 27 | 46 |
 | CTL-046 | Third-party payer and depositor controls | 27 | 20 |
 | CTL-051 | Mule account detection model | 27 | 29 |
+| CTL-170 | Front-line recognition and conversation training | 26 | 46 |
 | CTL-145 | Blockchain analytics and wallet attribution | 26 | 51 |
 | CTL-091 | Behavioural biometrics and session analytics | 24 | 45 |
-| CTL-014 | Periodic and event-driven KYC refresh | 22 | 31 |
+| CTL-014 | Periodic and event-driven KYC refresh | 22 | 30 |
 | CTL-011 | Purpose and intended nature of relationship | 21 | 20 |
 | CTL-112 | Third-party and intermediary due diligence | 21 | 26 |
 | CTL-123 | Trade document review and consistency checking | 20 | 22 |

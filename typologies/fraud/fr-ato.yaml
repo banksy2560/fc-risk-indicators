@@ -152,15 +152,3 @@ typology:
     - CTL-073
     references:
     - UK Finance, Annual Fraud Report (published annually)
-  - ref: IND-BEH-132
-    context: The customer is told the payee name does not match the account and continues with the payment.
-      AusPayPlus reported that one institution saw more than 570,000 payments abandoned after a no-match
-      result in the first year of Confirmation of Payee, so continuing is the exception to watch.
-    false_positive_context: Trading names, joint accounts and recent name changes.
-    controls:
-    - CTL-069
-    - CTL-071
-    references:
-    - 'Australian Payments Plus, Businesses come on board as Confirmation of Payee enters its second year
-      (2026-07-08) <https://www.auspayplus.com.au/businesses-come-on-board-as-confirmation-of-payee-enters-its-second-year>
-      [agent-retrieved 2026-12-18]'

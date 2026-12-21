@@ -52,6 +52,7 @@ typology:
     <https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-microsoft-pop-up-it-support-scams>
     [agent-retrieved 2026-12-01]'
   - 'National Anti-Scam Centre / Scamwatch (ACCC), Scam alert: Scammers pretending to be your child (2026-12-15) <https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-scammers-pretending-to-be-your-child> [agent-retrieved 2026-12-21]'
+  - 'ASIC, 26-297MR ASIC warns Australians about AI bots calling to talk about superannuation (2026-12-01) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation> [agent-retrieved 2026-12-07]'
   indicators:
   - ref: IND-BEH-069
     legacy_id: FR-IMP-001
@@ -204,3 +205,12 @@ typology:
     - CTL-070
     references:
     - 'National Anti-Scam Centre / Scamwatch (ACCC), Scam alert: Scammers pretending to be your child (2026-12-15) <https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-scammers-pretending-to-be-your-child> [agent-retrieved 2026-12-21]'
+  - ref: IND-BEH-128
+    context: 'Possible misleading conduct rather than proven fraud (ASIC). The member asks to switch or roll over their super soon after an unsolicited call, sometimes from an AI voice agent, offering a free super review or health check.'
+    controls:
+    - CTL-074
+    - CTL-170
+    - CTL-075
+    references:
+    - 'ASIC, 26-297MR ASIC warns Australians about AI bots calling to talk about superannuation (2026-12-01) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation> [agent-retrieved 2026-12-07]'
+    - 'ASIC, 26-299MR ASIC warns consumers about AI-generated cold calls from Super Support Australia and National Super Support (2026-12-02) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-299mr-asic-warns-consumers-about-ai-generated-cold-calls-from-super-support-australia-and-national-super-support> [agent-retrieved 2026-12-07]'

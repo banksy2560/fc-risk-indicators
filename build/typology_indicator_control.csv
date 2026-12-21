@@ -184,10 +184,6 @@ XC-INSTITUTIONAL,cross_cutting,IND-BEH-037,Slow or poor-quality suspicious activ
 XC-INSTITUTIONAL,cross_cutting,IND-BEH-038,Unresolved audit or regulatory findings,medium,CTL-161,Issue management and remediation validation,governance,governance_policy
 XC-INSTITUTIONAL,cross_cutting,IND-BEH-038,Unresolved audit or regulatory findings,medium,CTL-175,"Sampling, quality assurance and analytics audit",detective,record_keeping_audit
 XC-INSTITUTIONAL,cross_cutting,IND-BEH-038,Unresolved audit or regulatory findings,medium,CTL-155,Three lines of defence accountability,governance,governance_policy
-XC-INSTITUTIONAL,cross_cutting,IND-BEH-130,High-risk relationships kept for commercial value despite known criminal links,high,CTL-016,"Account restriction, decline and exit policy",corrective,customer_due_diligence
-XC-INSTITUTIONAL,cross_cutting,IND-BEH-130,High-risk relationships kept for commercial value despite known criminal links,high,CTL-025,Senior management approval and risk acceptance,governance,enhanced_due_diligence
-XC-INSTITUTIONAL,cross_cutting,IND-BEH-130,High-risk relationships kept for commercial value despite known criminal links,high,CTL-175,"Sampling, quality assurance and analytics audit",detective,record_keeping_audit
-XC-INSTITUTIONAL,cross_cutting,IND-BEH-130,High-risk relationships kept for commercial value despite known criminal links,high,CTL-014,Periodic and event-driven KYC refresh,preventive,customer_due_diligence
 XC-ONBOARDING-DOC,cross_cutting,IND-DOC-005,Suspected forged or altered identity document,high,CTL-002,Identity and supporting document authentication,preventive,customer_due_diligence
 XC-ONBOARDING-DOC,cross_cutting,IND-DOC-005,Suspected forged or altered identity document,high,CTL-001,Electronic identity verification with liveness,preventive,customer_due_diligence
 XC-ONBOARDING-DOC,cross_cutting,IND-DOC-005,Suspected forged or altered identity document,high,CTL-004,Duplicate and synthetic identity checks at onboarding,preventive,customer_due_diligence
@@ -510,7 +506,6 @@ CY-NEOBANK,cyber_enabled,IND-BEH-012,"Burst of applications sharing devices, IPs
 CY-NEOBANK,cyber_enabled,IND-TXN-011,Account dormant then suddenly high-velocity inflows and outflows,high,CTL-051,Mule account detection model,detective,transaction_monitoring
 CY-NEOBANK,cyber_enabled,IND-TXN-011,Account dormant then suddenly high-velocity inflows and outflows,high,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
 CY-NEOBANK,cyber_enabled,IND-TXN-011,Account dormant then suddenly high-velocity inflows and outflows,high,CTL-103,"Funds hold, freeze and recall procedure",corrective,corrective_response
-CY-NEOBANK,cyber_enabled,IND-TXN-011,Account dormant then suddenly high-velocity inflows and outflows,high,CTL-179,Third-party transfer lock on remotely opened accounts until authoritative identity re-verification,preventive,fraud_prevention_friction
 CY-NEOBANK,cyber_enabled,IND-TXN-004,"Inbound payments from many unrelated sources, outbound to crypto or abroad",high,CTL-051,Mule account detection model,detective,transaction_monitoring
 CY-NEOBANK,cyber_enabled,IND-TXN-004,"Inbound payments from many unrelated sources, outbound to crypto or abroad",high,CTL-048,Graph and network link analytics,detective,transaction_monitoring
 CY-NEOBANK,cyber_enabled,IND-TXN-004,"Inbound payments from many unrelated sources, outbound to crypto or abroad",high,CTL-093,Specialist investigation and suspicious activity reporting,corrective,investigation_reporting
@@ -662,7 +657,6 @@ CY-SYNTHID,cyber_enabled,IND-DOC-009,Identity with thin or recently created cred
 CY-SYNTHID,cyber_enabled,IND-DOC-016,Selfie or video shows signs of synthetic or injected media,high,CTL-001,Electronic identity verification with liveness,preventive,customer_due_diligence
 CY-SYNTHID,cyber_enabled,IND-DOC-016,Selfie or video shows signs of synthetic or injected media,high,CTL-002,Identity and supporting document authentication,preventive,customer_due_diligence
 CY-SYNTHID,cyber_enabled,IND-DOC-016,Selfie or video shows signs of synthetic or injected media,high,CTL-091,Behavioural biometrics and session analytics,detective,behavioural_device_analytics
-CY-SYNTHID,cyber_enabled,IND-DOC-016,Selfie or video shows signs of synthetic or injected media,high,CTL-179,Third-party transfer lock on remotely opened accounts until authoritative identity re-verification,preventive,fraud_prevention_friction
 CY-SYNTHID,cyber_enabled,IND-DOC-010,"Document images share templates, fonts or backgrounds across applicants",high,CTL-002,Identity and supporting document authentication,preventive,customer_due_diligence
 CY-SYNTHID,cyber_enabled,IND-DOC-010,"Document images share templates, fonts or backgrounds across applicants",high,CTL-048,Graph and network link analytics,detective,transaction_monitoring
 CY-SYNTHID,cyber_enabled,IND-DOC-010,"Document images share templates, fonts or backgrounds across applicants",high,CTL-004,Duplicate and synthetic identity checks at onboarding,preventive,customer_due_diligence
@@ -905,8 +899,6 @@ FR-ATO,fraud,IND-TXN-003,Mule accounts receiving compromised funds,high,CTL-103,
 FR-ATO,fraud,IND-BEH-060,Session shows automated or scripted interaction,medium,CTL-091,Behavioural biometrics and session analytics,detective,behavioural_device_analytics
 FR-ATO,fraud,IND-BEH-060,Session shows automated or scripted interaction,medium,CTL-090,Device intelligence and fingerprinting,detective,behavioural_device_analytics
 FR-ATO,fraud,IND-BEH-060,Session shows automated or scripted interaction,medium,CTL-073,Strong authentication and step-up,preventive,fraud_prevention_friction
-FR-ATO,fraud,IND-BEH-132,Customer continues a payment after a no-match on the payee name,high,CTL-069,Payee name verification,preventive,fraud_prevention_friction
-FR-ATO,fraud,IND-BEH-132,Customer continues a payment after a no-match on the payee name,high,CTL-071,Cooling-off and delayed release for new payees,preventive,fraud_prevention_friction
 FR-BEC,fraud,IND-CPT-020,Change of beneficiary bank details close to a payment,high,CTL-078,Vendor master-data and bank-detail change control,preventive,fraud_prevention_friction
 FR-BEC,fraud,IND-CPT-020,Change of beneficiary bank details close to a payment,high,CTL-070,Out-of-band call-back verification,preventive,fraud_prevention_friction
 FR-BEC,fraud,IND-CPT-020,Change of beneficiary bank details close to a payment,high,CTL-069,Payee name verification,preventive,fraud_prevention_friction
@@ -1093,6 +1085,9 @@ FR-IMP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit aft
 FR-IMP,fraud,IND-CPT-019,Beneficiary account name mismatch or no-match result,medium,CTL-069,Payee name verification,preventive,fraud_prevention_friction
 FR-IMP,fraud,IND-CPT-019,Beneficiary account name mismatch or no-match result,medium,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
 FR-IMP,fraud,IND-CPT-019,Beneficiary account name mismatch or no-match result,medium,CTL-070,Out-of-band call-back verification,preventive,fraud_prevention_friction
+FR-IMP,fraud,IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,medium,CTL-074,Customer education and awareness,preventive,fraud_prevention_friction
+FR-IMP,fraud,IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,medium,CTL-170,Front-line recognition and conversation training,preventive,training_culture
+FR-IMP,fraud,IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,medium,CTL-075,Trusted-contact and vulnerable-customer process,preventive,fraud_prevention_friction
 FR-INS,fraud,IND-TYP-025,Claim shortly after policy inception or increase in cover,high,CTL-084,"Income, affordability and underwriting verification",preventive,fraud_prevention_friction
 FR-INS,fraud,IND-TYP-025,Claim shortly after policy inception or increase in cover,high,CTL-085,Claims analytics and payment verification,detective,fraud_prevention_friction
 FR-INS,fraud,IND-TYP-025,Claim shortly after policy inception or increase in cover,high,CTL-083,Consortium and external intelligence data,detective,fraud_prevention_friction
@@ -1440,8 +1435,8 @@ HT-OCSE,human_trafficking_modern_slavery,IND-CUS-003,Payments from or to persons
 HT-OCSE,human_trafficking_modern_slavery,IND-CUS-003,Payments from or to persons with prior convictions or adverse media relating to child exploitation,high,CTL-103,"Funds hold, freeze and recall procedure",corrective,corrective_response
 HT-OCSE,human_trafficking_modern_slavery,IND-TXN-176,Small repeated remittances to one or two people abroad with no apparent family link,high,CTL-045,Geographic and corridor-based monitoring,detective,transaction_monitoring
 HT-OCSE,human_trafficking_modern_slavery,IND-TXN-176,Small repeated remittances to one or two people abroad with no apparent family link,high,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
-HT-OCSE,human_trafficking_modern_slavery,IND-TXN-177,Cross-border payments timed to the recipient daytime,medium,CTL-045,Geographic and corridor-based monitoring,detective,transaction_monitoring
-HT-OCSE,human_trafficking_modern_slavery,IND-TXN-177,Cross-border payments timed to the recipient daytime,medium,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-TXN-177,"Frequent low-value transfers to younger overseas recipients, often late in the evening or early morning",medium,CTL-045,Geographic and corridor-based monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-TXN-177,"Frequent low-value transfers to younger overseas recipients, often late in the evening or early morning",medium,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
 HT-OCSE,human_trafficking_modern_slavery,IND-TXN-178,Support-style remittance references that do not match the amounts sent,medium,CTL-030,Payment message and free-text screening,preventive,screening
 HT-OCSE,human_trafficking_modern_slavery,IND-TXN-178,Support-style remittance references that do not match the amounts sent,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
 HT-OCSE,human_trafficking_modern_slavery,IND-TXN-179,Flights or hotels booked close to payments into a higher-risk country,medium,CTL-045,Geographic and corridor-based monitoring,detective,transaction_monitoring
@@ -1470,8 +1465,8 @@ HT-OCSE,human_trafficking_modern_slavery,IND-BEH-135,Spend on screen-capture or 
 HT-OCSE,human_trafficking_modern_slavery,IND-BEH-135,Spend on screen-capture or livestream software that does not fit the job,medium,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
 HT-OCSE,human_trafficking_modern_slavery,IND-TXN-182,High-value payments to an overseas child-like doll manufacturer with unusual freight,high,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
 HT-OCSE,human_trafficking_modern_slavery,IND-TXN-182,High-value payments to an overseas child-like doll manufacturer with unusual freight,high,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
-HT-OCSE,human_trafficking_modern_slavery,IND-CPT-071,Money in from a creator platform and money out for a domain or for hosting,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
-HT-OCSE,human_trafficking_modern_slavery,IND-CPT-071,Money in from a creator platform and money out for a domain or for hosting,medium,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
+HT-OCSE,human_trafficking_modern_slavery,IND-CPT-071,Payouts from creator-content or subscription platforms that may be linked to abuse material,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-CPT-071,Payouts from creator-content or subscription platforms that may be linked to abuse material,medium,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
 HT-OCSE,human_trafficking_modern_slavery,IND-CUS-057,No known dependants but repeated purchases at toy shops or children's clothing shops,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
 HT-OCSE,human_trafficking_modern_slavery,IND-CUS-057,No known dependants but repeated purchases at toy shops or children's clothing shops,medium,CTL-023,Risk-based enhanced due diligence,preventive,enhanced_due_diligence
 HT-SEXTORT,human_trafficking_modern_slavery,IND-TXN-183,Young customer sends several small round peer-to-peer payments to a new person,high,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
@@ -1486,8 +1481,8 @@ HT-SEXTORT,human_trafficking_modern_slavery,IND-TXN-001,Rapid pass-through of re
 HT-SEXTORT,human_trafficking_modern_slavery,IND-TXN-001,Rapid pass-through of received funds,high,CTL-040,Pass-through and rapid movement detection,detective,transaction_monitoring
 HT-SEXTORT,human_trafficking_modern_slavery,IND-TXN-185,Several money orders cashed from strangers who live far away,medium,CTL-038,Structuring and threshold-avoidance detection,detective,transaction_monitoring
 HT-SEXTORT,human_trafficking_modern_slavery,IND-TXN-185,Several money orders cashed from strangers who live far away,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
-HT-SEXTORT,human_trafficking_modern_slavery,IND-GEO-048,Many transfers with countries named in sextortion reporting and no clear purpose,medium,CTL-045,Geographic and corridor-based monitoring,detective,transaction_monitoring
-HT-SEXTORT,human_trafficking_modern_slavery,IND-GEO-048,Many transfers with countries named in sextortion reporting and no clear purpose,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-SEXTORT,human_trafficking_modern_slavery,IND-GEO-048,High volume of transfers with jurisdictions named in sextortion reporting and no clear purpose,medium,CTL-045,Geographic and corridor-based monitoring,detective,transaction_monitoring
+HT-SEXTORT,human_trafficking_modern_slavery,IND-GEO-048,High volume of transfers with jurisdictions named in sextortion reporting and no clear purpose,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
 HT-SMUGGLE,human_trafficking_modern_slavery,IND-TXN-093,Family remittances for 'travel arrangements' to unfamiliar counterparties,medium,CTL-030,Payment message and free-text screening,preventive,screening
 HT-SMUGGLE,human_trafficking_modern_slavery,IND-TXN-093,Family remittances for 'travel arrangements' to unfamiliar counterparties,medium,CTL-041,"Fan-in, fan-out and funnel account detection",detective,transaction_monitoring
 HT-SMUGGLE,human_trafficking_modern_slavery,IND-PRD-040,Guarantee or escrow payments through informal value transfer,medium,CTL-021,Agent and distribution network due diligence,preventive,customer_due_diligence
@@ -1570,12 +1565,12 @@ ML-CASINO,money_laundering,IND-CUS-056,Gambling account holder does not match th
 ML-CASINO,money_laundering,IND-CUS-056,Gambling account holder does not match the payment method used to fund or withdraw,medium,CTL-153,Gaming and betting play surveillance,detective,sector_and_product_specific
 ML-CASINO,money_laundering,IND-BEH-126,"Gambler conceals identity or location with repeated VPN use, many devices or mismatched residence",medium,CTL-092,"IP, geolocation and anonymisation detection",detective,behavioural_device_analytics
 ML-CASINO,money_laundering,IND-BEH-126,"Gambler conceals identity or location with repeated VPN use, many devices or mismatched residence",medium,CTL-090,Device intelligence and fingerprinting,detective,behavioural_device_analytics
-ML-CASINO,money_laundering,IND-BEH-129,High-risk gambling customer recruited as an affiliate or referrer and paid commissions,high,CTL-060,Intermediary payment and commission controls,preventive,transaction_monitoring
-ML-CASINO,money_laundering,IND-BEH-129,High-risk gambling customer recruited as an affiliate or referrer and paid commissions,high,CTL-019,Introducer and reliance due diligence,preventive,customer_due_diligence
-ML-CASINO,money_laundering,IND-BEH-129,High-risk gambling customer recruited as an affiliate or referrer and paid commissions,high,CTL-177,Privileged access and user-activity monitoring,detective,data_and_technology
-ML-CASINO,money_laundering,IND-PRD-072,Cash paid into online betting accounts through retail-outlet QR or barcode deposits without identifying the depositor,medium,CTL-046,Third-party payer and depositor controls,preventive,transaction_monitoring
-ML-CASINO,money_laundering,IND-PRD-072,Cash paid into online betting accounts through retail-outlet QR or barcode deposits without identifying the depositor,medium,CTL-072,Risk-based transaction and account limits,preventive,fraud_prevention_friction
-ML-CASINO,money_laundering,IND-PRD-072,Cash paid into online betting accounts through retail-outlet QR or barcode deposits without identifying the depositor,medium,CTL-153,Gaming and betting play surveillance,detective,sector_and_product_specific
+ML-CASINO,money_laundering,IND-BEH-129,Wagering operator recruits a high-risk customer as a paid affiliate,high,CTL-060,Intermediary payment and commission controls,preventive,transaction_monitoring
+ML-CASINO,money_laundering,IND-BEH-129,Wagering operator recruits a high-risk customer as a paid affiliate,high,CTL-019,Introducer and reliance due diligence,preventive,customer_due_diligence
+ML-CASINO,money_laundering,IND-BEH-129,Wagering operator recruits a high-risk customer as a paid affiliate,high,CTL-177,Privileged access and user-activity monitoring,detective,data_and_technology
+ML-CASINO,money_laundering,IND-PRD-072,Wagering accounts funded by anonymous cash deposits at retail outlets,medium,CTL-046,Third-party payer and depositor controls,preventive,transaction_monitoring
+ML-CASINO,money_laundering,IND-PRD-072,Wagering accounts funded by anonymous cash deposits at retail outlets,medium,CTL-072,Risk-based transaction and account limits,preventive,fraud_prevention_friction
+ML-CASINO,money_laundering,IND-PRD-072,Wagering accounts funded by anonymous cash deposits at retail outlets,medium,CTL-153,Gaming and betting play surveillance,detective,sector_and_product_specific
 ML-CORRBANK,money_laundering,IND-CPT-034,Respondent serves undisclosed downstream institutions,high,CTL-105,Nested activity disclosure and detection,preventive,third_party_correspondent
 ML-CORRBANK,money_laundering,IND-CPT-034,Respondent serves undisclosed downstream institutions,high,CTL-104,Correspondent respondent due diligence and risk rating,preventive,third_party_correspondent
 ML-CORRBANK,money_laundering,IND-CPT-034,Respondent serves undisclosed downstream institutions,high,CTL-106,Periodic respondent review and volume monitoring,detective,third_party_correspondent
@@ -1806,9 +1801,6 @@ ML-PENSION,money_laundering,IND-TXN-157,Rapid chain of transfers between retirem
 ML-PENSION,money_laundering,IND-TXN-157,Rapid chain of transfers between retirement schemes or providers,medium,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
 ML-PENSION,money_laundering,IND-DOC-068,Early-access or hardship claim without supporting evidence,medium,CTL-086,Independent verification of underlying transaction,preventive,fraud_prevention_friction
 ML-PENSION,money_laundering,IND-DOC-068,Early-access or hardship claim without supporting evidence,medium,CTL-085,Claims analytics and payment verification,detective,fraud_prevention_friction
-ML-PENSION,money_laundering,IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,medium,CTL-074,Customer education and awareness,preventive,fraud_prevention_friction
-ML-PENSION,money_laundering,IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,medium,CTL-170,Front-line recognition and conversation training,preventive,training_culture
-ML-PENSION,money_laundering,IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,medium,CTL-075,Trusted-contact and vulnerable-customer process,preventive,fraud_prevention_friction
 ML-PENSION,money_laundering,IND-PRD-003,Use of introducers or intermediaries,high,CTL-019,Introducer and reliance due diligence,preventive,customer_due_diligence
 ML-PENSION,money_laundering,IND-PRD-003,Use of introducers or intermediaries,high,CTL-112,Third-party and intermediary due diligence,preventive,third_party_correspondent
 ML-PENSION,money_laundering,IND-PRD-003,Use of introducers or intermediaries,high,CTL-116,Licence and regulatory status verification,preventive,third_party_correspondent
@@ -2122,9 +2114,9 @@ OP-FUELSMUG,other_predicate,IND-TXN-174,"Same-day large payments to a refinery o
 OP-FUELSMUG,other_predicate,IND-DOC-072,"Fuel cargoes declared as waste oils, lubricants, additives or other goods outside fuel excise",high,CTL-123,Trade document review and consistency checking,preventive,trade_and_supply_chain
 OP-FUELSMUG,other_predicate,IND-DOC-072,"Fuel cargoes declared as waste oils, lubricants, additives or other goods outside fuel excise",high,CTL-124,Price and value benchmarking,detective,trade_and_supply_chain
 OP-FUELSMUG,other_predicate,IND-DOC-072,"Fuel cargoes declared as waste oils, lubricants, additives or other goods outside fuel excise",high,CTL-131,High-risk goods and commodity tagging,preventive,trade_and_supply_chain
-OP-FUELSMUG,other_predicate,IND-OWN-032,"Small, newly formed company shares its name with a foreign company or trades abroad with no local subsidiary",medium,CTL-010,Substance and physical presence verification,preventive,customer_due_diligence
-OP-FUELSMUG,other_predicate,IND-OWN-032,"Small, newly formed company shares its name with a foreign company or trades abroad with no local subsidiary",medium,CTL-005,Beneficial ownership identification and verification,preventive,customer_due_diligence
-OP-FUELSMUG,other_predicate,IND-OWN-032,"Small, newly formed company shares its name with a foreign company or trades abroad with no local subsidiary",medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+OP-FUELSMUG,other_predicate,IND-OWN-032,"Small, newly formed fuel, freight or logistics company that shares a name with a foreign company",medium,CTL-010,Substance and physical presence verification,preventive,customer_due_diligence
+OP-FUELSMUG,other_predicate,IND-OWN-032,"Small, newly formed fuel, freight or logistics company that shares a name with a foreign company",medium,CTL-005,Beneficial ownership identification and verification,preventive,customer_due_diligence
+OP-FUELSMUG,other_predicate,IND-OWN-032,"Small, newly formed fuel, freight or logistics company that shares a name with a foreign company",medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
 OP-FUELSMUG,other_predicate,IND-TYP-053,"Goods are high-value, low-weight and easily moved",medium,CTL-125,Shipment tracking and logistics evidence,detective,trade_and_supply_chain
 OP-FUELSMUG,other_predicate,IND-TYP-053,"Goods are high-value, low-weight and easily moved",medium,CTL-139,Volume and capacity plausibility analytics,detective,trade_and_supply_chain
 OP-FUELSMUG,other_predicate,IND-TYP-053,"Goods are high-value, low-weight and easily moved",medium,CTL-010,Substance and physical presence verification,preventive,customer_due_diligence

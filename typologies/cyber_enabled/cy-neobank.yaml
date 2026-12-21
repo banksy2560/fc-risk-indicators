@@ -43,7 +43,6 @@ typology:
     [agent-reviewed]
   - FinCEN, Advisory to Financial Institutions on Cyber-Events and Cyber-Enabled Crime (FIN-2016-A005,
     2016) [unverified]
-  - 'Hong Kong Monetary Authority, Circular on Adoption of “iAM Smart” Step-up Authentication (2026-12-04) <https://brdr.hkma.gov.hk/eng/doc-ldg/current/20261204-4-EN> [agent-retrieved 2026-12-14]'
   indicators:
   - ref: IND-BEH-012
     legacy_id: CY-NEOBANK-001
@@ -63,9 +62,6 @@ typology:
     - CTL-051
     - CTL-037
     - CTL-103
-    - CTL-179
-    references:
-    - 'Hong Kong Monetary Authority, Circular on Adoption of “iAM Smart” Step-up Authentication (2026-12-04) <https://brdr.hkma.gov.hk/eng/doc-ldg/current/20261204-4-EN> [agent-retrieved 2026-12-14]'
   - ref: IND-TXN-004
     legacy_id: CY-NEOBANK-003
     context: Accounts act as aggregation points for third-party funds, then pay out to exchanges.

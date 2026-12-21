@@ -45,8 +45,9 @@ function applyHash() {
   else if (k === 'i' && IM[h.id]) S = { mode: 'i', id: h.id, sel: null, want: '', from: TM[h.from] ? h.from : '' };
   else if (k === 'c' && CM[h.id]) S = { mode: 'c', id: h.id, sel: null, want: '', from: TM[h.from] ? h.from : '' };
   else if (h.cb) { const l = stripList(); S = { mode: 't', id: (l[0] || TM[DEFAULT]).id, sel: null, want: '' }; }
-  else return false;
-  return true;
+  else if (!h.id || h.id === 'main') return 'empty';
+  else return 'missing';
+  return 'ok';
 }
 const hashFor = s => '#' + s.id + (s.mode === 't' && s.sel ? '&sel=' + s.sel.id : '') + (s.mode !== 't' && s.from ? '&from=' + s.from : '') + (CB.on ? '&cb=' + (CB.c ? CB.p + '~' + CB.c : CB.p || 'any') : '');
 function writeHash(push) {
@@ -105,7 +106,7 @@ function paintStrip() {
   const had = strip.contains(document.activeElement);
   if (!same) {
     strip.dataset.key = key;
-    strip.innerHTML = l.map(t => '<button type="button" data-t="' + t.id + '" dir="auto"' + (t.n.length > 40 ? ' title="' + esc(t.n) + '"' : '') + '>' + esc(t.n) + '</button>').join('');
+    strip.innerHTML = l.map(t => '<button type="button" data-t="' + t.id + '" dir="auto" title="' + esc(t.n) + '">' + esc(t.n) + '</button>').join('');
   }
   const bs = $$('button', strip);
   bs.forEach(x => { const p = x.dataset.t === on; x.setAttribute('aria-pressed', String(p)); x.tabIndex = p ? 0 : -1; });
@@ -436,8 +437,8 @@ function drawerTyp(d) {
     ((d.st.length || d.sc.length) ? '<h3>Stage and sectors</h3>' + chips(d.st.concat(d.sc), lab.sec) : '') +
     '<h3>Sources</h3>' + srcList(d.src) +
     '<details><summary>Where it typically shows up <span class="illus">AI-inferred</span></summary>' +
-    (cn.r ? (d.x ? '<p class="quiet">Consumer bank: applies across all products.</p>' : '<p class="quiet" style="margin:6px 0 2px">Consumer bank products</p>' + chips(cn.p, lab.cp) + '<p class="quiet" style="margin:6px 0 2px">Consumer bank channels</p>' + chips(cn.c, lab.cc)) : '<p class="quiet">Not flagged as consumer-bank relevant.</p>') + g +
-    (d.rat ? '<p class="quiet" style="margin-top:8px">' + esc(d.rat) + '</p>' : '') + '<p class="quiet">Not any institution\'s assessed exposure.</p></details>';
+    (cn.r ? (d.x ? '<p class="quiet">Consumer bank: applies across all products.</p>' : '<p class="quiet subh">Consumer bank products</p>' + chips(cn.p, lab.cp) + '<p class="quiet subh">Consumer bank channels</p>' + chips(cn.c, lab.cc)) : '<p class="quiet">Not flagged as consumer-bank relevant.</p>') + g +
+    (d.rat ? '<p class="quiet rat">' + esc(d.rat) + '</p>' : '') + '<p class="quiet">Not any institution\'s assessed exposure.</p></details>';
 }
 function drawerInd(n) {
   const ctls = n.c.map(c => cur.ctl.find(x => x.id === c));
@@ -728,8 +729,22 @@ async function render(first) {
     }
   }
 }
+function showMissing(id) {
+  tok++;
+  closeDrawer(false);
+  document.title = 'Not found | Linkage | FC Risk Indicators';
+  const st = $('#sectitle'); if (st) st.textContent = 'Not found';
+  paintControls(); paintStrip();
+  const label = id ? esc(id) : 'this address';
+  view.innerHTML = '<div class="notice hashmiss" role="alert"><p><strong>No catalogue entry matches ' + label + '.</strong> The link may be mistyped, or the typology, indicator or control may have been renamed.</p><p class="acts"><a class="btn pri" href="/" data-home>Back to the catalogue</a></p></div>';
+}
 /* back to the bare address (the fresh-visit entry) restores the default typology */
-function onNav() { if (applyHash()) render(); else if (location.hash.length < 2) { S = { mode: 't', id: DEFAULT, sel: null, want: '' }; render(); } }
+function onNav() {
+  const state = applyHash();
+  if (state === 'ok') render();
+  else if (state === 'missing') showMissing(parseHash().id);
+  else if (location.hash.length < 2 || parseHash().id === 'main') { S = { mode: 't', id: DEFAULT, sel: null, want: '', from: '' }; render(); }
+}
 window.addEventListener('hashchange', onNav);
 window.addEventListener('popstate', onNav);
 
@@ -754,6 +769,7 @@ view.addEventListener('focusout', e => {
 });
 view.addEventListener('click', e => {
   if (e.target.closest('[data-retry]')) { render(); return; }
+  if (e.target.closest('[data-home]')) { e.preventDefault(); history.replaceState(null, '', location.pathname + location.search); S = { mode: 't', id: DEFAULT, sel: null, want: '', from: '' }; render(); return; }
   if (e.target.closest('[data-back]')) { e.preventDefault(); go('t', S.from, S.id, true); return; }
   if (e.target.closest('[data-clear]')) { select(null); return; }
   const mb = e.target.closest('[data-more]');
@@ -821,6 +837,12 @@ view.addEventListener('keydown', e => {
 
 /* ---------- boot ---------- */
 /* a fresh visit to / opens the default typology without rewriting the address; deep links still restore their view */
-if (!applyHash()) S = { mode: 't', id: DEFAULT, sel: null, want: '' };
-render(true);
+const boot = applyHash();
+if (boot === 'missing') showMissing(parseHash().id);
+else {
+  if (boot !== 'ok') S = { mode: 't', id: DEFAULT, sel: null, want: '', from: '' };
+  render(true);
+}
+const finder = $('.finder');
+if (finder) finder.addEventListener('submit', e => e.preventDefault());
 })();

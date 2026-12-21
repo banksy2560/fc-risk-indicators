@@ -14,9 +14,9 @@ An open-source catalogue of financial crime **risk indicators (red flags)** orga
 
 ## Layout
 ```
-controls/<family>.yaml        # 178 canonical controls, each defined once
-indicators/<category>.yaml    # 709 canonical indicators, each defined once
-typologies/<domain>/*.yaml    # 121 typologies linking to indicators + controls
+controls/<family>.yaml        # 180 canonical controls, each defined once
+indicators/<category>.yaml    # 747 canonical indicators, each defined once
+typologies/<domain>/*.yaml    # 124 typologies linking to indicators + controls
 sources/registry.yaml         # public authoritative sources and publications scanned
 ingest/seen.json              # hash of each publication already seen, and when
 ingest/new/                   # genuinely new items from a weekly ingest run
@@ -25,6 +25,7 @@ docs/architecture.md          # target design of the research agent that feeds t
 CHANGELOG.md                  # one entry per scan / release
 build/                        # generated reverse views (control -> typologies etc.)
 tools/validate.py             # integrity + duplicate checks (needs pyyaml)
+tools/check_links.py          # checks typology source URLs; fails on HTTP 404/410
 tools/build_index.py          # regenerates build/
 tools/ingest.py               # fetches public listings and de-duplicates them
 ```

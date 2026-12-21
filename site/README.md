@@ -23,6 +23,7 @@ python3 tools/serve_site.py 8000     # local server; mimics cleanUrls and the ve
 - `data/questionnaire.json` questions, options, example profiles.
 - `assets/<name>.<hash>.<ext>` content-hashed copies of `tools/site_src/assets/*`.
 - `*.html` assembled from `tools/site_src/layout.html` and `tools/site_src/pages/*.html`.
+- `sitemap.xml` the three public pages (`/`, `/product`, `/about`).
 The build fails on any unresolved link, any tag value not in `vocab.yaml` (including `consumer_scope`), a question mapping outside its allowed dimensions, or a bad profile. Edit sources in `tools/site_src/`, never the generated files.
 
 ## Caching
@@ -49,6 +50,6 @@ Shared controls: `.btn` (secondary: panel fill, hairline), `.btn.pri` (ink fill,
 
 Fonts: Public Sans (variable, weights 100 to 900, Latin subset; SIL OFL 1.1, see `tools/site_src/assets/fonts-ofl.txt`) is self-hosted, with a metric-matched local fallback so text does not jump when it loads. It was picked for legibility in dense data views (large x-height, tabular figures) and a strong 800 for headings. Icons and the share image (`icon.svg`, `apple-touch-icon.png`, `og.png`) are self-hosted and content-hashed. The site makes no third-party network requests.
 
-Theme: the site is dark unless the visitor picks otherwise in the header (Dark, Light, or System, which follows the device). The choice stays in this browser under `fc-theme` (`dark`, `light` or `system`); with nothing stored the site is dark. An inline script in `<head>` sets `data-theme` and `theme-color` before first paint, so there is no flash of the wrong theme.
+Theme: the site is dark unless the visitor picks otherwise in the header (Dark, Light, or System, which follows the device). The choice stays in this browser under `fc-theme` (`dark`, `light` or `system`); with nothing stored the site is dark. `boot.js` in `<head>` sets `data-theme` and `theme-color` before first paint, so there is no flash of the wrong theme. Vercel sends a Content-Security-Policy that allows only same-origin scripts, styles, fonts, images and fetches.
 
-Unknown paths get `404.html` (Vercel serves it automatically; `tools/serve_site.py` does the same locally).
+Unknown paths get `404.html` (Vercel serves it automatically; `tools/serve_site.py` does the same locally). An unknown hash on `/` such as `/#NOPE-123` stays on the linkage page and shows a not-found notice with a way back to the catalogue.

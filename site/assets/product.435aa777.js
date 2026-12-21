@@ -94,7 +94,8 @@ function progress() {
 }
 const progText = pg => pg ? pg.done + ' of ' + pg.of + ' questions answered' : '';
 /* step 3 progress: the words, then a short meter of the same fraction (decorative, so hidden from assistive tech) */
-const progHtml = pg => pg ? '<span id="qprogt">' + progText(pg) + '</span><span class="qbar" aria-hidden="true"><i style="--p:' + (pg.of ? (pg.done / pg.of).toFixed(3) : 0) + '"></i></span>' : '';
+const progHtml = pg => pg ? '<span id="qprogt">' + progText(pg) + '</span><span class="qbar" aria-hidden="true"><i></i></span>' : '';
+const setProg = (qi, pg) => { if (qi && pg) qi.style.setProperty('--p', pg.of ? (pg.done / pg.of).toFixed(3) : 0); };
 const baseSet = (p, c) => X.T.filter(t => !t.x && t.cn.r && t.cn.p.includes(p) && t.cn.c.includes(c));
 function compute() {
   const prod = product(), chs = channels(), C = { prod, chs, matched: [], across: X.T.filter(t => t.x), tags: { rl: new Set(), sg: new Set() }, why: { rl: {}, sg: {} } };
@@ -239,7 +240,7 @@ function renderResults() {
   const dk = $('#docktally'); if (dk) dk.innerHTML = tallyHtml(tally);   // wraps only between parts
   const dq = $('#dockprog'); if (dq) dq.textContent = prog;
   const qp = $('#qprog'), pg = progress();
-  if (qp) { const qt = $('#qprogt', qp), qi = $('.qbar i', qp); if (qt && qi && pg) { qt.textContent = prog; qi.style.setProperty('--p', pg.of ? (pg.done / pg.of).toFixed(3) : 0); } else qp.innerHTML = progHtml(pg); }
+  if (qp) { const qt = $('#qprogt', qp), qi = $('.qbar i', qp); if (qt && qi && pg) { qt.textContent = prog; setProg(qi, pg); } else { qp.innerHTML = progHtml(pg); setProg($('.qbar i', qp), pg); } }
   $$('#steps .clr', root).forEach(b => { b.hidden = !QBY[b.dataset.clr].o.some(o => S.a.has(o.id)); });
   const dp = $('#dockpack'); if (dp) dp.disabled = !ok;
   dockOk = ok; dock(); fade();
@@ -305,7 +306,7 @@ function gridHtml() {
     '<div class="gscroll" id="gscroll"><table class="gtab"><caption class="sr">Typologies linked to each consumer product and channel</caption><thead><tr><th scope="col">Product</th>' + cs.map(c => '<th scope="col">' + esc(lab.cc[c]) + '</th>').join('') + '</tr></thead><tbody>' +
     ps.map(p => '<tr><th scope="row">' + esc(lab.cp[p]) + '</th>' + cs.map(c => {
       const n = cnt[p + '~' + c], on = ui.grid && ui.grid.p === p && ui.grid.c === c;
-      return '<td><button type="button" class="gcell" style="--g:' + g(n) + '" data-gp="' + p + '" data-gc="' + c + '" aria-pressed="' + !!on + '" data-focus="g-' + p + '-' + c + '"><b>' + n + '</b><span class="sr"> typologies for ' + esc(lab.cp[p]) + ' via ' + esc(lab.cc[c]) + '</span></button></td>';
+      return '<td><button type="button" class="gcell" data-g="' + g(n) + '" data-gp="' + p + '" data-gc="' + c + '" aria-pressed="' + !!on + '" data-focus="g-' + p + '-' + c + '"><b>' + n + '</b><span class="sr"> typologies for ' + esc(lab.cp[p]) + ' via ' + esc(lab.cc[c]) + '</span></button></td>';
     }).join('') + '</tr>').join('') + '</tbody></table></div>';
   if (ui.grid) {
     /* the cell list is grouped by domain (catalogue order, then name) and folds after the first GFOLD cards */
@@ -327,6 +328,11 @@ function gridHtml() {
   } else h += '<p class="note gsel">Select a cell to list its typologies.</p>';
   return h + '</section>';
 }
+function paintGrid() {
+  const box = $('#pmgrid');
+  box.innerHTML = gridHtml();
+  $$('.gcell', box).forEach(b => b.style.setProperty('--g', b.dataset.g || '0'));
+}
 
 /* ---------- shell ---------- */
 function shell() {
@@ -343,7 +349,7 @@ function shell() {
     '<div id="pmgrid" role="tabpanel" aria-labelledby="tab-grid"' + (S.g ? '' : ' hidden') + '></div>' +
     '<p class="sr" id="pmlive" aria-live="polite"></p>' +
     '<div class="pmdock" id="pmdock" role="region" aria-label="Results summary" hidden><div class="dtxt"><p id="docktally"></p><p id="dockprog"></p></div><button type="button" class="btn sm" id="dockview">Results<span class="sr"> below</span></button><button type="button" class="btn pri sm" id="dockpack" disabled>Export</button></div>';
-  $('#prof').value = S.p; profNote(); paintSteps(); if (S.g) $('#pmgrid').innerHTML = gridHtml();
+  $('#prof').value = S.p; profNote(); paintSteps(); if (S.g) paintGrid();
   tabsFor(); barFor();
   offerResume();
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { resSeen = es.some(e => e.isIntersecting); dock(); }).observe($('#results'));
@@ -386,6 +392,7 @@ function paintSteps() {
   const st = $('#steps'); if (!st) return;
   const a = document.activeElement, keep = a && st.contains(a) && a.matches('input') ? a.value : null;
   st.innerHTML = stepsHtml();
+  setProg($('.qbar i', st), progress());
   if (keep) { const el = $('input[value="' + keep + '"]', st); if (el) el.focus({ preventScroll: true }); }
 }
 /* the example's description carries its "illustrative only" sentence once, at the end; the label already has the badge */
@@ -403,7 +410,7 @@ function applyTab() {
   const g = S.g;
   tabsFor();
   $('#pmassess').hidden = g; $('#pmgrid').hidden = !g;
-  if (g) $('#pmgrid').innerHTML = gridHtml(); else renderResults();
+  if (g) paintGrid(); else renderResults();
   barFor(); dock();
 }
 /* the grid tab ignores the example profile and answers, so their controls step aside there, and the heading and lede
@@ -499,7 +506,7 @@ root.addEventListener('click', e => {
     fade();
   }
   else if (t.dataset.gmore !== undefined) {
-    ui.open.grid = !ui.open.grid; $('#pmgrid').innerHTML = gridHtml();
+    ui.open.grid = !ui.open.grid; paintGrid();
     if (ui.open.grid) { const f = $$('#glbody .mcard')[GFOLD]; if (f && FC.input === 'kbd') $('a', f).focus(); else focusFirst('[data-focus="gmore"]'); }
     else focusFirst('[data-focus="gmore"]');
   }
@@ -509,7 +516,7 @@ root.addEventListener('click', e => {
   }
   else if (t.dataset.tab) setTab(t.dataset.tab === 'grid');
   else if (t.dataset.gp) {
-    ui.grid = { p: t.dataset.gp, c: t.dataset.gc }; ui.open.grid = false; $('#pmgrid').innerHTML = gridHtml(); save();
+    ui.grid = { p: t.dataset.gp, c: t.dataset.gc }; ui.open.grid = false; paintGrid(); save();
     const f = $('[data-focus="g-' + ui.grid.p + '-' + ui.grid.c + '"]'); if (f) f.focus({ preventScroll: true });
     const g = $('#glist');
     if (g) {

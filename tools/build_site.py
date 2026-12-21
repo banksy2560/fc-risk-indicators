@@ -349,11 +349,18 @@ def main():
     # ---- content-hashed assets
     amap = {}
     os.makedirs(os.path.join(SITE, 'assets'))
-    for f in sorted(glob.glob(os.path.join(SRC, 'assets', '*'))):
+    asset_files = sorted(glob.glob(os.path.join(SRC, 'assets', '*')))
+    font_name = None
+    for f in asset_files:
+        if os.path.basename(f) == 'public-sans.woff2':
+            font_name = 'public-sans.%s.woff2' % hash8(open(f, 'rb').read())
+    for f in asset_files:
         raw = open(f, 'rb').read()
         base, ext = os.path.splitext(os.path.basename(f))
+        if os.path.basename(f) == 'app.css' and font_name:
+            raw = raw.replace(b'public-sans.woff2', font_name.encode('ascii'))
         out = '%s.%s%s' % (base, hash8(raw), ext)
-        shutil.copyfile(f, os.path.join(SITE, 'assets', out))
+        open(os.path.join(SITE, 'assets', out), 'wb').write(raw)
         amap[os.path.basename(f)] = '/assets/' + out
 
     # ---- pages
@@ -385,6 +392,17 @@ def main():
             problems.append('%s.html has unresolved placeholders %s' % (name, sorted(set(left))))
         open(os.path.join(SITE, name + '.html'), 'w', encoding='utf-8').write(page)
         npages += 1
+
+    sitemap = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        '  <url><loc>%s/</loc></url>' % BASE_URL,
+        '  <url><loc>%s/product</loc></url>' % BASE_URL,
+        '  <url><loc>%s/about</loc></url>' % BASE_URL,
+        '</urlset>',
+        '',
+    ]
+    open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sitemap))
 
     sz = lambda p: os.path.getsize(os.path.join(SITE, p))
     print('typologies %d, indicators %d, controls %d, links %d' % (len(typ), len(ind), len(ctl), sum(len(v) for v in links.values())))

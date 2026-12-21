@@ -41,12 +41,13 @@ sources:
   scan: weekly
   fetch: html
   feed_url: https://www.fatf-gafi.org/en/publications.html
-  transport: curl
+  transport: chrome
   html_item_class: cmp-teaser
   html_title_class: cmp-teaser__title-link
   fetch_note: No public RSS. Reports are teasers on the publications page (the old /en/the-fatf/news.html
-    path is not the current listing). Cloudflare often returns HTTP 403 to scripted clients, including
-    curl over HTTP/2 with a browser User-Agent; a failure is quarantined and does not fail the run.
+    path is not the current listing). Cloudflare returns HTTP 403 to requests and curl, including HTTP/2
+    with a browser User-Agent. A headed Chrome session (Xvfb when no display is present) completes the
+    challenge and returns the listing. A failure is quarantined and does not fail the run.
   drop:
   - id: speech
     pattern: '(?i)\b(keynote speech|speech by|speech at|speech to)\b'
@@ -215,9 +216,14 @@ sources:
   jurisdiction: US
   url: https://ofac.treasury.gov/
   scan: weekly
-  fetch: html
-  feed_url: https://ofac.treasury.gov/recent-actions
-  fetch_note: OFAC retired its RSS feed on 31 January 2025. Recent actions are a server-rendered listing.
+  fetch: json
+  feed_url: https://ofac.treasury.gov/recent-actions/index.json
+  json_title: title
+  json_url: url
+  json_date: date
+  json_url_base: https://ofac.treasury.gov
+  fetch_note: OFAC retired its RSS feed on 31 January 2025. The /recent-actions HTML listing is now filled
+    in the browser from /recent-actions/index.json (title, url, date). Ingest reads that JSON.
   drop:
   - id: designation
     pattern: '(?i)\bdesignations?\b'

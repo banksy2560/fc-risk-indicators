@@ -36,6 +36,11 @@
 :root[data-theme="light"]{color-scheme:light}
 :root[data-theme="system"]{color-scheme:light dark}
 @media (pointer:coarse){:root{--tap:44px}}
+@font-face{font-family:"Public Sans";src:url("public-sans.woff2") format("woff2");font-weight:100 900;font-display:swap;font-style:normal}
+html{background:#07090e}
+html[data-theme="light"]{background:#f8fafc}
+@media (prefers-color-scheme:light){html[data-theme="system"]{background:#f8fafc}}
+.sprite{position:absolute}
 /* metric-matched fallback keeps layout still while the web font loads. One face per weight band, because Public Sans
    widens with weight and Arial does not: size-adjust is the measured average-width ratio at 400 / 500 / 600 / 700 / 800
    (heavy bands use Arial Bold, since headings set font-synthesis:none); ascent and descent keep Public Sans' line box
@@ -274,8 +279,18 @@ html:not(.js) .themepick{display:none}
 @media (hover:hover) and (pointer:fine){.tabs-ix button:not([aria-pressed="true"]):hover{color:var(--ink);background:color-mix(in srgb,var(--panel-2) 55%,var(--panel))}}
 .tabs-ix button:focus-visible{outline-offset:-2px}
 .tabs-ix .none{color:var(--ink-3);padding:10px var(--s-3);font-size:var(--t-footnote)}
-/* a very long typology name truncates in its tab (a long name is also the tab's title; the card and drawer show it whole) */
-.tabs-ix button{max-width:min(22rem,100%);overflow:hidden;text-overflow:ellipsis}
+/* pointer users can hover a truncated tab for the full name; touch users get the whole title wrapped in the tab */
+@media (hover:hover) and (pointer:fine){
+  .tabs-ix button{max-width:min(22rem,100%);overflow:hidden;text-overflow:ellipsis}
+}
+@media (hover:none), (pointer:coarse){
+  .tabs-ix{align-items:stretch}
+  .tabs-ix button{max-width:min(100%,calc(100vw - 5.5rem));white-space:normal;text-align:left;line-height:var(--lh-snug);padding-block:8px;overflow:visible;text-overflow:clip}
+}
+.hashmiss{max-width:40rem}
+.hashmiss .acts{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-4)}
+.drawer .quiet.subh{margin:6px 0 2px}
+.drawer .quiet.rat{margin-top:8px}
 /* the strip row and the count line hold their height before linkage.js fills them, so Filters and the diagram do not drop */
 .tabs-ix{min-height:44px}
 .stripmeta:empty::before{content:"\200b"}

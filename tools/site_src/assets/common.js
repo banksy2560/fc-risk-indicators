@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 /* theme (colour scheme): Dark by default. Light, Dark or System (follow the device) are kept on this browser under
-   fc-theme; with nothing stored the site is dark. The inline script in <head> applies it before first paint. */
+   fc-theme; with nothing stored the site is dark. boot.js in <head> applies it before first paint. */
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.getElementById('theme'), pop = document.getElementById('themepop');
   if (!btn || !pop) return;

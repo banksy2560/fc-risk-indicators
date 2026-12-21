@@ -2,6 +2,13 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-21: source links, ingest fetches and site fixes
+Updated three typology citations whose previous URLs returned HTTP 404: the FinCEN deepfake alert on CY-SYNTHID, the FinCEN crypto-kiosk notice on CY-ATM, and the UNODC Global Study on Smuggling of Migrants on HT-SMUGGLE. Each replacement URL was retrieved on this date. Added `tools/check_links.py` and a CI link check that fails on HTTP 404/410 and warns on timeouts or regulator 403s.
+
+Weekly ingest: FATF is fetched with headed Chrome because Cloudflare returns HTTP 403 to requests and curl. OFAC recent actions are read from `/recent-actions/index.json` because the HTML listing is now filled in the browser. NASC / Scamwatch already uses the Scamwatch RSS with curl. DFAT remains out of the weekly key-market scan.
+
+The linkage view shows a not-found notice for an unknown hash. Typology tabs keep the full title on touch screens. CI rebuilds `build/` and `site/` and fails if the committed output is stale. The site sends a Content-Security-Policy header and publishes `sitemap.xml`. README catalogue counts now match the current 124 typologies, 747 indicators and 180 controls.
+
 ## 2026-12-21: weekly ingest review (PR #21)
 Scope: only the 47 items in `ingest/new/2026-12-20.json` on pull request #21 (branch `ingest/2026-12-20`). No broad web search. AI-drafted and unreviewed. Snapshot hashes are SHA-256 of the extracted page text retrieved on 2026-12-21.
 

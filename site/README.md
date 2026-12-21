@@ -2,7 +2,7 @@
 
 Plain static site, no framework and no build step on the host. The generated output in this folder is committed and deployed as is. Two jobs only:
 
-- `/` Linkage: a hub-and-spoke diagram. The typology is a card in the centre, its indicators (what you would observe) on the left, its controls (what mitigates) on the right. Click an indicator to trace the controls linked to it in this typology, or a control to trace its indicators. A slim drawer holds descriptions, typology-specific context, false-positive notes, sources with status tags and "also used in N typologies" pivots. Search an indicator or control to get the same diagram with that item in the centre and every typology it appears in on the left. A "Consumer bank view" (product and channel) narrows the typology tab strip. Copy link and CSV export act on what is displayed.
+- `/` Linkage: a hub-and-spoke diagram. The typology is a card in the centre, its indicators (what you would observe) on the left, its controls (what mitigates) on the right. Click an indicator to trace the controls linked to it in this typology, or a control to trace its indicators. A slim drawer holds descriptions, typology-specific context, false-positive notes, sources with status tags and "also used in N typologies" pivots. Search an indicator or control to get the same diagram with that item in the centre and every typology it appears in on the left. Domain chips, an instant list filter, and a "Consumer bank view" (product and channel) narrow the grouped typology list; active filters appear as chips. Copy link and CSV export act on what is displayed.
 - `/product` Product mapper (consumer bank): pick one of 7 products, tick the channels (4), answer only the questions that apply, and see typologies as Strong / Possible / Base fit (specificity of fit, not risk). Also a 7 x 4 product-by-channel grid, manual include/exclude, "Open linkage", and a product pack CSV. Everything runs in the browser; state lives in the URL hash and `localStorage`. A fresh visit without a hash starts blank and offers Resume / Forget for the saved answers.
 - `/about` status, how linking works, how the mapper works and its limits, citation tags, licences.
 
@@ -16,13 +16,14 @@ python3 tools/validate.py . --strict
 python3 tools/serve_site.py 8000     # local server; mimics cleanUrls and the vercel.json redirects
 ```
 `tools/build_site.py` reads `controls/`, `indicators/`, `typologies/`, `vocab.yaml` and `questionnaire/questions_v2.yaml`, and writes:
-- `data/index.json` small index (about 183 KB raw, 40 KB gzipped): typologies with exposure and consumer scope, indicator and control names, and every typology to indicator to control link. Search, the tab strip, reverse views, the mapper and the grid all derive from it.
+- `data/index.json` small index (about 183 KB raw, 40 KB gzipped): typologies with exposure and consumer scope, indicator and control names, and every typology to indicator to control link. Search, the typology list, reverse views, the mapper and the grid all derive from it.
 - `data/search.json` (about 234 KB raw, 76 KB gzipped) id, name, description and typology key terms; fetched lazily on first focus or keystroke in the Linkage search.
 - `data/t/<ID>.json` one typology's linkage (nodes, per-link controls, contexts, sources; 14 KB at most), fetched on demand.
 - `data/i/<ID>.json`, `data/c/<ID>.json` canonical indicator and control detail, fetched only for the reverse-view drawer.
 - `data/questionnaire.json` questions, options, example profiles.
 - `assets/<name>.<hash>.<ext>` content-hashed copies of `tools/site_src/assets/*`.
 - `*.html` assembled from `tools/site_src/layout.html` and `tools/site_src/pages/*.html`.
+- `sitemap.xml` the three public pages (`/`, `/product`, `/about`).
 The build fails on any unresolved link, any tag value not in `vocab.yaml` (including `consumer_scope`), a question mapping outside its allowed dimensions, or a bad profile. Edit sources in `tools/site_src/`, never the generated files.
 
 ## Caching
@@ -35,7 +36,7 @@ Import the repo, set Root Directory to `site`, Framework Preset "Other", no buil
 Only transform, opacity and clip-path animate; tokens are at the top of `app.css`. Nothing loops: the About diagram fades in and reveals its connectors once (clip-path) when it scrolls into view. Keyboard use (arrows, Enter, Esc) never animates. Under `prefers-reduced-motion` only short opacity fades remain. `data-motion="off"` on `<html>` disables motion.
 
 ## Design tokens
-Dark-first: near-black navy ground, slightly lifted panels, hairline borders, one blue accent, and one sans family with heavy, tightly tracked headings. Hierarchy comes from weight, scale and space. Rounded panels and controls with hairlines; no gradient text, glows, coloured shadows, uppercase labels or decorative badges. (This replaces the square-corner, no-radius rule from PR #16.)
+Light-first SaaS: cool slate ground, white panels, hairline borders, one indigo accent, and one sans family with tightly tracked headings. Hierarchy comes from weight, scale and space. Rounded panels and controls with hairlines and a light card shadow; no gradient text, glows, coloured shadows, uppercase labels or decorative badges. Dark theme remains available.
 
 `app.css` starts with the tokens every page uses. Colour goes through `light-dark()`, so one token serves both themes:
 - ground and surfaces: `--bg` (page), `--panel` (lifted: inputs, buttons, popovers, banner), `--panel-2` (hover, selected rows; `--surface-2` is an alias);
@@ -49,6 +50,6 @@ Shared controls: `.btn` (secondary: panel fill, hairline), `.btn.pri` (ink fill,
 
 Fonts: Public Sans (variable, weights 100 to 900, Latin subset; SIL OFL 1.1, see `tools/site_src/assets/fonts-ofl.txt`) is self-hosted, with a metric-matched local fallback so text does not jump when it loads. It was picked for legibility in dense data views (large x-height, tabular figures) and a strong 800 for headings. Icons and the share image (`icon.svg`, `apple-touch-icon.png`, `og.png`) are self-hosted and content-hashed. The site makes no third-party network requests.
 
-Theme: the site is dark unless the visitor picks otherwise in the header (Dark, Light, or System, which follows the device). The choice stays in this browser under `fc-theme` (`dark`, `light` or `system`); with nothing stored the site is dark. An inline script in `<head>` sets `data-theme` and `theme-color` before first paint, so there is no flash of the wrong theme.
+Theme: the site is light unless the visitor picks otherwise in the header (Light, Dark, or System, which follows the device). The choice stays in this browser under `fc-theme` (`dark`, `light` or `system`); with nothing stored the site is light. `boot.js` in `<head>` sets `data-theme` and `theme-color` before first paint, so there is no flash of the wrong theme. Vercel sends a Content-Security-Policy that allows only same-origin scripts, styles, fonts, images and fetches.
 
-Unknown paths get `404.html` (Vercel serves it automatically; `tools/serve_site.py` does the same locally).
+Unknown paths get `404.html` (Vercel serves it automatically; `tools/serve_site.py` does the same locally). An unknown hash on `/` such as `/#NOPE-123` stays on the linkage page and shows a not-found notice with a way back to the catalogue.

@@ -25,7 +25,15 @@ jobs:
       - name: Validate the library
         run: python tools/validate.py . --strict
 
+      - name: Check typology source links
+        run: python tools/check_links.py .
+
       - name: Rebuild derived views and the site
         run: |
           python tools/build_index.py .
           python tools/build_site.py .
+
+      - name: Fail if committed build or site output is stale
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)"

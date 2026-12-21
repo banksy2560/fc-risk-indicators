@@ -49,8 +49,8 @@ typology:
   - payments
   sources:
   - FinCEN, Alert on Fraud Schemes Involving Deepfake Media Targeting Financial Institutions (FIN-2024-Alert004,
-    2024) <https://www.fincen.gov/sites/default/files/shared/FinCEN-Alert-DeepFakes-Alert508FINAL.pdf>
-    [agent-reviewed]
+    2024) <https://www.fincen.gov/system/files/shared/FinCEN-Alert-DeepFakes-Alert508FINAL.pdf>
+    [agent-retrieved 2026-12-21]
   - FATF, Guidance on Digital ID (2020) <https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Financialinclusionandnpoissues/Digital-identity-guidance.html>
     [agent-reviewed]
   - NIST, Digital Identity Guidelines, SP 800-63-4 (2025) <https://pages.nist.gov/800-63-4/> [corrected,

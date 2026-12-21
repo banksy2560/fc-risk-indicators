@@ -117,16 +117,16 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 })();
 
-/* theme (colour scheme): Dark by default. Light, Dark or System (follow the device) are kept on this browser under
-   fc-theme; with nothing stored the site is dark. The inline script in <head> applies it before first paint. */
+/* theme (colour scheme): Light by default. Light, Dark or System (follow the device) are kept on this browser under
+   fc-theme; with nothing stored the site is light. boot.js in <head> applies it before first paint. */
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.getElementById('theme'), pop = document.getElementById('themepop');
   if (!btn || !pop) return;
   const root = document.documentElement;
   const NAME = { system: 'System', light: 'Light', dark: 'Dark' };
-  const COL = { light: '#f8fafc', dark: '#07090e' };
+  const COL = { light: '#f6f9fc', dark: '#0b1220' };
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  const saved = () => { let s = null; try { s = localStorage.getItem('fc-theme'); } catch (e) {} return s === 'light' || s === 'system' ? s : 'dark'; };
+  const saved = () => { let s = null; try { s = localStorage.getItem('fc-theme'); } catch (e) {} return s === 'dark' || s === 'system' ? s : 'light'; };
   const sync = () => {
     const mode = saved();
     root.dataset.theme = mode;

@@ -32,17 +32,21 @@ A source may set transport: curl. That fetch uses curl over HTTP/2 with a
 browser User-Agent. Ordinary HTTP/1.1 clients (including requests) are stalled
 by some edges, including Akamai in front of austrac.gov.au. When transport is
 not set and the requests attempt fails, the same curl request is tried once
-before the source is quarantined. An optional html_title_class names the
-element whose text is the publication title on an HTML listing.
+before the source is quarantined. transport: chrome opens the URL in headed
+Chrome (under Xvfb when no display is present) so a Cloudflare challenge can
+complete; requests and curl receive HTTP 403 from those hosts. An optional
+html_title_class names the element whose text is the publication title on an
+HTML listing.
 
-Dependencies: requests, feedparser, PyYAML (see requirements.txt). curl is
-required for the HTTP/2 fallback and is present on GitHub-hosted runners.
+Dependencies: requests, feedparser, PyYAML, websocket-client (see requirements.txt).
+curl is required for the HTTP/2 fallback and is present on GitHub-hosted runners.
+Chrome and Xvfb are required for transport: chrome.
 """
-import argparse, hashlib, html, json, re, subprocess, sys, tempfile, time
+import argparse, hashlib, html, json, os, re, shutil, signal, socket, subprocess, sys, tempfile, time
 from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote, urlencode, urljoin, urlsplit, urlunsplit
 
 import feedparser
 import requests
@@ -395,10 +399,187 @@ def fetch_requests(session, url):
     raise FetchError("; ".join(errors) or f"fetch failed for {url}")
 
 
+def _chrome_bin():
+    for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser"):
+        path = shutil.which(name)
+        if path:
+            return path
+    return ""
+
+
+def _free_port():
+    sock = socket.socket()
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+    sock.close()
+    return port
+
+
+def _wait_debugger(port, timeout=12):
+    deadline = time.time() + timeout
+    last = None
+    while time.time() < deadline:
+        try:
+            with requests.get(f"http://127.0.0.1:{port}/json/version", timeout=1) as response:
+                if response.ok:
+                    return
+        except requests.RequestException as exc:
+            last = exc
+        time.sleep(0.2)
+    raise FetchError(f"Chrome debugger did not start on port {port}: {last}")
+
+
+def fetch_chrome(url):
+    """Open a URL in headed Chrome and return the rendered document.
+
+    fatf-gafi.org answers scripted clients with a Cloudflare challenge (HTTP 403,
+    'Just a moment...'). Headless Chrome stays on that challenge. Headed Chrome
+    completes it and returns the listing. GitHub-hosted runners have no display,
+    so Xvfb is started when DISPLAY is unset.
+    """
+    chrome = _chrome_bin()
+    if not chrome:
+        raise FetchError("Chrome is not installed; cannot use the chrome transport")
+    try:
+        import websocket
+    except ImportError as exc:
+        raise FetchError("websocket-client is not installed; cannot use the chrome transport") from exc
+
+    xvfb = None
+    wm = None
+    display = os.environ.get("DISPLAY")
+    if not display:
+        if not shutil.which("Xvfb"):
+            raise FetchError("Xvfb is not installed and DISPLAY is unset; cannot use the chrome transport")
+        xvfb = subprocess.Popen(
+            ["Xvfb", ":99", "-screen", "0", "1920x1200x24", "-dpi", "96", "-nolisten", "tcp"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        os.environ["DISPLAY"] = ":99"
+        time.sleep(0.5)
+        if shutil.which("xfwm4"):
+            wm = subprocess.Popen(["xfwm4"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            time.sleep(0.3)
+
+    port = _free_port()
+    profile = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+    proc = None
+    ws = None
+    try:
+        proc = subprocess.Popen(
+            [
+                chrome, "--no-sandbox", "--disable-dev-shm-usage",
+                "--disable-blink-features=AutomationControlled",
+                f"--remote-debugging-port={port}",
+                f"--user-data-dir={profile.name}",
+                "--window-size=1280,900",
+                "--no-first-run", "--no-default-browser-check",
+                "about:blank",
+            ],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+        _wait_debugger(port)
+        created = requests.put(
+            f"http://127.0.0.1:{port}/json/new?{quote(url, safe=':/?&=%')}",
+            timeout=10,
+        )
+        created.raise_for_status()
+        target = created.json()
+        ws_url = target.get("webSocketDebuggerUrl")
+        if not ws_url:
+            raise FetchError(f"Chrome debugger target missing for {url}")
+        ws = websocket.create_connection(ws_url, timeout=20)
+        msg_id = 0
+
+        def send(method, params=None):
+            nonlocal msg_id
+            msg_id += 1
+            current = msg_id
+            ws.send(json.dumps({"id": current, "method": method, "params": params or {}}))
+            deadline = time.time() + 20
+            while time.time() < deadline:
+                payload = json.loads(ws.recv())
+                if payload.get("id") == current:
+                    return payload
+            raise FetchError(f"Chrome debugger timed out on {method} for {url}")
+
+        send("Page.enable")
+        send("Runtime.enable")
+        send("Page.navigate", {"url": url})
+        html_text = ""
+        title = ""
+        final = url
+        for _ in range(20):
+            time.sleep(1.5)
+            title = ((send("Runtime.evaluate", {"expression": "document.title", "returnByValue": True})
+                      .get("result") or {}).get("result") or {}).get("value") or ""
+            html_text = ((send("Runtime.evaluate", {"expression": "document.documentElement.outerHTML", "returnByValue": True})
+                          .get("result") or {}).get("result") or {}).get("value") or ""
+            final = ((send("Runtime.evaluate", {"expression": "location.href", "returnByValue": True})
+                      .get("result") or {}).get("result") or {}).get("value") or url
+            challenged = "just a moment" in title.lower() or "just a moment" in html_text[:1500].lower()
+            if html_text and not challenged:
+                break
+        if not html_text:
+            raise FetchError(f"Chrome returned an empty document for {url}")
+        if "just a moment" in title.lower() or "just a moment" in html_text[:1500].lower():
+            raise FetchError(f"HTTP 403 from {url} (blocked or transient)")
+        headers = ResponseHeaders({"Content-Type": "text/html; charset=utf-8"})
+        return Fetched(final, 200, html_text.encode("utf-8"), headers)
+    except FetchError:
+        raise
+    except Exception as exc:
+        raise FetchError(f"chrome transport failed for {url}: {type(exc).__name__}: {exc}") from exc
+    finally:
+        if ws is not None:
+            try:
+                ws.close()
+            except Exception:
+                pass
+        if proc is not None:
+            try:
+                os.killpg(proc.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            try:
+                proc.wait(timeout=8)
+            except subprocess.TimeoutExpired:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    proc.kill()
+        time.sleep(0.3)
+        profile.cleanup()
+        if wm is not None:
+            wm.terminate()
+            try:
+                wm.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                wm.kill()
+        if xvfb is not None:
+            xvfb.terminate()
+            try:
+                xvfb.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                xvfb.kill()
+            if not display:
+                os.environ.pop("DISPLAY", None)
+
+
 def fetch_url(session, url, transport=""):
     mode = (transport or "").strip().lower()
     if mode == "curl":
         return _accept_response(fetch_curl(url))
+    if mode == "chrome":
+        last = None
+        for attempt in range(2):
+            try:
+                return _accept_response(fetch_chrome(url))
+            except FetchError as exc:
+                last = exc
+                time.sleep(3)
+        raise last
     if mode not in {"", "requests"}:
         raise FetchError(f"unknown transport {transport!r}")
     try:
@@ -653,6 +834,8 @@ def parse_json(content, source, page_url):
             continue
         published = parse_date(as_text(row.get(date_key) or row.get("published") or row.get("publishedDate") or ""), host)
         items.append({"title": title, "url": normalise_url(urljoin(base, raw_url)), "published": published})
+    if not items:
+        raise FetchError(f"no publications parsed from {page_url}")
     return items
 
 

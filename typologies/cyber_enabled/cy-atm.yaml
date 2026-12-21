@@ -38,8 +38,9 @@ typology:
   - crypto
   - mvts
   sources:
-  - FinCEN, Notice on Scams Involving Convertible Virtual Currency Kiosks (2025) <https://www.fincen.gov/sites/default/files/shared/FinCEN-Notice-CVCKIOSK.pdf>
-    [agent-reviewed]
+  - FinCEN, Notice on the Use of Convertible Virtual Currency Kiosks for Scam Payments and Other Illicit
+    Activity (FIN-2025-NTC1, 2025) <https://www.fincen.gov/system/files/2025-08/FinCEN-Notice-CVCKIOSK.pdf>
+    [agent-retrieved 2026-12-21]
   - 'FATF, Virtual Assets: Red Flag Indicators of Money Laundering and Terrorist Financing (2020) <https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html>
     [agent-reviewed]'
   - FATF, Updated Guidance for a Risk-Based Approach to Virtual Assets and Virtual Asset Service Providers

@@ -25,7 +25,9 @@ const calm = () => !FC.motionOK() || matchMedia('(prefers-reduced-motion: reduce
 /* ---------- state + hash ---------- */
 let S = { mode: 't', id: DEFAULT, sel: null, want: '', from: '' };   // mode: t (typology) | i | c (reverse); from: the typology a reverse view was reached from
 let CB = { on: false, p: '', c: '' };                        // consumer bank view
-let dom = '';                                                // '' = follow the open typology, 'all', or a domain id
+let dom = 'all';                                             // 'all' or a domain id
+let tq = '';                                                 // instant filter on the typology list
+let browseOpen = true;                                       // mobile: the typology list can collapse after a pick
 let cur = null, M = null, tok = 0, ex = { l: false, r: false };
 
 function parseHash() {
@@ -64,96 +66,149 @@ function go(mode, id, sel, push) {
 /* ---------- consumer bank filter + tab strip ---------- */
 const cbMatch = t => t.x || (t.cn.r && (!CB.p || t.cn.p.includes(CB.p)) && (!CB.c || t.cn.c.includes(CB.c)));
 function stripDomain() {
-  const cur = S.mode === 't' && TM[S.id] ? TM[S.id].d : X.domains[0];
-  return dom === 'all' ? '' : (dom || (CB.on ? '' : cur));
+  return (!dom || dom === 'all') ? '' : dom;
+}
+function matchesQuery(t) {
+  const q = tq.trim().toLowerCase();
+  if (!q) return true;
+  return t.n.toLowerCase().includes(q) || t.id.toLowerCase().includes(q) || (lab.dom[t.d] || '').toLowerCase().includes(q);
 }
 function stripList() {
   const d = stripDomain();
-  return X.T.filter(t => (!CB.on || cbMatch(t)) && (!d || t.d === d));
+  return X.T.filter(t => (!CB.on || cbMatch(t)) && (!d || t.d === d) && matchesQuery(t));
+}
+function typBtn(t) {
+  return '<button type="button" role="option" data-t="' + t.id + '" dir="auto"><span class="tn">' + esc(t.n) + '</span><span class="tm"><span class="id">' + esc(t.id) + '</span><span>' + FC.num(t.ni) + ' ind</span><span>' + FC.num(t.nc) + ' ctl</span></span></button>';
+}
+function paintDomChips() {
+  const box = $('#domchips'); if (!box) return;
+  const cur = stripDomain() || 'all';
+  const pool = X.T.filter(t => (!CB.on || cbMatch(t)) && matchesQuery(t));
+  const counts = {};
+  pool.forEach(t => { counts[t.d] = (counts[t.d] || 0) + 1; });
+  box.innerHTML = [['all', 'All domains', pool.length]].concat(X.domains.map(d => [d, lab.dom[d], counts[d] || 0]))
+    .map(([id, label, n]) => '<button type="button" class="dchip" data-dom="' + id + '" aria-pressed="' + (cur === id) + '">' + esc(label) + ' <span>' + FC.num(n) + '</span></button>').join('');
+}
+function paintFilterChips() {
+  const box = $('#fchips'); if (!box) return;
+  const bits = [];
+  if (stripDomain()) bits.push({ k: 'dom', l: lab.dom[stripDomain()] || stripDomain() });
+  if (tq.trim()) bits.push({ k: 'tq', l: 'List: ' + tq.trim() });
+  if (CB.on) bits.push({ k: 'cb', l: 'Consumer bank' });
+  if (CB.on && CB.p) bits.push({ k: 'cbp', l: lab.cp[CB.p] });
+  if (CB.on && CB.c) bits.push({ k: 'cbc', l: lab.cc[CB.c] });
+  box.hidden = !bits.length;
+  box.innerHTML = bits.map(b => '<button type="button" class="fchip" data-clearf="' + b.k + '">' + esc(b.l) + ' <span aria-hidden="true">×</span><span class="sr"> Clear</span></button>').join('') +
+    (bits.length > 1 ? '<button type="button" class="linkbtn fclear" data-clearf="all">Clear all</button>' : '');
 }
 function paintControls() {
-  const opts = [['all', 'All domains']].concat(X.domains.map(d => [d, lab.dom[d]]));
-  $('#dom').innerHTML = opts.map(o => '<option value="' + o[0] + '">' + esc(o[1]) + '</option>').join('');
-  $('#dom').value = dom || (CB.on ? 'all' : (S.mode === 't' ? TM[S.id].d : 'all'));
+  paintDomChips();
+  const tqi = $('#tq'); if (tqi && tqi.value !== tq) tqi.value = tq;
   $('#cbon').checked = CB.on; $('#cbrow').hidden = !CB.on;
   const po = '<option value="">Any product</option>' + Object.keys(lab.cp).map(k => '<option value="' + k + '">' + esc(lab.cp[k]) + '</option>').join('');
   const co = '<option value="">Any channel</option>' + Object.keys(lab.cc).map(k => '<option value="' + k + '">' + esc(lab.cc[k]) + '</option>').join('');
   if ($('#cbp').options.length === 0) { $('#cbp').innerHTML = po; $('#cbc').innerHTML = co; }
   $('#cbp').value = CB.p; $('#cbc').value = CB.c;
   if (CB.on) {
-    /* counted within the domain the strip shows, so the two numbers add up to the strip's count */
-    const d = stripDomain(), inD = X.T.filter(t => !d || t.d === d);
+    /* counted within the domain the list shows, so the two numbers add up to the list count */
+    const d = stripDomain(), inD = X.T.filter(t => (!d || t.d === d) && matchesQuery(t));
     const spec = inD.filter(t => !t.x && t.cn.r && (!CB.p || t.cn.p.includes(CB.p)) && (!CB.c || t.cn.c.includes(CB.c))).length, all = inD.filter(t => t.x).length;
     const what = (CB.p ? lab.cp[CB.p] : 'any product') + ' via ' + (CB.c ? lab.cc[CB.c] : 'any channel');
     $('#cbnote').textContent = (d ? 'In ' + (lab.dom[d] || d) + ': ' : '') + spec + ' typolog' + (spec === 1 ? 'y' : 'ies') + ' relevant to ' + what + ', plus ' + all + ' that apply across all products. Tags are AI-inferred, not any institution\'s assessed exposure.';
   }
-  const filters = $('#filters');
-  if (filters) { filters.hidden = S.mode !== 't'; if (CB.on) filters.open = true; }
+  if (picker) picker.hidden = S.mode !== 't';
+  paintFilterChips();
+  syncBrowse();
 }
 function paintStrip() {
   const l = stripList();
-  swrap.hidden = S.mode !== 't';
-  if (picker) picker.hidden = S.mode !== 't';   // the picker panel holds the strip and the filters, typology view only
+  swrap.hidden = S.mode !== 't' || (browseMq.matches && !browseOpen);
+  if (picker) picker.hidden = S.mode !== 't';
   const meta = $('#stripmeta');
   if (meta) {
     const d = stripDomain();
-    meta.textContent = l.length ? pl(l.length) + (d ? ' in ' + (lab.dom[d] || d) : ' across all domains') + (CB.on ? ', consumer bank view' : '') : '';
+    meta.textContent = l.length ? pl(l.length) + (d ? ' in ' + (lab.dom[d] || d) : ' across all domains') + (CB.on ? ', consumer bank view' : '') + (tq.trim() ? ', matching “' + tq.trim() + '”' : '') : 'No typologies match this filter.';
   }
-  if (!l.length) { strip.dataset.key = ''; strip.innerHTML = '<span class="none">No typologies match this filter.</span>'; edges(); return; }
+  const curEl = $('#browsecur');
+  if (curEl) curEl.textContent = S.mode === 't' && TM[S.id] ? TM[S.id].n : '';
+  if (!l.length) { strip.dataset.key = ''; strip.innerHTML = '<p class="none">No typologies match this filter.</p>'; return; }
   const on = S.mode === 't' ? S.id : '';
-  /* the same list only moves the pressed state, so a focused tab keeps focus and the strip keeps its scroll */
-  const key = l.map(t => t.id).join(' '), same = strip.dataset.key === key;
+  const grouped = !stripDomain();
+  /* the same list only moves the selected state, so a focused row keeps focus and the list keeps its scroll */
+  const key = (grouped ? 'g:' : 'f:') + l.map(t => t.id).join(' '), same = strip.dataset.key === key;
   const had = strip.contains(document.activeElement);
   if (!same) {
     strip.dataset.key = key;
-    strip.innerHTML = l.map(t => '<button type="button" data-t="' + t.id + '" dir="auto" title="' + esc(t.n) + '">' + esc(t.n) + '</button>').join('');
+    strip.innerHTML = grouped
+      ? X.domains.map(d => {
+          const ts = l.filter(t => t.d === d);
+          return ts.length ? '<div class="tgroup" role="group" aria-label="' + esc(lab.dom[d] || d) + '"><p class="tgroup-h">' + esc(lab.dom[d] || d) + ' <span>' + FC.num(ts.length) + '</span></p>' + ts.map(typBtn).join('') + '</div>' : '';
+        }).join('')
+      : l.map(typBtn).join('');
   }
-  const bs = $$('button', strip);
-  bs.forEach(x => { const p = x.dataset.t === on; x.setAttribute('aria-pressed', String(p)); x.tabIndex = p ? 0 : -1; });
-  const b = $('button[aria-pressed="true"]', strip);
+  const bs = $$('button[data-t]', strip);
+  bs.forEach(x => { const p = x.dataset.t === on; x.setAttribute('aria-selected', String(p)); x.tabIndex = p ? 0 : -1; });
+  const b = $('button[aria-selected="true"]', strip);
   if (!b && bs[0]) bs[0].tabIndex = 0;
   if (b) stripTo(b, same);
   if (had && !strip.contains(document.activeElement)) (b || bs[0]) && (b || bs[0]).focus({ preventScroll: true });
-  edges();
 }
-/* centre a tab in the strip (horizontal only, never scrolls the page); lazy: only when it is not already fully in view */
+/* keep the selected typology in view inside the list; never scrolls the page */
 function stripTo(b, lazy) {
   const sr = strip.getBoundingClientRect(), br = b.getBoundingClientRect();
-  if (sr.width < 2) return;
-  if (lazy && br.left >= sr.left + 24 && br.right <= sr.right - 24) return;
-  strip.scrollLeft = Math.max(0, strip.scrollLeft + br.left - sr.left - (sr.width - br.width) / 2);
+  if (sr.height < 2) return;
+  if (lazy && br.top >= sr.top + 8 && br.bottom <= sr.bottom - 8) return;
+  strip.scrollTop = Math.max(0, strip.scrollTop + br.top - sr.top - 10);
 }
-/* the strip scrolls sideways with a hidden scrollbar: edge fades and prev/next buttons show that more tabs exist */
-const picker = $('#picker'), swrap = $('#stripwrap'), sprev = $('#sprev'), snext = $('#snext');
-function edges() {
-  const max = strip.scrollWidth - strip.clientWidth, x = Math.abs(strip.scrollLeft);
-  const l = max > 1 && x > 1, r = max > 1 && x < max - 1;
-  swrap.classList.toggle('ovf', max > 1); swrap.classList.toggle('fl', l); swrap.classList.toggle('fr', r);
-  // a button that cannot scroll further leaves the tab order (it keeps focus if it already has it)
-  [[sprev, l], [snext, r]].forEach(([b, on]) => { b.setAttribute('aria-disabled', String(!on)); b.tabIndex = on ? 0 : -1; });
+const picker = $('#picker'), swrap = $('#stripwrap');
+const browseMq = matchMedia('(max-width:980px)');
+function syncBrowse() {
+  const sheet = $('#browsesheet'), btn = $('#browsetoggle');
+  if (!sheet || !btn) return;
+  if (!browseMq.matches) { sheet.hidden = false; btn.hidden = true; btn.setAttribute('aria-expanded', 'true'); if (swrap && S.mode === 't') swrap.hidden = false; return; }
+  btn.hidden = false;
+  sheet.hidden = !browseOpen;
+  if (swrap) swrap.hidden = !browseOpen || S.mode !== 't';
+  btn.setAttribute('aria-expanded', String(browseOpen));
+  btn.textContent = browseOpen ? 'Hide list' : 'Browse typologies';
 }
-function pageStrip(dir) {
-  if ((dir < 0 ? sprev : snext).getAttribute('aria-disabled') === 'true') return;
-  strip.scrollBy({ left: dir * Math.max(120, strip.clientWidth * 0.75), behavior: calm() ? 'auto' : 'smooth' });
-}
-sprev.addEventListener('click', () => pageStrip(-1));
-snext.addEventListener('click', () => pageStrip(1));
-strip.addEventListener('scroll', edges, { passive: true });
-new ResizeObserver(edges).observe(strip);
-strip.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) go('t', b.dataset.t, '', true); });
-strip.addEventListener('keydown', e => {
-  const bs = $$('button', strip), at = bs.indexOf(document.activeElement); if (at < 0) return;
-  const to = e.key === 'ArrowRight' ? bs[at + 1] : e.key === 'ArrowLeft' ? bs[at - 1] : e.key === 'Home' ? bs[0] : e.key === 'End' ? bs[bs.length - 1] : null;
-  if (to) { e.preventDefault(); bs.forEach(b => b.tabIndex = -1); to.tabIndex = 0; to.focus({ preventScroll: true }); to.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+browseMq.addEventListener('change', syncBrowse);
+const browsetoggle = $('#browsetoggle');
+if (browsetoggle) browsetoggle.addEventListener('click', () => { browseOpen = !browseOpen; syncBrowse(); });
+strip.addEventListener('click', e => {
+  const b = e.target.closest('[data-t]'); if (!b) return;
+  go('t', b.dataset.t, '', true);
+  if (browseMq.matches) { browseOpen = false; syncBrowse(); }
 });
-$('#dom').addEventListener('change', e => { dom = e.target.value; paintControls(); paintStrip(); const l = stripList(); if (S.mode === 't' && l.length && !l.some(t => t.id === S.id)) go('t', l[0].id); });
-$('#cbon').addEventListener('change', e => { CB.on = e.target.checked; dom = CB.on ? 'all' : ''; afterFilter(); });
+strip.addEventListener('keydown', e => {
+  const bs = $$('button[data-t]', strip), at = bs.indexOf(document.activeElement); if (at < 0) return;
+  const to = e.key === 'ArrowDown' ? bs[at + 1] : e.key === 'ArrowUp' ? bs[at - 1] : e.key === 'Home' ? bs[0] : e.key === 'End' ? bs[bs.length - 1] : null;
+  if (to) { e.preventDefault(); bs.forEach(b => b.tabIndex = -1); to.tabIndex = 0; to.focus({ preventScroll: true }); to.scrollIntoView({ block: 'nearest' }); }
+});
+$('#domchips').addEventListener('click', e => {
+  const b = e.target.closest('[data-dom]'); if (!b) return;
+  dom = b.dataset.dom; afterFilter();
+  const l = stripList();
+  if (S.mode === 't' && l.length && !l.some(t => t.id === S.id)) go('t', l[0].id);
+});
+$('#tq').addEventListener('input', e => { tq = e.target.value; paintControls(); paintStrip(); });
+$('#fchips').addEventListener('click', e => {
+  const b = e.target.closest('[data-clearf]'); if (!b) return;
+  const k = b.dataset.clearf;
+  if (k === 'all' || k === 'dom') dom = 'all';
+  if (k === 'all' || k === 'tq') tq = '';
+  if (k === 'all' || k === 'cb') CB = { on: false, p: '', c: '' };
+  if (k === 'cbp') CB.p = '';
+  if (k === 'cbc') CB.c = '';
+  afterFilter();
+});
+$('#cbon').addEventListener('change', e => { CB.on = e.target.checked; if (CB.on) dom = 'all'; afterFilter(); });
 $('#cbp').addEventListener('change', e => { CB.p = e.target.value; afterFilter(); });
 $('#cbc').addEventListener('change', e => { CB.c = e.target.value; afterFilter(); });
 function afterFilter() {
   paintControls(); paintStrip();
   const l = stripList();
-  if (S.mode === 't' && l.length && !l.some(t => t.id === S.id)) go('t', l[0].id); else writeHash(false);
+  if (S.mode === 't' && l.length && !l.some(t => t.id === S.id) && (stripDomain() || CB.on)) go('t', l[0].id); else writeHash(false);
 }
 
 /* ---------- search ---------- */
@@ -271,7 +326,7 @@ function reveal(el) {
 function choose(n) {
   const x = results[n]; if (!x) return;
   const kbd = FC.input === 'kbd';
-  q.value = ''; results = []; closeResults(); dom = '';
+  q.value = ''; results = []; closeResults(); dom = 'all'; tq = '';
   if (!kbd) q.blur();
   const done = go(x.k, x.r.id);
   reveal($('#linkage'));
@@ -281,9 +336,10 @@ async function browse() {
   const kbd = FC.input === 'kbd';
   q.value = ''; results = []; closeResults();
   if (!kbd) q.blur();
-  if (S.mode !== 't') await go('t', S.from || DEFAULT);   // the strip lives in the typology view
+  if (S.mode !== 't') await go('t', S.from || DEFAULT);   // the list lives in the typology view
+  browseOpen = true; syncBrowse();
   reveal($('#linkage'));
-  const b = $('button[aria-pressed="true"]', strip) || $('button', strip);
+  const b = $('button[aria-selected="true"]', strip) || $('button[data-t]', strip);
   if (b) { stripTo(b, true); if (kbd) b.focus({ preventScroll: true }); }
 }
 q.addEventListener('input', () => { loadSearch(); runSearch(); });
@@ -504,6 +560,8 @@ function nodeHtml(it, k, col, idx, fold) {
   const hid = fold && idx >= LIM && !ex[col];
   let sub = '<span class="id">' + it.id + '</span>';
   if (k === 't' && it.d) sub += '<span>' + esc(lab.dom[it.d] || '') + '</span>';
+  if (k === 'i' && it.s) sub += '<span class="badge" data-s="' + esc(it.s) + '">' + esc(FC.SEV[it.s] || it.s) + '<span class="sr"> signal strength</span></span>';
+  if (k === 'c' && it.t) sub += '<span class="badge">' + esc(lab.ct[it.t] || it.t) + '</span>';
   return '<button type="button" class="node c-' + k + (fold && idx >= LIM ? ' extra' : '') + '" data-k="' + k + '" data-id="' + it.id + '" data-col="' + col + '" aria-pressed="false" tabindex="-1"' + (hid ? ' hidden' : '') + '><span class="nm" dir="auto">' + esc(it.n) + '</span><span class="sub">' + sub + '</span></button>';
 }
 function colHtml(c, col) {
@@ -737,6 +795,8 @@ function showMissing(id) {
   paintControls(); paintStrip();
   const label = id ? esc(id) : 'this address';
   view.innerHTML = '<div class="notice hashmiss" role="alert"><p><strong>No catalogue entry matches ' + label + '.</strong> The link may be mistyped, or the typology, indicator or control may have been renamed.</p><p class="acts"><a class="btn pri" href="/" data-home>Back to the catalogue</a></p></div>';
+  if (browseMq.matches) { browseOpen = false; syncBrowse(); }
+  const miss = $('.hashmiss', view); if (miss && browseMq.matches) miss.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
 }
 /* back to the bare address (the fresh-visit entry) restores the default typology */
 function onNav() {
@@ -841,7 +901,8 @@ const boot = applyHash();
 if (boot === 'missing') showMissing(parseHash().id);
 else {
   if (boot !== 'ok') S = { mode: 't', id: DEFAULT, sel: null, want: '', from: '' };
-  render(true);
+  if (browseMq.matches && boot === 'ok') browseOpen = false;
+  render(true).then(() => { if (browseMq.matches && boot === 'ok') reveal($('#linkage')); });
 }
 const finder = $('.finder');
 if (finder) finder.addEventListener('submit', e => e.preventDefault());

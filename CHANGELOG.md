@@ -2,6 +2,9 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-21: linkage visual polish and typology browsing
+The static site now opens in a light SaaS layout: slate ground, white panels, indigo accent, and the same self-hosted Public Sans. Typology browsing uses domain chips, an instant list filter, active-filter chips, and a grouped typology list instead of a horizontal tab strip. Indicator rows show signal strength and control rows show control type. Deep links, the unknown-hash not-found notice, `/product` and `/about` stay in place. Dark theme remains available.
+
 ## 2026-12-21: source links, ingest fetches and site fixes
 Updated three typology citations whose previous URLs returned HTTP 404: the FinCEN deepfake alert on CY-SYNTHID, the FinCEN crypto-kiosk notice on CY-ATM, and the UNODC Global Study on Smuggling of Migrants on HT-SMUGGLE. Each replacement URL was retrieved on this date. Added `tools/check_links.py` and a CI link check that fails on HTTP 404/410 and warns on timeouts or regulator 403s.
 

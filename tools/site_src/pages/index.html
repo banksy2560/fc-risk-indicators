@@ -7,7 +7,9 @@ scripts: linkage.js
 <div class="wrap home">
 <header class="intro">
  <div class="intro-top">
+  <p class="kicker">Catalogue</p>
   <h1 class="pagetitle" id="hero-h">Financial crime red flags, linked to controls.</h1>
+  <p class="lede intro-lede">Browse a typology, then read the indicators you would observe and the controls that can mitigate them.</p>
   <ul class="stats" aria-label="In the catalogue">
    <li><b>{{N_TYP}}</b> <span>typologies</span></li>
    <li><b>{{N_IND}}</b> <span>indicators</span></li>
@@ -28,26 +30,38 @@ scripts: linkage.js
 <div id="linkage">
 <h2 class="sectitle" id="sectitle">Typology</h2>
 <div class="picker" id="picker">
-<div class="stripwrap" id="stripwrap">
- <p class="stripmeta" id="stripmeta" aria-live="polite"></p>
- <div class="striprow">
-  <button type="button" class="sbtn" id="sprev" aria-label="Scroll typology tabs back" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
-  <div class="tabs-ix" id="strip" role="group" aria-label="Typologies"></div>
-  <button type="button" class="sbtn" id="snext" aria-label="Scroll typology tabs forward" aria-controls="strip" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+ <div class="browse" id="browse">
+  <div class="browse-head">
+   <div>
+    <p class="browse-kicker">Browse typologies</p>
+    <p class="browse-current" id="browsecur"></p>
+    <p class="stripmeta" id="stripmeta" aria-live="polite"></p>
+   </div>
+   <button type="button" class="btn sm browse-toggle" id="browsetoggle" aria-expanded="true" aria-controls="browsesheet">Hide list</button>
+  </div>
+  <div class="browse-sheet" id="browsesheet">
+   <div class="domchips" id="domchips" role="toolbar" aria-label="Filter by domain"></div>
+   <div class="browse-tools">
+    <div class="field grow">
+     <label for="tq">Filter this list</label>
+     <div class="combo combo-sm">
+      <svg class="qicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <input id="tq" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Name or ID">
+     </div>
+    </div>
+    <label class="chk"><input type="checkbox" id="cbon"> Consumer bank view</label>
+   </div>
+   <div class="cbrow" id="cbrow" hidden>
+    <div class="field"><label for="cbp">Product</label><select id="cbp"></select></div>
+    <div class="field"><label for="cbc">Channel</label><select id="cbc"></select></div>
+    <p class="cbnote" id="cbnote"></p>
+   </div>
+   <div class="fchips" id="fchips" hidden></div>
+  </div>
  </div>
 </div>
-<details class="filters" id="filters">
- <summary>Filters</summary>
- <div class="filterrow">
-  <div class="field"><label for="dom">Domain</label><select id="dom"></select></div>
-  <div class="field field-chk"><label class="chk"><input type="checkbox" id="cbon"> Consumer bank view</label></div>
- </div>
- <div class="cbrow" id="cbrow" hidden>
-  <div class="field"><label for="cbp">Product</label><select id="cbp"></select></div>
-  <div class="field"><label for="cbc">Channel</label><select id="cbc"></select></div>
-  <p class="cbnote" id="cbnote"></p>
- </div>
-</details>
+<div class="stripwrap" id="stripwrap">
+ <div class="tabs-ix" id="strip" role="listbox" aria-label="Typologies"></div>
 </div>
 <div class="sheetwrap" id="sheetwrap">
  <div id="view"><p class="loading">Loading the catalogue…</p></div>

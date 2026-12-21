@@ -1,11 +1,11 @@
-/* colour scheme before first paint: dark unless the visitor stored Light, or System (follow the device) */
+/* colour scheme before first paint: light unless the visitor stored Dark, or System (follow the device) */
 (function () {
   var s = null;
   try { s = localStorage.getItem('fc-theme'); } catch (e) {}
-  if (s !== 'light' && s !== 'system') s = 'dark';
+  if (s !== 'dark' && s !== 'system') s = 'light';
   document.documentElement.setAttribute('data-theme', s);
   if (s !== 'system') {
-    var c = s === 'light' ? '#f8fafc' : '#07090e';
+    var c = s === 'dark' ? '#0b1220' : '#f6f9fc';
     var m = document.querySelectorAll('meta[name="theme-color"]');
     for (var i = 0; i < m.length; i++) m[i].setAttribute('content', c);
   }

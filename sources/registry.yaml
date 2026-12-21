@@ -582,10 +582,9 @@ publications:
   status: extracted
   indicators:
   - IND-BEH-129
-  - IND-BEH-130
   - IND-PRD-072
   - IND-BEH-029
-  note: 'From weekly ingest PR #14 (ingest/new/2026-12-14.json; ingest hash 02fefcf939b00188d3689c6146967e618a6545e5855e8404293762fc4af48bdc). Federal Court civil penalty against an online wagering operator. New indicators on high-risk customers recruited as affiliates, retail-outlet QR cash deposits and commercially driven retention; IND-BEH-029 is an existing indicator that gets this source as evidence.'
+  note: 'From weekly ingest PR #14 (ingest/new/2026-12-14.json; ingest hash 02fefcf939b00188d3689c6146967e618a6545e5855e8404293762fc4af48bdc). Federal Court civil penalty against an online wagering operator. New indicators on high-risk customers recruited as affiliates, retail-outlet QR cash deposits and commercially driven retention; IND-BEH-029 is an existing indicator that gets this source as evidence. On 2026-12-22 IND-BEH-130 was merged into IND-BEH-029.'
 - id: FINCEN-2026-ALERT003-ES
   source_id: SRC-FINCEN
   title: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
@@ -595,6 +594,15 @@ publications:
   snapshot:
     sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
     of: pdf_bytes
+  status: extracted
+  indicators: []
+  note: 'From weekly ingest PR #14 (ingest hash 4c38a11b9679d3a397f01e4c5af0eba514525e62b51411dee75135ac2605e093). Spanish translation of FIN-2026-Alert003 (fiscal fuel theft, huachicol fiscal). The PDF says the English alert is the only official version. The published date is the alert date printed on the document (30 June 2026); the ingest listing date was 2026-12-11. Excerpts are verbatim Spanish. The English alert was not already in this repo, so this source started the new typology OP-FUELSMUG. Superseded on 2026-12-22: all evidence and typology references now cite the official English alert (FINCEN-2026-ALERT003-EN).'
+- id: FINCEN-2026-ALERT003-EN
+  source_id: SRC-FINCEN
+  title: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels'
+  url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
+  published: '2026-06-30'
+  retrieved: '2026-12-22'
   status: extracted
   indicators:
   - IND-TYP-071
@@ -608,7 +616,7 @@ publications:
   - IND-GEO-046
   - IND-CUS-003
   - IND-BEH-026
-  note: 'From weekly ingest PR #14 (ingest hash 4c38a11b9679d3a397f01e4c5af0eba514525e62b51411dee75135ac2605e093). Spanish translation of FIN-2026-Alert003 (fiscal fuel theft, huachicol fiscal). The PDF says the English alert is the only official version. The published date is the alert date printed on the document (30 June 2026); the ingest listing date was 2026-12-11. Excerpts are verbatim Spanish. The English alert was not already in this repo, so this source starts the new typology OP-FUELSMUG.'
+  note: 'Official English version of FIN-2026-Alert003 (30 June 2026). Replaces the Spanish translation as the cited source on 2026-12-22. English excerpts were checked against the PDF through a web reader; the PDF could not be downloaded from this environment, so no snapshot hash is recorded. The IND-DOC-072 excerpt comes from the alert''s description of the scheme, not its red flag list. The red flags are US-Mexico specific (SENER permits, IEPS tax).'
 - id: EUROPOL-2026-WASTE
   source_id: SRC-EUROPOL
   title: 'Major Europol-coordinated operation dismantles hazardous waste trafficking network across Europe'
@@ -646,7 +654,7 @@ publications:
     of: pdf_bytes
   status: extracted
   indicators: []
-  note: 'From weekly ingest PR #14 (ingest hash ca4a59a5f5456eca19433b3218b0ace3c82f9db9668bfdaddeaeb3aaafdd84c7). Snapshot is the circular PDF (20261204-4-EN.pdf); the annex 20261204-5-EN.pdf (sha256 63712a435652dfc89c8a7709d236ea6e5dc9f649a065e1fd5195a863beb51691) was also read. No indicators. Source for the new control CTL-179, linked in CY-NEOBANK (IND-TXN-011) and CY-SYNTHID (IND-DOC-016). Key text: "Such accounts should initially be subject to a restriction on third-party fund transfers, and should not be lifted until after the customer successfully completes identity verification using “iAM Smart” Step-up Authentication or an appropriate alternative verification process providing a comparable level of assurance."'
+  note: 'From weekly ingest PR #14 (ingest hash ca4a59a5f5456eca19433b3218b0ace3c82f9db9668bfdaddeaeb3aaafdd84c7). Snapshot is the circular PDF (20261204-4-EN.pdf); the annex 20261204-5-EN.pdf (sha256 63712a435652dfc89c8a7709d236ea6e5dc9f649a065e1fd5195a863beb51691) was also read. No indicators. Was the source for control CTL-179, which was removed on 2026-12-22 because the circular could not be found again and the control carried no evidence block. Restore CTL-179 only after a human retrieves the circular. Key text: "Such accounts should initially be subject to a restriction on third-party fund transfers, and should not be lifted until after the customer successfully completes identity verification using “iAM Smart” Step-up Authentication or an appropriate alternative verification process providing a comparable level of assurance."'
 - id: FCA-2026-MULES
   source_id: SRC-FCA
   title: 'Money mules: mule activity and cashing out findings'
@@ -724,9 +732,8 @@ publications:
     sha256: f49b7e792ad187f7174d81fb1726f30739c600e1af41611996eaa68a60d740ab
     of: extracted_text
   status: extracted
-  indicators:
-  - IND-BEH-132
-  note: Confirmation of Payee anniversary note. One institution reported more than 570,000 payments abandoned
+  indicators: []
+  note: IND-BEH-132 was removed on 2026-12-22 as a duplicate of IND-CPT-019. Confirmation of Payee anniversary note. One institution reported more than 570,000 payments abandoned
     after a no-match result. The indicator is the customer who continues.
 - id: FINCEN-2026-FTA-IDENTITY
   source_id: SRC-FINCEN
@@ -802,3 +809,13 @@ queue:
   url: https://acd.mlaw.gov.sg/news/cyber-risks-associated-with-genai-and-deepfakes/
   published: '2025-09-29'
   status: identified_not_extracted
+- id: EUROPOL-2026-EFECTA-REPORT
+  source_id: SRC-EUROPOL
+  title: 'Beyond money laundering: the evolving architecture of criminal finances (EFECTA 2026)'
+  url: https://www.europol.europa.eu/cms/sites/default/files/documents/Beyond-money-laundering-criminal-finances-europol-2026.pdf
+  published: '2026-12'
+  retrieved: '2026-12-22'
+  status: extracted
+  indicators:
+  - IND-TYP-072
+  note: 'Full EFECTA 2026 report behind the 16 Dec 2026 Europol press release. Added on 2026-12-22 as the main source for IND-TYP-072. The excerpt was checked through a web reader; the PDF could not be downloaded from this environment, so no snapshot hash is recorded.'

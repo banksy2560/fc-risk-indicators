@@ -110,9 +110,10 @@ typology:
     - CTL-038
     - CTL-042
   - ref: IND-GEO-048
-    context: High volume of transfers to or from countries FinCEN ranked for sextortion subjects, with
-      no apparent purpose. The notice's ranked list is Cote d'Ivoire, the United States, the Philippines,
-      Monaco, Burkina Faso, the Dominican Republic, Kenya, Benin and Nigeria.
+    context: High volume of transfers to or from jurisdictions named in sextortion reporting, with no apparent
+      purpose. FinCEN's list in FIN-2025-NTC2 ranks where subjects of US suspicious activity reports were
+      located (Cote d'Ivoire, the United States, the Philippines, Monaco, Burkina Faso, the Dominican Republic,
+      Kenya, Benin and Nigeria); it is US reporting data, not an Australian jurisdiction list.
     false_positive_context: Trade and family payments to those countries. A country name alone is not
       suspicious.
     controls:

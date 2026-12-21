@@ -75,14 +75,11 @@ indicators:
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
     source_type: fiu
-    publication: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
-    url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
+    publication: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003)'
+    url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
     published: '2026-06-30'
-    retrieved: '2026-12-14'
-    snapshot:
-      sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
-      of: pdf_bytes
-    excerpt: 'que está vinculada a actividades relacionadas con huachicol según informes de medios estadounidenses o mexicanos.'
+    retrieved: '2026-12-22'
+    excerpt: 'that is connected to huachicol-related activities according to U.S. or Mexican media reporting.'
     extraction_confidence: high
   review:
     state: unreviewed

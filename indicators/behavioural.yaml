@@ -512,14 +512,11 @@ indicators:
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
     source_type: fiu
-    publication: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
-    url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
+    publication: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003)'
+    url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
     published: '2026-06-30'
-    retrieved: '2026-12-14'
-    snapshot:
-      sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
-      of: pdf_bytes
-    excerpt: 'tiene transacciones salientes o gastos relacionados con empresas sin vínculo aparente con el sector, como empresas dedicadas a la venta de bienes de lujo'
+    retrieved: '2026-12-22'
+    excerpt: 'has outgoing transactions to, or expenditures related to, companies with no apparent nexus to the industry, such as companies involved in the sale of luxury goods'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -567,8 +564,7 @@ indicators:
   confidence: unassessed
 - id: IND-BEH-029
   name: Weak AML governance and oversight
-  description: Board and senior management receive limited or irregular financial crime reporting and
-    there is unclear accountability.
+  description: 'Board and senior management receive limited or irregular financial crime reporting and there is unclear accountability, or high-risk customer relationships are kept for revenue despite known criminal links.'
   category: behavioural
   severity: high
   detection_type:
@@ -597,6 +593,18 @@ indicators:
       sha256: 3d9a2af174cb5137baf056549ef52e2f7d1ac5195a923421c3fe08c655cb2157
       of: extracted_text
     excerpt: 'Entain''s board and senior management also failed to exercise adequate oversight of the company’s AML/CTF program.'
+    extraction_confidence: high
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Entain ordered to pay $185 million penalty for wide-ranging money laundering failures'
+    url: https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures
+    published: '2026-12-10'
+    retrieved: '2026-12-14'
+    snapshot:
+      sha256: 3d9a2af174cb5137baf056549ef52e2f7d1ac5195a923421c3fe08c655cb2157
+      of: extracted_text
+    excerpt: 'In some cases, Entain continued the customer relationship and continued accepting revenue for months or years despite being aware of high ML/TF risks, including in relation to customers with suspected criminal profiles and associations.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -2537,7 +2545,7 @@ indicators:
   evidence_basis: regulator_typology
   confidence: unassessed
   taxonomy_nodes:
-  - money_laundering/ML-PENSION
+  - fraud/FR-IMP
   evidence:
   - source_id: SRC-ASIC
     authority: ASIC
@@ -2571,7 +2579,7 @@ indicators:
     decided: null
   added_in: 2026-12-07-ingest
 - id: IND-BEH-129
-  name: 'High-risk gambling customer recruited as an affiliate or referrer and paid commissions'
+  name: 'Wagering operator recruits a high-risk customer as a paid affiliate'
   description: 'A betting or gaming customer already assessed as high risk, or with suspected criminal links, is signed up as an affiliate, introducer or promoter and paid commissions for referring new customers, sometimes while also accessing or trying to access the accounts of the customers they referred.'
   category: behavioural
   severity: high
@@ -2585,7 +2593,7 @@ indicators:
   false_positive_notes: 'Legitimate affiliate and referral programmes recruit active customers; the concern is high customer risk, unexplained source of funds or access to referred accounts.'
   status: draft
   provenance: ai_drafted
-  evidence_basis: regulator_typology
+  evidence_basis: case_study
   confidence: unassessed
   taxonomy_nodes:
   - money_laundering/ML-CASINO
@@ -2601,45 +2609,6 @@ indicators:
       sha256: 3d9a2af174cb5137baf056549ef52e2f7d1ac5195a923421c3fe08c655cb2157
       of: extracted_text
     excerpt: 'Instead, Entain invited the customer to become an ‘affiliate’ responsible for promoting Entain and generating new customers.'
-    extraction_confidence: high
-  review:
-    state: unreviewed
-    workflow: maker_checker_pending
-    maker: null
-    checker: null
-    decided: null
-  added_in: 2026-12-14-ingest
-- id: IND-BEH-130
-  name: 'High-risk relationships kept for commercial value despite known criminal links'
-  description: 'Customers with suspected criminal profiles, charges or associations keep transacting for months or years after the risk is known, without source-of-funds checks or an exit decision, because they generate significant revenue.'
-  category: behavioural
-  severity: high
-  detection_type:
-  - investigator_judgement
-  - kyc_review
-  data_sources:
-  - customer_risk_ratings
-  - case_management_records
-  - management_information
-  false_positive_notes: 'Some relationships are kept on purpose under documented risk acceptance, enhanced monitoring or at law-enforcement request.'
-  status: draft
-  provenance: ai_drafted
-  evidence_basis: regulator_typology
-  confidence: unassessed
-  taxonomy_nodes:
-  - cross_cutting/XC-INSTITUTIONAL
-  evidence:
-  - source_id: SRC-AUSTRAC
-    authority: AUSTRAC
-    source_type: fiu
-    publication: 'Entain ordered to pay $185 million penalty for wide-ranging money laundering failures'
-    url: https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures
-    published: '2026-12-10'
-    retrieved: '2026-12-14'
-    snapshot:
-      sha256: 3d9a2af174cb5137baf056549ef52e2f7d1ac5195a923421c3fe08c655cb2157
-      of: extracted_text
-    excerpt: 'In some cases, Entain continued the customer relationship and continued accepting revenue for months or years despite being aware of high ML/TF risks, including in relation to customers with suspected criminal profiles and associations.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -2687,44 +2656,6 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-21-scan
-- id: IND-BEH-132
-  name: Customer continues a payment after a no-match on the payee name
-  description: "A payee-name check returns no match, or the customer is shown that the account name does not match, and the customer still submits the payment. Industry reporting shows many customers abandon the payment at a no-match result, so continuing is the exception."
-  category: behavioural
-  severity: high
-  detection_type:
-  - transaction_monitoring
-  - customer_behaviour
-  data_sources:
-  - payee_data
-  - payment_data
-  false_positive_notes: "Trading names, joint accounts and recent name changes produce no-match results on genuine payments."
-  status: draft
-  provenance: ai_drafted
-  evidence_basis: regulator_typology
-  confidence: unassessed
-  taxonomy_nodes:
-  - fraud/FR-ATO
-  evidence:
-  - source_id: SRC-AUSPAYPLUS
-    authority: Australian Payments Plus
-    source_type: industry_body
-    publication: Businesses come on board as Confirmation of Payee enters its second year
-    url: https://www.auspayplus.com.au/businesses-come-on-board-as-confirmation-of-payee-enters-its-second-year
-    published: '2026-07-08'
-    retrieved: '2026-12-18'
-    snapshot:
-      sha256: f49b7e792ad187f7174d81fb1726f30739c600e1af41611996eaa68a60d740ab
-      of: extracted_text
-    excerpt: "more than 570,000 payments were abandoned after customers received a \"no match\" result"
-    extraction_confidence: high
-  review:
-    state: unreviewed
-    workflow: maker_checker_pending
-    maker: null
-    checker: null
-    decided: null
-  added_in: 2026-12-18-briefing
 - id: IND-BEH-133
   name: "Spend on VPN, encryption or tools that wipe online tracking"
   description: "The customer pays vendors of VPNs, encryption, encrypted email, or software that clears online tracking or other anonymity tools, and the spend does not fit the occupation or the rest of the profile."

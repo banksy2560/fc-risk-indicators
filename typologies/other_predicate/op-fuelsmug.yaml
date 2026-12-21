@@ -33,7 +33,7 @@ typology:
   - payments
   - crypto
   sources:
-  - 'FinCEN (US Treasury), Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México (FIN-2026-Alert003, Spanish translation; the English alert is the official version) (2026-06-30) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf> [agent-retrieved 2026-12-14]'
+  - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   indicators:
   - ref: IND-TYP-071
     context: 'A domestic fuel trader receives wires for fuel purchases directly from a foreign company that has no permit to import fuel into the destination country, which the source calls highly indicative of fuel smuggling.'
@@ -42,7 +42,7 @@ typology:
     - CTL-123
     - CTL-024
     references:
-    - 'FinCEN (US Treasury), Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México (FIN-2026-Alert003, Spanish translation; the English alert is the official version) (2026-06-30) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf> [agent-retrieved 2026-12-14]'
+    - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   - ref: IND-TXN-174
     context: 'Many large same-day wires to a major refinery or distributor for fuel exports, followed by equivalent inbound wires from an unpermitted foreign buyer or from small, newly formed oil, freight or logistics firms.'
     controls:
@@ -50,7 +50,7 @@ typology:
     - CTL-140
     - CTL-040
     references:
-    - 'FinCEN (US Treasury), Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México (FIN-2026-Alert003, Spanish translation; the English alert is the official version) (2026-06-30) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf> [agent-retrieved 2026-12-14]'
+    - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   - ref: IND-DOC-072
     context: 'Export or customs documents for cargoes bought from refineries describe them as waste oils, lubricants, additives, petroleum residues or hazardous waste.'
     controls:
@@ -58,15 +58,15 @@ typology:
     - CTL-124
     - CTL-131
     references:
-    - 'FinCEN (US Treasury), Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México (FIN-2026-Alert003, Spanish translation; the English alert is the official version) (2026-06-30) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf> [agent-retrieved 2026-12-14]'
+    - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   - ref: IND-OWN-032
-    context: 'A small, recently formed oil, freight or logistics company or sole trader shares a name with a company across the border, or trades there without a local subsidiary, and its activity and margins exceed those of similar firms.'
+    context: 'A small, recently formed oil, freight or logistics company or sole trader shares a name with a company across the border, sends large same-day wires to fuel distributors or refineries and later receives matching international wires from other foreign companies.'
     controls:
     - CTL-010
     - CTL-005
     - CTL-042
     references:
-    - 'FinCEN (US Treasury), Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México (FIN-2026-Alert003, Spanish translation; the English alert is the official version) (2026-06-30) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf> [agent-retrieved 2026-12-14]'
+    - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   - ref: IND-TYP-053
     context: 'Oil, gas or fuel company with significant transaction volumes but no apparent storage or transport infrastructure for fuel.'
     false_positive_context: 'Paper traders may legitimately use third-party terminals and carriers.'
@@ -75,46 +75,46 @@ typology:
     - CTL-139
     - CTL-010
     references:
-    - 'FinCEN (US Treasury), Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México (FIN-2026-Alert003, Spanish translation; the English alert is the official version) (2026-06-30) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf> [agent-retrieved 2026-12-14]'
+    - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   - ref: IND-TXN-166
     context: 'Fuel trader receives digital-asset payments, especially stablecoins, from foreign companies where energy trades are normally settled by wire or standard trade finance.'
     controls:
     - CTL-145
     - CTL-042
     references:
-    - 'FinCEN (US Treasury), Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México (FIN-2026-Alert003, Spanish translation; the English alert is the official version) (2026-06-30) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf> [agent-retrieved 2026-12-14]'
+    - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   - ref: IND-TXN-001
     context: 'Oil, freight or logistics company receives many large wires from across the border and immediately pays the funds on to domestic oil and gas companies, acting as a pass-through account.'
     controls:
     - CTL-040
     - CTL-048
     references:
-    - 'FinCEN (US Treasury), Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México (FIN-2026-Alert003, Spanish translation; the English alert is the official version) (2026-06-30) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf> [agent-retrieved 2026-12-14]'
+    - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   - ref: IND-OWN-006
     context: 'Oil, freight or logistics company registered at a residential address, with few or no business expenses, operations or online presence, yet receiving significant cross-border payments.'
     controls:
     - CTL-010
     - CTL-003
     references:
-    - 'FinCEN (US Treasury), Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México (FIN-2026-Alert003, Spanish translation; the English alert is the official version) (2026-06-30) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf> [agent-retrieved 2026-12-14]'
+    - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   - ref: IND-GEO-046
     context: 'Structured cash deposits into a fuel trader''s accounts at branches along the border, including areas outside where the trader operates.'
     controls:
     - CTL-064
     - CTL-038
     references:
-    - 'FinCEN (US Treasury), Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México (FIN-2026-Alert003, Spanish translation; the English alert is the official version) (2026-06-30) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf> [agent-retrieved 2026-12-14]'
+    - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   - ref: IND-CUS-003
     context: 'Domestic or foreign media, indictments or sanctions designations link the customer, its nominal owners or its counterparties to fuel smuggling or fuel theft.'
     controls:
     - CTL-032
     - CTL-029
     references:
-    - 'FinCEN (US Treasury), Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México (FIN-2026-Alert003, Spanish translation; the English alert is the official version) (2026-06-30) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf> [agent-retrieved 2026-12-14]'
+    - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   - ref: IND-BEH-026
     context: 'Fuel trader in a border region pays businesses unrelated to its sector, such as dealers in high-end vehicles, high-value jewellery, exclusive holiday rentals, investment managers or residential property sellers.'
     controls:
     - CTL-043
     - CTL-042
     references:
-    - 'FinCEN (US Treasury), Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México (FIN-2026-Alert003, Spanish translation; the English alert is the official version) (2026-06-30) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf> [agent-retrieved 2026-12-14]'
+    - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'

@@ -1201,7 +1201,7 @@ indicators:
     decided: null
   added_in: 2026-11-27-scan
 - id: IND-PRD-072
-  name: 'Cash paid into online betting accounts through retail-outlet QR or barcode deposits without identifying the depositor'
+  name: 'Wagering accounts funded by anonymous cash deposits at retail outlets'
   description: 'An online wagering or gaming account is funded with cash paid in at newsagents or other retail outlets by scanning a QR code or barcode, where the operator does not identify who made the deposit.'
   category: product_channel
   severity: medium
@@ -1214,7 +1214,7 @@ indicators:
   false_positive_notes: 'Retail cash deposit channels serve customers without cards or bank accounts; the concern is volume, frequency or mismatch with the account holder.'
   status: draft
   provenance: ai_drafted
-  evidence_basis: regulator_typology
+  evidence_basis: case_study
   confidence: unassessed
   taxonomy_nodes:
   - money_laundering/ML-CASINO

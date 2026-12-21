@@ -70,6 +70,12 @@ Maker/checker pending for the new typology OP-FUELSMUG, 7 new indicators (IND-BE
 - IND-TYP-072, IND-TYP-038 and IND-OWN-001 cite the Europol EFECTA 2026 press release (16 Dec 2026). Once the full EFECTA 2026 PDF is ingested or reviewed, consider replacing or supplementing the press-release excerpts with page-level report citations.
 - IND-CPT-019, IND-CUS-012, IND-TYP-038 and IND-OWN-001 are v0.1 indicators; their new `evidence` and `review` blocks cover only the 2026-12-21 sources, not the original v0.1 drafts.
 
+## 2026-12-22 corrections (human-requested review)
+- Restore CTL-179 only after a human retrieves the HKMA iAM Smart step-up circular (cited as 4 Dec 2026) and adds an evidence block.
+- New FinCEN English and EFECTA report excerpts have no snapshot hashes; check them against the PDFs before approval.
+- Decide whether the 15 indicators from the 19 Dec batch that rest only on FINTRAC stay, given Canada left the key-market scope on 14 Dec.
+- Maintain an Australian jurisdiction list for IND-GEO-048 from current AUSTRAC, AFP and FinCEN reporting (TBC).
+
 ## Data quality
 - Singleton indicators kept original wording and some generic default `detection_type` / `data_sources` / `false_positive_notes`.
 - All citations are unverified (see README).

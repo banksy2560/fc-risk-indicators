@@ -36,14 +36,11 @@ indicators:
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
     source_type: fiu
-    publication: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
-    url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
+    publication: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003)'
+    url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
     published: '2026-06-30'
-    retrieved: '2026-12-14'
-    snapshot:
-      sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
-      of: pdf_bytes
-    excerpt: 'antes de transferir inmediatamente los fondos a compañías estadounidenses de petróleo y gas natural (es decir, actuando como cuenta de paso).'
+    retrieved: '2026-12-22'
+    excerpt: 'before immediately transferring the funds to U.S. oil and natural gas companies (i.e., acting as a passthrough account).'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -2919,14 +2916,11 @@ indicators:
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
     source_type: fiu
-    publication: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
-    url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
+    publication: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003)'
+    url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
     published: '2026-06-30'
-    retrieved: '2026-12-14'
-    snapshot:
-      sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
-      of: pdf_bytes
-    excerpt: 'Un cliente es una empresa estadounidense del sector del petróleo y gas natural que recibe pagos de activos digitales de empresas mexicanas cuando transacciones energéticas similares normalmente se realizarían mediante sistemas fiduciarios tradicionales'
+    retrieved: '2026-12-22'
+    excerpt: 'that is receiving digital asset payments from Mexican companies when similar energy transactions would normally be conducted through the traditional fiat systems, wire transfers, and standard trade finance.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3163,14 +3157,11 @@ indicators:
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
     source_type: fiu
-    publication: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
-    url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
+    publication: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003)'
+    url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
     published: '2026-06-30'
-    retrieved: '2026-12-14'
-    snapshot:
-      sha256: 8df9e606becfd6bdc0d83c7c555ca3453215796f9a9f8b6c126feb3fbcba6860
-      of: pdf_bytes
-    excerpt: 'envía una cantidad y volumen significativos de transferencias bancarias grandes a un distribuidor o refinería de combustible importante de EE. UU. para exportaciones de combustible a México en un solo día y que posteriormente recibe transferencias bancarias equivalentes de una empresa mexicana sin permiso SENER'
+    retrieved: '2026-12-22'
+    excerpt: 'sending a significant amount and volume of large wire transfers to a major U.S. fuel distributor or refinery for fuel exports to Mexico in a single day and later receiving commensurate wire transfers from a Mexican company without a SENER permit'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3259,8 +3250,8 @@ indicators:
     decided: null
   added_in: 2026-12-18-briefing
 - id: IND-TXN-177
-  name: Cross-border payments timed to the recipient daytime
-  description: "Low-value cross-border transfers cluster in the late evening or early morning for the sender, consistent with daytime for a recipient in another time zone, and often go to a younger recipient."
+  name: 'Frequent low-value transfers to younger overseas recipients, often late in the evening or early morning'
+  description: 'Frequent low-value transfers go to younger recipients in a jurisdiction assessed as higher risk for child sexual exploitation, through online banking or a money service business, often in the late evening or early morning. Age, sex or nationality alone is not a ground for suspicion.'
   category: transaction
   severity: medium
   detection_type:

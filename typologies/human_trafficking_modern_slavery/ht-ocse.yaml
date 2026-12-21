@@ -142,8 +142,8 @@ typology:
     - 'FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (2025-11)
       <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved 2026-12-18]'
   - ref: IND-TXN-177
-    context: The same low-value cross-border payments are sent late at night or early morning for the
-      sender, matching daytime for the recipient.
+    context: Frequent low-value transfers to younger recipients in a higher-risk jurisdiction, often sent
+      in the late evening or early morning.
     false_positive_context: Shift work and ordinary cross-border family payments.
     controls:
     - CTL-045
@@ -247,7 +247,8 @@ typology:
     - CTL-042
     - CTL-150
   - ref: IND-CPT-071
-    context: Seller receives subscription or creator-platform funds and also pays for a domain or for hosting.
+    context: Customer receives payouts from a creator-content or subscription platform, or from a processor
+      tied to one, that intelligence or other indicators link to child sexual abuse material.
     false_positive_context: Independent creators.
     controls:
     - CTL-042

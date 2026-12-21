@@ -125,11 +125,9 @@ IND-BEH-123,"Account accessed through VPN, email or web infrastructure publicly 
 IND-BEH-124,One-sided payment messaging that continues without reply or after warnings,behavioural,medium,1,OP-PAYTEXT
 IND-BEH-125,Customer shares account or payment-alias details with an online gambling or gaming app in return for credits,behavioural,medium,1,OP-SCAMBLE
 IND-BEH-126,"Gambler conceals identity or location with repeated VPN use, many devices or mismatched residence",behavioural,medium,1,ML-CASINO
-IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,behavioural,medium,1,ML-PENSION
-IND-BEH-129,High-risk gambling customer recruited as an affiliate or referrer and paid commissions,behavioural,high,1,ML-CASINO
-IND-BEH-130,High-risk relationships kept for commercial value despite known criminal links,behavioural,high,1,XC-INSTITUTIONAL
+IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,behavioural,medium,1,FR-IMP
+IND-BEH-129,Wagering operator recruits a high-risk customer as a paid affiliate,behavioural,high,1,ML-CASINO
 IND-BEH-131,Unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified code,behavioural,high,1,PF-DPRKREV
-IND-BEH-132,Customer continues a payment after a no-match on the payee name,behavioural,high,1,FR-ATO
 IND-BEH-133,"Spend on VPN, encryption or tools that wipe online tracking",behavioural,medium,1,HT-OCSE
 IND-BEH-134,Repeated purchases on chat games known to be used by children,behavioural,medium,1,HT-OCSE
 IND-BEH-135,Spend on screen-capture or livestream software that does not fit the job,behavioural,medium,1,HT-OCSE
@@ -204,7 +202,7 @@ IND-CPT-067,"Business spend on telecoms, numbers, hosting or computing capacity 
 IND-CPT-068,Purported recruiting or counterparty firm operates from a newly registered or lookalike domain with sparse digital footprint,counterparty,medium,1,PF-DPRKREV
 IND-CPT-069,Repeated small payments to firms that process for adult or file-hosting merchants,counterparty,medium,1,HT-OCSE
 IND-CPT-070,"Payments to webcam, dating or adult sites that include a chat function",counterparty,medium,1,HT-OCSE
-IND-CPT-071,Money in from a creator platform and money out for a domain or for hosting,counterparty,medium,1,HT-OCSE
+IND-CPT-071,Payouts from creator-content or subscription platforms that may be linked to abuse material,counterparty,medium,1,HT-OCSE
 IND-CPT-072,Unusually high payments to file-storage or website-hosting firms,counterparty,medium,1,HT-OCSE
 IND-CUS-001,Wealth or spending inconsistent with known means,customer,high,6,BC-KLEPTO;ML-HVG;ML-PENSION;ML-PEP;ML-REALESTATE;TX-SKIM
 IND-CUS-002,Account activity inconsistent with declared occupation or income,customer,medium,6,CY-ATOMULE;CY-DARKNET;CY-MVTS;CY-NEOBANK;ML-MULE;ML-STRUCT
@@ -382,7 +380,7 @@ IND-GEO-044,Cross-border corridor with known abuse typologies,geographic,medium,
 IND-GEO-045,Exchange provider obscures its location or structure while appearing to operate in a scam-centre region,geographic,medium,1,CY-GUARANTEE
 IND-GEO-046,Cash deposits made far from where the account holder lives or banks,geographic,medium,2,ML-CUCKOO;OP-FUELSMUG
 IND-GEO-047,ATM or card use abroad in a higher-risk country with unusual cash or gifts,geographic,medium,1,HT-OCSE
-IND-GEO-048,Many transfers with countries named in sextortion reporting and no clear purpose,geographic,medium,1,HT-SEXTORT
+IND-GEO-048,High volume of transfers with jurisdictions named in sextortion reporting and no clear purpose,geographic,medium,1,HT-SEXTORT
 IND-OWN-001,Nominee directors or shareholders,ownership_structure,high,5,ML-SHELL;ML-TCSP;SANC-OWNERSHIP;TX-OFFSHORE;XC-OWNERSHIP
 IND-OWN-002,Complex layered structure without commercial rationale,ownership_structure,high,9,BC-KLEPTO;EC-FISHING;ML-GATEKEEPER;ML-SHELL;ML-TCSP;SANC-OWNERSHIP;TX-TRANSFERPRICE;XC-CUSTOMER;XC-OWNERSHIP
 IND-OWN-003,High-value asset held through opaque vehicle,ownership_structure,high,6,ML-FREEPORT;ML-HVG;ML-REALESTATE;ML-SPORTS;OP-ART;SANC-LUXURY
@@ -414,7 +412,7 @@ IND-OWN-028,"Shared addresses, phone numbers or advisers with designated entitie
 IND-OWN-029,Institution ownership or control passes to opaque parties followed by a volume surge,ownership_structure,high,1,XC-COMPLICITFI
 IND-OWN-030,"Gambling operator with threshold-avoiding ownership, white-label dependence or frequent brand and URL changes",ownership_structure,high,1,OP-GAMBLE
 IND-OWN-031,Established transport or logistics firm taken over by new controllers before a change in activity,ownership_structure,medium,1,FR-CARGO
-IND-OWN-032,"Small, newly formed company shares its name with a foreign company or trades abroad with no local subsidiary",ownership_structure,medium,1,OP-FUELSMUG
+IND-OWN-032,"Small, newly formed fuel, freight or logistics company that shares a name with a foreign company",ownership_structure,medium,1,OP-FUELSMUG
 IND-PRD-001,Prime real estate purchases in foreign cities,product_channel,medium,3,BC-KLEPTO;FR-SCOMP;ML-REALESTATE
 IND-PRD-002,Non-face-to-face relationship,product_channel,medium,1,XC-CHANNEL
 IND-PRD-003,Use of introducers or intermediaries,product_channel,high,2,ML-PENSION;XC-CHANNEL
@@ -486,7 +484,7 @@ IND-PRD-068,Cultural property or antiquities sales with weak provenance,product_
 IND-PRD-069,Safe deposit box access clustered around cash deposits or withdrawals,product_channel,medium,1,ML-FREEPORT
 IND-PRD-070,Gambling payments disguised as ordinary retail purchases through sham merchants,product_channel,high,2,CY-PAYFAC;OP-GAMBLE
 IND-PRD-071,Virtual account numbers obscure which institution or account actually receives funds,product_channel,medium,1,FR-SCOMP
-IND-PRD-072,Cash paid into online betting accounts through retail-outlet QR or barcode deposits without identifying the depositor,product_channel,medium,1,ML-CASINO
+IND-PRD-072,Wagering accounts funded by anonymous cash deposits at retail outlets,product_channel,medium,1,ML-CASINO
 IND-PRD-073,Mule proceeds spent as many small card payments or larger card payments at local shops,product_channel,medium,2,CY-ATOMULE;ML-MULE
 IND-PRD-074,Cryptocurrency bought or cashed using a prepaid card or a credit card,product_channel,medium,1,HT-OCSE
 IND-PRD-075,Prepaid cards purchased here and later redeemed in another country,product_channel,high,1,HT-SEXTORT
@@ -664,7 +662,7 @@ IND-TXN-171,"High volume of small payments through phone-number payment aliases,
 IND-TXN-174,"Same-day large payments to a refinery or distributor for fuel exports, then matching inbound payments from unpermitted or newly formed firms",transaction,high,1,OP-FUELSMUG
 IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,transaction,high,2,FR-APP;FR-IMP
 IND-TXN-176,Small repeated remittances to one or two people abroad with no apparent family link,transaction,high,1,HT-OCSE
-IND-TXN-177,Cross-border payments timed to the recipient daytime,transaction,medium,1,HT-OCSE
+IND-TXN-177,"Frequent low-value transfers to younger overseas recipients, often late in the evening or early morning",transaction,medium,1,HT-OCSE
 IND-TXN-178,Support-style remittance references that do not match the amounts sent,transaction,medium,1,HT-OCSE
 IND-TXN-179,Flights or hotels booked close to payments into a higher-risk country,transaction,medium,1,HT-OCSE
 IND-TXN-180,Recurring virtual-asset payments to one address or one controller,transaction,medium,1,HT-OCSE

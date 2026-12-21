@@ -10,7 +10,7 @@ meta:
     those elements. prefilter.keep is a list of regular expressions; a match keeps the item. Each
     source may set drop to id/pattern pairs matched against the title and the URL. A dropped item
     is counted and recorded as seen, and is not opened on the pull request.
-  updated: '2026-12-14'
+  updated: '2026-12-18'
   status_values:
   - extracted
   - source_update_only
@@ -306,6 +306,26 @@ sources:
   html_item_tag: li
   fetch_note: No FIU-specific RSS. This server-rendered page lists risk assessments, alerts and CASH
     reports. The general New Zealand Police news RSS is a crime blotter and is not ingested.
+- id: SRC-FINTRAC
+  authority: FINTRAC (Canada)
+  type: fiu
+  jurisdiction: CA
+  url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+  scan: weekly
+  fetch: manual
+  enabled: false
+  fetch_note: Out of the weekly key-market ingest since 2026-12-14. Left disabled. Cited here for the
+    November 2025 Project Shadow operational alert, which was retrieved for this catalogue update.
+- id: SRC-AUSPAYPLUS
+  authority: Australian Payments Plus
+  type: industry_body
+  jurisdiction: AU
+  url: https://www.auspayplus.com.au/
+  scan: weekly
+  fetch: manual
+  enabled: false
+  fetch_note: Industry body, not a regulator listing. Disabled for ingest. Cited for the July 2026 Confirmation
+    of Payee anniversary note.
 publications:
 - id: FINCEN-2026-A005
   source_id: SRC-FINCEN
@@ -621,6 +641,99 @@ publications:
   status: extracted
   indicators: []
   note: 'From weekly ingest PR #14 (ingest hash ca4a59a5f5456eca19433b3218b0ace3c82f9db9668bfdaddeaeb3aaafdd84c7). Snapshot is the circular PDF (20261204-4-EN.pdf); the annex 20261204-5-EN.pdf (sha256 63712a435652dfc89c8a7709d236ea6e5dc9f649a065e1fd5195a863beb51691) was also read. No indicators. Source for the new control CTL-179, linked in CY-NEOBANK (IND-TXN-011) and CY-SYNTHID (IND-DOC-016). Key text: "Such accounts should initially be subject to a restriction on third-party fund transfers, and should not be lifted until after the customer successfully completes identity verification using “iAM Smart” Step-up Authentication or an appropriate alternative verification process providing a comparable level of assurance."'
+- id: FCA-2026-MULES
+  source_id: SRC-FCA
+  title: 'Money mules: mule activity and cashing out findings'
+  url: https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings
+  published: '2026-09-23'
+  retrieved: '2026-12-18'
+  snapshot:
+    sha256: efb6e4db3d509656cb433f168b854c6e331c18c03fdaf5ca2333455d1d5980f0
+    of: extracted_text
+  status: extracted
+  indicators:
+  - IND-TXN-002
+  - IND-TXN-186
+  - IND-BEH-136
+  - IND-PRD-073
+  note: Multi-firm review retrieved 2026-12-18. Cash-out concentrated between the second and fifth mule
+    account. Card payments were the most common cash-out. Some accounts were used repeatedly and across
+    fraud types. Crypto cash-outs were fewer and larger.
+- id: FINTRAC-2025-OCSE
+  source_id: SRC-FINTRAC
+  title: 'Operational alert: Laundering the proceeds of online child sexual exploitation'
+  url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+  published: 2025-11
+  retrieved: '2026-12-18'
+  snapshot:
+    sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+    of: extracted_text
+  status: extracted
+  indicators:
+  - IND-TXN-176
+  - IND-TXN-177
+  - IND-TXN-178
+  - IND-TXN-179
+  - IND-TXN-180
+  - IND-TXN-181
+  - IND-TXN-182
+  - IND-BEH-133
+  - IND-BEH-134
+  - IND-BEH-135
+  - IND-PRD-074
+  - IND-GEO-047
+  - IND-CPT-072
+  - IND-CPT-069
+  - IND-CPT-070
+  - IND-CPT-071
+  - IND-CUS-057
+  note: Project Shadow operational alert (November 2025). AUSTRAC is named as a partner. SRC-FINTRAC stays
+    disabled for the weekly key-market ingest. Indicators are not conclusive alone.
+- id: FINCEN-2025-NTC2
+  source_id: SRC-FINCEN
+  title: FinCEN Notice on Financially Motivated Sextortion (FIN-2025-NTC2)
+  url: https://www.fincen.gov/system/files/2025-09/FinCEN-Notice-FMS-508C.pdf
+  published: '2025-09-08'
+  retrieved: '2026-12-18'
+  snapshot:
+    sha256: 77e3968de8faaa979e7958d1e3056b5d477a0ead95401ff20999ff3743fb4598
+    of: pdf_bytes
+  status: extracted
+  indicators:
+  - IND-TXN-055
+  - IND-TXN-183
+  - IND-TXN-184
+  - IND-TXN-185
+  - IND-PRD-075
+  - IND-GEO-048
+  note: Notice FIN-2025-NTC2. Victim and mule red flags for financially motivated sextortion. Snapshot is
+    the PDF bytes.
+- id: AUSPAYPLUS-2026-COP
+  source_id: SRC-AUSPAYPLUS
+  title: Businesses come on board as Confirmation of Payee enters its second year
+  url: https://www.auspayplus.com.au/businesses-come-on-board-as-confirmation-of-payee-enters-its-second-year
+  published: '2026-07-08'
+  retrieved: '2026-12-18'
+  snapshot:
+    sha256: f49b7e792ad187f7174d81fb1726f30739c600e1af41611996eaa68a60d740ab
+    of: extracted_text
+  status: extracted
+  indicators:
+  - IND-BEH-132
+  note: Confirmation of Payee anniversary note. One institution reported more than 570,000 payments abandoned
+    after a no-match result. The indicator is the customer who continues.
+- id: FINCEN-2026-FTA-IDENTITY
+  source_id: SRC-FINCEN
+  title: 'FinCEN Analysis Reveals $319 Billion Linked to Identity-Related Suspicious Activity'
+  url: https://home.treasury.gov/news/press-releases/sb0718
+  published: '2026-12-18'
+  retrieved: '2026-12-18'
+  snapshot:
+    sha256: fe54bf4af5c6c22a8595b536f8f26c8ba8563dd66f5b69ed2eafb15a69648d8d
+    of: extracted_text
+  status: source_update_only
+  indicators: []
+  note: 'Press release for the identity-related suspicious activity trend analysis (2019-2025). Account takeover was the fastest-growing fraud typology in that analysis. Cited on FR-ATO, FR-IDT and CY-SYNTHID. The full FTA PDF was not used as the source of new red flags. The press release does not list the operational indicators already held on those typologies.'
 queue:
 - title: 'Targeting scams: report of the National Anti-Scam Centre on scams data and activity 2025'
   source_id: SRC-NASC
@@ -663,6 +776,20 @@ queue:
   url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Understanding-Mitigating-Risks-Offshore-VASPs.pdf
   published: unknown
   status: identified_not_extracted
+- title: AUSTRAC, Combating the exploitation of international students as money mules
+  source_id: SRC-AUSTRAC
+  url: https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/combating-exploitation-international-students-money-mules
+  published: unknown
+  status: identified_not_extracted
+  note: Fetch failed on 2026-12-18 (HTTP/2 internal error and HTTP/1.1 timeout). Cited on ML-MULE as
+    agent-reviewed. No excerpt stored.
+- title: 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025)'
+  source_id: SRC-FATF
+  url: https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Fatfgeneral/Online-child-sexual-exploitation.html
+  published: '2025-03-12'
+  status: identified_not_extracted
+  note: HTTP 403 on 2026-12-18. Cited on HT-OCSE and HT-SEXTORT as agent-reviewed. Indicator text was taken
+    from the FINTRAC alert and the FinCEN sextortion notice, which cite this report.
 - title: MAS papers on cyber risks of generative AI and deepfakes (via Singapore MinLaw AML/CFT Division
     notice)
   source_id: SRC-MAS

@@ -806,3 +806,79 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-11-27-scan
+- id: IND-GEO-047
+  name: ATM or card use abroad in a higher-risk country with unusual cash or gifts
+  description: "The account is used from a jurisdiction assessed as higher risk for child sexual exploitation, through ATM withdrawals, card purchases or online banking, including frequent lower-value cash withdrawals or purchases of jewellery or clothing that do not fit the customer."
+  category: geographic
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - card_transactions
+  - atm_logs
+  - ip_geolocation
+  false_positive_notes: "Tourism and family travel produce ATM and card use abroad, including gifts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FINTRAC
+    authority: FINTRAC (Canada)
+    source_type: fiu
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
+    published: '2025-11'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
+      of: extracted_text
+    excerpt: "Transactions conducted or account accessed in a jurisdiction at high-risk for child sexual exploitation (e.g., significant ATM cash withdrawals, purchases of jewellery or clothes that are atypical for account holder)."
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing
+- id: IND-GEO-048
+  name: Many transfers with countries named in sextortion reporting and no clear purpose
+  description: "A peer-to-peer or bank account shows a high volume of transfers to or from countries that FinCEN ranked as locations of subjects in financially motivated sextortion reports (Cote d'Ivoire, the United States, the Philippines, Monaco, Burkina Faso, the Dominican Republic, Kenya, Benin and Nigeria), with no apparent business or lawful purpose."
+  category: geographic
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - investigator_judgement
+  data_sources:
+  - account_transactions
+  - payment_data
+  false_positive_notes: "Trade, family support and migrant payments to these countries are common. A country name alone is not a ground for suspicion."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-SEXTORT
+  evidence:
+  - source_id: SRC-FINCEN
+    authority: FinCEN (US Treasury)
+    source_type: fiu
+    publication: FinCEN Notice on Financially Motivated Sextortion (FIN-2025-NTC2)
+    url: https://www.fincen.gov/system/files/2025-09/FinCEN-Notice-FMS-508C.pdf
+    published: '2025-09-08'
+    retrieved: '2026-12-18'
+    snapshot:
+      sha256: 77e3968de8faaa979e7958d1e3056b5d477a0ead95401ff20999ff3743fb4598
+      of: pdf_bytes
+    excerpt: experiences a high volume of transfers to and from accounts in a Jurisdictions of Concern with no business or apparent lawful purpose.
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-18-briefing

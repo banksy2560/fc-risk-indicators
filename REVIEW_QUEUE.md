@@ -73,7 +73,7 @@ Maker/checker pending for the new typology OP-FUELSMUG, 7 new indicators (IND-BE
 ## 2026-12-22 corrections (human-requested review)
 - Restore CTL-179 only after a human retrieves the HKMA iAM Smart step-up circular (cited as 4 Dec 2026) and adds an evidence block.
 - New FinCEN English and EFECTA report excerpts have no snapshot hashes; check them against the PDFs before approval.
-- Decide whether the 15 indicators from the 19 Dec batch that rest only on FINTRAC stay, given Canada left the key-market scope on 14 Dec.
+- Done 2026-12-23: the 17 FINTRAC-only indicators were re-sourced to AUSTRAC (12) or removed (5). Check the new AUSTRAC excerpts against the PDFs, which have no snapshot hashes.
 - Maintain an Australian jurisdiction list for IND-GEO-048 from current AUSTRAC, AFP and FinCEN reporting (TBC).
 
 ## Data quality

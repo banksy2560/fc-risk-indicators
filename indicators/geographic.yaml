@@ -822,6 +822,15 @@ indicators:
   taxonomy_nodes:
   - human_trafficking_modern_slavery/HT-OCSE
   evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-23'
+    excerpt: 'accessing accounts and financial services from a high-risk country'
+    extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu

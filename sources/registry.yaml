@@ -685,24 +685,21 @@ publications:
   status: extracted
   indicators:
   - IND-TXN-176
-  - IND-TXN-177
   - IND-TXN-178
   - IND-TXN-179
-  - IND-TXN-180
   - IND-TXN-181
   - IND-TXN-182
   - IND-BEH-133
   - IND-BEH-134
   - IND-BEH-135
-  - IND-PRD-074
   - IND-GEO-047
   - IND-CPT-072
   - IND-CPT-069
   - IND-CPT-070
-  - IND-CPT-071
-  - IND-CUS-057
   note: Project Shadow operational alert (November 2025). AUSTRAC is named as a partner. SRC-FINTRAC stays
-    disabled for the weekly key-market ingest. Indicators are not conclusive alone.
+    disabled for the weekly key-market ingest. Indicators are not conclusive alone. On 2026-12-23, 12 indicators
+    gained AUSTRAC evidence and IND-TXN-177, IND-TXN-180, IND-PRD-074, IND-CPT-071 and IND-CUS-057 were
+    removed because no in-scope source supported them.
 - id: FINCEN-2025-NTC2
   source_id: SRC-FINCEN
   title: FinCEN Notice on Financially Motivated Sextortion (FIN-2025-NTC2)
@@ -819,3 +816,33 @@ queue:
   indicators:
   - IND-TYP-072
   note: 'Full EFECTA 2026 report behind the 16 Dec 2026 Europol press release. Added on 2026-12-22 as the main source for IND-TYP-072. The excerpt was checked through a web reader; the PDF could not be downloaded from this environment, so no snapshot hash is recorded.'
+- id: AUSTRAC-2022-CSE-GUIDE
+  source_id: SRC-AUSTRAC
+  title: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+  url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+  published: '2022-12'
+  retrieved: '2026-12-23'
+  status: extracted
+  indicators:
+  - IND-BEH-133
+  - IND-BEH-134
+  - IND-BEH-135
+  - IND-CPT-069
+  - IND-CPT-070
+  - IND-CPT-072
+  - IND-GEO-047
+  - IND-TXN-176
+  - IND-TXN-179
+  - IND-TXN-181
+  - IND-TXN-182
+  note: 'AUSTRAC and Fintel Alliance financial crime guide. Added on 2026-12-23 as the in-scope source for indicators first drafted from the FINTRAC alert. Excerpts were checked through a web reader; the PDF could not be downloaded from this environment, so no snapshot hash is recorded.'
+- id: AUSTRAC-2019-CSE-INDICATORS
+  source_id: SRC-AUSTRAC
+  title: 'Combating the sexual exploitation of children for financial gain: Activity indicators'
+  url: https://austrac.gov.au/sites/default/files/2019-11/Fintel%20Alliance%20Financial%20Indicators%20Report.pdf
+  published: '2019-11'
+  retrieved: '2026-12-23'
+  status: extracted
+  indicators:
+  - IND-TXN-178
+  note: 'AUSTRAC / Fintel Alliance activity indicators (November 2019). Excerpt checked through a web reader; no snapshot hash. The report says there is no pattern in the timing of payments, which is why IND-TXN-177 was removed.'

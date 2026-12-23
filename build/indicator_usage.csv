@@ -200,10 +200,9 @@ IND-CPT-065,Payment provider rebrands to distance itself from a marketplace hit 
 IND-CPT-066,Depositor names or contact details appear fictitious or are reused across many deposits,counterparty,medium,1,ML-CUCKOO
 IND-CPT-067,"Business spend on telecoms, numbers, hosting or computing capacity out of line with its profile",counterparty,medium,1,FR-SCOMP
 IND-CPT-068,Purported recruiting or counterparty firm operates from a newly registered or lookalike domain with sparse digital footprint,counterparty,medium,1,PF-DPRKREV
-IND-CPT-069,Repeated small payments to firms that process for adult or file-hosting merchants,counterparty,medium,1,HT-OCSE
+IND-CPT-069,"Payments to adult websites, adult content or related social platforms",counterparty,medium,1,HT-OCSE
 IND-CPT-070,"Payments to webcam, dating or adult sites that include a chat function",counterparty,medium,1,HT-OCSE
-IND-CPT-071,Payouts from creator-content or subscription platforms that may be linked to abuse material,counterparty,medium,1,HT-OCSE
-IND-CPT-072,Unusually high payments to file-storage or website-hosting firms,counterparty,medium,1,HT-OCSE
+IND-CPT-072,Payments for domain registration or website hosting not explained by the profile,counterparty,medium,1,HT-OCSE
 IND-CUS-001,Wealth or spending inconsistent with known means,customer,high,6,BC-KLEPTO;ML-HVG;ML-PENSION;ML-PEP;ML-REALESTATE;TX-SKIM
 IND-CUS-002,Account activity inconsistent with declared occupation or income,customer,medium,6,CY-ATOMULE;CY-DARKNET;CY-MVTS;CY-NEOBANK;ML-MULE;ML-STRUCT
 IND-CUS-003,Adverse media on customer or associates,customer,high,9,BC-KLEPTO;EC-FISHING;EC-LOGGING;EC-WASTE;EC-WILDLIFE;HT-OCSE;OP-FUELSMUG;TF-LONEACTOR;XC-CUSTOMER
@@ -260,7 +259,6 @@ IND-CUS-053,Operator account with transactions inconsistent with a retail remitt
 IND-CUS-054,Operating-company profile with scam-infrastructure spending and no business footprint,customer,medium,1,FR-SCOMP
 IND-CUS-055,"OTC or block-trading crypto firm with sudden unexplained growth, thin online presence and short history",customer,medium,1,SANC-SETTLE
 IND-CUS-056,Gambling account holder does not match the payment method used to fund or withdraw,customer,medium,1,ML-CASINO
-IND-CUS-057,No known dependants but repeated purchases at toy shops or children's clothing shops,customer,medium,1,HT-OCSE
 IND-DOC-001,Vague invoices for unspecified services,document,medium,2,BC-FBRIBE;TX-TRANSFERPRICE
 IND-DOC-002,Frequent contract variations or change orders,document,medium,1,BC-KICKBACK
 IND-DOC-003,Emergency or single-source award with weak justification,document,medium,1,BC-KICKBACK
@@ -486,7 +484,6 @@ IND-PRD-070,Gambling payments disguised as ordinary retail purchases through sha
 IND-PRD-071,Virtual account numbers obscure which institution or account actually receives funds,product_channel,medium,1,FR-SCOMP
 IND-PRD-072,Wagering accounts funded by anonymous cash deposits at retail outlets,product_channel,medium,1,ML-CASINO
 IND-PRD-073,Mule proceeds spent as many small card payments or larger card payments at local shops,product_channel,medium,2,CY-ATOMULE;ML-MULE
-IND-PRD-074,Cryptocurrency bought or cashed using a prepaid card or a credit card,product_channel,medium,1,HT-OCSE
 IND-PRD-075,Prepaid cards purchased here and later redeemed in another country,product_channel,high,1,HT-SEXTORT
 IND-TXN-001,Rapid pass-through of received funds,transaction,high,11,CY-ATOMULE;CY-MIXER;FR-APP;FR-XBMULE;HT-SEXTORT;ML-MULE;ML-NPO;ML-SHELL;OP-FUELSMUG;TF-NPO;XC-TXN-BEHAVIOUR
 IND-TXN-002,Rapid movement offshore or to crypto after receipt,transaction,high,4,FR-BEC;FR-SCOMP;ML-MULE;OP-MKTABUSE
@@ -662,12 +659,10 @@ IND-TXN-171,"High volume of small payments through phone-number payment aliases,
 IND-TXN-174,"Same-day large payments to a refinery or distributor for fuel exports, then matching inbound payments from unpermitted or newly formed firms",transaction,high,1,OP-FUELSMUG
 IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,transaction,high,2,FR-APP;FR-IMP
 IND-TXN-176,Small repeated remittances to one or two people abroad with no apparent family link,transaction,high,1,HT-OCSE
-IND-TXN-177,"Frequent low-value transfers to younger overseas recipients, often late in the evening or early morning",transaction,medium,1,HT-OCSE
-IND-TXN-178,Support-style remittance references that do not match the amounts sent,transaction,medium,1,HT-OCSE
+IND-TXN-178,"Payments to a higher-risk country described as school, medical or family support",transaction,medium,1,HT-OCSE
 IND-TXN-179,Flights or hotels booked close to payments into a higher-risk country,transaction,medium,1,HT-OCSE
-IND-TXN-180,Recurring virtual-asset payments to one address or one controller,transaction,medium,1,HT-OCSE
 IND-TXN-181,Peer-to-peer memos that are sexual or name a social-media or file-sharing site,transaction,high,1,HT-OCSE
-IND-TXN-182,High-value payments to an overseas child-like doll manufacturer with unusual freight,transaction,high,1,HT-OCSE
+IND-TXN-182,"Payments to child-like doll suppliers, often overseas, with children's clothing or accessories",transaction,high,1,HT-OCSE
 IND-TXN-183,Young customer sends several small round peer-to-peer payments to a new person,transaction,high,1,HT-SEXTORT
 IND-TXN-184,Payment memo pleads or asks for pictures or videos to be deleted,transaction,high,1,HT-SEXTORT
 IND-TXN-185,Several money orders cashed from strangers who live far away,transaction,medium,1,HT-SEXTORT

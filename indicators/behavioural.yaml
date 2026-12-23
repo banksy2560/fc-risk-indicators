@@ -2675,6 +2675,15 @@ indicators:
   taxonomy_nodes:
   - human_trafficking_modern_slavery/HT-OCSE
   evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-23'
+    excerpt: 'Payments for virtual private networks can be an indicator of a child offender'
+    extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
@@ -2713,6 +2722,15 @@ indicators:
   taxonomy_nodes:
   - human_trafficking_modern_slavery/HT-OCSE
   evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-23'
+    excerpt: 'purchases on online gaming platforms or gaming stores'
+    extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
@@ -2751,6 +2769,15 @@ indicators:
   taxonomy_nodes:
   - human_trafficking_modern_slavery/HT-OCSE
   evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-23'
+    excerpt: 'payments to vendors supplying software for capturing video from websites or social media platforms'
+    extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu

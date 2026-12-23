@@ -1351,8 +1351,8 @@ indicators:
     decided: null
   added_in: 2026-12-21-scan
 - id: IND-CPT-069
-  name: Repeated small payments to firms that process for adult or file-hosting merchants
-  description: Frequent low-value transfers go to payment service providers that serve higher-risk merchants in adult entertainment or in file sharing and hosting.
+  name: 'Payments to adult websites, adult content or related social platforms'
+  description: 'The customer makes repeated payments to adult websites, for adult content or to related social platforms, or frequent low-value payments to processors that serve adult-entertainment or file-hosting merchants, alongside other indicators.'
   category: counterparty
   severity: medium
   detection_type:
@@ -1369,6 +1369,15 @@ indicators:
   taxonomy_nodes:
   - human_trafficking_modern_slavery/HT-OCSE
   evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-23'
+    excerpt: 'payments to adult websites and social platforms'
+    extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
@@ -1407,6 +1416,24 @@ indicators:
   taxonomy_nodes:
   - human_trafficking_modern_slavery/HT-OCSE
   evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-23'
+    excerpt: 'purchases on webcam or livestreaming platforms, including those providing adult entertainment'
+    extraction_confidence: medium
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-23'
+    excerpt: 'purchases on dating platforms, dating websites or websites that also offer adult entertainment'
+    extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
@@ -1426,47 +1453,9 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-18-briefing
-- id: IND-CPT-071
-  name: 'Payouts from creator-content or subscription platforms that may be linked to abuse material'
-  description: 'The customer receives funds from a creator-content or subscription streaming platform, or from a payment processor tied to such a site, in a pattern that intelligence or other indicators link to child sexual abuse material.'
-  category: counterparty
-  severity: medium
-  detection_type:
-  - transaction_monitoring
-  - investigator_judgement
-  data_sources:
-  - account_transactions
-  - merchant_data
-  false_positive_notes: 'Independent creators receive platform payouts lawfully. Creator payouts alone are not a ground for suspicion.'
-  status: draft
-  provenance: ai_drafted
-  evidence_basis: regulator_typology
-  confidence: unassessed
-  taxonomy_nodes:
-  - human_trafficking_modern_slavery/HT-OCSE
-  evidence:
-  - source_id: SRC-FINTRAC
-    authority: FINTRAC (Canada)
-    source_type: fiu
-    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
-    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
-    published: '2025-11'
-    retrieved: '2026-12-18'
-    snapshot:
-      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
-      of: extracted_text
-    excerpt: "Receiving funds from creator-content streaming websites (e.g., subscription payments from these sites) that may be associated with child sexual abuse material."
-    extraction_confidence: high
-  review:
-    state: unreviewed
-    workflow: maker_checker_pending
-    maker: null
-    checker: null
-    decided: null
-  added_in: 2026-12-18-briefing
 - id: IND-CPT-072
-  name: Unusually high payments to file-storage or website-hosting firms
-  description: "The customer makes excessive payments to online file-sharing, file-storage or website-hosting vendors."
+  name: 'Payments for domain registration or website hosting not explained by the profile'
+  description: 'The customer pays for domain registration, website hosting or online file-sharing services in amounts or patterns that the occupation or expected activity does not explain.'
   category: counterparty
   severity: medium
   detection_type:
@@ -1482,6 +1471,15 @@ indicators:
   taxonomy_nodes:
   - human_trafficking_modern_slavery/HT-OCSE
   evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-23'
+    excerpt: 'payments made for domain registration or to website hosting companies'
+    extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu

@@ -3212,7 +3212,7 @@ indicators:
   added_in: 2026-12-21-scan
 - id: IND-TXN-176
   name: Small repeated remittances to one or two people abroad with no apparent family link
-  description: "An adult customer sends frequent low-value transfers, often below CAD 200 and often through a money-service app, to one or a few personal recipients in a jurisdiction assessed as higher risk for child sexual exploitation, with no apparent family or other legitimate connection. Sex, age or nationality alone is not a ground for suspicion."
+  description: 'An adult customer sends frequent low-value transfers, generally under $500 each and sometimes several on one day or on consecutive days, to one or a few personal recipients in a jurisdiction assessed as higher risk for child sexual exploitation, with no apparent family or other legitimate connection. Sex, age or nationality alone is not a ground for suspicion.'
   category: transaction
   severity: high
   detection_type:
@@ -3230,6 +3230,15 @@ indicators:
   taxonomy_nodes:
   - human_trafficking_modern_slavery/HT-OCSE
   evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-23'
+    excerpt: 'multiple payments being made by an offender to a facilitator on a single day or over a number of consecutive days'
+    extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
@@ -3249,46 +3258,9 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-18-briefing
-- id: IND-TXN-177
-  name: 'Frequent low-value transfers to younger overseas recipients, often late in the evening or early morning'
-  description: 'Frequent low-value transfers go to younger recipients in a jurisdiction assessed as higher risk for child sexual exploitation, through online banking or a money service business, often in the late evening or early morning. Age, sex or nationality alone is not a ground for suspicion.'
-  category: transaction
-  severity: medium
-  detection_type:
-  - transaction_monitoring
-  data_sources:
-  - remittance_data
-  - payment_timestamps
-  false_positive_notes: "Shift workers, travellers and people paying family in another time zone send at these hours."
-  status: draft
-  provenance: ai_drafted
-  evidence_basis: regulator_typology
-  confidence: unassessed
-  taxonomy_nodes:
-  - human_trafficking_modern_slavery/HT-OCSE
-  evidence:
-  - source_id: SRC-FINTRAC
-    authority: FINTRAC (Canada)
-    source_type: fiu
-    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
-    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
-    published: '2025-11'
-    retrieved: '2026-12-18'
-    snapshot:
-      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
-      of: extracted_text
-    excerpt: "Frequent transfers of low-value funds by a male (usually aged over 40), to younger recipients, often female, in a jurisdiction(s) at high-risk for child sexual exploitation through online banking or money services business, including digital platforms, often in the late evening/early morning hours."
-    extraction_confidence: high
-  review:
-    state: unreviewed
-    workflow: maker_checker_pending
-    maker: null
-    checker: null
-    decided: null
-  added_in: 2026-12-18-briefing
 - id: IND-TXN-178
-  name: Support-style remittance references that do not match the amounts sent
-  description: "The payment text refers to school expenses, family support, medical bills, allowances or a similar support purpose, but the amounts are smaller, or the payments more frequent, than that description would imply."
+  name: 'Payments to a higher-risk country described as school, medical or family support'
+  description: 'Payments to a recipient in a jurisdiction assessed as higher risk for child sexual exploitation carry descriptions such as school fees, medical bills or family support, alongside other indicators. Offenders use support-style descriptions to disguise payments.'
   category: transaction
   severity: medium
   detection_type:
@@ -3304,6 +3276,15 @@ indicators:
   taxonomy_nodes:
   - human_trafficking_modern_slavery/HT-OCSE
   evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: Activity indicators'
+    url: https://austrac.gov.au/sites/default/files/2019-11/Fintel%20Alliance%20Financial%20Indicators%20Report.pdf
+    published: '2019-11'
+    retrieved: '2026-12-23'
+    excerpt: 'These initial payments can appear as support but often enable offending to take place.'
+    extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
@@ -3342,6 +3323,15 @@ indicators:
   taxonomy_nodes:
   - human_trafficking_modern_slavery/HT-OCSE
   evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-23'
+    excerpt: 'that occur closely before or after payments to a high-risk country.'
+    extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
@@ -3353,44 +3343,6 @@ indicators:
       sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
       of: extracted_text
     excerpt: "Travel related expenses (e.g., flight bookings, hotel and taxi charges) that occur closely before or after transfers to a jurisdiction at high-risk for child sexual exploitation."
-    extraction_confidence: high
-  review:
-    state: unreviewed
-    workflow: maker_checker_pending
-    maker: null
-    checker: null
-    decided: null
-  added_in: 2026-12-18-briefing
-- id: IND-TXN-180
-  name: Recurring virtual-asset payments to one address or one controller
-  description: "Small virtual-asset payments repeat to one address, or to a group of addresses controlled by the same party, in a pattern consistent with a subscription."
-  category: transaction
-  severity: medium
-  detection_type:
-  - transaction_monitoring
-  - external_intel
-  data_sources:
-  - blockchain_analytics
-  - withdrawal_addresses
-  false_positive_notes: "Legitimate subscriptions, payroll and exchange batching also pay one address repeatedly."
-  status: draft
-  provenance: ai_drafted
-  evidence_basis: regulator_typology
-  confidence: unassessed
-  taxonomy_nodes:
-  - human_trafficking_modern_slavery/HT-OCSE
-  evidence:
-  - source_id: SRC-FINTRAC
-    authority: FINTRAC (Canada)
-    source_type: fiu
-    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
-    url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
-    published: '2025-11'
-    retrieved: '2026-12-18'
-    snapshot:
-      sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
-      of: extracted_text
-    excerpt: "Re-occurring, virtual currency payments to one address, or a group of addresses controlled by the same individual or entity, for the possible subscription of child sexual abuse material."
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3417,6 +3369,15 @@ indicators:
   taxonomy_nodes:
   - human_trafficking_modern_slavery/HT-OCSE
   evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-23'
+    excerpt: 'social media site titles with reference to where the content is situated'
+    extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
@@ -3437,8 +3398,8 @@ indicators:
     decided: null
   added_in: 2026-12-18-briefing
 - id: IND-TXN-182
-  name: High-value payments to an overseas child-like doll manufacturer with unusual freight
-  description: "The customer pays a manufacturer of child-like sex dolls, often overseas and often alongside atypical shipping charges or purchases of clothing and accessories, in an amount that does not fit their income or the rest of the account."
+  name: 'Payments to child-like doll suppliers, often overseas, with children''s clothing or accessories'
+  description: 'The customer pays a supplier of child-like sex dolls, often overseas, sometimes alongside unusual freight charges or purchases of children''s clothing, school uniforms, toys, doll parts or accessories. AUSTRAC reports typical transaction values between $500 and $2,500.'
   category: transaction
   severity: high
   detection_type:
@@ -3455,6 +3416,15 @@ indicators:
   taxonomy_nodes:
   - human_trafficking_modern_slavery/HT-OCSE
   evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-23'
+    excerpt: 'transaction values are between $500 and $2,500'
+    extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu

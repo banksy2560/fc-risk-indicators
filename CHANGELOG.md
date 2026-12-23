@@ -2,6 +2,22 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-23: in-scope sources for the FINTRAC-only indicators
+Scope: the 17 indicators from the 2026-12-18 briefing whose only evidence was the FINTRAC alert, after Canada left the key-market scope on 2026-12-14. Requested by the maintainer. Every touched entry stays `status: draft` and `review.state: unreviewed`.
+
+Re-sourced (AUSTRAC evidence added; FINTRAC kept as a second source)
+- From the AUSTRAC / Fintel Alliance financial crime guide (Dec 2022): IND-BEH-133, IND-BEH-134, IND-BEH-135, IND-CPT-069, IND-CPT-070, IND-CPT-072, IND-GEO-047, IND-TXN-176, IND-TXN-179, IND-TXN-181, IND-TXN-182.
+- From the AUSTRAC / Fintel Alliance activity indicators (Nov 2019): IND-TXN-178.
+- Reworded to match AUSTRAC: IND-CPT-069 (adult websites, adult content and related platforms), IND-CPT-072 (domain registration, hosting and file sharing), IND-TXN-176 ("generally under $500" in place of CAD 200), IND-TXN-178 (support-style descriptions, without the unsupported amount-mismatch claim), IND-TXN-182 (supplier payments with children's clothing, toys or accessories; AUSTRAC value range).
+- HT-OCSE's AUSTRAC guide source is now tagged as retrieved.
+
+Removed (no in-scope source found)
+- IND-CPT-071 (creator-platform payouts), IND-PRD-074 (crypto bought with prepaid or credit cards), IND-TXN-180 (recurring crypto payments to one address): not in the AUSTRAC 2022 guide, the AUSTRAC 2019 indicators or FinCEN FIN-2021-NTC3. The FATF 2025 report could not be read; restore if it supports them.
+- IND-TXN-177 (late-evening or early-morning transfers): AUSTRAC's 2019 indicators say there is no pattern in the timing of payments.
+- IND-CUS-057 (toy or children's clothing purchases with no dependants): AUSTRAC ties these purchases to child-like doll buyers only; folded into IND-TXN-182.
+
+AUSTRAC excerpts were checked through a web reader; no snapshot hashes, because the PDFs could not be downloaded from the authoring environment.
+
 ## 2026-12-22: corrections from the human-requested review of the 7, 14, 19 and 20 Dec batches
 Scope: fixes from a review of live AI-drafted entries, requested by the maintainer. Every touched entry stays `status: draft` and `review.state: unreviewed`. No new indicators.
 

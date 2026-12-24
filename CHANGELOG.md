@@ -7,6 +7,7 @@ No catalogue content changed.
 - Added a landing page at `/`. The linkage catalogue moved to `/browse`. Older links, such as `/#ML-MULE`, `/controls#CTL-012` and `/?...`, still open the same entry.
 - The page uses the shared header, draft notice, footer, theme choice and design system. `tools/check_design.py` now reads every stylesheet, and `tools/check_site.py` uses the landing page in both themes.
 - Every figure on the page is counted from the catalogue when the site is built, and the browser check compares them.
+- Removed the concept credit and "not the official website" line that came with the supplied page.
 - The 3D model is self-hosted three.js. It loads after the page and is replaced by a drawing where the browser cannot show it.
 
 ## 2026-12-24: retrieved sources for the identity and child-exploitation briefings

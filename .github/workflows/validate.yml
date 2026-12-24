@@ -37,3 +37,15 @@ jobs:
         run: |
           git diff --exit-code
           test -z "$(git status --porcelain)"
+
+      - name: Use the site in a browser at phone and desktop size
+        run: python tools/check_site.py --shots "$RUNNER_TEMP/site-screenshots"
+
+      - name: Keep the screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-screenshots
+          path: ${{ runner.temp }}/site-screenshots
+          if-no-files-found: ignore
+          retention-days: 7

@@ -4,7 +4,7 @@ All content is AI-drafted and unreviewed unless a human has marked it `sme_revie
 
 ## 2026-12-24: catalogue redesign
 No catalogue content changed.
-- The site keeps the diamond mark, indigo, Public Sans, light and dark themes, and the draft caveats, and is set as a ruled catalogue: masthead index, full-width search, domain index, ledger list.
+- The site keeps the diamond mark, indigo, Public Sans, light and dark themes, and the draft caveats. The layout is rebuilt: an ink masthead, a left catalogue rail with the diagram beside it, ruled mapper rows, and an About contents rail.
 - Contrast, the phone menu's Tab order, mobile layout shift, wrapped domain filters, the details drawer, and the Product mapper heading are fixed.
 
 ## 2026-12-24: browser checks and written principles

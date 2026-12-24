@@ -698,7 +698,7 @@ function drawLines(animate, instant) {
   const flow = $('#flow', view), card = $('.typnode', view); if (!flow || !card) return;
   const box = flow.getBoundingClientRect();
   if (box.width < 2 || box.height < 2) return;
-  const isFlat = flat();
+  const isFlat = flat() || (drawerOpen && matchMedia('(min-width:1100px)').matches);
   const vis = n => n && !n.hidden && n.offsetParent !== null;
   const focus = focusSel(), rel = focus ? relFor(focus) : null, segs = [], dots = [];
   /* x of a column panel's outer edge (the line meets the panel's hairline, not the text inside it) */

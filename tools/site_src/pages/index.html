@@ -6,31 +6,30 @@ scripts: linkage.js
 -->
 <div class="wrap home">
 <header class="intro">
- <div class="intro-top">
-  <div class="intro-copy">
-   <p class="kicker">Catalogue</p>
-   <h1 class="pagetitle" id="hero-h">Financial crime red flags, linked to controls.</h1>
-   <p class="lede intro-lede">Browse a typology, then read the indicators you would observe and the controls that can mitigate them.</p>
-  </div>
-  <ul class="stats" aria-label="In the catalogue">
-   <li><b>{{N_TYP}}</b> <span>typologies</span></li>
-   <li><b>{{N_IND}}</b> <span>indicators</span></li>
-   <li><b>{{N_CTL}}</b> <span>controls</span></li>
-  </ul>
+ <div class="intro-copy">
+  <p class="kicker">Catalogue</p>
+  <h1 class="pagetitle" id="hero-h">Financial crime red flags, linked to controls.</h1>
+  <p class="lede intro-lede">Browse a typology, then read the indicators you would observe and the controls that can mitigate them.</p>
  </div>
- <form class="finder" role="search">
-  <div class="field grow">
-   <label for="q">Search an indicator, control or typology <kbd class="kh" aria-hidden="true">/</kbd></label>
-   <div class="combo">
-    <svg class="qicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="mule, structuring, sanctions screening" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-keyshortcuts="/">
-    <ul id="qlist" role="listbox" aria-label="Search results" hidden></ul>
-   </div>
-  </div>
- </form>
+ <ul class="stats" aria-label="In the catalogue">
+  <li><b>{{N_TYP}}</b> <span>typologies</span></li>
+  <li><b>{{N_IND}}</b> <span>indicators</span></li>
+  <li><b>{{N_CTL}}</b> <span>controls</span></li>
+ </ul>
 </header>
 <div id="linkage">
 <h2 class="sectitle" id="sectitle">Typology</h2>
+<div class="rail">
+<form class="finder" role="search">
+ <div class="field grow">
+  <label for="q">Search an indicator, control or typology <kbd class="kh" aria-hidden="true">/</kbd></label>
+  <div class="combo">
+   <svg class="qicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+   <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="mule, structuring, sanctions screening" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-keyshortcuts="/">
+   <ul id="qlist" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+ </div>
+</form>
 <div class="picker" id="picker">
  <div class="browse" id="browse">
   <div class="browse-head">
@@ -78,6 +77,7 @@ scripts: linkage.js
 </div>
 <div class="stripwrap" id="stripwrap">
  <div class="tabs-ix" id="strip" role="listbox" aria-label="Typologies"></div>
+</div>
 </div>
 <div class="sheetwrap" id="sheetwrap">
  <div id="view"><p class="loading">Loading the catalogue…</p></div>

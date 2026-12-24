@@ -38,6 +38,9 @@ jobs:
           git diff --exit-code
           test -z "$(git status --porcelain)"
 
+      - name: Check the styles against the design system
+        run: python tools/check_design.py
+
       - name: Use the site in a browser at phone and desktop size
         run: python tools/check_site.py --shots "$RUNNER_TEMP/site-screenshots"
 

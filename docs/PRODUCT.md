@@ -1,6 +1,6 @@
 # Product principles
 
-What this library is for and how to choose when two good things conflict. [DESIGN.md](../DESIGN.md) explains the method, [SCHEMA.md](../SCHEMA.md) the format and [architecture.md](architecture.md) how content gets in. This page does not repeat them.
+What this library is for and how to choose when two good things conflict. [DESIGN.md](../DESIGN.md) explains the method, [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) the interface, [SCHEMA.md](../SCHEMA.md) the format and [architecture.md](architecture.md) how content gets in. This page does not repeat them.
 
 ## Who it is for
 

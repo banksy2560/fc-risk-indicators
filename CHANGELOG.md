@@ -2,6 +2,13 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-24: browser checks and written principles
+No catalogue content changed.
+- Added `tools/check_site.py`, which uses the built site in Chrome at phone and desktop size, and a `verify` skill that puts every check in one place. The Validate workflow now runs the browser check on each pull request and keeps its screenshots.
+- Added [docs/PRODUCT.md](docs/PRODUCT.md) (audience, scope and evidence rules) and [docs/SECURITY.md](docs/SECURITY.md) (threat model).
+- Fixed: a damaged link, such as one ending in a stray `%`, left the linkage page loading forever. It now shows the not-found notice.
+- `README.md` and `site/README.md` no longer repeat catalogue counts and file sizes, which had gone out of date. `build/REVERSE_INDEX.md` has the current counts.
+
 ## 2026-12-23: in-scope sources for the FINTRAC-only indicators
 Scope: the 17 indicators from the 2026-12-18 briefing whose only evidence was the FINTRAC alert, after Canada left the key-market scope on 2026-12-14. Requested by the maintainer. Every touched entry stays `status: draft` and `review.state: unreviewed`.
 

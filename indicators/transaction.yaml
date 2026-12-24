@@ -3237,6 +3237,9 @@ indicators:
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
     published: '2022-12'
     retrieved: '2026-12-23'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
     excerpt: 'multiple payments being made by an offender to a facilitator on a single day or over a number of consecutive days'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
@@ -3330,6 +3333,9 @@ indicators:
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
     published: '2022-12'
     retrieved: '2026-12-23'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
     excerpt: 'that occur closely before or after payments to a high-risk country.'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
@@ -3376,6 +3382,9 @@ indicators:
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
     published: '2022-12'
     retrieved: '2026-12-23'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
     excerpt: 'social media site titles with reference to where the content is situated'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
@@ -3423,6 +3432,9 @@ indicators:
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
     published: '2022-12'
     retrieved: '2026-12-23'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
     excerpt: 'transaction values are between $500 and $2,500'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
@@ -3597,3 +3609,245 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-18-briefing
+- id: IND-TXN-187
+  name: 'Low-value test payment used to confirm an account or remittance rail'
+  description: 'A third party sends a micro-transaction, or a low-value remittance usually under $10, to confirm that an account is active or that a transfer rail works.'
+  category: transaction
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - payment_data
+  - remittance_data
+  false_positive_notes: 'Customers send small test payments to new payees. The concern is an unexpected inbound or outbound probe followed by other unusual activity.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - fraud/FR-ATO
+  - fraud/FR-IDT
+  - money_laundering/ML-MULE
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Indicators of suspicious activity for the banking sector'
+    url: https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector
+    published: '2026-12-07'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: fa08f79a47cc2288a440665984872434ce951a5ea0a0123b4ca21b097a2031ec
+      of: extracted_text
+    excerpt: 'a third party conducting a micro-transaction as a ‘test payment’ to confirm if a customer’s account is active.'
+    extraction_confidence: high
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Financial crime guide: Combating the exploitation of international students as money mules'
+    url: https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf
+    published: '2024-06'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: ba1fdb6902299c1b44a0ba489b95b558f87401b7d96d21a05d8873a2e4381b15
+      of: pdf_bytes
+    excerpt: 'Low value ‘test’ remittances under $10.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing
+- id: IND-TXN-188
+  name: 'Payments to the same overseas recipient continuing over months or years'
+  description: 'Payments to the same overseas recipient continue over a long period, which can indicate an established relationship with that recipient.'
+  category: transaction
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - investigator_judgement
+  data_sources:
+  - remittance_data
+  - payment_data
+  false_positive_notes: 'Long-running family support is common. Look for the absence of a credible family or work link and other indicators.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
+    excerpt: 'offenders can establish long-term relationships with facilitators and their financial history can extend many years.'
+    extraction_confidence: high
+  - source_id: SRC-FATF
+    authority: Financial Action Task Force (FATF)
+    source_type: standard_setter
+    publication: 'Detecting, Disrupting and Investigating Online Child Sexual Exploitation'
+    url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
+    published: '2025'
+    retrieved: '2026-12-24'
+    excerpt: 'Extended financial history characterised by payments over a long period, signalling a long-term relationship has formed between the consumer and facilitator.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing
+- id: IND-TXN-189
+  name: 'SIM, telecom or phone purchases in a higher-risk country'
+  description: 'The customer pays for a SIM card, payphone card or telecommunications services in a higher-risk country, or buys mobile phones for other people while in that country.'
+  category: transaction
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - card_transactions
+  - merchant_data
+  false_positive_notes: 'Travellers buy local SIMs and phones. Read with corridor payments and other travel indicators.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
+    excerpt: 'purchase or payment for a SIM card, payphone card or telecommunications services in a high-risk country'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing
+- id: IND-TXN-190
+  name: 'Young recipient receives small payments from unrelated people in several places'
+  description: 'A young account holder receives small payments, reported as between $5 and $500, from multiple people who are not family and who may live in different places.'
+  category: transaction
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  - investigator_judgement
+  data_sources:
+  - account_transactions
+  - kyc_file
+  false_positive_notes: 'Young people receive gifts and shared payments. Age alone is not a ground for suspicion. Escalate for safeguarding through specialist and law-enforcement channels; do not ask for or view any material.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
+    excerpt: 'payments from multiple people not tied to family and from various Australian jurisdictions'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing
+- id: IND-TXN-191
+  name: 'Transfers to a higher-risk jurisdiction made late at night or early in the morning'
+  description: 'Transfers to a jurisdiction assessed as higher risk for child sexual exploitation are made late at night or early in the morning.'
+  category: transaction
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - payment_timestamps
+  - remittance_data
+  false_positive_notes: "Shift workers and customers in other time zones pay at night. AUSTRAC's 2019 activity indicators said there is no pattern in the timing of payments, so timing alone is not enough. FATF lists late-night or early-morning timing as one indicator among others."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FATF
+    authority: Financial Action Task Force (FATF)
+    source_type: standard_setter
+    publication: 'Detecting, Disrupting and Investigating Online Child Sexual Exploitation'
+    url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
+    published: '2025'
+    retrieved: '2026-12-24'
+    excerpt: 'Transactions made late at night or early in the morning (signalling that the consumer may be in a different time zone).'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing
+- id: IND-TXN-192
+  name: "Young customer's account is depleted within hours by a short run of payments"
+  description: "A teenage or young adult customer's funds fall sharply within hours, often in less than a day, during a short run of payments that then stops."
+  category: transaction
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  - customer_behaviour
+  data_sources:
+  - account_transactions
+  - kyc_file
+  false_positive_notes: "Young customers can empty an account for travel, gifts or bills. Read with a new payee, the customer's age and any complaint."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-SEXTORT
+  evidence:
+  - source_id: SRC-FATF
+    authority: Financial Action Task Force (FATF)
+    source_type: standard_setter
+    publication: 'Detecting, Disrupting and Investigating Online Child Sexual Exploitation'
+    url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
+    published: '2025'
+    retrieved: '2026-12-24'
+    excerpt: 'Diminishment of funds in the remitter’s accounts within a matter of hours (usually less than 24 hours).'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing

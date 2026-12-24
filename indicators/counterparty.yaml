@@ -1376,6 +1376,9 @@ indicators:
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
     published: '2022-12'
     retrieved: '2026-12-23'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
     excerpt: 'payments to adult websites and social platforms'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
@@ -1423,6 +1426,9 @@ indicators:
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
     published: '2022-12'
     retrieved: '2026-12-23'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
     excerpt: 'purchases on webcam or livestreaming platforms, including those providing adult entertainment'
     extraction_confidence: medium
   - source_id: SRC-AUSTRAC
@@ -1432,6 +1438,9 @@ indicators:
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
     published: '2022-12'
     retrieved: '2026-12-23'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
     excerpt: 'purchases on dating platforms, dating websites or websites that also offer adult entertainment'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
@@ -1478,6 +1487,9 @@ indicators:
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
     published: '2022-12'
     retrieved: '2026-12-23'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
     excerpt: 'payments made for domain registration or to website hosting companies'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
@@ -1499,3 +1511,71 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-18-briefing
+- id: IND-CPT-073
+  name: 'Received remittances withdrawn immediately'
+  description: 'Money received by remittance is withdrawn immediately.'
+  category: counterparty
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - remittance_data
+  - cash_withdrawals
+  false_positive_notes: 'Recipients often withdraw remittances promptly for ordinary expenses.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FATF
+    authority: Financial Action Task Force (FATF)
+    source_type: standard_setter
+    publication: 'Detecting, Disrupting and Investigating Online Child Sexual Exploitation'
+    url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
+    published: '2025'
+    retrieved: '2026-12-24'
+    excerpt: 'Money remittances are usually withdrawn immediately.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing
+- id: IND-CPT-074
+  name: 'High volume of payments to social media, app stores or creator platforms'
+  description: 'An account has a high volume of transactions to social media sites, app stores or creator-content platforms.'
+  category: counterparty
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - card_transactions
+  - merchant_data
+  false_positive_notes: 'Social media and app-store spend is common. Read with profile and other indicators.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-FATF
+    authority: Financial Action Task Force (FATF)
+    source_type: standard_setter
+    publication: 'Detecting, Disrupting and Investigating Online Child Sexual Exploitation'
+    url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
+    published: '2025'
+    retrieved: '2026-12-24'
+    excerpt: 'Accounts or customers that have a high volume of transactions to Facebook, Microsoft, Google Play, OnlyFans, TikTok, Instagram or other social media sites (such as Micous).'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing

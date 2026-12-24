@@ -1314,3 +1314,177 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-18-briefing
+- id: IND-PRD-076
+  name: 'Payments to mobile wallets or frequent low-value digital technology spend'
+  description: 'The customer makes payments or international transfers to mobile wallets, or low-value but high-frequency spend on digital technology products.'
+  category: product_channel
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - payment_data
+  - wallet_transfers
+  - card_transactions
+  false_positive_notes: 'Mobile wallets and app spend are ordinary. Read with corridor, repetition and profile.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
+    excerpt: 'payments or international transfers made to mobile wallets'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing
+- id: IND-PRD-077
+  name: 'Travel money card or prepaid card bought for use in a higher-risk country'
+  description: 'The customer buys a travel money card or prepaid credit card accepted in a jurisdiction assessed as higher risk for child sexual exploitation.'
+  category: product_channel
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - kyc_review
+  data_sources:
+  - card_transactions
+  - prepaid_card_data
+  false_positive_notes: 'Travellers commonly buy prepaid travel cards. Read with destination, corridor payments and other indicators.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
+    excerpt: 'purchase of a travel money card/pre-paid credit card'
+    extraction_confidence: high
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Indicators of suspicious activity for the banking sector'
+    url: https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector
+    published: '2026-12-07'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: fa08f79a47cc2288a440665984872434ce951a5ea0a0123b4ca21b097a2031ec
+      of: extracted_text
+    excerpt: 'purchases a travel money card or pre-paid credit card accepted in higher-risk jurisdictions for child exploitation.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing
+- id: IND-PRD-078
+  name: 'Repeated low-value payments for gift cards, gaming credits or prepaid mobile top-ups'
+  description: 'The customer makes repeated low-value payments or online transfers for gaming credits, gift cards, prepaid mobile top-ups or digital products.'
+  category: product_channel
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - card_transactions
+  - payment_data
+  false_positive_notes: 'These products are ordinary customer activity. AUSTRAC says they may need further review when combined with behavioural change, new recipients or activity that does not fit the profile.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  - human_trafficking_modern_slavery/HT-SEXTORT
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Child sexual exploitation (CSE) risk indicators'
+    url: https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf
+    published: '2026-09'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: 1358b66988580e061b0483d0fd0acad04829079e9bffe426fce568727b754adb
+      of: pdf_bytes
+    excerpt: 'Repeated payments or online transfers that are often low in value. This includes gaming credits, gift cards, prepaid mobile top-ups or digital products.'
+    extraction_confidence: high
+  - source_id: SRC-FATF
+    authority: Financial Action Task Force (FATF)
+    source_type: standard_setter
+    publication: 'Detecting, Disrupting and Investigating Online Child Sexual Exploitation'
+    url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
+    published: '2025'
+    retrieved: '2026-12-24'
+    excerpt: 'Uncharacteristic purchase of digital gift cards or gaming credits.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing
+- id: IND-PRD-079
+  name: 'Use of several payment channels, products or platforms by one customer'
+  description: 'One customer uses multiple payment channels, products or platforms, including online payment applications, digital wallets, remittance services or digital currency.'
+  category: product_channel
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - kyc_review
+  data_sources:
+  - payment_data
+  - wallet_transfers
+  - remittance_data
+  false_positive_notes: 'Customers commonly hold more than one payment product. The concern is the spread across channels together with other indicators.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Child sexual exploitation (CSE) risk indicators'
+    url: https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf
+    published: '2026-09'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: 1358b66988580e061b0483d0fd0acad04829079e9bffe426fce568727b754adb
+      of: pdf_bytes
+    excerpt: 'Use of multiple payment channels, products or platforms. This includes online payment applications, digital wallets, remittance services or digital currency.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing

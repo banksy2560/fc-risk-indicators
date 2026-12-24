@@ -76,6 +76,14 @@ Maker/checker pending for the new typology OP-FUELSMUG, 7 new indicators (IND-BE
 - Done 2026-12-23: the 17 FINTRAC-only indicators were re-sourced to AUSTRAC (12) or removed (5). Check the new AUSTRAC excerpts against the PDFs, which have no snapshot hashes.
 - Maintain an Australian jurisdiction list for IND-GEO-048 from current AUSTRAC, AFP and FinCEN reporting (TBC).
 
+## 2026-12-24 retrieved-source update for the identity and child-exploitation briefings
+- Maker/checker pending for 17 new indicators and the new links on HT-OCSE, HT-SEXTORT, FR-ATO, FR-IDT and ML-MULE. See [CHANGELOG.md](CHANGELOG.md).
+- IND-TXN-191 (late-night or early-morning transfers) rests on FATF 2025. AUSTRAC's 2019 activity indicators said there is no pattern in payment timing. Confirm the indicator should stay, with that qualifier, or be withdrawn.
+- IND-TXN-190 describes a young recipient receiving payments. Confirm the wording stays victim-centred and that staff guidance on HT-OCSE is enough.
+- FATF excerpts have no snapshot hash because the PDF returned HTTP 403 to scripted download. Check them against the report before approval.
+- AIC T&I 718 was not retrieved. Do not add its value bands until the paper is read.
+- IND-BEH-138 uses a student-departure pattern from the AUSTRAC 2024 guide. Confirm it is not already covered by IND-BEH-020.
+
 ## Data quality
 - Singleton indicators kept original wording and some generic default `detection_type` / `data_sources` / `false_positive_notes`.
 - All citations are unverified (see README).

@@ -899,6 +899,11 @@ FR-ATO,fraud,IND-TXN-003,Mule accounts receiving compromised funds,high,CTL-103,
 FR-ATO,fraud,IND-BEH-060,Session shows automated or scripted interaction,medium,CTL-091,Behavioural biometrics and session analytics,detective,behavioural_device_analytics
 FR-ATO,fraud,IND-BEH-060,Session shows automated or scripted interaction,medium,CTL-090,Device intelligence and fingerprinting,detective,behavioural_device_analytics
 FR-ATO,fraud,IND-BEH-060,Session shows automated or scripted interaction,medium,CTL-073,Strong authentication and step-up,preventive,fraud_prevention_friction
+FR-ATO,fraud,IND-DOC-073,Stolen identity documents used to access an existing account,high,CTL-002,Identity and supporting document authentication,preventive,customer_due_diligence
+FR-ATO,fraud,IND-DOC-073,Stolen identity documents used to access an existing account,high,CTL-073,Strong authentication and step-up,preventive,fraud_prevention_friction
+FR-ATO,fraud,IND-DOC-073,Stolen identity documents used to access an existing account,high,CTL-001,Electronic identity verification with liveness,preventive,customer_due_diligence
+FR-ATO,fraud,IND-TXN-187,Low-value test payment used to confirm an account or remittance rail,medium,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
+FR-ATO,fraud,IND-TXN-187,Low-value test payment used to confirm an account or remittance rail,medium,CTL-071,Cooling-off and delayed release for new payees,preventive,fraud_prevention_friction
 FR-BEC,fraud,IND-CPT-020,Change of beneficiary bank details close to a payment,high,CTL-078,Vendor master-data and bank-detail change control,preventive,fraud_prevention_friction
 FR-BEC,fraud,IND-CPT-020,Change of beneficiary bank details close to a payment,high,CTL-070,Out-of-band call-back verification,preventive,fraud_prevention_friction
 FR-BEC,fraud,IND-CPT-020,Change of beneficiary bank details close to a payment,high,CTL-069,Payee name verification,preventive,fraud_prevention_friction
@@ -1044,6 +1049,11 @@ FR-IDT,fraud,IND-TXN-026,Bust-out of newly seasoned account,high,CTL-049,Shared-
 FR-IDT,fraud,IND-PRD-032,Rapid account opening across multiple institutions,medium,CTL-083,Consortium and external intelligence data,detective,fraud_prevention_friction
 FR-IDT,fraud,IND-PRD-032,Rapid account opening across multiple institutions,medium,CTL-001,Electronic identity verification with liveness,preventive,customer_due_diligence
 FR-IDT,fraud,IND-PRD-032,Rapid account opening across multiple institutions,medium,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
+FR-IDT,fraud,IND-DOC-073,Stolen identity documents used to access an existing account,high,CTL-002,Identity and supporting document authentication,preventive,customer_due_diligence
+FR-IDT,fraud,IND-DOC-073,Stolen identity documents used to access an existing account,high,CTL-001,Electronic identity verification with liveness,preventive,customer_due_diligence
+FR-IDT,fraud,IND-DOC-073,Stolen identity documents used to access an existing account,high,CTL-083,Consortium and external intelligence data,detective,fraud_prevention_friction
+FR-IDT,fraud,IND-TXN-187,Low-value test payment used to confirm an account or remittance rail,medium,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
+FR-IDT,fraud,IND-TXN-187,Low-value test payment used to confirm an account or remittance rail,medium,CTL-004,Duplicate and synthetic identity checks at onboarding,preventive,customer_due_diligence
 FR-IMP,fraud,IND-BEH-069,Customer reports unsolicited call or text from 'the bank',high,CTL-074,Customer education and awareness,preventive,fraud_prevention_friction
 FR-IMP,fraud,IND-BEH-069,Customer reports unsolicited call or text from 'the bank',high,CTL-082,Threat intelligence and takedown,detective,fraud_prevention_friction
 FR-IMP,fraud,IND-BEH-069,Customer reports unsolicited call or text from 'the bank',high,CTL-070,Out-of-band call-back verification,preventive,fraud_prevention_friction
@@ -1459,6 +1469,33 @@ HT-OCSE,human_trafficking_modern_slavery,IND-BEH-135,Spend on screen-capture or 
 HT-OCSE,human_trafficking_modern_slavery,IND-BEH-135,Spend on screen-capture or livestream software that does not fit the job,medium,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
 HT-OCSE,human_trafficking_modern_slavery,IND-TXN-182,"Payments to child-like doll suppliers, often overseas, with children's clothing or accessories",high,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
 HT-OCSE,human_trafficking_modern_slavery,IND-TXN-182,"Payments to child-like doll suppliers, often overseas, with children's clothing or accessories",high,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
+HT-OCSE,human_trafficking_modern_slavery,IND-BEH-137,Payments sent from a family member's or friend's account,medium,CTL-046,Third-party payer and depositor controls,preventive,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-BEH-137,Payments sent from a family member's or friend's account,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-TXN-188,Payments to the same overseas recipient continuing over months or years,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-TXN-188,Payments to the same overseas recipient continuing over months or years,medium,CTL-045,Geographic and corridor-based monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-PRD-076,Payments to mobile wallets or frequent low-value digital technology spend,medium,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
+HT-OCSE,human_trafficking_modern_slavery,IND-PRD-076,Payments to mobile wallets or frequent low-value digital technology spend,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-PRD-079,"Use of several payment channels, products or platforms by one customer",medium,CTL-039,Cross-account and cross-channel activity aggregation,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-PRD-079,"Use of several payment channels, products or platforms by one customer",medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-PRD-078,"Repeated low-value payments for gift cards, gaming credits or prepaid mobile top-ups",medium,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
+HT-OCSE,human_trafficking_modern_slavery,IND-PRD-078,"Repeated low-value payments for gift cards, gaming credits or prepaid mobile top-ups",medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-GEO-049,Spending in a transit country followed by spending in a higher-risk destination,medium,CTL-045,Geographic and corridor-based monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-GEO-049,Spending in a transit country followed by spending in a higher-risk destination,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-PRD-077,Travel money card or prepaid card bought for use in a higher-risk country,medium,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
+HT-OCSE,human_trafficking_modern_slavery,IND-PRD-077,Travel money card or prepaid card bought for use in a higher-risk country,medium,CTL-045,Geographic and corridor-based monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-TXN-189,"SIM, telecom or phone purchases in a higher-risk country",medium,CTL-045,Geographic and corridor-based monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-TXN-189,"SIM, telecom or phone purchases in a higher-risk country",medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-TXN-190,Young recipient receives small payments from unrelated people in several places,high,CTL-100,Safeguarding and victim-centred referral protocol,corrective,investigation_reporting
+HT-OCSE,human_trafficking_modern_slavery,IND-TXN-190,Young recipient receives small payments from unrelated people in several places,high,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-TXN-190,Young recipient receives small payments from unrelated people in several places,high,CTL-093,Specialist investigation and suspicious activity reporting,corrective,investigation_reporting
+HT-OCSE,human_trafficking_modern_slavery,IND-BEH-139,Spyware or surveillance applications purchased,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-BEH-139,Spyware or surveillance applications purchased,medium,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
+HT-OCSE,human_trafficking_modern_slavery,IND-TXN-191,Transfers to a higher-risk jurisdiction made late at night or early in the morning,medium,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-TXN-191,Transfers to a higher-risk jurisdiction made late at night or early in the morning,medium,CTL-045,Geographic and corridor-based monitoring,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-CPT-073,Received remittances withdrawn immediately,medium,CTL-040,Pass-through and rapid movement detection,detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-CPT-073,Received remittances withdrawn immediately,medium,CTL-041,"Fan-in, fan-out and funnel account detection",detective,transaction_monitoring
+HT-OCSE,human_trafficking_modern_slavery,IND-CPT-074,"High volume of payments to social media, app stores or creator platforms",medium,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
+HT-OCSE,human_trafficking_modern_slavery,IND-CPT-074,"High volume of payments to social media, app stores or creator platforms",medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
 HT-SEXTORT,human_trafficking_modern_slavery,IND-TXN-183,Young customer sends several small round peer-to-peer payments to a new person,high,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
 HT-SEXTORT,human_trafficking_modern_slavery,IND-TXN-183,Young customer sends several small round peer-to-peer payments to a new person,high,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
 HT-SEXTORT,human_trafficking_modern_slavery,IND-TXN-184,Payment memo pleads or asks for pictures or videos to be deleted,high,CTL-030,Payment message and free-text screening,preventive,screening
@@ -1473,6 +1510,15 @@ HT-SEXTORT,human_trafficking_modern_slavery,IND-TXN-185,Several money orders cas
 HT-SEXTORT,human_trafficking_modern_slavery,IND-TXN-185,Several money orders cashed from strangers who live far away,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
 HT-SEXTORT,human_trafficking_modern_slavery,IND-GEO-048,High volume of transfers with jurisdictions named in sextortion reporting and no clear purpose,medium,CTL-045,Geographic and corridor-based monitoring,detective,transaction_monitoring
 HT-SEXTORT,human_trafficking_modern_slavery,IND-GEO-048,High volume of transfers with jurisdictions named in sextortion reporting and no clear purpose,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-SEXTORT,human_trafficking_modern_slavery,IND-PRD-078,"Repeated low-value payments for gift cards, gaming credits or prepaid mobile top-ups",medium,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
+HT-SEXTORT,human_trafficking_modern_slavery,IND-PRD-078,"Repeated low-value payments for gift cards, gaming credits or prepaid mobile top-ups",medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-SEXTORT,human_trafficking_modern_slavery,IND-TXN-192,Young customer's account is depleted within hours by a short run of payments,high,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
+HT-SEXTORT,human_trafficking_modern_slavery,IND-TXN-192,Young customer's account is depleted within hours by a short run of payments,high,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-SEXTORT,human_trafficking_modern_slavery,IND-TXN-192,Young customer's account is depleted within hours by a short run of payments,high,CTL-100,Safeguarding and victim-centred referral protocol,corrective,investigation_reporting
+HT-SEXTORT,human_trafficking_modern_slavery,IND-BEH-139,Spyware or surveillance applications purchased,medium,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+HT-SEXTORT,human_trafficking_modern_slavery,IND-BEH-139,Spyware or surveillance applications purchased,medium,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
+HT-SEXTORT,human_trafficking_modern_slavery,IND-CUS-008,One person holding multiple identities or accounts,medium,CTL-004,Duplicate and synthetic identity checks at onboarding,preventive,customer_due_diligence
+HT-SEXTORT,human_trafficking_modern_slavery,IND-CUS-008,One person holding multiple identities or accounts,medium,CTL-049,Shared-identifier clustering and entity linkage,detective,transaction_monitoring
 HT-SMUGGLE,human_trafficking_modern_slavery,IND-TXN-093,Family remittances for 'travel arrangements' to unfamiliar counterparties,medium,CTL-030,Payment message and free-text screening,preventive,screening
 HT-SMUGGLE,human_trafficking_modern_slavery,IND-TXN-093,Family remittances for 'travel arrangements' to unfamiliar counterparties,medium,CTL-041,"Fan-in, fan-out and funnel account detection",detective,transaction_monitoring
 HT-SMUGGLE,human_trafficking_modern_slavery,IND-PRD-040,Guarantee or escrow payments through informal value transfer,medium,CTL-021,Agent and distribution network due diligence,preventive,customer_due_diligence
@@ -1753,6 +1799,11 @@ ML-MULE,money_laundering,IND-PRD-073,Mule proceeds spent as many small card paym
 ML-MULE,money_laundering,IND-PRD-073,Mule proceeds spent as many small card payments or larger card payments at local shops,medium,CTL-150,Product-specific misuse surveillance,detective,sector_and_product_specific
 ML-MULE,money_laundering,IND-CPT-060,Repeated fraud recalls or return requests against the same receiving account or originating institution,high,CTL-051,Mule account detection model,detective,transaction_monitoring
 ML-MULE,money_laundering,IND-CPT-060,Repeated fraud recalls or return requests against the same receiving account or originating institution,high,CTL-103,"Funds hold, freeze and recall procedure",corrective,corrective_response
+ML-MULE,money_laundering,IND-BEH-138,"Account travel spend, a pause, then new accounts opened online",high,CTL-054,Tightened monitoring for new accounts and entities,detective,transaction_monitoring
+ML-MULE,money_laundering,IND-BEH-138,"Account travel spend, a pause, then new accounts opened online",high,CTL-017,Dormant account reactivation controls,preventive,customer_due_diligence
+ML-MULE,money_laundering,IND-BEH-138,"Account travel spend, a pause, then new accounts opened online",high,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
+ML-MULE,money_laundering,IND-TXN-187,Low-value test payment used to confirm an account or remittance rail,medium,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
+ML-MULE,money_laundering,IND-TXN-187,Low-value test payment used to confirm an account or remittance rail,medium,CTL-054,Tightened monitoring for new accounts and entities,detective,transaction_monitoring
 ML-NPO,money_laundering,IND-TXN-013,Donations inconsistent with fundraising profile,high,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
 ML-NPO,money_laundering,IND-TXN-013,Donations inconsistent with fundraising profile,high,CTL-012,Source of funds verification,preventive,customer_due_diligence
 ML-NPO,money_laundering,IND-TXN-034,Large anonymous or cash donations,medium,CTL-062,Cash acceptance and settlement limits,preventive,cash_controls

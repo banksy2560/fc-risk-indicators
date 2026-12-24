@@ -9,23 +9,26 @@ An open-source catalogue of financial crime **risk indicators (red flags)** orga
 - A reusable **input** to an institution's own ML/TF/fraud risk assessment, control design and monitoring scenarios.
 - **Typology is the unit of analysis.** Products, channels, payment rails and customer segments are exposure dimensions, not separate registers.
 - **Not** a risk register, RCSA, scoring model or alternative methodology. It prescribes no residual-risk calculation and no worst-of aggregation. `severity` means indicative signal strength only.
-- See [DESIGN.md](DESIGN.md) for design principles, [SCHEMA.md](SCHEMA.md) for the format and [docs/architecture.md](docs/architecture.md) for the research-agent design.
+- See [docs/PRODUCT.md](docs/PRODUCT.md) for who it is for and what counts as evidence, [DESIGN.md](DESIGN.md) for design principles, [docs/SECURITY.md](docs/SECURITY.md) for the threat model, [SCHEMA.md](SCHEMA.md) for the format and [docs/architecture.md](docs/architecture.md) for the research-agent design.
 - **Public sources only.** Nothing internal to any employer or institution is used or accepted.
 
 ## Layout
 ```
-controls/<family>.yaml        # 180 canonical controls, each defined once
-indicators/<category>.yaml    # 747 canonical indicators, each defined once
-typologies/<domain>/*.yaml    # 124 typologies linking to indicators + controls
+controls/<family>.yaml        # canonical controls, each defined once
+indicators/<category>.yaml    # canonical indicators, each defined once
+typologies/<domain>/*.yaml    # typologies linking to indicators + controls
 sources/registry.yaml         # public authoritative sources and publications scanned
 ingest/seen.json              # hash of each publication already seen, and when
 ingest/new/                   # genuinely new items from a weekly ingest run
 ingest/quarantine/            # sources that failed to fetch or parse
+docs/PRODUCT.md               # who it is for, scope and evidence rules
+docs/SECURITY.md              # threat model and security principles
 docs/architecture.md          # target design of the research agent that feeds this repo
 CHANGELOG.md                  # one entry per scan / release
-build/                        # generated reverse views (control -> typologies etc.)
+build/                        # generated reverse views (control -> typologies etc.), with current counts
 tools/validate.py             # integrity + duplicate checks (needs pyyaml)
 tools/check_links.py          # checks typology source URLs; fails on HTTP 404/410
+tools/check_site.py           # uses the built site in Chrome at phone and desktop size
 tools/build_index.py          # regenerates build/
 tools/ingest.py               # fetches public listings and de-duplicates them
 ```
@@ -37,6 +40,7 @@ pip install pyyaml
 python3 tools/validate.py .      # add --strict to fail on warnings
 python3 tools/build_index.py .   # regenerate build/
 ```
+To check a change end to end, including the site in a browser, follow [`.claude/skills/verify/SKILL.md`](.claude/skills/verify/SKILL.md). Claude Code runs it as `/verify`.
 
 ## Ingestion
 The weekly scan's fetch and de-duplication run in GitHub Actions, not in the model. `tools/ingest.py` reads `sources/registry.yaml`, fetches each public feed or listing, and skips anything already recorded in `ingest/seen.json`. New items are written to `ingest/new/YYYY-MM-DD.json`. A failed source is quarantined and does not stop the run.

@@ -14,17 +14,18 @@ pip install pyyaml
 python3 tools/build_site.py          # single generator, re-runnable
 python3 tools/validate.py . --strict
 python3 tools/serve_site.py 8000     # local server; mimics cleanUrls and the vercel.json redirects
+python3 tools/check_site.py          # uses the site in Chrome at phone and desktop size
 ```
 `tools/build_site.py` reads `controls/`, `indicators/`, `typologies/`, `vocab.yaml` and `questionnaire/questions_v2.yaml`, and writes:
-- `data/index.json` small index (about 183 KB raw, 40 KB gzipped): typologies with exposure and consumer scope, indicator and control names, and every typology to indicator to control link. Search, the typology list, reverse views, the mapper and the grid all derive from it.
-- `data/search.json` (about 234 KB raw, 76 KB gzipped) id, name, description and typology key terms; fetched lazily on first focus or keystroke in the Linkage search.
-- `data/t/<ID>.json` one typology's linkage (nodes, per-link controls, contexts, sources; 14 KB at most), fetched on demand.
+- `data/index.json` small index: typologies with exposure and consumer scope, indicator and control names, and every typology to indicator to control link. Search, the typology list, reverse views, the mapper and the grid all derive from it.
+- `data/search.json` id, name, description and typology key terms; fetched lazily on first focus or keystroke in the Linkage search.
+- `data/t/<ID>.json` one typology's linkage (nodes, per-link controls, contexts, sources), fetched on demand.
 - `data/i/<ID>.json`, `data/c/<ID>.json` canonical indicator and control detail, fetched only for the reverse-view drawer.
 - `data/questionnaire.json` questions, options, example profiles.
 - `assets/<name>.<hash>.<ext>` content-hashed copies of `tools/site_src/assets/*`.
 - `*.html` assembled from `tools/site_src/layout.html` and `tools/site_src/pages/*.html`.
 - `sitemap.xml` the three public pages (`/`, `/product`, `/about`).
-The build fails on any unresolved link, any tag value not in `vocab.yaml` (including `consumer_scope`), a question mapping outside its allowed dimensions, or a bad profile. Edit sources in `tools/site_src/`, never the generated files.
+The build prints the size of each data file. It fails on any unresolved link, any tag value not in `vocab.yaml` (including `consumer_scope`), a question mapping outside its allowed dimensions, or a bad profile. Edit sources in `tools/site_src/`, never the generated files.
 
 ## Caching
 Asset filenames carry a content hash and data URLs carry `?v=<data hash>`, so `/assets/*` and `/data/*` are cached as immutable and stale files cannot mix with new HTML (HTML is revalidated on every load by default).

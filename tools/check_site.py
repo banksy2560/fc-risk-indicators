@@ -184,7 +184,7 @@ class Checks:
         self.expect(where, "finished loading", page.js("!document.querySelector('#main .loading')"))
         wide = page.js("""(limit => document.documentElement.scrollWidth <= limit + 1 ? '' :
           document.documentElement.scrollWidth + 'px wide in ' + limit + 'px, widest: ' +
-          [...document.querySelectorAll('body *')].sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right)
+          [...document.querySelectorAll('body *')].filter(e => !e.closest('.drawer')).sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right)
             .slice(0, 3).map(e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.classList[0] ? '.' + e.classList[0] : '')).join(', ')
           )(%s)""" % (page.width if page.mobile else "document.documentElement.clientWidth"))
         self.expect(where, "does not scroll sideways", not wide, wide)

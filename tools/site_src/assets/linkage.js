@@ -32,7 +32,9 @@ let cur = null, M = null, tok = 0, ex = { l: false, r: false };
 
 function parseHash() {
   const o = { id: '', sel: '', cb: null, from: '' };
-  decodeURIComponent(location.hash.slice(1)).split('&').forEach((p, n) => {
+  let h = location.hash.slice(1);
+  try { h = decodeURIComponent(h); } catch (e) {}   // a damaged link (a stray %) is an unknown entry, not an error
+  h.split('&').forEach((p, n) => {
     const [k, v] = p.split('=');
     if (v === undefined) { if (n === 0 && k) o.id = k; } else if (k === 't') o.id = v; else if (k === 'sel') o.sel = v; else if (k === 'from') o.from = v;
     else if (k === 'cb') { const [a, b] = v.split('~'); o.cb = { p: a || '', c: b || '' }; }

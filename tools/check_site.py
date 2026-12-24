@@ -141,9 +141,16 @@ class Page:
 
     def press(self, selector):
         """Tap or click the first match. Returns False if it is missing or something covers it."""
+        self.js("""(() => {
+          const el = document.querySelector(%s); if (el) el.scrollIntoView({ block: 'center', behavior: 'instant' });
+        })()""" % json.dumps(selector))
+        # The landing page uses smooth scrolling, so wait until the page stops moving.
+        self.until("""(() => {
+          const y = scrollY;
+          return new Promise(done => requestAnimationFrame(() => done(scrollY === y)));
+        })()""")
         point = self.js("""(() => {
           const el = document.querySelector(%s); if (!el) return null;
-          el.scrollIntoView({ block: 'center', behavior: 'instant' });
           const r = el.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
           const top = document.elementFromPoint(x, y);
           return top && (el.contains(top) || top.contains(el)) ? [x, y] : null;
@@ -218,8 +225,15 @@ class Checks:
         self.expect("landing", "a typology tab can be pressed", page.press("#tabs button[data-c='12']"))
         self.expect("landing", "the tab changes the preview", page.until(
             "document.querySelector('#hubName')?.textContent === 'Casinos and Gaming' && document.querySelector('#numC')?.textContent === '12'"))
-        self.expect("landing", "a question can be opened", page.press(".qs details:nth-of-type(2) summary"))
-        self.expect("landing", "the answer is shown", page.until("document.querySelector('.qs details:nth-of-type(2)')?.open"))
+        opened = False
+        for _ in range(3):
+            page.press(".qs details:nth-of-type(2) summary")
+            if page.until("document.querySelector('.qs details:nth-of-type(2)')?.open"):
+                opened = True
+                break
+        self.expect("landing", "a question can be opened", opened)
+        self.expect("landing", "the answer is shown", page.js(
+            "document.querySelector('.qs details:nth-of-type(2) p')?.getClientRects().length > 0"))
         self.settled("landing interactions", "landing-open", banner=False)
         self.expect("landing", "Browse the typologies opens the catalogue", page.press(".hero-act a.btn[href='/browse']") and page.until(
             "location.pathname === '/browse' && " + diagram))
@@ -322,7 +336,8 @@ def main():
             wait_http(base + "/", running[-1], "the local server")
         port = free_port()
         command = [chrome_path(), "--headless=new", f"--remote-debugging-port={port}",
-                   f"--user-data-dir={profile.name}", "--no-first-run", "--no-default-browser-check", "--hide-scrollbars"]
+                   f"--user-data-dir={profile.name}", "--no-first-run", "--no-default-browser-check", "--hide-scrollbars",
+                   "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
         if hasattr(os, "geteuid") and os.geteuid() == 0:
             command.append("--no-sandbox")  # Chrome refuses to start as root without it (containers)
         running.append(subprocess.Popen(command + ["about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))

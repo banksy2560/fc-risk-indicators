@@ -9,7 +9,16 @@ const canvas = wrap && wrap.querySelector('canvas');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 720px)').matches;
 let renderer = null;
-try { if (canvas) renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { /* no WebGL: the drawing stays */ }
+/* Probe on a spare canvas. three.js logs a console error if WebGLRenderer itself fails,
+   and the site check treats console errors as failures. The hero canvas stays unused so
+   the static drawing can remain. */
+const webgl = (() => {
+  try {
+    const probe = document.createElement('canvas');
+    return !!(probe.getContext('webgl2') || probe.getContext('webgl'));
+  } catch (e) { return false; }
+})();
+try { if (canvas && webgl) renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { /* no WebGL: the drawing stays */ }
 
 if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));

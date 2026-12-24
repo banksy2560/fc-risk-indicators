@@ -37,7 +37,7 @@ Import the repo, set Root Directory to `site`, Framework Preset "Other", no buil
 Only transform, opacity and clip-path animate; tokens are at the top of `app.css`. Nothing loops: the About diagram fades in and reveals its connectors once (clip-path) when it scrolls into view. Keyboard use (arrows, Enter, Esc) never animates. Under `prefers-reduced-motion` only short opacity fades remain. `data-motion="off"` on `<html>` disables motion.
 
 ## Design tokens
-Light-first SaaS: cool slate ground, white panels, hairline borders, one indigo accent, and one sans family with tightly tracked headings. Hierarchy comes from weight, scale and space. Rounded panels and controls with hairlines and a light card shadow; no gradient text, glows, coloured shadows, uppercase labels or decorative badges. Dark theme remains available.
+Ruled catalogue: the same cool ground, indigo diamond and Public Sans, set as a reference register. Ink rules, a masthead index, ledger rows and square panels replace the earlier soft cards. Hierarchy comes from weight, scale and space. No gradient text, glows, coloured shadows, uppercase labels or decorative badges. Dark theme remains available. Small accent text uses a darker indigo (`--accent-ink`) so it meets 4.5:1; the mark colour stays `#635bff`.
 
 `app.css` starts with the tokens every page uses. Colour goes through `light-dark()`, so one token serves both themes:
 - ground and surfaces: `--bg` (page), `--panel` (lifted: inputs, buttons, popovers, banner), `--panel-2` (hover, selected rows; `--surface-2` is an alias);
@@ -45,7 +45,9 @@ Light-first SaaS: cool slate ground, white panels, hairline borders, one indigo 
 - lines: `--rule` (hairline dividers), `--line` (button, tag and popover outlines), `--rule-strong` (input borders and other UI edges, 3:1 or more);
 - `--accent` (selection bars, connectors, focus), `--link` (link text), `--on-accent`, `--warn` with `--warn-bg` and `--warn-line` (draft and status notices), `--scrim`, `--selection`, `--shadow-pop` (popovers and toast only, neutral).
 
-Type: `--t-caption` 13px, `--t-footnote` 14px, `--t-body` 16px, `--t-title3` 20px, `--t-title2` 28px, `--t-title1` 36 to 56px; weights `--w-strong` 600, `--w-head` 700, `--w-display` 800; tracking `--tr-head` -0.02em and `--tr-display` -0.035em; line heights `--lh-tight`, `--lh-snug`, `--lh-body`. `--display` now points at the same sans as `--ui`. Space: a 4px grid (`--s-1` to `--s-8`). Radii: `--radius-sm` 8px (small buttons, tags), `--radius` 12px (buttons, inputs, popovers, notices), `--radius-lg` 16px (panels and sheets). `--tap` is 40px, 44px on touch screens; `--head-h` is the header height.
+`--accent` is the mark, selection bar, connector and focus colour. `--accent-ink` is the colour for small accent text (kickers, selected domain counts). `--on-accent` is white on the light accent and the dark ground on the dark accent, so a filled button stays readable.
+
+Type: `--t-caption` 13px, `--t-footnote` 14px, `--t-body` 16px, `--t-title3` 20px, `--t-title2` 28px, `--t-title1` about 34 to 56px; weights `--w-strong` 600, `--w-head` 650, `--w-display` 700; tracking `--tr-head` -0.02em and `--tr-display` -0.035em; line heights `--lh-tight`, `--lh-snug`, `--lh-body`. `--display` points at the same sans as `--ui`. Space: a 4px grid (`--s-1` to `--s-8`). Radii: `--radius-sm` 4px, `--radius` 6px, `--radius-lg` 8px. Panels use a square rule rather than a card shadow. `--tap` is 40px, 44px on touch screens; `--head-h` is the header height.
 
 Shared controls: `.btn` (secondary: panel fill, hairline), `.btn.pri` (ink fill, so white on dark and near-black on light; at most one per view), `.btn.quiet` and `.linkbtn` (link-coloured text), `.btn.sm`, `.seg` (segmented control), `summary` (chevron disclosure), inputs and selects (panel fill, 3:1 border, 12px radius, drawn chevron), `.chip`, `.cite` / `.cite.warn`, `.notice` (warm-tinted panel), `.toast`.
 

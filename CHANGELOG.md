@@ -2,6 +2,11 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-24: catalogue redesign
+No catalogue content changed.
+- The site keeps the diamond mark, indigo, Public Sans, light and dark themes, and the draft caveats, and is set as a ruled catalogue: masthead index, full-width search, domain index, ledger list.
+- Contrast, the phone menu's Tab order, mobile layout shift, wrapped domain filters, the details drawer, and the Product mapper heading are fixed.
+
 ## 2026-12-24: browser checks and written principles
 No catalogue content changed.
 - Added `tools/check_site.py`, which uses the built site in Chrome at phone and desktop size, and a `verify` skill that puts every check in one place. The Validate workflow now runs the browser check on each pull request and keeps its screenshots.

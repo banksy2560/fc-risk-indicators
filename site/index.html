@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.d1fbb0d7.png">
 <link rel="preload" href="/assets/public-sans.fd76a14f.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/boot.aa311f6d.js"></script>
-<link rel="stylesheet" href="/assets/app.55aeaa80.css">
+<link rel="stylesheet" href="/assets/app.336e6cc0.css">
 </head>
 <body data-page="index">
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -50,9 +50,11 @@
 <div class="wrap home">
 <header class="intro">
  <div class="intro-top">
-  <p class="kicker">Catalogue</p>
-  <h1 class="pagetitle" id="hero-h">Financial crime red flags, linked to controls.</h1>
-  <p class="lede intro-lede">Browse a typology, then read the indicators you would observe and the controls that can mitigate them.</p>
+  <div class="intro-copy">
+   <p class="kicker">Catalogue</p>
+   <h1 class="pagetitle" id="hero-h">Financial crime red flags, linked to controls.</h1>
+   <p class="lede intro-lede">Browse a typology, then read the indicators you would observe and the controls that can mitigate them.</p>
+  </div>
   <ul class="stats" aria-label="In the catalogue">
    <li><b>124</b> <span>typologies</span></li>
    <li><b>740</b> <span>indicators</span></li>
@@ -83,7 +85,21 @@
    <button type="button" class="btn sm browse-toggle" id="browsetoggle" aria-expanded="true" aria-controls="browsesheet">Hide list</button>
   </div>
   <div class="browse-sheet" id="browsesheet">
-   <div class="domchips" id="domchips" role="toolbar" aria-label="Filter by domain"></div>
+   <div class="domchips" id="domchips" role="toolbar" aria-label="Filter by domain">
+    <button type="button" class="dchip" data-dom="all" aria-pressed="true">All domains <span></span></button>
+    <button type="button" class="dchip" data-dom="money_laundering" aria-pressed="false">Money laundering <span></span></button>
+    <button type="button" class="dchip" data-dom="terrorist_financing" aria-pressed="false">Terrorist financing <span></span></button>
+    <button type="button" class="dchip" data-dom="proliferation_financing" aria-pressed="false">Proliferation financing <span></span></button>
+    <button type="button" class="dchip" data-dom="sanctions" aria-pressed="false">Sanctions evasion <span></span></button>
+    <button type="button" class="dchip" data-dom="fraud" aria-pressed="false">Fraud <span></span></button>
+    <button type="button" class="dchip" data-dom="bribery_corruption" aria-pressed="false">Bribery and corruption <span></span></button>
+    <button type="button" class="dchip" data-dom="tax_evasion" aria-pressed="false">Tax evasion <span></span></button>
+    <button type="button" class="dchip" data-dom="human_trafficking_modern_slavery" aria-pressed="false">Human trafficking and modern slavery <span></span></button>
+    <button type="button" class="dchip" data-dom="environmental_crime" aria-pressed="false">Environmental crime <span></span></button>
+    <button type="button" class="dchip" data-dom="cyber_enabled" aria-pressed="false">Cyber-enabled crime <span></span></button>
+    <button type="button" class="dchip" data-dom="other_predicate" aria-pressed="false">Other predicate offences <span></span></button>
+    <button type="button" class="dchip" data-dom="cross_cutting" aria-pressed="false">Cross-cutting <span></span></button>
+   </div>
    <div class="browse-tools">
     <div class="field grow">
      <label for="tq">Filter this list</label>
@@ -128,7 +144,7 @@
 <nav class="foot-links" aria-label="Footer"><a href="/">Linkage</a><a href="/product">Product mapper</a><a href="/about">About</a><a href="https://github.com/banksy2560/fc-risk-indicators">Source on GitHub</a></nav>
 </div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script defer src="/assets/common.439afb51.js"></script>
-<script defer src="/assets/linkage.3a41ce6b.js"></script>
+<script defer src="/assets/common.2ea082d1.js"></script>
+<script defer src="/assets/linkage.c1bb43a5.js"></script>
 </body>
 </html>

@@ -422,11 +422,14 @@ const GLEDE = 'Every consumer product against every channel. Each cell counts th
 /* both versions of the heading and of the lede share one grid cell and the inactive one is hidden (visibility, so it
    is not read out), so each keeps the height of the taller version and switching tabs never moves the tab row */
 const pair = (el, a) => { if (!el) return null; el.innerHTML = '<span class="swap"><span>' + el.innerHTML + '</span><span>' + esc(a) + '</span></span>'; return el.firstChild; };
+/* visibility:hidden keeps the taller heading's height, but the inactive title must also leave the accessibility tree */
+const hideSwap = p => { if (!p) return; const on = p.dataset.on || '1'; p.children[0].setAttribute('aria-hidden', on === '2' ? 'true' : 'false'); p.children[1].setAttribute('aria-hidden', on === '1' ? 'true' : 'false'); };
 const H1P = pair(H1, GH1), LEDEP = pair(LEDE, GLEDE);
+hideSwap(H1P); hideSwap(LEDEP);
 function barFor() {
   const g = S.g;
   $('#prof').closest('.field').hidden = g; $('#reset').hidden = g; $('#profnote').hidden = g;
-  [H1P, LEDEP].forEach(p => { if (p) p.dataset.on = g ? '2' : '1'; });
+  [H1P, LEDEP].forEach(p => { if (p) { p.dataset.on = g ? '2' : '1'; hideSwap(p); } });
   document.title = g ? 'Product by channel grid | ' + DOCT : DOCT;
 }
 function setTab(g) { S.g = g; save(); applyTab(); }

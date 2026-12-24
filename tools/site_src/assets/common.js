@@ -163,7 +163,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const top = document.querySelector('.top'), b = top && top.querySelector('.menu');
   if (!b) return;
   const set = open => { top.classList.toggle('menu-open', open); b.setAttribute('aria-expanded', open); };
-  b.addEventListener('click', () => set(!top.classList.contains('menu-open')));
+  b.addEventListener('click', () => {
+    const open = !top.classList.contains('menu-open');
+    set(open);
+    /* Forward Tab from the menu button used to skip the links, because the nav sits before the button in the DOM. */
+    if (open) { const first = top.querySelector('nav a'); if (first) first.focus(); }
+  });
   document.addEventListener('click', e => { if (!top.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('menu-open')) { set(false); b.focus(); } });
   matchMedia('(min-width:761px)').addEventListener('change', e => { if (e.matches) set(false); });

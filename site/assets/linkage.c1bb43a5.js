@@ -167,9 +167,12 @@ const browseMq = matchMedia('(max-width:980px)');
 function syncBrowse() {
   const sheet = $('#browsesheet'), btn = $('#browsetoggle');
   if (!sheet || !btn) return;
-  if (!browseMq.matches) { sheet.hidden = false; btn.hidden = true; btn.setAttribute('aria-expanded', 'true'); if (swrap && S.mode === 't') swrap.hidden = false; return; }
+  const browse = $('#browse');
+  if (!browseMq.matches) { sheet.hidden = false; btn.hidden = true; btn.setAttribute('aria-expanded', 'true'); if (browse) browse.classList.add('browse-open'); if (picker) picker.classList.add('browse-open'); if (swrap && S.mode === 't') swrap.hidden = false; return; }
   btn.hidden = false;
   sheet.hidden = !browseOpen;
+  if (browse) browse.classList.toggle('browse-open', browseOpen);
+  if (picker) picker.classList.toggle('browse-open', browseOpen && S.mode === 't');
   if (swrap) swrap.hidden = !browseOpen || S.mode !== 't';
   btn.setAttribute('aria-expanded', String(browseOpen));
   btn.textContent = browseOpen ? 'Hide list' : 'Browse typologies';
@@ -903,7 +906,8 @@ const boot = applyHash();
 if (boot === 'missing') showMissing(parseHash().id);
 else {
   if (boot !== 'ok') S = { mode: 't', id: DEFAULT, sel: null, want: '', from: '' };
-  if (browseMq.matches && boot === 'ok') browseOpen = false;
+  /* On a phone the typology list starts collapsed, so the linkage is on the first screens. Browse typologies opens it. */
+  if (browseMq.matches) browseOpen = false;
   render(true).then(() => { if (browseMq.matches && boot === 'ok') reveal($('#linkage')); });
 }
 const finder = $('.finder');

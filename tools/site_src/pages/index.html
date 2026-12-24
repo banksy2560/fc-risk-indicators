@@ -7,9 +7,11 @@ scripts: linkage.js
 <div class="wrap home">
 <header class="intro">
  <div class="intro-top">
-  <p class="kicker">Catalogue</p>
-  <h1 class="pagetitle" id="hero-h">Financial crime red flags, linked to controls.</h1>
-  <p class="lede intro-lede">Browse a typology, then read the indicators you would observe and the controls that can mitigate them.</p>
+  <div class="intro-copy">
+   <p class="kicker">Catalogue</p>
+   <h1 class="pagetitle" id="hero-h">Financial crime red flags, linked to controls.</h1>
+   <p class="lede intro-lede">Browse a typology, then read the indicators you would observe and the controls that can mitigate them.</p>
+  </div>
   <ul class="stats" aria-label="In the catalogue">
    <li><b>{{N_TYP}}</b> <span>typologies</span></li>
    <li><b>{{N_IND}}</b> <span>indicators</span></li>
@@ -40,7 +42,21 @@ scripts: linkage.js
    <button type="button" class="btn sm browse-toggle" id="browsetoggle" aria-expanded="true" aria-controls="browsesheet">Hide list</button>
   </div>
   <div class="browse-sheet" id="browsesheet">
-   <div class="domchips" id="domchips" role="toolbar" aria-label="Filter by domain"></div>
+   <div class="domchips" id="domchips" role="toolbar" aria-label="Filter by domain">
+    <button type="button" class="dchip" data-dom="all" aria-pressed="true">All domains <span></span></button>
+    <button type="button" class="dchip" data-dom="money_laundering" aria-pressed="false">Money laundering <span></span></button>
+    <button type="button" class="dchip" data-dom="terrorist_financing" aria-pressed="false">Terrorist financing <span></span></button>
+    <button type="button" class="dchip" data-dom="proliferation_financing" aria-pressed="false">Proliferation financing <span></span></button>
+    <button type="button" class="dchip" data-dom="sanctions" aria-pressed="false">Sanctions evasion <span></span></button>
+    <button type="button" class="dchip" data-dom="fraud" aria-pressed="false">Fraud <span></span></button>
+    <button type="button" class="dchip" data-dom="bribery_corruption" aria-pressed="false">Bribery and corruption <span></span></button>
+    <button type="button" class="dchip" data-dom="tax_evasion" aria-pressed="false">Tax evasion <span></span></button>
+    <button type="button" class="dchip" data-dom="human_trafficking_modern_slavery" aria-pressed="false">Human trafficking and modern slavery <span></span></button>
+    <button type="button" class="dchip" data-dom="environmental_crime" aria-pressed="false">Environmental crime <span></span></button>
+    <button type="button" class="dchip" data-dom="cyber_enabled" aria-pressed="false">Cyber-enabled crime <span></span></button>
+    <button type="button" class="dchip" data-dom="other_predicate" aria-pressed="false">Other predicate offences <span></span></button>
+    <button type="button" class="dchip" data-dom="cross_cutting" aria-pressed="false">Cross-cutting <span></span></button>
+   </div>
    <div class="browse-tools">
     <div class="field grow">
      <label for="tq">Filter this list</label>

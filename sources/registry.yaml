@@ -10,7 +10,7 @@ meta:
     those elements. prefilter.keep is a list of regular expressions; a match keeps the item. Each
     source may set drop to id/pattern pairs matched against the title and the URL. A dropped item
     is counted and recorded as seen, and is not opened on the pull request.
-  updated: '2026-12-18'
+  updated: '2026-12-24'
   status_values:
   - extracted
   - source_update_only
@@ -835,7 +835,10 @@ queue:
   - IND-TXN-179
   - IND-TXN-181
   - IND-TXN-182
-  note: 'AUSTRAC and Fintel Alliance financial crime guide. Added on 2026-12-23 as the in-scope source for indicators first drafted from the FINTRAC alert. Excerpts were checked through a web reader; the PDF could not be downloaded from this environment, so no snapshot hash is recorded.'
+  snapshot:
+    sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+    of: pdf_bytes
+  note: 'AUSTRAC and Fintel Alliance financial crime guide. Added on 2026-12-23 as the in-scope source for indicators first drafted from the FINTRAC alert. PDF downloaded and hashed on 2026-12-24.'
 - id: AUSTRAC-2019-CSE-INDICATORS
   source_id: SRC-AUSTRAC
   title: 'Combating the sexual exploitation of children for financial gain: Activity indicators'
@@ -845,4 +848,95 @@ queue:
   status: extracted
   indicators:
   - IND-TXN-178
-  note: 'AUSTRAC / Fintel Alliance activity indicators (November 2019). Excerpt checked through a web reader; no snapshot hash. The report says there is no pattern in the timing of payments, which is why IND-TXN-177 was removed.'
+  note: 'AUSTRAC / Fintel Alliance activity indicators (November 2019). Excerpt checked through a web reader; no snapshot hash. The report says there is no pattern in the timing of payments, which is why IND-TXN-177 was removed. FATF 2025 lists late-night or early-morning timing; that later source is recorded on IND-TXN-191 and is not used alone.'
+- id: AUSTRAC-2024-STUDENT-MULES
+  source_id: SRC-AUSTRAC
+  title: 'Financial crime guide: Combating the exploitation of international students as money mules'
+  url: https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf
+  published: 2024-06
+  retrieved: '2026-12-24'
+  snapshot:
+    sha256: ba1fdb6902299c1b44a0ba489b95b558f87401b7d96d21a05d8873a2e4381b15
+    of: pdf_bytes
+  status: extracted
+  indicators:
+  - IND-BEH-138
+  - IND-TXN-187
+  note: AUSTRAC / Fintel Alliance guide, June 2024. Landing page last updated 30 Mar 2026.
+- id: AUSTRAC-2026-BANKING-INDICATORS
+  source_id: SRC-AUSTRAC
+  title: Indicators of suspicious activity for the banking sector
+  url: https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector
+  published: '2026-12-07'
+  retrieved: '2026-12-24'
+  snapshot:
+    sha256: fa08f79a47cc2288a440665984872434ce951a5ea0a0123b4ca21b097a2031ec
+    of: extracted_text
+  status: extracted
+  indicators:
+  - IND-DOC-073
+  - IND-TXN-187
+  - IND-PRD-077
+  note: Page last updated 7 Dec 2026. Retrieved in headed Chrome because the ordinary fetch returned an interstitial.
+- id: AUSTRAC-2026-CSE-POSTER
+  source_id: SRC-AUSTRAC
+  title: Child sexual exploitation (CSE) risk indicators
+  url: https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf
+  published: 2026-09
+  retrieved: '2026-12-24'
+  snapshot:
+    sha256: 1358b66988580e061b0483d0fd0acad04829079e9bffe426fce568727b754adb
+    of: pdf_bytes
+  status: extracted
+  indicators:
+  - IND-PRD-078
+  - IND-PRD-079
+- id: AUSTRAC-2026-CSE-MYTHS
+  source_id: SRC-AUSTRAC
+  title: 'Child sexual exploitation: common myths and facts'
+  url: https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_myth_vs_fact_2026.pdf
+  published: 2026-09
+  retrieved: '2026-12-24'
+  snapshot:
+    sha256: efb2ba629c6f1d19cd7b7dcbd44ef9ea5d4c7fcc49536911e1574f8610a3716a
+    of: pdf_bytes
+  status: source_update_only
+  indicators: []
+  note: Used as typology context on HT-OCSE. No separate indicator; the poster restates that small amounts and single indicators are not conclusive.
+- id: AUSTRAC-2023-HUNTSMAN
+  source_id: SRC-AUSTRAC
+  title: AUSTRAC, AFP, ACCCE and industry partners team up to fight child exploitation
+  url: https://www.austrac.gov.au/news-and-media/article/austrac-afp-accce-and-industry-partners-team-fight-child-exploitation
+  published: '2023-04-20'
+  retrieved: '2026-12-24'
+  snapshot:
+    sha256: 8990bfa69d498eeb8d736f7bcec4ec5de6a71513ecb856eeb5e622d0a13724f3
+    of: extracted_text
+  status: source_update_only
+  indicators: []
+  note: Operation Huntsman article. Cited on HT-SEXTORT. No new indicator; mule movement of sextortion proceeds is already covered.
+- id: FATF-2025-OCSE
+  source_id: SRC-FATF
+  title: Detecting, Disrupting and Investigating Online Child Sexual Exploitation
+  url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
+  published: 2025
+  retrieved: '2026-12-24'
+  status: extracted
+  indicators:
+  - IND-TXN-191
+  - IND-TXN-192
+  - IND-CPT-073
+  - IND-CPT-074
+  - IND-PRD-078
+  - IND-BEH-139
+  - IND-TXN-188
+  note: Report text retrieved on 2026-12-24. The PDF returned HTTP 403 to scripted download, so no snapshot hash is recorded.
+- id: NCA-2026-LIVESTREAM-BANKS
+  source_id: SRC-NCA
+  title: NCA launches initiative with banks to stop criminals who livestream child sexual abuse
+  url: https://www.nationalcrimeagency.gov.uk/news/nca-launches-initiative-with-banks-to-stop-criminals-who-livestream-child-sexual-abuse
+  published: '2026-05-18'
+  retrieved: '2026-12-24'
+  status: source_update_only
+  indicators: []
+  note: Cited on HT-OCSE. The release describes a bank alert and does not list new operational red flags.

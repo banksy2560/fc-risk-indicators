@@ -52,7 +52,10 @@ typology:
   - 'UK FCA, Firms crack down on money mules but need to do more (2026-09-23) <https://www.fca.org.uk/news/press-releases/firms-crack-down-money-mules-need-do-more>
     [agent-retrieved 2026-12-18]'
   - 'AUSTRAC, Combating the exploitation of international students as money mules <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/combating-exploitation-international-students-money-mules>
-    [agent-reviewed]'
+    [agent-retrieved 2026-12-24]'
+  - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the exploitation of international students
+    as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>
+    [agent-retrieved 2026-12-24]'
   indicators:
   - ref: IND-TXN-001
     legacy_id: ML-MULE-001
@@ -79,8 +82,9 @@ typology:
       Profile, visa status or nationality alone is not a ground for suspicion.
     name_in_typology: Account holder profile matches common recruitment demographics
     references:
-    - 'AUSTRAC, Combating the exploitation of international students as money mules <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/combating-exploitation-international-students-money-mules>
-      [agent-reviewed]'
+    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the exploitation of international students
+      as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>
+      [agent-retrieved 2026-12-24]'
     false_positive_context: Profile alone is not suspicious and must not drive discrimination.
     controls:
     - CTL-042
@@ -172,3 +176,26 @@ typology:
     controls:
     - CTL-051
     - CTL-103
+  - ref: IND-BEH-138
+    context: AUSTRAC describes accounts bought from students who are leaving Australia. Travel spend is
+      followed by a pause, then the online banking profile is used to open further accounts.
+    false_positive_context: Students commonly travel home at the end of a course.
+    controls:
+    - CTL-054
+    - CTL-017
+    - CTL-042
+    references:
+    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the exploitation of international students
+      as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-TXN-187
+    context: AUSTRAC records low-value test remittances, usually under $10, on fraud and scam-related
+      student mule accounts.
+    false_positive_context: Customers send small test remittances.
+    controls:
+    - CTL-037
+    - CTL-054
+    references:
+    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the exploitation of international students
+      as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>
+      [agent-retrieved 2026-12-24]'

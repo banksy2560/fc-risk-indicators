@@ -2,6 +2,28 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-24: retrieved sources for the identity and child-exploitation briefings
+Scope: the two 18 Dec 2026 research briefings, limited to primary documents retrieved on this date. Existing typology and indicator ids were kept. No new statistic was written that is not in a retrieved page or PDF. AIC T&I 718 could not be retrieved, so its Australia-Philippines value bands were not added. Every touched entry stays `status: draft` and `review.state: unreviewed`.
+
+Added
+- 17 canonical indicators: IND-BEH-137 (payments from a family member's or friend's account), IND-BEH-138 (travel spend, a pause, then new accounts opened online), IND-BEH-139 (spyware or surveillance apps), IND-TXN-187 (low-value test payment or remittance), IND-TXN-188 (payments to the same overseas recipient over months or years), IND-TXN-189 (SIM or phone purchases in a higher-risk country), IND-TXN-190 (young recipient paid by unrelated people), IND-TXN-191 (late-night or early-morning transfers to a higher-risk jurisdiction), IND-TXN-192 (young customer's funds depleted within hours), IND-PRD-076 (mobile wallets or frequent low-value digital spend), IND-PRD-077 (travel money card for a higher-risk country), IND-PRD-078 (repeated gift card, gaming credit or top-up payments), IND-PRD-079 (several payment channels used by one customer), IND-GEO-049 (transit-country spend then a higher-risk destination), IND-CPT-073 (remittances withdrawn immediately), IND-CPT-074 (high volume of payments to social media or creator platforms), IND-DOC-073 (stolen identity documents used to access an existing account).
+- 24 typology-indicator links: 13 on HT-OCSE, 4 on HT-SEXTORT, 3 on FR-ATO, 2 on FR-IDT and 2 on ML-MULE. FR-ATO also gained AUSTRAC banking-indicator context on the existing IND-CUS-014 link.
+
+Updated
+- Snapshot hashes added to the AUSTRAC 2022 child-exploitation guide evidence on IND-BEH-133, IND-BEH-134, IND-BEH-135, IND-CPT-069, IND-CPT-070, IND-CPT-072, IND-GEO-047, IND-TXN-176, IND-TXN-179, IND-TXN-181 and IND-TXN-182. The PDF was downloaded on this date.
+- HT-OCSE cites the retrieved FATF 2025 report, the 2026 AUSTRAC posters, the AUSTRAC banking indicators page and the NCA bank-initiative release. HT-OCSE context on IND-TXN-176 and IND-TXN-182 now includes AUSTRAC amount, rounding, Philippines and doll-supplier details from the 2022 guide.
+- HT-SEXTORT cites the retrieved FATF report, the AUSTRAC 2022 guide and the Operation Huntsman article. IND-TXN-183 context now includes AUSTRAC's $50 to $1,500 total-payment range.
+- ML-MULE cites the retrieved AUSTRAC 2024 student money-mule guide. The landing page is no longer tagged only as reviewed.
+- FR-ATO and FR-IDT cite the AUSTRAC banking indicators page, updated 7 Dec 2026.
+- `sources/registry.yaml`: publications recorded for the sources above. `build/` and `site/` regenerated.
+
+Not added
+- Session-cookie replay, behavioural-biometric shift, a limit increase immediately before a new payee, and a savings or offset sweep: still not in a retrieved primary document.
+- AIC T&I 718 value and age findings: the AIC site did not respond.
+- IND-TXN-177 was not restored under its old id. FATF's timing indicator is IND-TXN-191, with the AUSTRAC 2019 "no timing pattern" finding kept in the false-positive note.
+
+Primary sources retrieved 2026-12-24: AUSTRAC / Fintel Alliance child sexual exploitation guide (Dec 2022); AUSTRAC student money-mule guide (Jun 2024); AUSTRAC banking suspicious-activity indicators (updated 7 Dec 2026); AUSTRAC CSE risk-indicator and myths posters (Sep 2026); AUSTRAC Operation Huntsman article (20 Apr 2023); FATF OCSE report (2025); UK NCA livestreaming bank initiative (18 May 2026).
+
 ## 2026-12-24: browser checks and written principles
 No catalogue content changed.
 - Added `tools/check_site.py`, which uses the built site in Chrome at phone and desktop size, and a `verify` skill that puts every check in one place. The Validate workflow now runs the browser check on each pull request and keeps its screenshots.

@@ -2682,6 +2682,9 @@ indicators:
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
     published: '2022-12'
     retrieved: '2026-12-23'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
     excerpt: 'Payments for virtual private networks can be an indicator of a child offender'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
@@ -2729,6 +2732,9 @@ indicators:
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
     published: '2022-12'
     retrieved: '2026-12-23'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
     excerpt: 'purchases on online gaming platforms or gaming stores'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
@@ -2776,6 +2782,9 @@ indicators:
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
     published: '2022-12'
     retrieved: '2026-12-23'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
     excerpt: 'payments to vendors supplying software for capturing video from websites or social media platforms'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
@@ -2836,3 +2845,129 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-18-briefing
+- id: IND-BEH-137
+  name: "Payments sent from a family member's or friend's account"
+  description: 'The customer uses an account belonging to a family member or friend, which they can access, to send payments.'
+  category: behavioural
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - investigator_judgement
+  data_sources:
+  - account_mandates
+  - kyc_file
+  - payment_data
+  false_positive_notes: "Family members commonly operate shared accounts. The concern is use of another person's account together with other indicators."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
+    excerpt: 'may use the account of a family member or friend that they have access to in order to send payments.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing
+- id: IND-BEH-138
+  name: 'Account travel spend, a pause, then new accounts opened online'
+  description: 'A customer buys plane tickets or other travel, activity then pauses, and shortly afterwards the online banking profile is used to open further accounts.'
+  category: behavioural
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  - kyc_review
+  data_sources:
+  - card_transactions
+  - account_opening_records
+  - session_logs
+  false_positive_notes: 'Students and temporary residents commonly travel home. The later online opening of further accounts is the distinguishing step.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - money_laundering/ML-MULE
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Financial crime guide: Combating the exploitation of international students as money mules'
+    url: https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf
+    published: '2024-06'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: ba1fdb6902299c1b44a0ba489b95b558f87401b7d96d21a05d8873a2e4381b15
+      of: pdf_bytes
+    excerpt: 'Purchases for plane tickets and travel-related expenses may be seen before activity temporarily ceases, indicating the individual has departed Australia. Shortly after, online banking profiles are used by the network to open new accounts, indicating they are under the control of the criminal network.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing
+- id: IND-BEH-139
+  name: 'Spyware or surveillance applications purchased'
+  description: 'The customer pays for spyware or surveillance applications.'
+  category: behavioural
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  - investigator_judgement
+  data_sources:
+  - card_transactions
+  - merchant_data
+  false_positive_notes: 'Parental-control and device-management apps are lawful. Read with other indicators and the customer profile.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  - human_trafficking_modern_slavery/HT-SEXTORT
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
+    excerpt: 'purchase of spyware applications'
+    extraction_confidence: high
+  - source_id: SRC-FATF
+    authority: Financial Action Task Force (FATF)
+    source_type: standard_setter
+    publication: 'Detecting, Disrupting and Investigating Online Child Sexual Exploitation'
+    url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
+    published: '2025'
+    retrieved: '2026-12-24'
+    excerpt: 'Acquisition of spyware or surveillance applications.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing

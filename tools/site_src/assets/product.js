@@ -162,7 +162,7 @@ function chipsFor(r, C) {
 function card(t, inner, kind, hid) {
   const off = S.x.has(t.id), nm = '<span class="sr"> ' + esc(t.n) + '</span>';
   return '<article class="mcard' + (off ? ' off' : '') + '" data-t="' + t.id + '"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span class="nm" dir="auto">' + esc(t.n) + '</span></h4><div class="acts">' +
-    '<a class="btn quiet sm" href="/#' + t.id + '" data-focus="open-' + t.id + '">Open linkage' + nm + '</a>' +
+    '<a class="btn quiet sm" href="/browse#' + t.id + '" data-focus="open-' + t.id + '">Open linkage' + nm + '</a>' +
     (kind === 'manual' ? '<button type="button" class="btn quiet sm sub" data-rm="' + t.id + '" data-focus="rm-' + t.id + '">Remove' + nm + '</button>' :
       kind === 'plain' ? '' : '<button type="button" class="btn quiet sm sub" data-tog="' + t.id + '" data-focus="tog-' + t.id + '">' + (off ? 'Include' : 'Exclude') + nm + '</button>') +
     '</div></div><p class="dom">' + (off ? '<b class="offtag">Excluded from export</b> ' : '') + esc(lab.dom[t.d] || '') + ' · ' + nOf(t.ni, 'indicator') + ' · ' + nOf(t.nc, 'control') + '</p>' + (inner ? '<div class="why">' + inner + '</div>' : '') + '</article>';
@@ -316,13 +316,13 @@ function gridHtml() {
     const body = groups.map(x => {
       const cards = x.ts.map(t => {
         const hid = fold && !all && k++ >= GFOLD;
-        return '<article class="mcard"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span class="nm" dir="auto">' + esc(t.n) + '</span></h4><div class="acts"><a class="btn quiet sm" href="/#' + t.id + '">Open linkage<span class="sr"> ' + esc(t.n) + '</span></a></div></div><p class="dom">' + nOf(t.ni, 'indicator') + ' · ' + nOf(t.nc, 'control') + '</p></article>';
+        return '<article class="mcard"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span class="nm" dir="auto">' + esc(t.n) + '</span></h4><div class="acts"><a class="btn quiet sm" href="/browse#' + t.id + '">Open linkage<span class="sr"> ' + esc(t.n) + '</span></a></div></div><p class="dom">' + nOf(t.ni, 'indicator') + ' · ' + nOf(t.nc, 'control') + '</p></article>';
       });
       const allHid = cards.every(h => h.startsWith('<article class="mcard" hidden'));
       return '<section class="gdom"' + (allHid ? ' hidden' : '') + '><h3 class="gdh">' + esc(lab.dom[x.d] || x.d) + ' <span class="n">(' + x.ts.length + ')</span></h3><div class="rows">' + cards.join('') + '</div></section>';
     }).join('');
     h += '<div class="glist" id="glist" tabindex="-1"><h2>' + esc(lab.cp[p]) + ' via ' + esc(lab.cc[c]) + ' <span class="n">(' + l.length + ')</span></h2>' +
-      '<p class="acts"><button type="button" class="btn quiet sm" data-backgrid data-focus="backgrid">Back to grid</button><a class="btn sm" href="/#cb=' + p + '~' + c + '">Browse in the linkage view</a><button type="button" class="btn sm" data-assess="' + p + '~' + c + '">Assess this product</button></p>' +
+      '<p class="acts"><button type="button" class="btn quiet sm" data-backgrid data-focus="backgrid">Back to grid</button><a class="btn sm" href="/browse#cb=' + p + '~' + c + '">Browse in the linkage view</a><button type="button" class="btn sm" data-assess="' + p + '~' + c + '">Assess this product</button></p>' +
       '<div id="glbody">' + body + '</div>' +
       (fold ? '<button type="button" class="more gmore" data-gmore aria-controls="glbody" aria-expanded="' + all + '" data-focus="gmore">' + (all ? 'Show fewer' : 'Show all ' + l.length + ' typologies') + '</button>' : '') + '</div>';
   } else h += '<p class="note gsel">Select a cell to list its typologies.</p>';

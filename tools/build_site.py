@@ -11,6 +11,7 @@ Reads controls/, indicators/, typologies/, vocab.yaml and questionnaire/question
   site/data/questionnaire.json questions, options and example profiles, validated against vocab.yaml
   site/assets/<name>.<hash>.<ext>  content-hashed copies of tools/site_src/assets/*
   site/*.html                  pages assembled from tools/site_src/layout.html + pages/*.html
+                               (pages/index.html is the standalone landing page and is written as-is)
 Needs only pyyaml. Usage: python3 tools/build_site.py [repo_root]
 The questionnaire is built from questionnaire/questions_v2.yaml (consumer-bank scope); the old v1 file is ignored.
 The build exits non-zero on any unresolved link or any tag value that is not in vocab.yaml.
@@ -347,21 +348,45 @@ def main():
                  b''.join(open(f, 'rb').read() for f in sorted(glob.glob(os.path.join(SITE, 'data', 't', '*.json')))))
 
     # ---- content-hashed assets
+    # ES modules import each other by file name, so a module is rewritten to the hashed
+    # names of the files it imports, then hashed itself. Leaves first.
     amap = {}
     os.makedirs(os.path.join(SITE, 'assets'))
     asset_files = sorted(glob.glob(os.path.join(SRC, 'assets', '*')))
-    font_name = None
-    for f in asset_files:
-        if os.path.basename(f) == 'public-sans.woff2':
-            font_name = 'public-sans.%s.woff2' % hash8(open(f, 'rb').read())
-    for f in asset_files:
-        raw = open(f, 'rb').read()
-        base, ext = os.path.splitext(os.path.basename(f))
-        if os.path.basename(f) == 'app.css' and font_name:
-            raw = raw.replace(b'public-sans.woff2', font_name.encode('ascii'))
-        out = '%s.%s%s' % (base, hash8(raw), ext)
+    raws = {os.path.basename(f): open(f, 'rb').read() for f in asset_files}
+    font_name = 'public-sans.%s.woff2' % hash8(raws['public-sans.woff2']) if 'public-sans.woff2' in raws else None
+    geist_name = 'geist.%s.woff2' % hash8(raws['geist.woff2']) if 'geist.woff2' in raws else None
+    if font_name and 'app.css' in raws:
+        raws['app.css'] = raws['app.css'].replace(b'public-sans.woff2', font_name.encode('ascii'))
+    if geist_name and 'landing.css' in raws:
+        raws['landing.css'] = raws['landing.css'].replace(b'geist.woff2', geist_name.encode('ascii'))
+
+    def hashed_name(name, raw):
+        base, ext = os.path.splitext(name)
+        return '%s.%s%s' % (base, hash8(raw), ext)
+
+    def publish(name, raw):
+        out = hashed_name(name, raw)
         open(os.path.join(SITE, 'assets', out), 'wb').write(raw)
-        amap[os.path.basename(f)] = '/assets/' + out
+        amap[name] = '/assets/' + out
+        return out
+
+    module_order = ['three.core.min.js', 'three.module.min.js', 'RoomEnvironment.js', 'RoundedBoxGeometry.js', 'landing-3d.js']
+    for name in raws:
+        if name not in module_order:
+            publish(name, raws[name])
+    publish('three.core.min.js', raws['three.core.min.js'])
+    core = os.path.basename(amap['three.core.min.js'])
+    raws['three.module.min.js'] = raws['three.module.min.js'].replace(b'./three.core.js', ('./' + core).encode('ascii'))
+    module = publish('three.module.min.js', raws['three.module.min.js'])
+    for name in ('RoomEnvironment.js', 'RoundedBoxGeometry.js'):
+        raws[name] = raws[name].replace(b"from 'three'", ("from './%s'" % module).encode('ascii'))
+        publish(name, raws[name])
+    raws['landing-3d.js'] = (raws['landing-3d.js']
+        .replace(b"'./three.module.min.js'", ("'./%s'" % module).encode('ascii'))
+        .replace(b"'./RoomEnvironment.js'", ("'./%s'" % os.path.basename(amap['RoomEnvironment.js'])).encode('ascii'))
+        .replace(b"'./RoundedBoxGeometry.js'", ("'./%s'" % os.path.basename(amap['RoundedBoxGeometry.js'])).encode('ascii')))
+    publish('landing-3d.js', raws['landing-3d.js'])
 
     # ---- pages
     layout = open(os.path.join(SRC, 'layout.html'), encoding='utf-8').read()
@@ -373,19 +398,22 @@ def main():
         for line in m.group(1).splitlines():
             k, _, v = line.partition(':'); meta[k.strip()] = v.strip()
         name = os.path.basename(f)[:-5]
-        scripts = ''.join('<script defer src="{{ASSET:%s}}"></script>' % s.strip() for s in meta.get('scripts', '').split(',') if s.strip())
-        page = layout
-        nav = meta.get('nav', '')
-        page = re.sub(r' data-nav="([^"]*)"', lambda mm: ' aria-current="page"' if mm.group(1) == nav else '', page)
         url = BASE_URL + ('/' if name == 'index' else '/' + name)
         canon = ('<meta name="robots" content="noindex">' if meta.get('noindex') else
                  '<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">' % (url, url))
-        vals = {'{{CANON}}': canon, '{{BASE}}': BASE_URL, '{{TITLE}}': meta['title'], '{{DESC}}': meta['description'], '{{PAGE}}': name,
-                '{{SCRIPTS}}': scripts, '{{DVER}}': dver,
-                '{{N_TYP}}': f'{len(typ):,}', '{{N_IND}}': f'{len(ind):,}', '{{N_CTL}}': f'{len(ctl):,}', '{{BODY}}': raw[m.end():]}
-        for _ in range(2):
-            for k, v in vals.items():
-                page = page.replace(k, v)
+        if meta.get('standalone'):
+            page = raw[m.end():].replace('{{CANON}}', canon).replace('{{BASE}}', BASE_URL)
+        else:
+            scripts = ''.join('<script defer src="{{ASSET:%s}}"></script>' % s.strip() for s in meta.get('scripts', '').split(',') if s.strip())
+            page = layout
+            nav = meta.get('nav', '')
+            page = re.sub(r' data-nav="([^"]*)"', lambda mm: ' aria-current="page"' if mm.group(1) == nav else '', page)
+            vals = {'{{CANON}}': canon, '{{BASE}}': BASE_URL, '{{TITLE}}': meta['title'], '{{DESC}}': meta['description'], '{{PAGE}}': name,
+                    '{{SCRIPTS}}': scripts, '{{DVER}}': dver,
+                    '{{N_TYP}}': f'{len(typ):,}', '{{N_IND}}': f'{len(ind):,}', '{{N_CTL}}': f'{len(ctl):,}', '{{BODY}}': raw[m.end():]}
+            for _ in range(2):
+                for k, v in vals.items():
+                    page = page.replace(k, v)
         page = re.sub(r'\{\{ASSET:([^}]+)\}\}', lambda mm: amap.get(mm.group(1)) or problems.append('missing asset ' + mm.group(1)) or '', page)
         left = re.findall(r'\{\{[A-Za-z_:.-]+\}\}', page)
         if left:
@@ -397,6 +425,7 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         '  <url><loc>%s/</loc></url>' % BASE_URL,
+        '  <url><loc>%s/browse</loc></url>' % BASE_URL,
         '  <url><loc>%s/product</loc></url>' % BASE_URL,
         '  <url><loc>%s/about</loc></url>' % BASE_URL,
         '</urlset>',

@@ -2,11 +2,12 @@
 
 Plain static site, no framework and no build step on the host. The generated output in this folder is committed and deployed as is. Two jobs only:
 
-- `/` Linkage: a hub-and-spoke diagram. The typology is a card in the centre, its indicators (what you would observe) on the left, its controls (what mitigates) on the right. Click an indicator to trace the controls linked to it in this typology, or a control to trace its indicators. A slim drawer holds descriptions, typology-specific context, false-positive notes, sources with status tags and "also used in N typologies" pivots. Search an indicator or control to get the same diagram with that item in the centre and every typology it appears in on the left. Domain chips, an instant list filter, and a "Consumer bank view" (product and channel) narrow the grouped typology list; active filters appear as chips. Copy link and CSV export act on what is displayed.
+- `/` Landing page: the front door. Hero, typology preview, how the catalogue works, domains, the product mapper, draft status, questions, and links into the catalogue. The 3D model is self-hosted three.js; if WebGL or JavaScript is unavailable the static drawing stays. Old catalogue addresses of the form `/#…` and `/?…` are sent on to `/browse` with the hash and query kept.
+- `/browse` Linkage: a hub-and-spoke diagram. The typology is a card in the centre, its indicators (what you would observe) on the left, its controls (what mitigates) on the right. Click an indicator to trace the controls linked to it in this typology, or a control to trace its indicators. A slim drawer holds descriptions, typology-specific context, false-positive notes, sources with status tags and "also used in N typologies" pivots. Search an indicator or control to get the same diagram with that item in the centre and every typology it appears in on the left. Domain chips, an instant list filter, and a "Consumer bank view" (product and channel) narrow the grouped typology list; active filters appear as chips. Copy link and CSV export act on what is displayed.
 - `/product` Product mapper (consumer bank): pick one of 7 products, tick the channels (4), answer only the questions that apply, and see typologies as Strong / Possible / Base fit (specificity of fit, not risk). Also a 7 x 4 product-by-channel grid, manual include/exclude, "Open linkage", and a product pack CSV. Everything runs in the browser; state lives in the URL hash and `localStorage`. A fresh visit without a hash starts blank and offers Resume / Forget for the saved answers.
 - `/about` status, how linking works, how the mapper works and its limits, citation tags, licences.
 
-Old routes redirect (see `vercel.json`): `/typologies`, `/indicators`, `/controls`, `/explorer`, `/relationships`, `/coverage` go to `/`; the hash is kept, so `/controls#CTL-012` lands on `/#CTL-012`.
+Old routes redirect (see `vercel.json`): `/typologies`, `/indicators`, `/controls`, `/explorer`, `/relationships`, `/coverage` go to `/browse`; the hash is kept, so `/controls#CTL-012` lands on `/browse#CTL-012`. Shared catalogue links that still use `/` (`/#ML-MULE`, `/?…`) are forwarded to `/browse` by the landing page, with the hash and query unchanged. The catalogue writes its state in the hash on `/browse`, and Copy link uses that path.
 
 ## Rebuild
 ```
@@ -23,8 +24,8 @@ python3 tools/check_site.py          # uses the site in Chrome at phone and desk
 - `data/i/<ID>.json`, `data/c/<ID>.json` canonical indicator and control detail, fetched only for the reverse-view drawer.
 - `data/questionnaire.json` questions, options, example profiles.
 - `assets/<name>.<hash>.<ext>` content-hashed copies of `tools/site_src/assets/*`.
-- `*.html` assembled from `tools/site_src/layout.html` and `tools/site_src/pages/*.html`.
-- `sitemap.xml` the three public pages (`/`, `/product`, `/about`).
+- `*.html` assembled from `tools/site_src/layout.html` and `tools/site_src/pages/*.html`. `pages/index.html` is the standalone landing page.
+- `sitemap.xml` the public pages (`/`, `/browse`, `/product`, `/about`).
 The build prints the size of each data file. It fails on any unresolved link, any tag value not in `vocab.yaml` (including `consumer_scope`), a question mapping outside its allowed dimensions, or a bad profile. Edit sources in `tools/site_src/`, never the generated files.
 
 ## Caching
@@ -49,8 +50,8 @@ Type: `--t-caption` 13px, `--t-footnote` 14px, `--t-body` 16px, `--t-title3` 20p
 
 Shared controls: `.btn` (secondary: panel fill, hairline), `.btn.pri` (ink fill, so white on dark and near-black on light; at most one per view), `.btn.quiet` and `.linkbtn` (link-coloured text), `.btn.sm`, `.seg` (segmented control), `summary` (chevron disclosure), inputs and selects (panel fill, 3:1 border, 12px radius, drawn chevron), `.chip`, `.cite` / `.cite.warn`, `.notice` (warm-tinted panel), `.toast`.
 
-Fonts: Public Sans (variable, weights 100 to 900, Latin subset; SIL OFL 1.1, see `tools/site_src/assets/fonts-ofl.txt`) is self-hosted, with a metric-matched local fallback so text does not jump when it loads. It was picked for legibility in dense data views (large x-height, tabular figures) and a strong 800 for headings. Icons and the share image (`icon.svg`, `apple-touch-icon.png`, `og.png`) are self-hosted and content-hashed. The site makes no third-party network requests.
+Fonts: Public Sans (variable, weights 100 to 900, Latin subset; SIL OFL 1.1, see `tools/site_src/assets/fonts-ofl.txt`) is self-hosted, with a metric-matched local fallback so text does not jump when it loads. It was picked for legibility in dense data views (large x-height, tabular figures) and a strong 800 for headings. The landing page uses self-hosted Geist (SIL OFL 1.1, see `tools/site_src/assets/geist-ofl.txt`) and self-hosted three.js 0.187.0 (MIT, see `tools/site_src/assets/three-LICENSE.txt`). Icons and the share image (`icon.svg`, `apple-touch-icon.png`, `og.png`) are self-hosted and content-hashed. The site makes no third-party network requests.
 
 Theme: the site is light unless the visitor picks otherwise in the header (Light, Dark, or System, which follows the device). The choice stays in this browser under `fc-theme` (`dark`, `light` or `system`); with nothing stored the site is light. `boot.js` in `<head>` sets `data-theme` and `theme-color` before first paint, so there is no flash of the wrong theme. Vercel sends a Content-Security-Policy that allows only same-origin scripts, styles, fonts, images and fetches.
 
-Unknown paths get `404.html` (Vercel serves it automatically; `tools/serve_site.py` does the same locally). An unknown hash on `/` such as `/#NOPE-123` stays on the linkage page and shows a not-found notice with a way back to the catalogue.
+Unknown paths get `404.html` (Vercel serves it automatically; `tools/serve_site.py` does the same locally). An unknown hash on `/` such as `/#NOPE-123` is forwarded to `/browse` and shows a not-found notice with a way back to the catalogue. The catalogue, product mapper, About and 404 pages keep the existing layout. Their site name links to the landing page.

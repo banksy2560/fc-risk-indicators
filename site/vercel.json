@@ -2,12 +2,12 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/typologies", "destination": "/", "permanent": true },
-    { "source": "/indicators", "destination": "/", "permanent": true },
-    { "source": "/controls", "destination": "/", "permanent": true },
-    { "source": "/explorer", "destination": "/", "permanent": true },
-    { "source": "/relationships", "destination": "/", "permanent": true },
-    { "source": "/coverage", "destination": "/", "permanent": true }
+    { "source": "/typologies", "destination": "/browse", "permanent": true },
+    { "source": "/indicators", "destination": "/browse", "permanent": true },
+    { "source": "/controls", "destination": "/browse", "permanent": true },
+    { "source": "/explorer", "destination": "/browse", "permanent": true },
+    { "source": "/relationships", "destination": "/browse", "permanent": true },
+    { "source": "/coverage", "destination": "/browse", "permanent": true }
   ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [

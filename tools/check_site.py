@@ -6,10 +6,11 @@ Usage:
   python3 tools/check_site.py --shots DIR              also save a screenshot of each page
   python3 tools/check_site.py --base-url URL           check a deployed copy instead
 
-Runs the pages a visitor uses: the linkage view, search, the detail drawer, deep
-links, an old route, broken links, the product mapper, About, the 404 page and
-the dark theme. Every page must show the draft notice, load without console
-errors, failed requests or third-party requests, and not scroll sideways.
+Runs the pages a visitor uses: the landing page, the linkage view, search, the
+detail drawer, deep links, an old route, broken links, the product mapper, About,
+the 404 page and the dark theme. Catalogue pages must show the draft notice.
+Every page must load without console errors, failed requests or third-party
+requests, and not scroll sideways.
 Exits 1 if any check fails.
 
 Needs Chrome or Chromium (set CHROME to its path if it is not on PATH) and
@@ -174,12 +175,13 @@ class Checks:
         else:
             self.failed.append(f"{self.page.name} {where}: {what}" + (f" ({detail})" if detail else ""))
 
-    def settled(self, where, shot):
+    def settled(self, where, shot, banner=True):
         """What must hold on every page, whatever it shows."""
         page = self.page
         page.js("new Promise(done => setTimeout(done, 500))")  # late errors and the entrance fade
-        self.expect(where, "shows the draft notice", page.js(
-            "(e => !!e && e.getClientRects().length > 0 && /unreviewed/i.test(e.innerText))(document.querySelector('.banner'))"))
+        if banner:
+            self.expect(where, "shows the draft notice", page.js(
+                "(e => !!e && e.getClientRects().length > 0 && /unreviewed/i.test(e.innerText))(document.querySelector('.banner'))"))
         self.expect(where, "has a main heading", page.js("!!document.querySelector('h1')?.innerText.trim()"))
         self.expect(where, "finished loading", page.js("!document.querySelector('#main .loading')"))
         wide = page.js("""(limit => document.documentElement.scrollWidth <= limit + 1 ? '' :
@@ -199,20 +201,46 @@ class Checks:
         diagram = "document.querySelectorAll('#view .node').length > 0"
 
         page.open("/")
-        self.expect("home", "draws the linkage diagram", page.until(diagram))
+        self.expect("landing", "shows the supplied heading", page.until(
+            "document.querySelector('h1')?.innerText.replace(/\\s+/g, ' ').includes('Spot the red flag.')"))
+        self.expect("landing", "keeps the static drawing or starts the 3D model", page.until(
+            "!!document.querySelector('.scene-fallback svg') && (!!document.querySelector('.scene.is-live canvas') || !document.querySelector('.scene.is-live'))"))
+        self.expect("landing", "browse stays in this deployment", page.js(
+            "[...document.querySelectorAll('a')].filter(a => /Browse the typologies/.test(a.textContent)).every(a => a.getAttribute('href') === '/browse')"))
+        self.settled("landing", "landing", banner=False)
+        if page.mobile:
+            self.expect("landing", "the menu can be opened", page.press("#toggle") and page.until(
+                "document.querySelector('#toggle')?.getAttribute('aria-expanded') === 'true' && document.querySelector('#panel')?.classList.contains('open')"))
+            self.settled("landing menu", "landing-menu", banner=False)
+            page.key("Escape", 27)
+            self.expect("landing", "Escape closes the menu", page.until(
+                "document.querySelector('#toggle')?.getAttribute('aria-expanded') === 'false' && getComputedStyle(document.querySelector('#panel')).visibility === 'hidden'"))
+        self.expect("landing", "a typology tab can be pressed", page.press("#tabs button[data-c='12']"))
+        self.expect("landing", "the tab changes the preview", page.until(
+            "document.querySelector('#hubName')?.textContent === 'Casinos and Gaming' && document.querySelector('#numC')?.textContent === '12'"))
+        self.expect("landing", "a question can be opened", page.press(".qs details:nth-of-type(2) summary"))
+        self.expect("landing", "the answer is shown", page.until("document.querySelector('.qs details:nth-of-type(2)')?.open"))
+        self.settled("landing interactions", "landing-open", banner=False)
+        self.expect("landing", "Browse the typologies opens the catalogue", page.press(".hero-act a.btn[href='/browse']") and page.until(
+            "location.pathname === '/browse' && " + diagram))
+
+        page.open("/browse")
+        self.expect("catalogue", "draws the linkage diagram", page.until(diagram))
         shown, held = page.js("""FC.loadIndex().then(d => [
           [...document.querySelectorAll('.stats b')].map(b => Number(b.textContent.replace(/\\D/g, ''))),
           [d.T.length, d.I.length, d.C.length]])""")
-        self.expect("home", "catalogue counts match the data", shown == held, f"shows {shown}, data has {held}")
-        self.settled("home", "home")
+        self.expect("catalogue", "catalogue counts match the data", shown == held, f"shows {shown}, data has {held}")
+        self.expect("catalogue", "the site name links back to the landing page", page.js(
+            "document.querySelector('a.brand')?.getAttribute('href') === '/'"))
+        self.settled("catalogue", "catalogue")
         first = page.js("FC.loadIndex().then(d => ({ t: d.T[0], i: d.I[0], c: d.C[0] }))")
 
-        self.expect("home", "an indicator can be pressed", page.press("#view .col-i .node"))
-        self.expect("home", "pressing an indicator opens its details", page.until(
+        self.expect("catalogue", "an indicator can be pressed", page.press("#view .col-i .node"))
+        self.expect("catalogue", "pressing an indicator opens its details", page.until(
             "!!document.querySelector('#drawer.open #dtitle')?.innerText.trim()"))
-        self.settled("home with details open", "details")
+        self.settled("catalogue with details open", "details")
         page.key("Escape", 27)
-        self.expect("home", "Escape closes the details", page.until("!document.querySelector('#drawer.open')"))
+        self.expect("catalogue", "Escape closes the details", page.until("!document.querySelector('#drawer.open')"))
 
         page.js("document.querySelector('#q').focus()")
         page.send("Input.insertText", text="structuring")
@@ -224,18 +252,28 @@ class Checks:
             f"location.href !== {json.dumps(before)} && {diagram}"))
 
         for kind, item in (("typology", first["t"]), ("indicator", first["i"])):
-            page.open("/#" + item["id"])
+            page.open("/browse#" + item["id"])
             self.expect(f"{kind} link", "opens that entry", page.until(
                 f"document.title.startsWith({json.dumps(item['n'])}) && {diagram}"), item["id"])
             self.settled(f"{kind} link", kind)
+            page.open("/#" + item["id"])
+            self.expect(f"old {kind} link", "still opens that entry", page.until(
+                f"location.pathname === '/browse' && location.hash === {json.dumps('#' + item['id'])} && document.title.startsWith({json.dumps(item['n'])}) && {diagram}"), item["id"])
+            self.settled(f"{kind} link", kind)
         page.open("/controls#" + first["c"]["id"])
         self.expect("old /controls link", "still opens the control", page.until(
-            f"location.pathname === '/' && document.title.startsWith({json.dumps(first['c']['n'])}) && {diagram}"))
+            f"location.pathname === '/browse' && document.title.startsWith({json.dumps(first['c']['n'])}) && {diagram}"))
         self.settled("old /controls link", "control")
+
+        page.open("/?shared=1")
+        self.expect("old query link", "keeps the query on the catalogue", page.until(
+            "location.pathname === '/browse' && location.search === '?shared=1' && " + diagram))
+        self.settled("old query link", "query")
 
         for label, address in (("unknown link", "/#NOPE-123"), ("damaged link", "/#%")):
             page.open(address)
-            self.expect(label, "shows the not-found notice", page.until("!!document.querySelector('.hashmiss')"))
+            self.expect(label, "shows the not-found notice", page.until(
+                "location.pathname === '/browse' && !!document.querySelector('.hashmiss')"))
             self.settled(label, label.replace(" ", "-"))
 
         page.open("/product")
@@ -259,7 +297,7 @@ class Checks:
         self.settled("missing page", "404")
 
         page.js("localStorage.setItem('fc-theme', 'dark')")
-        page.open("/")
+        page.open("/browse")
         self.expect("dark theme", "is applied", page.until(diagram) and page.js(
             "getComputedStyle(document.body).backgroundColor.match(/[\\d.]+/g).slice(0, 3).every(v => v < 80)"))
         self.settled("dark theme", "dark")

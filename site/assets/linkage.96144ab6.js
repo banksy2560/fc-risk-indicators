@@ -14,8 +14,8 @@ const DEFAULT = 'ML-MULE', LIM = 8;
 const folds = n => n > LIM + 2;
 const SEVR = { high: 0, medium: 1, low: 2 };
 /* flat: the stacked phone layout (one column, a spine down the left with a tick to each item); matches the CSS breakpoint */
-const flat = () => window.matchMedia('(max-width:860px)').matches;
-const modal = () => window.matchMedia('(max-width:1099px)').matches;
+const flat = () => window.matchMedia('(width<840px)').matches;
+const modal = () => window.matchMedia('(width<1200px)').matches;
 const pl = n => FC.num(n) + ' typolog' + (n === 1 ? 'y' : 'ies');
 /* "1 control", "2 controls": a count and its noun, the figure grouped (1,284) */
 const cnt = (n, w) => FC.num(n) + ' ' + w + (n === 1 ? '' : 's');
@@ -163,7 +163,7 @@ function stripTo(b, lazy) {
   strip.scrollTop = Math.max(0, strip.scrollTop + br.top - sr.top - 10);
 }
 const picker = $('#picker'), swrap = $('#stripwrap');
-const browseMq = matchMedia('(max-width:980px)');
+const browseMq = matchMedia('(width<1200px)');
 function syncBrowse() {
   const sheet = $('#browsesheet'), btn = $('#browsetoggle');
   if (!sheet || !btn) return;
@@ -172,7 +172,7 @@ function syncBrowse() {
   sheet.hidden = !browseOpen;
   if (swrap) swrap.hidden = !browseOpen || S.mode !== 't';
   btn.setAttribute('aria-expanded', String(browseOpen));
-  btn.textContent = browseOpen ? 'Hide list' : 'Browse typologies';
+  btn.textContent = browseOpen ? 'Hide list' : 'Show list';
 }
 browseMq.addEventListener('change', syncBrowse);
 const browsetoggle = $('#browsetoggle');
@@ -424,6 +424,9 @@ function closeDrawer(restore) {
 drawer.setAttribute('inert', ''); drawer.setAttribute('aria-hidden', 'true'); scrim.hidden = true;
 $('#dclose').addEventListener('click', () => closeDrawer());
 scrim.addEventListener('click', () => closeDrawer());
+/* between 1200 and 1600px the typology list steps aside for the details; changing a filter brings the list back */
+const twoPane = matchMedia('(1200px<=width<1600px)');
+['click', 'input'].forEach(t => picker.addEventListener(t, () => { if (drawerOpen && twoPane.matches) closeDrawer(false); }));
 /* the page behind the sheet stays put: touch on the scrim cannot pan (CSS touch-action), the wheel is held here */
 scrim.addEventListener('wheel', e => e.preventDefault(), { passive: false });
 /* phone sheet: drag the grabber row down to dismiss. The sheet follows the finger 1:1 (transform only); a short

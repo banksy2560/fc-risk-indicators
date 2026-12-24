@@ -14,6 +14,7 @@ pip install pyyaml
 python3 tools/build_site.py          # single generator, re-runnable
 python3 tools/validate.py . --strict
 python3 tools/serve_site.py 8000     # local server; mimics cleanUrls and the vercel.json redirects
+python3 tools/check_design.py        # styles follow docs/DESIGN-SYSTEM.md
 python3 tools/check_site.py          # uses the site in Chrome at phone and desktop size
 ```
 `tools/build_site.py` reads `controls/`, `indicators/`, `typologies/`, `vocab.yaml` and `questionnaire/questions_v2.yaml`, and writes:
@@ -34,20 +35,12 @@ Asset filenames carry a content hash and data URLs carry `?v=<data hash>`, so `/
 Import the repo, set Root Directory to `site`, Framework Preset "Other", no build command.
 
 ## Motion
-Only transform, opacity and clip-path animate; tokens are at the top of `app.css`. Nothing loops: the About diagram fades in and reveals its connectors once (clip-path) when it scrolls into view. Keyboard use (arrows, Enter, Esc) never animates. Under `prefers-reduced-motion` only short opacity fades remain. `data-motion="off"` on `<html>` disables motion.
+Only transform, opacity and clip-path animate. Nothing loops: the About diagram fades in and reveals its connectors once (clip-path) when it scrolls into view. Keyboard use (arrows, Enter, Esc) never animates. Under `prefers-reduced-motion` only short opacity fades remain. `data-motion="off"` on `<html>` disables motion.
 
-## Design tokens
-Light-first SaaS: cool slate ground, white panels, hairline borders, one indigo accent, and one sans family with tightly tracked headings. Hierarchy comes from weight, scale and space. Rounded panels and controls with hairlines and a light card shadow; no gradient text, glows, coloured shadows, uppercase labels or decorative badges. Dark theme remains available.
+## Design system
+[docs/DESIGN-SYSTEM.md](../docs/DESIGN-SYSTEM.md) holds the rules for space, type, layout, colour, motion and component states, where each came from, and the values of the tokens at the top of `app.css`. `tools/check_design.py` fails on a value outside them.
 
-`app.css` starts with the tokens every page uses. Colour goes through `light-dark()`, so one token serves both themes:
-- ground and surfaces: `--bg` (page), `--panel` (lifted: inputs, buttons, popovers, banner), `--panel-2` (hover, selected rows; `--surface-2` is an alias);
-- text: `--ink` (headings and body), `--ink-2` (secondary), `--ink-3` (captions, meta; 4.5:1 or more on every surface);
-- lines: `--rule` (hairline dividers), `--line` (button, tag and popover outlines), `--rule-strong` (input borders and other UI edges, 3:1 or more);
-- `--accent` (selection bars, connectors, focus), `--link` (link text), `--on-accent`, `--warn` with `--warn-bg` and `--warn-line` (draft and status notices), `--scrim`, `--selection`, `--shadow-pop` (popovers and toast only, neutral).
-
-Type: `--t-caption` 13px, `--t-footnote` 14px, `--t-body` 16px, `--t-title3` 20px, `--t-title2` 28px, `--t-title1` 36 to 56px; weights `--w-strong` 600, `--w-head` 700, `--w-display` 800; tracking `--tr-head` -0.02em and `--tr-display` -0.035em; line heights `--lh-tight`, `--lh-snug`, `--lh-body`. `--display` now points at the same sans as `--ui`. Space: a 4px grid (`--s-1` to `--s-8`). Radii: `--radius-sm` 8px (small buttons, tags), `--radius` 12px (buttons, inputs, popovers, notices), `--radius-lg` 16px (panels and sheets). `--tap` is 40px, 44px on touch screens; `--head-h` is the header height.
-
-Shared controls: `.btn` (secondary: panel fill, hairline), `.btn.pri` (ink fill, so white on dark and near-black on light; at most one per view), `.btn.quiet` and `.linkbtn` (link-coloured text), `.btn.sm`, `.seg` (segmented control), `summary` (chevron disclosure), inputs and selects (panel fill, 3:1 border, 12px radius, drawn chevron), `.chip`, `.cite` / `.cite.warn`, `.notice` (warm-tinted panel), `.toast`.
+The look is a light-first catalogue: cool slate ground, white panels, hairline borders, one indigo accent and one sans family. Hierarchy comes from weight, scale and space. No gradient text, glows, coloured shadows, uppercase labels or decorative badges. Colour goes through `light-dark()`, so one token serves both themes.
 
 Fonts: Public Sans (variable, weights 100 to 900, Latin subset; SIL OFL 1.1, see `tools/site_src/assets/fonts-ofl.txt`) is self-hosted, with a metric-matched local fallback so text does not jump when it loads. It was picked for legibility in dense data views (large x-height, tabular figures) and a strong 800 for headings. Icons and the share image (`icon.svg`, `apple-touch-icon.png`, `og.png`) are self-hosted and content-hashed. The site makes no third-party network requests.
 

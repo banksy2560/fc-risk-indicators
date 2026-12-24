@@ -24,6 +24,12 @@ Not added
 
 Primary sources retrieved 2026-12-24: AUSTRAC / Fintel Alliance child sexual exploitation guide (Dec 2022); AUSTRAC student money-mule guide (Jun 2024); AUSTRAC banking suspicious-activity indicators (updated 7 Dec 2026); AUSTRAC CSE risk-indicator and myths posters (Sep 2026); AUSTRAC Operation Huntsman article (20 Apr 2023); FATF OCSE report (2025); UK NCA livestreaming bank initiative (18 May 2026).
 
+## 2026-12-24: one design system for the site
+No catalogue content changed.
+- Added [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md): one spacing scale, one type scale and one set of layout widths, chosen from Apple's Human Interface Guidelines, Material 3, Fluent 2, Carbon, Atlassian and Ant Design. Every page and component now follows it.
+- Added `tools/check_design.py`, which fails on a style outside those rules. The Validate workflow runs it. `tools/check_site.py` now also checks target sizes, and opens each page either side of every layout width.
+- Fixed: the header did not line up with the linkage page; opening details on a laptop squeezed the diagram until words broke apart; some small text, field edges and the dark theme's filled buttons were below their contrast minimum; many controls were under 44 px with a mouse.
+
 ## 2026-12-24: browser checks and written principles
 No catalogue content changed.
 - Added `tools/check_site.py`, which uses the built site in Chrome at phone and desktop size, and a `verify` skill that puts every check in one place. The Validate workflow now runs the browser check on each pull request and keeps its screenshots.

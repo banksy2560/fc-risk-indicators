@@ -9,7 +9,9 @@ Usage:
 Runs the pages a visitor uses: the linkage view, search, the detail drawer, deep
 links, an old route, broken links, the product mapper, About, the 404 page and
 the dark theme. Every page must show the draft notice, load without console
-errors, failed requests or third-party requests, and not scroll sideways.
+errors, failed requests or third-party requests, not scroll sideways, and have
+no control under 44 px. Each page is also opened either side of every width at
+which the layout changes.
 Exits 1 if any check fails.
 
 Needs Chrome or Chromium (set CHROME to its path if it is not on PATH) and
@@ -22,6 +24,7 @@ from urllib.parse import urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SIZES = [("phone", 390, 844, True), ("desktop", 1440, 900, False)]
+WIDTHS = (320, 599, 600, 839, 840, 1199, 1200, 1599, 1600)  # either side of each layout width in docs/DESIGN-SYSTEM.md
 WAIT = 10  # seconds allowed for the page to reach an expected state
 
 
@@ -188,6 +191,11 @@ class Checks:
             .slice(0, 3).map(e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.classList[0] ? '.' + e.classList[0] : '')).join(', ')
           )(%s)""" % (page.width if page.mobile else "document.documentElement.clientWidth"))
         self.expect(where, "does not scroll sideways", not wide, wide)
+        small = page.js("""[...document.querySelectorAll('a, button, summary, select, input[type=search], label.opt, label.chk, [role=option]')]
+          .filter(e => !e.closest('p:not(.acts), li:not([role]), .banner, .drawer:not(.open), .toast:not(.on), .skip') && !e.matches('.dchip, .fchip, .fclear, .skip'))
+          .map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.width && r.height && (r.width < 43.5 || r.height < 43.5))
+          .slice(0, 3).map(([e, r]) => e.tagName.toLowerCase() + (e.classList[0] ? '.' + e.classList[0] : '') + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)).join(', ')""")
+        self.expect(where, "controls are at least 44 px", not small, small)
         problems = list(dict.fromkeys(page.problems))
         self.expect(where, "loads cleanly", not problems, "; ".join(problems[:4]))
         if self.shots:
@@ -265,6 +273,23 @@ class Checks:
         self.settled("dark theme", "dark")
 
 
+def check_widths(page):
+    """Open each page either side of every layout width; return (passed, failures)."""
+    passed, failed = 0, []
+    for width in WIDTHS:
+        page.send("Emulation.setDeviceMetricsOverride", width=width, height=900, deviceScaleFactor=1, mobile=False)
+        for path, ready in (("/", "!!document.querySelector('#view .node')"), ("/product", "!!document.querySelector('#steps input')"),
+                            ("/about", "true"), ("/no-such-page", "true")):
+            page.open(path)
+            page.until(ready)
+            over = page.js("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            if over > 1:
+                failed.append(f"{width}px {path}: scrolls sideways by {over}px")
+            else:
+                passed += 1
+    return passed, failed
+
+
 def main():
     parser = argparse.ArgumentParser(description="Check the built site in a real browser.")
     parser.add_argument("--base-url", help="check a deployed copy at this address instead of site/")
@@ -297,6 +322,9 @@ def main():
                 checks.failed.append(f"{size[0]}: stopped early: {exc}")
             failed += checks.failed
             print(f"{size[0]} {size[1]}x{size[2]}: {checks.passed} passed, {len(checks.failed)} failed")
+        passed, wide = check_widths(Page(port, base, SIZES[1]))
+        failed += wide
+        print(f"layout widths: {passed} passed, {len(wide)} failed")
     finally:
         for process in reversed(running):
             process.terminate()

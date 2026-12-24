@@ -56,6 +56,8 @@ typology:
   - 'FinCEN, Financial Trend Analysis: Identity-Related Suspicious Activity Trends in Bank Secrecy Act
     Data, 2019-2025 (press release 2026-12-18) <https://home.treasury.gov/news/press-releases/sb0718>
     [agent-retrieved 2026-12-18]'
+  - 'AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>
+    [agent-retrieved 2026-12-24]'
   indicators:
   - ref: IND-DOC-006
     legacy_id: FR-IDT-001
@@ -151,3 +153,24 @@ typology:
     - CTL-037
     references:
     - FATF, Guidance on Digital Identity (2020)
+  - ref: IND-DOC-073
+    context: Stolen identity documents are used to access an existing account, which can also support
+      later identity cloning or takeover of related products.
+    false_positive_context: Lost documents and authorised representatives.
+    controls:
+    - CTL-002
+    - CTL-001
+    - CTL-083
+    references:
+    - 'AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-TXN-187
+    context: A micro-transaction is used as a test payment to confirm that an account opened or accessed
+      with stolen or cloned identity details is active.
+    false_positive_context: Genuine account-confirmation payments.
+    controls:
+    - CTL-037
+    - CTL-004
+    references:
+    - 'AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>
+      [agent-retrieved 2026-12-24]'

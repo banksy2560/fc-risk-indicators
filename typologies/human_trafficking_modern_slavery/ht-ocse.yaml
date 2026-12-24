@@ -55,8 +55,17 @@ typology:
   - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children for
     financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
     [agent-retrieved 2026-12-23]'
-  - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025-03-12) <https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Fatfgeneral/Online-child-sexual-exploitation.html>
-    [agent-reviewed]'
+  - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf>
+    [agent-retrieved 2026-12-24]'
+  - 'AUSTRAC, Child sexual exploitation (CSE) risk indicators (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>
+    [agent-retrieved 2026-12-24]'
+  - 'AUSTRAC, Child sexual exploitation: common myths and facts (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_myth_vs_fact_2026.pdf>
+    [agent-retrieved 2026-12-24]'
+  - 'AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>
+    [agent-retrieved 2026-12-24]'
+  - 'UK National Crime Agency, NCA launches initiative with banks to stop criminals who livestream child
+    sexual abuse (2026-05-18) <https://www.nationalcrimeagency.gov.uk/news/nca-launches-initiative-with-banks-to-stop-criminals-who-livestream-child-sexual-abuse>
+    [agent-retrieved 2026-12-24]'
   - 'Egmont Group, Combatting child sexual abuse and exploitation through financial intelligence <https://egmontgroup.org/news/combatting-child-sexual-abuse-and-exploitation-the-iewg-project-report-is-now-available/>
     [agent-reviewed]'
   indicators:
@@ -133,7 +142,10 @@ typology:
   - ref: IND-TXN-176
     context: Core live-streaming payer pattern. Frequent low-value remittances to one or a few people in
       a higher-risk jurisdiction, with no apparent family or other legitimate link. AUSTRAC reports
-      payments generally under $500, sometimes several on one day or consecutive days.
+      payments generally under $500, sometimes several on one day or consecutive days, typical session
+      amounts of about $13 to $50, and amounts typically rounded in the native currency of the high-risk
+      jurisdiction or the offender's country. AUSTRAC identifies the Philippines as traditionally the
+      primary country for Australian offenders.
     false_positive_context: Genuine family and education payments to the same countries.
     controls:
     - CTL-045
@@ -222,9 +234,148 @@ typology:
     - CTL-150
   - ref: IND-TXN-182
     context: Payments to a supplier of child-like sex dolls, often overseas, with unusual freight or purchases
-      of children's clothing, toys or accessories; AUSTRAC reports values between $500 and $2,500. FINTRAC names China and Japan as frequent
-      manufacturing locations and Chinese-based shippers as a common route.
+      of children's clothing, toys or accessories; AUSTRAC reports values between $500 and $2,500. AUSTRAC
+      lists suppliers in China, Hong Kong, Japan or Singapore, freight or express-mail payments, and buy
+      now, pay later among the payment methods. FINTRAC names China and Japan as frequent manufacturing
+      locations and Chinese-based shippers as a common route.
     false_positive_context: Lawful adult products and ordinary freight.
     controls:
     - CTL-042
     - CTL-150
+  - ref: IND-BEH-137
+    context: AUSTRAC says an offender may use the account of a family member or friend that they can access
+      to send payments.
+    false_positive_context: Shared family accounts are common.
+    controls:
+    - CTL-046
+    - CTL-042
+    references:
+    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
+      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-TXN-188
+    context: AUSTRAC says offenders can establish long-term relationships with facilitators and that the
+      financial history can extend many years.
+    false_positive_context: Long-running family support.
+    controls:
+    - CTL-042
+    - CTL-045
+    references:
+    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
+      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-PRD-076
+    context: AUSTRAC lists payments or international transfers to mobile wallets, and low-value high-frequency
+      spend on digital technology products.
+    false_positive_context: Ordinary wallet and app spend.
+    controls:
+    - CTL-150
+    - CTL-042
+    references:
+    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
+      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-PRD-079
+    context: AUSTRAC's 2026 poster lists use of multiple payment channels, products or platforms, including
+      online payment applications, digital wallets, remittance services or digital currency.
+    false_positive_context: Customers commonly hold more than one payment product.
+    controls:
+    - CTL-039
+    - CTL-042
+    references:
+    - 'AUSTRAC, Child sexual exploitation (CSE) risk indicators (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-PRD-078
+    context: AUSTRAC's 2026 poster lists repeated low-value payments for gaming credits, gift cards, prepaid
+      mobile top-ups or digital products.
+    false_positive_context: These products are ordinary customer activity.
+    controls:
+    - CTL-150
+    - CTL-042
+    references:
+    - 'AUSTRAC, Child sexual exploitation (CSE) risk indicators (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-GEO-049
+    context: AUSTRAC lists financial activity in transit countries such as Singapore, Hong Kong and Malaysia,
+      followed by spending in a high-risk country.
+    false_positive_context: Stopovers and connecting travel.
+    controls:
+    - CTL-045
+    - CTL-042
+    references:
+    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
+      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-PRD-077
+    context: AUSTRAC lists purchase of a travel money card or prepaid credit card, including cards accepted
+      in higher-risk jurisdictions.
+    false_positive_context: Ordinary travel cards.
+    controls:
+    - CTL-150
+    - CTL-045
+    references:
+    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
+      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-TXN-189
+    context: AUSTRAC lists purchase of a SIM card, payphone card or telecommunications services in a high-risk
+      country, and purchase of mobile phones for facilitators while in the country.
+    false_positive_context: Travellers buy local SIMs and phones.
+    controls:
+    - CTL-045
+    - CTL-042
+    references:
+    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
+      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-TXN-190
+    context: AUSTRAC describes domestic self-production in which a young recipient receives small payments
+      from multiple people not tied to family. Staff must not ask for or view any material.
+    false_positive_context: Gifts and shared payments to young people.
+    controls:
+    - CTL-100
+    - CTL-042
+    - CTL-093
+    references:
+    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
+      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-BEH-139
+    context: AUSTRAC lists purchase of spyware applications among offender-side patterns.
+    false_positive_context: Parental-control and device-management apps.
+    controls:
+    - CTL-042
+    - CTL-150
+    references:
+    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
+      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-TXN-191
+    context: FATF lists transactions made late at night or early in the morning as one live-streaming indicator.
+      AUSTRAC's 2019 activity indicators said there is no pattern in the timing of payments, so timing
+      is not used alone.
+    false_positive_context: Night-shift work and other time zones.
+    controls:
+    - CTL-037
+    - CTL-045
+    references:
+    - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-CPT-073
+    context: FATF says money remittances received by facilitators or abusers are usually withdrawn immediately.
+    false_positive_context: Recipients often withdraw remittances promptly.
+    controls:
+    - CTL-040
+    - CTL-041
+    references:
+    - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-CPT-074
+    context: FATF lists a high volume of transactions to social media sites, app stores or creator platforms.
+    false_positive_context: Ordinary social-media and app spend.
+    controls:
+    - CTL-150
+    - CTL-042
+    references:
+    - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf>
+      [agent-retrieved 2026-12-24]'

@@ -829,6 +829,9 @@ indicators:
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
     published: '2022-12'
     retrieved: '2026-12-23'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
     excerpt: 'accessing accounts and financial services from a high-risk country'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
@@ -888,3 +891,40 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-18-briefing
+- id: IND-GEO-049
+  name: 'Spending in a transit country followed by spending in a higher-risk destination'
+  description: 'Financial activity appears in a transit country and is followed by spending in a jurisdiction assessed as higher risk for child sexual exploitation.'
+  category: geographic
+  severity: medium
+  detection_type:
+  - transaction_monitoring
+  data_sources:
+  - card_transactions
+  - travel_data
+  false_positive_notes: 'Connecting flights and stopovers produce transit-country spend. Read with destination and other travel indicators.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - human_trafficking_modern_slavery/HT-OCSE
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: '2022-12'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+      of: pdf_bytes
+    excerpt: 'financial activity in transit countries (e.g. Singapore, Hong Kong, Malaysia) followed by spending in a high-risk country'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing

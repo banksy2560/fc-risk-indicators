@@ -49,17 +49,21 @@ typology:
   - 'FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (Project
     Shadow, 2025-11) <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved
     2026-12-18]'
-  - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025-03-12) <https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Fatfgeneral/Online-child-sexual-exploitation.html>
-    [agent-reviewed]'
+  - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf>
+    [agent-retrieved 2026-12-24]'
+  - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children for
+    financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
+    [agent-retrieved 2026-12-24]'
   - 'AUSTRAC, AUSTRAC, AFP, ACCCE and industry partners team up to fight child exploitation (2023-04-20)
     <https://www.austrac.gov.au/news-and-media/article/austrac-afp-accce-and-industry-partners-team-fight-child-exploitation>
-    [agent-reviewed]'
+    [agent-retrieved 2026-12-24]'
   indicators:
   - ref: IND-TXN-183
     context: Victim side. A minor or young adult sends a short series of low, round peer-to-peer payments
       to someone they have not paid before. FinCEN gives an example band of about USD 10 to 50, totalling
-      a few hundred dollars or less. The payee may sit in a jurisdiction named in the notice, with no
-      personal connection.
+      a few hundred dollars or less. AUSTRAC reports that the average child pays between $50 and $1,500
+      in total, and that some victims have paid up to $10,000. The payee may sit in a jurisdiction named
+      in the notice, with no personal connection.
     false_positive_context: Pocket money, shared costs and gifts. Age alone is not suspicious.
     controls:
     - CTL-037
@@ -113,9 +117,53 @@ typology:
     context: High volume of transfers to or from jurisdictions named in sextortion reporting, with no apparent
       purpose. FinCEN's list in FIN-2025-NTC2 ranks where subjects of US suspicious activity reports were
       located (Cote d'Ivoire, the United States, the Philippines, Monaco, Burkina Faso, the Dominican Republic,
-      Kenya, Benin and Nigeria); it is US reporting data, not an Australian jurisdiction list.
+      Kenya, Benin and Nigeria); it is US reporting data, not an Australian jurisdiction list. FATF names
+      Cote d'Ivoire, Nigeria and the Philippines as common countries of operation and says the trend shifts
+      over time.
     false_positive_context: Trade and family payments to those countries. A country name alone is not
       suspicious.
     controls:
     - CTL-045
     - CTL-042
+  - ref: IND-PRD-078
+    context: Victim side. FATF says the highest proportion of ransoms are paid in prepaid cards, gaming
+      credits and gift cards. AUSTRAC lists gift cards and online gaming credits among payment methods.
+    false_positive_context: Gifts and ordinary gaming spend.
+    controls:
+    - CTL-150
+    - CTL-042
+    references:
+    - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-TXN-192
+    context: FATF lists diminishment of funds in the remitter's accounts within hours, usually less than
+      24 hours, and multiple transactions that then stop entirely.
+    false_positive_context: Young customers can empty an account for ordinary reasons.
+    controls:
+    - CTL-037
+    - CTL-042
+    - CTL-100
+    references:
+    - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-BEH-139
+    context: FATF lists acquisition of spyware or surveillance applications on the perpetrator side. AUSTRAC
+      also lists purchase of spyware applications.
+    false_positive_context: Parental-control apps.
+    controls:
+    - CTL-042
+    - CTL-150
+    references:
+    - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-CUS-008
+    context: AUSTRAC says a sextortion offender may hold multiple bank accounts at different institutions,
+      with accounts held for a short period.
+    false_positive_context: Customers hold accounts at more than one bank.
+    controls:
+    - CTL-004
+    - CTL-049
+    references:
+    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
+      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
+      [agent-retrieved 2026-12-24]'

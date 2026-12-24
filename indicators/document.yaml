@@ -1242,3 +1242,44 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-14-ingest
+- id: IND-DOC-073
+  name: 'Stolen identity documents used to access an existing account'
+  description: "A third party uses stolen identity documents to gain access to a customer's bank account."
+  category: document
+  severity: high
+  detection_type:
+  - kyc_review
+  - document_review
+  - investigator_judgement
+  data_sources:
+  - id_documents
+  - authentication_logs
+  - case_notes
+  false_positive_notes: 'A customer may replace lost documents or authorise a representative. Confirm the person presenting the documents is the account holder.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - fraud/FR-ATO
+  - fraud/FR-IDT
+  evidence:
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Indicators of suspicious activity for the banking sector'
+    url: https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector
+    published: '2026-12-07'
+    retrieved: '2026-12-24'
+    snapshot:
+      sha256: fa08f79a47cc2288a440665984872434ce951a5ea0a0123b4ca21b097a2031ec
+      of: extracted_text
+    excerpt: 'third parties using stolen identity documents to gain access to a customer’s bank account to steal funds'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-24-briefing

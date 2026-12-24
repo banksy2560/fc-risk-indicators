@@ -56,6 +56,8 @@ typology:
   - 'Australian Payments Plus, Businesses come on board as Confirmation of Payee enters its second year
     (2026-07-08) <https://www.auspayplus.com.au/businesses-come-on-board-as-confirmation-of-payee-enters-its-second-year>
     [agent-retrieved 2026-12-18]'
+  - 'AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>
+    [agent-retrieved 2026-12-24]'
   indicators:
   - ref: IND-BEH-008
     legacy_id: FR-ATO-001
@@ -81,7 +83,9 @@ typology:
     - UK Finance, Annual Fraud Report (published annually)
   - ref: IND-CUS-014
     legacy_id: FR-ATO-003
-    context: Email, phone or address updated minutes before outbound transactions.
+    context: Email, phone or address updated minutes before outbound transactions. AUSTRAC also lists
+      frequent changes of email address, phone number or IP address as a possible account-takeover
+      indicator, and a large withdrawal following a change of email or phone.
     name_in_typology: Contact details or phone number changed then high-value payment
     false_positive_context: Genuine moves.
     controls:
@@ -90,6 +94,8 @@ typology:
     - CTL-091
     references:
     - UK Finance, Annual Fraud Report (published annually)
+    - 'AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>
+      [agent-retrieved 2026-12-24]'
   - ref: IND-BEH-010
     legacy_id: FR-ATO-004
     context: Telecom signals show recent SIM change before OTP-protected actions.
@@ -152,3 +158,24 @@ typology:
     - CTL-073
     references:
     - UK Finance, Annual Fraud Report (published annually)
+  - ref: IND-DOC-073
+    context: AUSTRAC lists a third party using stolen identity documents to gain access to a customer's
+      bank account to steal funds.
+    false_positive_context: A customer may replace lost documents or send an authorised representative.
+    controls:
+    - CTL-002
+    - CTL-073
+    - CTL-001
+    references:
+    - 'AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>
+      [agent-retrieved 2026-12-24]'
+  - ref: IND-TXN-187
+    context: AUSTRAC lists a third party conducting a micro-transaction as a test payment to confirm if
+      a customer's account is active.
+    false_positive_context: Customers send small test payments to new payees.
+    controls:
+    - CTL-037
+    - CTL-071
+    references:
+    - 'AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>
+      [agent-retrieved 2026-12-24]'

@@ -1,0 +1,77 @@
+<!--
+title: Linkage | FC Risk Indicators
+description: See how a financial crime typology links to the indicators you would observe and the controls that mitigate them. Search an indicator or control to find every typology it appears in.
+nav: browse
+scripts: linkage.js
+-->
+<div class="wrap home">
+<header class="intro">
+ <div class="intro-top">
+  <p class="kicker">Catalogue</p>
+  <h1 class="pagetitle" id="hero-h">Financial crime red flags, linked to controls.</h1>
+  <p class="lede intro-lede">Browse a typology, then read the indicators you would observe and the controls that can mitigate them.</p>
+  <ul class="stats" aria-label="In the catalogue">
+   <li><b>{{N_TYP}}</b> <span>typologies</span></li>
+   <li><b>{{N_IND}}</b> <span>indicators</span></li>
+   <li><b>{{N_CTL}}</b> <span>controls</span></li>
+  </ul>
+ </div>
+ <form class="finder" role="search">
+  <div class="field grow">
+   <label for="q">Search an indicator, control or typology <kbd class="kh" aria-hidden="true">/</kbd></label>
+   <div class="combo">
+    <svg class="qicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="mule, structuring, sanctions screening" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-keyshortcuts="/">
+    <ul id="qlist" role="listbox" aria-label="Search results" hidden></ul>
+   </div>
+  </div>
+ </form>
+</header>
+<div id="linkage">
+<h2 class="sectitle" id="sectitle">Typology</h2>
+<div class="picker" id="picker">
+ <div class="browse" id="browse">
+  <div class="browse-head">
+   <div>
+    <p class="browse-kicker">Browse typologies</p>
+    <p class="browse-current" id="browsecur"></p>
+    <p class="stripmeta" id="stripmeta" aria-live="polite"></p>
+   </div>
+   <button type="button" class="btn sm browse-toggle" id="browsetoggle" aria-expanded="true" aria-controls="browsesheet">Hide list</button>
+  </div>
+  <div class="browse-sheet" id="browsesheet">
+   <div class="domchips" id="domchips" role="toolbar" aria-label="Filter by domain"></div>
+   <div class="browse-tools">
+    <div class="field grow">
+     <label for="tq">Filter this list</label>
+     <div class="combo combo-sm">
+      <svg class="qicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <input id="tq" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Name or ID">
+     </div>
+    </div>
+    <label class="chk"><input type="checkbox" id="cbon"> Consumer bank view</label>
+   </div>
+   <div class="cbrow" id="cbrow" hidden>
+    <div class="field"><label for="cbp">Product</label><select id="cbp"></select></div>
+    <div class="field"><label for="cbc">Channel</label><select id="cbc"></select></div>
+    <p class="cbnote" id="cbnote"></p>
+   </div>
+   <div class="fchips" id="fchips" hidden></div>
+  </div>
+ </div>
+</div>
+<div class="stripwrap" id="stripwrap">
+ <div class="tabs-ix" id="strip" role="listbox" aria-label="Typologies"></div>
+</div>
+<div class="sheetwrap" id="sheetwrap">
+ <div id="view"><p class="loading">Loading the catalogue…</p></div>
+</div>
+</div>
+</div>
+<aside id="drawer" class="drawer" aria-label="Details">
+ <div class="drawer-head" id="dhead"><span class="grab" aria-hidden="true"></span><span class="eyebrow" id="dkind"></span><button type="button" class="x" id="dclose" aria-label="Close details">Close <kbd class="kh" aria-hidden="true">Esc</kbd></button></div>
+ <div class="drawer-body" id="dbody" tabindex="-1" role="region" aria-labelledby="dkind dtitle"></div>
+ <p class="drawer-foot" aria-hidden="true">In the diagram, <kbd>&larr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>&rarr;</kbd> move between items, <kbd>Enter</kbd> traces one, <kbd>Esc</kbd> closes.</p>
+</aside>
+<div id="scrim" class="scrim" hidden></div>
+<noscript><div class="wrap"><p class="notice">This page needs JavaScript to draw the linkage.</p></div></noscript>

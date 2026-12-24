@@ -11,9 +11,11 @@ except Exception:
 
 class H(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
-        path = self.path.split('?', 1)[0].rstrip('/') or '/'
+        path, _, query = self.path.partition('?')
+        path = path.rstrip('/') or '/'
         if path in REDIRECTS:
-            self.send_response(308); self.send_header('Location', REDIRECTS[path]); self.end_headers(); return
+            dest = REDIRECTS[path] + ('?' + query if query else '')
+            self.send_response(308); self.send_header('Location', dest); self.end_headers(); return
         super().do_GET()
     def translate_path(self, path):
         p = super().translate_path(path)

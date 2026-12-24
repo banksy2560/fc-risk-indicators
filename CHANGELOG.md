@@ -2,6 +2,13 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-24: a landing page at the front door
+No catalogue content changed.
+- Added a landing page at `/`. The linkage catalogue moved to `/browse`. Older links, such as `/#ML-MULE`, `/controls#CTL-012` and `/?...`, still open the same entry.
+- The page uses the shared header, draft notice, footer, theme choice and design system. `tools/check_design.py` now reads every stylesheet, and `tools/check_site.py` uses the landing page in both themes.
+- Every figure on the page is counted from the catalogue when the site is built, and the browser check compares them.
+- The 3D model is self-hosted three.js. It loads after the page and is replaced by a drawing where the browser cannot show it.
+
 ## 2026-12-24: retrieved sources for the identity and child-exploitation briefings
 Scope: the two 18 Dec 2026 research briefings, limited to primary documents retrieved on this date. Existing typology and indicator ids were kept. No new statistic was written that is not in a retrieved page or PDF. AIC T&I 718 could not be retrieved, so its Australia-Philippines value bands were not added. Every touched entry stays `status: draft` and `review.state: unreviewed`.
 

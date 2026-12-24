@@ -6,12 +6,12 @@ Usage:
   python3 tools/check_site.py --shots DIR              also save a screenshot of each page
   python3 tools/check_site.py --base-url URL           check a deployed copy instead
 
-Runs the pages a visitor uses: the linkage view, search, the detail drawer, deep
-links, an old route, broken links, the product mapper, About, the 404 page and
-the dark theme. Every page must show the draft notice, load without console
-errors, failed requests or third-party requests, not scroll sideways, and have
-no control under 44 px. Each page is also opened either side of every width at
-which the layout changes.
+Runs the pages a visitor uses: the landing page, the linkage view, search, the
+detail drawer, deep links, old addresses, broken links, the product mapper,
+About, the 404 page and the dark theme. Every page must show the draft notice,
+load without console errors, failed requests or third-party requests, not scroll
+sideways, and have no control under 44 px. Each page is also opened either side
+of every width at which the layout changes.
 Exits 1 if any check fails.
 
 Needs Chrome or Chromium (set CHROME to its path if it is not on PATH) and
@@ -207,20 +207,41 @@ class Checks:
         diagram = "document.querySelectorAll('#view .node').length > 0"
 
         page.open("/")
-        self.expect("home", "draws the linkage diagram", page.until(diagram))
+        self.expect("landing", "keeps the drawing or starts the 3D model", page.until(
+            "!!document.querySelector('.l-drawing svg') && (!document.querySelector('.is-live') || !!document.querySelector('.is-live canvas'))"))
+        self.expect("landing", "figures match the data", page.until("""FC.loadIndex().then(d => {
+          const by = Object.fromEntries(d.T.map(t => [t.n, t]));
+          return [...document.querySelectorAll('#tabs button')].every(b => +b.dataset.i === by[b.textContent].ni && +b.dataset.c === by[b.textContent].nc)
+            && document.querySelectorAll('.l-dots i').length === d.T.length && document.querySelectorAll('.l-rows li').length === d.domains.length;
+        })"""))
+        self.settled("landing", "landing")
+        self.expect("landing", "a typology tab can be pressed", page.press("#tabs button:nth-child(2)"))
+        self.expect("landing", "the tab changes the preview", page.until("""(b => b.getAttribute('aria-selected') === 'true'
+          && document.querySelector('#hubName').textContent === b.textContent && document.querySelector('#numC').textContent === b.dataset.c
+          && document.querySelectorAll('#threads circle').length === +b.dataset.i + +b.dataset.c)(document.querySelector('#tabs button:nth-child(2)'))"""))
+        self.expect("landing", "a question can be opened", page.press(".l-qs details:nth-of-type(2) summary") and page.until(
+            "document.querySelector('.l-qs details:nth-of-type(2)').open && document.querySelector('.l-qs details:nth-of-type(2) p').getClientRects().length > 0"))
+        self.settled("landing question", "landing-question")
+        self.expect("landing", "Browse the typologies opens the catalogue", page.press(".l-hero .btn[href='/browse']") and page.until(
+            "location.pathname === '/browse' && " + diagram))
+
+        page.open("/browse")
+        self.expect("catalogue", "draws the linkage diagram", page.until(diagram))
         shown, held = page.js("""FC.loadIndex().then(d => [
           [...document.querySelectorAll('.stats b')].map(b => Number(b.textContent.replace(/\\D/g, ''))),
           [d.T.length, d.I.length, d.C.length]])""")
-        self.expect("home", "catalogue counts match the data", shown == held, f"shows {shown}, data has {held}")
-        self.settled("home", "home")
+        self.expect("catalogue", "catalogue counts match the data", shown == held, f"shows {shown}, data has {held}")
+        self.expect("catalogue", "the site name links back to the landing page", page.js(
+            "document.querySelector('a.brand')?.getAttribute('href') === '/'"))
+        self.settled("catalogue", "catalogue")
         first = page.js("FC.loadIndex().then(d => ({ t: d.T[0], i: d.I[0], c: d.C[0] }))")
 
-        self.expect("home", "an indicator can be pressed", page.press("#view .col-i .node"))
-        self.expect("home", "pressing an indicator opens its details", page.until(
+        self.expect("catalogue", "an indicator can be pressed", page.press("#view .col-i .node"))
+        self.expect("catalogue", "pressing an indicator opens its details", page.until(
             "!!document.querySelector('#drawer.open #dtitle')?.innerText.trim()"))
-        self.settled("home with details open", "details")
+        self.settled("catalogue with details open", "details")
         page.key("Escape", 27)
-        self.expect("home", "Escape closes the details", page.until("!document.querySelector('#drawer.open')"))
+        self.expect("catalogue", "Escape closes the details", page.until("!document.querySelector('#drawer.open')"))
 
         page.js("document.querySelector('#q').focus()")
         page.send("Input.insertText", text="structuring")
@@ -232,18 +253,28 @@ class Checks:
             f"location.href !== {json.dumps(before)} && {diagram}"))
 
         for kind, item in (("typology", first["t"]), ("indicator", first["i"])):
-            page.open("/#" + item["id"])
+            page.open("/browse#" + item["id"])
             self.expect(f"{kind} link", "opens that entry", page.until(
                 f"document.title.startsWith({json.dumps(item['n'])}) && {diagram}"), item["id"])
             self.settled(f"{kind} link", kind)
+            page.open("/#" + item["id"])
+            self.expect(f"old {kind} link", "still opens that entry", page.until(
+                f"location.pathname === '/browse' && location.hash === {json.dumps('#' + item['id'])} && document.title.startsWith({json.dumps(item['n'])}) && {diagram}"), item["id"])
+            self.settled(f"{kind} link", kind)
         page.open("/controls#" + first["c"]["id"])
         self.expect("old /controls link", "still opens the control", page.until(
-            f"location.pathname === '/' && document.title.startsWith({json.dumps(first['c']['n'])}) && {diagram}"))
+            f"location.pathname === '/browse' && document.title.startsWith({json.dumps(first['c']['n'])}) && {diagram}"))
         self.settled("old /controls link", "control")
+
+        page.open("/?shared=1")
+        self.expect("old query link", "keeps the query on the catalogue", page.until(
+            "location.pathname === '/browse' && location.search === '?shared=1' && " + diagram))
+        self.settled("old query link", "query")
 
         for label, address in (("unknown link", "/#NOPE-123"), ("damaged link", "/#%")):
             page.open(address)
-            self.expect(label, "shows the not-found notice", page.until("!!document.querySelector('.hashmiss')"))
+            self.expect(label, "shows the not-found notice", page.until(
+                "location.pathname === '/browse' && !!document.querySelector('.hashmiss')"))
             self.settled(label, label.replace(" ", "-"))
 
         page.open("/product")
@@ -268,6 +299,10 @@ class Checks:
 
         page.js("localStorage.setItem('fc-theme', 'dark')")
         page.open("/")
+        self.expect("dark landing", "is applied", page.js(
+            "getComputedStyle(document.body).backgroundColor.match(/[\\d.]+/g).slice(0, 3).every(v => v < 80)"))
+        self.settled("dark landing", "landing-dark")
+        page.open("/browse")
         self.expect("dark theme", "is applied", page.until(diagram) and page.js(
             "getComputedStyle(document.body).backgroundColor.match(/[\\d.]+/g).slice(0, 3).every(v => v < 80)"))
         self.settled("dark theme", "dark")
@@ -278,7 +313,7 @@ def check_widths(page):
     passed, failed = 0, []
     for width in WIDTHS:
         page.send("Emulation.setDeviceMetricsOverride", width=width, height=900, deviceScaleFactor=1, mobile=False)
-        for path, ready in (("/", "!!document.querySelector('#view .node')"), ("/product", "!!document.querySelector('#steps input')"),
+        for path, ready in (("/", "!!document.querySelector('#threads circle')"), ("/browse", "!!document.querySelector('#view .node')"), ("/product", "!!document.querySelector('#steps input')"),
                             ("/about", "true"), ("/no-such-page", "true")):
             page.open(path)
             page.until(ready)
@@ -309,7 +344,8 @@ def main():
             wait_http(base + "/", running[-1], "the local server")
         port = free_port()
         command = [chrome_path(), "--headless=new", f"--remote-debugging-port={port}",
-                   f"--user-data-dir={profile.name}", "--no-first-run", "--no-default-browser-check", "--hide-scrollbars"]
+                   f"--user-data-dir={profile.name}", "--no-first-run", "--no-default-browser-check", "--hide-scrollbars",
+                   "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
         if hasattr(os, "geteuid") and os.geteuid() == 0:
             command.append("--no-sandbox")  # Chrome refuses to start as root without it (containers)
         running.append(subprocess.Popen(command + ["about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))

@@ -19,8 +19,8 @@ SPACE_VARS = r"var\(--(s-[1-8]|gut|stick|head-h|sat|sar|sab|sal|drawer|sheet|pag
 # Not spacing: the visually hidden pattern, and a 1px marker that must take up no room.
 PLUMBING = {".sr,.sectitle", ".stuck-sentinel", ".theme-label"}
 SVG_TEXT = {".dia .dn text", ".dia .dn.c-t text"}  # drawn in SVG units, scaled with the diagram
-TEXT = [("--ink", 4.5), ("--ink-2", 4.5), ("--ink-3", 4.5), ("--link", 4.5), ("--warn", 4.5), ("--rule-strong", 3), ("--accent", 3)]
-SPEC_TOKENS = re.compile(r"^--(s-\d|t-|l-|w-|tr-|radius|tap|chip-h|measure|page|d-|ink|link|accent|on-accent|rule-strong|warn$|bg$|panel)")
+TEXT = [("--ink", 4.5), ("--ink-2", 4.5), ("--ink-3", 4.5), ("--link", 4.5), ("--warn", 4.5), ("--flag", 4.5), ("--rule-strong", 3), ("--accent", 3)]
+SPEC_TOKENS = re.compile(r"^--(s-\d|t-|l-|w-|tr-|radius|tap|chip-h|measure|page|d-|ink|link|accent|on-accent|rule-strong|warn$|flag$|bg$|panel)")
 
 
 def rules(css):
@@ -62,9 +62,11 @@ def contrast(a, b):
 def main():
     root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent)
     src, problems, tokens = root / "tools" / "site_src", [], {}
-    parsed = list(rules((src / "assets" / "app.css").read_text(encoding="utf-8")))
-    for media, selector, pairs in parsed:
-        where, given = f"{media + ' ' if media else ''}{selector}", dict(pairs)
+    # app.css holds the tokens; any other stylesheet belongs to one page and may only use them.
+    sheets = sorted((src / "assets").glob("*.css"), key=lambda f: (f.name != "app.css", f.name))
+    parsed = [(sheet.name, *rule) for sheet in sheets for rule in rules(sheet.read_text(encoding="utf-8"))]
+    for sheet, media, selector, pairs in parsed:
+        where, given = f"{'' if sheet == 'app.css' else sheet + ' '}{media + ' ' if media else ''}{selector}", dict(pairs)
 
         def bad(prop, value, why):
             problems.append(f"{where} {{{prop}:{value}}}: {why}")
@@ -74,12 +76,14 @@ def main():
                 bad("@media", number + "px", "not one of the breakpoints " + ", ".join(sorted(WIDTHS, key=int)))
         if re.search(r"(min|max)-width", media):
             bad("@media", media, "write widths as a range, such as (width>=840px), so two rules never both apply")
+        if sheet != "app.css" and (selector.startswith("@font-face") or any(p.startswith("--") for p, _ in pairs)):
+            problems.append(f"{where}: fonts and tokens belong in app.css")
         if selector.startswith("@font-face") or re.match(r"^(from|to|[\d.]+%)$", selector):
             continue
         themed = selector in (":root",) or selector.startswith("html")
         for prop, value in pairs:
             if prop.startswith("--"):
-                if selector == ":root" and not media:
+                if selector == ":root" and not media and sheet == "app.css":
                     tokens[prop] = value
                 continue
             if SPACE.match(prop) and selector not in PLUMBING:

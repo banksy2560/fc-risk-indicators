@@ -9,7 +9,7 @@
   --rule:light-dark(#e6ebf1,#1e2a3a); --line:light-dark(#d5dde6,#2a3a4d); --rule-strong:light-dark(#76869a,#7588a0);
   --accent:light-dark(#635bff,#8b85ff); --on-accent:light-dark(#fff,#0b1220); --link:light-dark(#4f46e5,#a5b4fc); --focus:var(--accent);
   --sel:color-mix(in srgb,var(--accent) 10%,var(--panel));
-  --on-ink:var(--bg); --warn:light-dark(#9a3412,#fbbf24);
+  --on-ink:var(--bg); --warn:light-dark(#9a3412,#fbbf24); --flag:light-dark(#c42b45,#ff8097);
   --warn-bg:color-mix(in srgb,var(--warn) 8%,var(--bg)); --warn-line:color-mix(in srgb,var(--warn) 35%,var(--bg));
   --scrim:light-dark(rgba(10,37,64,.24),rgba(7,9,14,.64));
   --selection:color-mix(in srgb,var(--accent) 18%,var(--bg));
@@ -240,7 +240,7 @@ html:not(.js) .menu{display:none}
   .foot-links{justify-content:flex-end}
 }
 
-/* ---------- linkage (home) ---------- */
+/* ---------- linkage ---------- */
 .intro{display:grid;gap:var(--s-5);margin:0 0 var(--s-5)}
 .intro .lede{margin-bottom:var(--s-5)}
 .stats{display:flex}

@@ -799,7 +799,7 @@ function showMissing(id) {
   const st = $('#sectitle'); if (st) st.textContent = 'Not found';
   paintControls(); paintStrip();
   const label = id ? esc(id) : 'this address';
-  view.innerHTML = '<div class="notice hashmiss" role="alert"><p><strong>No catalogue entry matches ' + label + '.</strong> The link may be mistyped, or the typology, indicator or control may have been renamed.</p><p class="acts"><a class="btn pri" href="/" data-home>Back to the catalogue</a></p></div>';
+  view.innerHTML = '<div class="notice hashmiss" role="alert"><p><strong>No catalogue entry matches ' + label + '.</strong> The link may be mistyped, or the typology, indicator or control may have been renamed.</p><p class="acts"><a class="btn pri" href="/browse" data-home>Back to the catalogue</a></p></div>';
   if (browseMq.matches) { browseOpen = false; syncBrowse(); }
   const miss = $('.hashmiss', view); if (miss && browseMq.matches) miss.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
 }

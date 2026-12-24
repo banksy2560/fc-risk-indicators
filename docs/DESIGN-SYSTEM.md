@@ -2,7 +2,7 @@
 
 How the site looks and behaves, and why. One spacing scale, one type scale, one set of widths, used by every page and component. It draws on six published systems, read on 24 December 2026. Apple's Human Interface Guidelines (HIG) decide usability and accessibility. The other five were compared for spacing, grid, type and responsive layout.
 
-- [`app.css`](../tools/site_src/assets/app.css) holds the tokens and components.
+- [`app.css`](../tools/site_src/assets/app.css) holds the tokens and components. [`landing.css`](../tools/site_src/assets/landing.css) adds the parts only the landing page has, and may use the tokens but not define any.
 - `python3 tools/check_design.py` fails on any value outside these rules, and on any token below whose value differs from the stylesheet.
 - `python3 tools/check_site.py` checks target sizes and sideways scrolling in a real browser.
 - [DESIGN.md](../DESIGN.md) is about the risk method, not the interface.
@@ -68,7 +68,7 @@ The check compares this table with the stylesheet, so change both together.
 | `--s-4` | `16px` | Inside a panel on small screens; between panels |
 | `--s-5` | `24px` | Inside a panel at 1200px and up; between groups; grid gutter |
 | `--s-6` | `32px` | Between sections on small screens |
-| `--s-7` | `48px` | Between sections at 840px and up |
+| `--s-7` | `48px` | Between sections at 840px and up. On the landing page, above and below each section, because some have their own background |
 | `--s-8` | `64px` | At the foot of a page |
 
 Related things sit closer together than unrelated things: item to its detail 4, control to control 8, group to group 24, section to section 32 or 48. A panel's own padding is never smaller than the gaps inside it.
@@ -87,7 +87,7 @@ Not spacing, so not on the scale: hairlines (1px), focus rings (2px), the select
 | `--l-title3` | `1.75rem` | 28px |
 | `--t-title2` | `1.5rem` | 24px. h2, and figures |
 | `--l-title2` | `2rem` | 32px |
-| `--t-title1` | `2rem` | 32px. The three catalogue counts at 840px and up |
+| `--t-title1` | `2rem` | 32px. The three catalogue counts at 840px and up; on the landing page, section titles at 840px and up, and the two link counts |
 | `--l-title1` | `2.5rem` | 40px |
 | `--t-page` | `2rem` | h1. 32px, then 40px at 840px and 48px at 1200px |
 | `--l-page` | `2.5rem` | 40px, then 48px and 56px |
@@ -98,7 +98,7 @@ Not spacing, so not on the scale: hairlines (1px), focus rings (2px), the select
 | `--tr-head` | `-.015em` | Titles of 20 and 24px, and figures |
 | `--tr-page` | `-.03em` | The page title. All other text has no tracking |
 
-The heading level decides the style: h1 page, h2 title 2, h3 title 3, h4 body strong. Inside the details panel and the diagram columns, h3 is body strong, because the panel already has a title. Sentence case throughout, no capitals for emphasis, left aligned. `--measure` keeps a line to about 75 characters, inside the 80 that WCAG sets at its strictest level. Material prefers 40 to 60, which would leave the wide pages half empty.
+The heading level decides the style: h1 page, h2 title 2, h3 title 3, h4 body strong. The landing page alone sets h2 at title 1 from 840px, because each one opens a full-width section and has no other title near it. Inside the details panel and the diagram columns, h3 is body strong, because the panel already has a title. Sentence case throughout, no capitals for emphasis, left aligned. `--measure` keeps a line to about 75 characters, inside the 80 that WCAG sets at its strictest level. Material prefers 40 to 60, which would leave the wide pages half empty.
 
 ### Shape and layout
 
@@ -123,7 +123,7 @@ A row inside a panel has 8px corners and sits 4px in from the panel's 12px corne
 | 1200 and up | 32 | 64, links | The list sits beside the diagram, 3 columns to 9, and details open at the side |
 | 1600 and up | 32 | 64, links | List, diagram and details together. Between 1200 and 1599 the list steps aside while details are open |
 
-Page layouts sit on 12 columns with a 24px gutter: introduction 7 and 5, list and diagram 3 and 9, mapper 6 and 6, About 4 and 8, page not found 7 and 5. The space for the header when jumping to a section is `--stick`, never a typed number.
+Page layouts sit on 12 columns with a 24px gutter: introduction 7 and 5, list and diagram 3 and 9, mapper 6 and 6, About 4 and 8, page not found 7 and 5, landing page 7 and 5 for the opening and 6 and 6 after it. The space for the header when jumping to a section is `--stick`, never a typed number.
 
 Write widths as ranges, such as `(width>=840px)`, and use the same numbers in `matchMedia`.
 
@@ -142,6 +142,7 @@ Write widths as ranges, such as `(width>=840px)`, and use the same numbers in `m
 | `--on-accent` | `light-dark(#fff,#0b1220)` | Text on the accent |
 | `--rule-strong` | `light-dark(#76869a,#7588a0)` | Edges of fields and other controls |
 | `--warn` | `light-dark(#9a3412,#fbbf24)` | Draft and unverified notices |
+| `--flag` | `light-dark(#c42b45,#ff8097)` | Indicators in the landing page's drawings, against the accent for controls. Always with a label or a side of its own. Not for errors or notices |
 
 Every text colour is at least 4.5:1 on the page, on both panel colours and on the selected tint. `--rule-strong` and `--accent` are at least 3:1 on the same four. Colour is never the only sign: a selected item also has an edge, a tick or an underline, and a warning tag says what it warns about.
 
@@ -153,9 +154,9 @@ Every text colour is at least 4.5:1 on the page, on both panel colours and on th
 | `--d-fast` | `150ms` | Hover and selection; closing the details panel |
 | `--d-base` | `200ms` | Something appearing |
 | `--d-slow` | `250ms` | The details panel opening, the largest thing that moves |
-| `--d-reveal` | `400ms` | The About diagram, once |
+| `--d-reveal` | `400ms` | The About diagram, and landing page sections as they arrive, once each |
 
-Only transform, opacity and clip-path move. Nothing loops. Opening takes longer than closing. Keyboard actions do not animate. With reduced motion on, only short fades remain.
+Only transform, opacity and clip-path move. Nothing loops. The landing page's 3D model follows the same rule: it moves in answer to a scroll, a drag or a choice, then stops. With reduced motion it does not move at all. Opening takes longer than closing. Keyboard actions do not animate. With reduced motion on, only short fades remain.
 
 ## Component states
 

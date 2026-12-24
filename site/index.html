@@ -6,15 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f9fc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220">
-<title>Linkage | FC Risk Indicators</title>
-<meta name="description" content="See how a financial crime typology links to the indicators you would observe and the controls that mitigate them. Search an indicator or control to find every typology it appears in.">
+<title>FC Risk Indicators | Financial crime red flags, linked to controls</title>
+<meta name="description" content="A free, open source catalogue that links financial crime typologies to the indicators you would observe and the controls that can mitigate them.">
 <link rel="canonical" href="https://fc-risk-indicators.vercel.app/">
 <meta property="og:url" content="https://fc-risk-indicators.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FC Risk Indicators">
 <meta property="og:locale" content="en_AU">
-<meta property="og:title" content="Linkage | FC Risk Indicators">
-<meta property="og:description" content="See how a financial crime typology links to the indicators you would observe and the controls that mitigate them. Search an indicator or control to find every typology it appears in.">
+<meta property="og:title" content="FC Risk Indicators | Financial crime red flags, linked to controls">
+<meta property="og:description" content="A free, open source catalogue that links financial crime typologies to the indicators you would observe and the controls that can mitigate them.">
 <meta property="og:image" content="https://fc-risk-indicators.vercel.app/assets/og.c3c0b91c.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,8 +23,10 @@
 <link rel="icon" href="/assets/icon.7b77a4d2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.d1fbb0d7.png">
 <link rel="preload" href="/assets/public-sans.fd76a14f.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/landing-boot.1eb113b8.js"></script>
 <script src="/assets/boot.aa311f6d.js"></script>
-<link rel="stylesheet" href="/assets/app.f3cbcfc1.css">
+<link rel="stylesheet" href="/assets/app.11599e92.css">
+<link rel="stylesheet" href="/assets/landing.9c18e561.css">
 </head>
 <body data-page="index">
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -38,7 +40,7 @@
 <div class="stuck-sentinel" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="/" aria-label="FC Risk Indicators, home"><svg aria-hidden="true" focusable="false"><use href="#m-brand"/></svg>FC Risk Indicators</a>
-<nav id="nav" aria-label="Primary"><a href="/" aria-current="page">Linkage</a><a href="/product">Product mapper</a><a href="/about">About</a></nav>
+<nav id="nav" aria-label="Primary"><a href="/browse">Linkage</a><a href="/product">Product mapper</a><a href="/about">About</a></nav>
 <div class="themepick">
 <button type="button" class="theme" id="theme" data-mode="light" aria-expanded="false" aria-controls="themepop"><svg class="i-sys" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/></svg><span class="theme-label">Light theme</span></button>
 <div class="themepop" id="themepop" role="group" aria-labelledby="themepop-h" hidden><p class="themepop-h" id="themepop-h">Theme</p><button type="button" data-set="light" aria-pressed="true">Light</button><button type="button" data-set="dark" aria-pressed="false">Dark</button><button type="button" data-set="system" aria-pressed="false"><span>System<small>Follows your device</small></span></button></div>
@@ -47,77 +49,222 @@
 </div></header>
 <div id="nofetch" class="wrap" hidden><div class="notice" role="alert"><strong>Data could not be loaded.</strong> This site loads its data with <code>fetch()</code>, which browsers block for pages opened from disk. Serve the <code>site/</code> folder, for example with <code>python3 tools/serve_site.py</code>, or use the deployed site.</div></div>
 <main id="main" tabindex="-1">
-<div class="wrap home">
-<header class="intro">
- <div class="intro-top">
-  <p class="kicker">Catalogue</p>
-  <h1 class="pagetitle" id="hero-h">Financial crime red flags, linked to controls.</h1>
-  <p class="lede intro-lede">Browse a typology, then read the indicators you would observe and the controls that can mitigate them.</p>
-  <ul class="stats" aria-label="In the catalogue">
-   <li><b>124</b> <span>typologies</span></li>
-   <li><b>757</b> <span>indicators</span></li>
-   <li><b>179</b> <span>controls</span></li>
-  </ul>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<symbol id="l-search" viewBox="0 0 256 256"><circle cx="116" cy="116" r="84"/><path d="M175.4 175.4 224 224"/></symbol>
+<symbol id="l-flag" viewBox="0 0 256 256"><path d="M48 224V56M48 56c56-48 104 48 160 0v112c-56 48-104-48-160 0"/></symbol>
+<symbol id="l-shield" viewBox="0 0 256 256"><path d="M40 114V56a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8v58c0 84-71.300 111.800-85.500 116.500a7.500 7.500 0 0 1-5 0C111.300 225.800 40 198 40 114Z"/><path d="m172 104-58.700 56L84 132"/></symbol>
+<symbol id="l-check" viewBox="0 0 256 256"><path d="m40 144 56 56L224 72"/></symbol>
+<symbol id="l-cross" viewBox="0 0 256 256"><path d="M200 56 56 200M200 200 56 56"/></symbol>
+</defs></svg>
+<div class="landing">
+
+<section class="l-hero" id="top">
+<div class="wrap">
+<div class="l-top">
+ <div class="l-copy">
+  <h1 class="pagetitle"><span>Spot the red flag.</span> <span>Find the control.</span></h1>
+  <p class="lede">A free, open source catalogue for financial crime risk assessment. Pick a typology, read the indicators you would observe, then see the controls that can mitigate them.</p>
+  <p class="acts"><a class="btn pri" href="/browse">Browse the typologies<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="caption">124 typologies in draft v0.1</span></p>
+  <nav class="toc" aria-label="On this page">
+   <a href="#how">How it works</a>
+   <a href="#domains">Domains</a>
+   <a href="#mapper">Product mapper</a>
+   <a href="#status">Status</a>
+   <a href="#questions">Questions</a>
+  </nav>
  </div>
- <form class="finder" role="search">
-  <div class="field grow">
-   <label for="q">Search an indicator, control or typology <kbd class="kh" aria-hidden="true">/</kbd></label>
-   <div class="combo">
-    <svg class="qicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="mule, structuring, sanctions screening" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-keyshortcuts="/">
-    <ul id="qlist" role="listbox" aria-label="Search results" hidden></ul>
-   </div>
-  </div>
- </form>
-</header>
-<div id="linkage">
-<h2 class="sectitle" id="sectitle">Typology</h2>
-<div class="picker" id="picker">
- <div class="browse" id="browse">
-  <div class="browse-head">
-   <div>
-    <p class="browse-kicker">Browse typologies</p>
-    <p class="browse-current" id="browsecur"></p>
-    <p class="stripmeta" id="stripmeta" aria-live="polite"></p>
-   </div>
-   <button type="button" class="btn sm browse-toggle" id="browsetoggle" aria-expanded="true" aria-controls="browsesheet">Hide list</button>
-  </div>
-  <div class="browse-sheet" id="browsesheet">
-   <div class="domchips" id="domchips" role="toolbar" aria-label="Filter by domain"></div>
-   <div class="browse-tools">
-    <div class="field grow">
-     <label for="tq">Filter this list</label>
-     <div class="combo combo-sm">
-      <svg class="qicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-      <input id="tq" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Name or ID">
-     </div>
-    </div>
-    <label class="chk"><input type="checkbox" id="cbon"> Consumer bank view</label>
-   </div>
-   <div class="cbrow" id="cbrow" hidden>
-    <div class="field"><label for="cbp">Product</label><select id="cbp"></select></div>
-    <div class="field"><label for="cbc">Channel</label><select id="cbc"></select></div>
-    <p class="cbnote" id="cbnote"></p>
-   </div>
-   <div class="fchips" id="fchips" hidden></div>
-  </div>
+ <div class="l-scene" data-scene="hero" data-label="A 3D model of one typology: a central block linked to red indicator spheres on one side and indigo control spheres on the other">
+  <div class="l-drawing" aria-hidden="true"><svg viewBox="0 0 400 400" focusable="false"><g id="l-web">
+              <g class="l-ti"><path d="M200 200 44 200M200 200 68 112M200 200 68 288M200 200 128 44M200 200 128 356M200 200 104 160M200 200 112 248"/></g>
+              <g class="l-tc"><path d="M200 200 356 200M200 200 332 112M200 200 332 288M200 200 272 44M200 200 272 356M200 200 296 160M200 200 288 248"/></g>
+              <g class="l-ni"><circle cx="44" cy="200" r="14"/><circle cx="68" cy="112" r="11"/><circle cx="68" cy="288" r="16"/><circle cx="128" cy="44" r="13"/><circle cx="128" cy="356" r="11"/><circle cx="104" cy="160" r="9"/><circle cx="112" cy="248" r="12"/></g>
+              <g class="l-nc"><circle cx="356" cy="200" r="14"/><circle cx="332" cy="112" r="16"/><circle cx="332" cy="288" r="11"/><circle cx="272" cy="44" r="11"/><circle cx="272" cy="356" r="14"/><circle cx="296" cy="160" r="12"/><circle cx="288" cy="248" r="9"/></g>
+              <rect class="l-nt" x="148" y="148" width="104" height="104" rx="24"/></g></svg></div>
+  <canvas role="img" aria-label="A 3D model of one typology: a central block linked to red indicator spheres on one side and indigo control spheres on the other"></canvas>
+  <p class="l-hint caption">Drag to rotate</p>
  </div>
 </div>
-<div class="stripwrap" id="stripwrap">
- <div class="tabs-ix" id="strip" role="listbox" aria-label="Typologies"></div>
+
+<figure class="l-board">
+ <div class="pmtabs" id="tabs" role="tablist" aria-label="Choose a typology to preview">
+  <button type="button" role="tab" id="tab-1" aria-controls="stage" aria-selected="true" data-i="15" data-c="21">Money Mules</button>
+  <button type="button" role="tab" id="tab-2" aria-controls="stage" aria-selected="false" tabindex="-1" data-i="13" data-c="12">Casinos and Gaming</button>
+  <button type="button" role="tab" id="tab-3" aria-controls="stage" aria-selected="false" tabindex="-1" data-i="8" data-c="14">Funnel Accounts</button>
+ </div>
+ <div class="l-stage" id="stage" role="tabpanel" aria-labelledby="tab-1">
+  <svg id="threads" aria-hidden="true" focusable="false"></svg>
+  <div class="l-end l-end-i" id="endI"><p class="l-num" id="numI">15</p><div><p class="l-item">indicators</p><p class="caption">What you would observe</p></div></div>
+  <div class="l-hub" id="hub"><p class="l-hubk">Typology</p><p class="l-item" id="hubName">Money Mules</p></div>
+  <div class="l-end l-end-c" id="endC"><p class="l-num" id="numC">21</p><div><p class="l-item">controls</p><p class="caption">What can mitigate it</p></div></div>
+ </div>
+ <figcaption class="caption">Real entries from the catalogue. Each dot is one linked indicator or control.</figcaption>
+</figure>
 </div>
-<div class="sheetwrap" id="sheetwrap">
- <div id="view"><p class="loading">Loading the catalogue…</p></div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+<div class="wrap">
+<h2 id="how-h" data-reveal>Three steps from typology to control</h2>
+<p class="lede" data-reveal>Knowing how a crime works is one thing. Knowing what it looks like from your side, and what to do about it, is the part a risk assessment needs.</p>
+<div class="l-story">
+ <div class="l-scene l-pin" data-scene="how" data-label="A 3D model that builds up as you scroll: a typology block, then red indicator spheres, then indigo control spheres">
+  <div class="l-drawing" aria-hidden="true"><svg viewBox="0 0 400 400" focusable="false"><use href="#l-web"/></svg></div>
+  <p class="l-hint caption">Drag to rotate</p>
+ </div>
+ <ol class="l-steps">
+  <li data-reveal><span class="l-tile l-tile-t"><svg class="l-icon" aria-hidden="true"><use href="#l-search"/></svg></span><div><h3>Pick a typology</h3><p>A typology is a recognisable way a financial crime is carried out. Browse by domain, or filter the list by name.</p></div></li>
+  <li data-reveal><span class="l-tile l-tile-i"><svg class="l-icon" aria-hidden="true"><use href="#l-flag"/></svg></span><div><h3>Read the indicators</h3><p>These are what you would observe if that typology were happening. Open one to see how it shows up here and what else it might be.</p></div></li>
+  <li data-reveal><span class="l-tile l-tile-c"><svg class="l-icon" aria-hidden="true"><use href="#l-shield"/></svg></span><div><h3>Check the controls</h3><p>Each indicator links to candidate controls that can mitigate it, along with every other typology that uses the same one.</p></div></li>
+ </ol>
 </div>
 </div>
+</section>
+
+<section aria-labelledby="ends-h">
+<div class="wrap">
+<h2 id="ends-h" data-reveal>Start from either end</h2>
+<div class="l-duo">
+ <article class="l-panel" data-reveal><svg viewBox="0 0 480 200" aria-hidden="true" focusable="false">
+            <g class="l-ti"><path d="M48 100C240 100 240 16 440 16"/><path d="M48 100C240 100 240 44 440 44"/><path d="M48 100C240 100 240 72 440 72"/></g>
+            <g class="l-tc"><path d="M48 100C240 100 240 128 440 128"/><path d="M48 100C240 100 240 156 440 156"/><path d="M48 100C240 100 240 184 440 184"/></g>
+            <circle class="l-nt" cx="48" cy="100" r="16"/>
+            <g class="l-ni"><circle cx="440" cy="16" r="7"/><circle cx="440" cy="44" r="7"/><circle cx="440" cy="72" r="7"/></g>
+            <g class="l-nc"><circle cx="440" cy="128" r="7"/><circle cx="440" cy="156" r="7"/><circle cx="440" cy="184" r="7"/></g>
+          </svg><h3>You know the crime</h3><p>Open its typology and see the linked indicators and controls side by side.</p></article>
+ <article class="l-panel" data-reveal><svg viewBox="0 0 480 200" aria-hidden="true" focusable="false">
+            <g class="l-ti"><path d="M432 100C240 100 240 16 40 16"/><path d="M432 100C240 100 240 58 40 58"/><path d="M432 100C240 100 240 100 40 100"/><path d="M432 100C240 100 240 142 40 142"/><path d="M432 100C240 100 240 184 40 184"/></g>
+            <circle class="l-ni" cx="432" cy="100" r="16"/>
+            <g class="l-nt"><circle cx="40" cy="16" r="7"/><circle cx="40" cy="58" r="7"/><circle cx="40" cy="100" r="7"/><circle cx="40" cy="142" r="7"/><circle cx="40" cy="184" r="7"/></g>
+          </svg><h3>You know the red flag</h3><p>Search for an indicator or a control and see every typology it belongs to.</p></article>
 </div>
-<aside id="drawer" class="drawer" aria-label="Details">
- <div class="drawer-head" id="dhead"><span class="grab" aria-hidden="true"></span><span class="eyebrow" id="dkind"></span><button type="button" class="x" id="dclose" aria-label="Close details">Close <kbd class="kh" aria-hidden="true">Esc</kbd></button></div>
- <div class="drawer-body" id="dbody" tabindex="-1" role="region" aria-labelledby="dkind dtitle"></div>
- <p class="drawer-foot" aria-hidden="true">In the diagram, <kbd>&larr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>&rarr;</kbd> move between items, <kbd>Enter</kbd> traces one, <kbd>Esc</kbd> closes.</p>
-</aside>
-<div id="scrim" class="scrim" hidden></div>
-<noscript><div class="wrap"><p class="notice">This page needs JavaScript to draw the linkage.</p></div></noscript>
+<div class="l-trio" data-reveal>
+ <div><h3>Defined once, linked many times</h3><p>The same control can serve many typologies, so you read one definition wherever it appears.</p></div>
+ <div><h3>Ready for a spreadsheet</h3><p>Export the links you are viewing as CSV, with one row for each indicator and control pair.</p></div>
+ <div><h3>Share the exact view</h3><p>Copy a link and it keeps what is on screen, including the item you have selected.</p></div>
+</div>
+</div>
+</section>
+
+<section class="l-band" id="domains" aria-labelledby="domains-h">
+<div class="wrap">
+<h2 id="domains-h" data-reveal>124 typologies across 12 domains</h2>
+<p class="lede" data-reveal>Every dot below is a typology you can open.</p>
+<div class="l-story">
+ <ul class="l-rows">
+  <li data-n="25"><b>Money laundering</b><span class="n">25</span><span class="l-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li>
+  <li data-n="22"><b>Fraud</b><span class="n">22</span><span class="l-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li>
+  <li data-n="15"><b>Cyber-enabled crime</b><span class="n">15</span><span class="l-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li>
+  <li data-n="12"><b>Other predicate offences</b><span class="n">12</span><span class="l-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li>
+  <li data-n="9"><b>Cross-cutting</b><span class="n">9</span><span class="l-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li>
+  <li data-n="8"><b>Terrorist financing</b><span class="n">8</span><span class="l-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li>
+  <li data-n="8"><b>Sanctions evasion</b><span class="n">8</span><span class="l-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li>
+  <li data-n="6"><b>Environmental crime</b><span class="n">6</span><span class="l-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></li>
+  <li data-n="5"><b>Proliferation financing</b><span class="n">5</span><span class="l-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+  <li data-n="5"><b>Tax evasion</b><span class="n">5</span><span class="l-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+  <li data-n="5"><b>Human trafficking and modern slavery</b><span class="n">5</span><span class="l-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+  <li data-n="4"><b>Bribery and corruption</b><span class="n">4</span><span class="l-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+ </ul>
+ <div class="l-scene l-pin" data-scene="domains" data-label="A 3D globe with one sphere for each typology, and the spheres of the current domain picked out">
+  <div class="l-drawing" aria-hidden="true"><svg viewBox="0 0 400 400" focusable="false"><g class="l-tt"><path d="M200 200V50"/><path d="M200 200V50" transform="rotate(30 200 200)"/><path d="M200 200V50" transform="rotate(60 200 200)"/><path d="M200 200V50" transform="rotate(90 200 200)"/><path d="M200 200V50" transform="rotate(120 200 200)"/><path d="M200 200V50" transform="rotate(150 200 200)"/><path d="M200 200V50" transform="rotate(180 200 200)"/><path d="M200 200V50" transform="rotate(210 200 200)"/><path d="M200 200V50" transform="rotate(240 200 200)"/><path d="M200 200V50" transform="rotate(270 200 200)"/><path d="M200 200V50" transform="rotate(300 200 200)"/><path d="M200 200V50" transform="rotate(330 200 200)"/></g>
+            <g class="l-nt"><circle cx="200" cy="50" r="26"/><circle cx="200" cy="50" r="24" transform="rotate(30 200 200)"/><circle cx="200" cy="50" r="20" transform="rotate(60 200 200)"/><circle cx="200" cy="50" r="18" transform="rotate(90 200 200)"/><circle cx="200" cy="50" r="15" transform="rotate(120 200 200)"/><circle cx="200" cy="50" r="15" transform="rotate(150 200 200)"/><circle cx="200" cy="50" r="15" transform="rotate(180 200 200)"/><circle cx="200" cy="50" r="13" transform="rotate(210 200 200)"/><circle cx="200" cy="50" r="12" transform="rotate(240 200 200)"/><circle cx="200" cy="50" r="12" transform="rotate(270 200 200)"/><circle cx="200" cy="50" r="12" transform="rotate(300 200 200)"/><circle cx="200" cy="50" r="10" transform="rotate(330 200 200)"/><rect x="172" y="172" width="56" height="56" rx="14"/></g></svg></div>
+  <p class="l-hint caption">Drag to rotate</p>
+ </div>
+</div>
+</div>
+</section>
+
+<section aria-label="Our approach">
+<div class="wrap">
+<p class="l-tagline" data-reveal><span>Start with what you would see.</span> <span>End with what you can do about it.</span></p>
+</div>
+</section>
+
+<section id="mapper" aria-labelledby="mapper-h">
+<div class="wrap l-split">
+ <div data-reveal>
+  <h2 id="mapper-h">Assessing a bank product? Map it first.</h2>
+  <p class="lede">The product mapper shows which typologies are linked to a consumer bank product and the channels it is offered through.</p>
+  <dl class="l-facts">
+   <div><dt>Choose, tick, answer</dt><dd>Pick one product, tick every channel customers can use, then answer the questions that apply from a set of 44.</dd></div>
+   <div><dt>Matches sorted by fit</dt><dd>Typologies come back as Strong, Possible or Base. Fit describes how specifically a typology matches, not how risky the product is.</dd></div>
+   <div><dt>Your answers stay with you</dt><dd>They are kept in the page address and your browser’s storage, and are never sent anywhere.</dd></div>
+  </dl>
+  <p class="acts"><a class="btn" href="/product">Map a product<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+ </div>
+ <div class="l-table gscroll" data-reveal>
+  <table class="gtab">
+   <caption class="sr">The seven products and four channels covered by the product mapper</caption>
+   <thead><tr><th scope="col">Product</th><th scope="col">Mobile app</th><th scope="col">Internet banking</th><th scope="col">Phone banking</th><th scope="col">Retail network</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Everyday account</th><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td></tr>
+    <tr><th scope="row">Savings account</th><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td></tr>
+    <tr><th scope="row">Term deposit</th><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td></tr>
+    <tr><th scope="row">Credit card</th><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td></tr>
+    <tr><th scope="row">Personal loan</th><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td></tr>
+    <tr><th scope="row">Home loan, fixed</th><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td></tr>
+    <tr><th scope="row">Home loan, variable</th><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td><td><i class="l-dot"></i><span class="sr">Covered</span></td></tr>
+   </tbody>
+  </table>
+ </div>
+</div>
+</section>
+
+<section id="status" aria-labelledby="status-h">
+<div class="wrap l-split">
+ <div data-reveal>
+  <h2 id="status-h">A first draft that says so</h2>
+  <p class="lede">This is version 0.1. It was drafted with AI and has not been validated by subject matter experts. Nobody has confirmed the citations yet, so check each one before you rely on it.</p>
+ </div>
+ <div class="l-isnt" data-reveal>
+  <div><h3>What it is</h3><ul class="l-yes">
+   <li><svg class="l-icon" aria-hidden="true"><use href="#l-check"/></svg><span>A catalogue of typologies, red flags and candidate controls</span></li>
+   <li><svg class="l-icon" aria-hidden="true"><use href="#l-check"/></svg><span>Open source, with the dataset in YAML on GitHub</span></li>
+   <li><svg class="l-icon" aria-hidden="true"><use href="#l-check"/></svg><span>Open to expert review, corrections and verified citations</span></li>
+  </ul></div>
+  <div><h3>What it is not</h3><ul class="l-no">
+   <li><svg class="l-icon" aria-hidden="true"><use href="#l-cross"/></svg><span>Proof that a crime has happened</span></li>
+   <li><svg class="l-icon" aria-hidden="true"><use href="#l-cross"/></svg><span>A risk register, RCSA or scoring model</span></li>
+   <li><svg class="l-icon" aria-hidden="true"><use href="#l-cross"/></svg><span>Legal or compliance advice</span></li>
+  </ul></div>
+ </div>
+</div>
+</section>
+
+<section class="l-band" id="questions" aria-labelledby="questions-h">
+<div class="wrap l-split">
+ <div data-reveal>
+  <h2 id="questions-h">Questions worth asking first</h2>
+  <p class="lede">There is more detail on the <a href="/about">about page</a>, including how linking works and what gets stored.</p>
+ </div>
+ <div class="l-qs" data-reveal>
+  <details open><summary>Is it free to use?</summary><p>Yes. The code is licensed under Apache 2.0 and the content under CC BY 4.0, so you can reuse both within the terms of those licences.</p></details>
+  <details><summary>Has anyone reviewed the content?</summary><p>Not yet. It was drafted with AI and has not been validated by subject matter experts. Treat it as a draft and check every citation yourself.</p></details>
+  <details><summary>Does an indicator mean a crime took place?</summary><p>No. Indicators are red flags, not proof. The detail for each one also covers what else it might be.</p></details>
+  <details><summary>Will it score my risk?</summary><p>No. Signal strength is indicative and is not a risk score. In the product mapper, fit shows how specifically a typology matches a product profile, not the level of risk.</p></details>
+  <details><summary>Where do my product mapper answers go?</summary><p>They stay in the page address and your browser’s storage. They are never sent anywhere, and you can clear them with Reset.</p></details>
+  <details><summary>Can I take the data with me?</summary><p>Yes. Export the links you are viewing as CSV, or get the full dataset in YAML from <a href="https://github.com/banksy2560/fc-risk-indicators">the GitHub repository</a>.</p></details>
+  <details><summary>Can I suggest a correction?</summary><p>Please do. Expert review, corrections, new typologies and verified citations are all welcome on <a href="https://github.com/banksy2560/fc-risk-indicators">GitHub</a>. Leave out any real customer, case or personal data.</p></details>
+ </div>
+</div>
+</section>
+
+<section aria-labelledby="final-h">
+<div class="wrap">
+<div class="l-final" data-reveal>
+ <svg viewBox="0 0 480 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5">
+            <path d="M160 200C300 200 300 24 440 24"/><path d="M160 200C300 200 300 74 440 74"/><path d="M160 200C300 200 300 124 440 124"/><path d="M160 200C300 200 300 174 440 174"/><path d="M160 200C300 200 300 226 440 226"/><path d="M160 200C300 200 300 276 440 276"/><path d="M160 200C300 200 300 326 440 326"/><path d="M160 200C300 200 300 376 440 376"/>
+          </g>
+          <g fill="currentColor"><circle cx="160" cy="200" r="16"/><circle cx="440" cy="24" r="7"/><circle cx="440" cy="74" r="7"/><circle cx="440" cy="124" r="7"/><circle cx="440" cy="174" r="7"/><circle cx="440" cy="226" r="7"/><circle cx="440" cy="276" r="7"/><circle cx="440" cy="326" r="7"/><circle cx="440" cy="376" r="7"/></g>
+        </svg>
+ <h2 id="final-h">Pick a typology and follow the links</h2>
+ <p>Free, open source and ready to explore in your browser.</p>
+ <p class="acts"><a class="btn" href="/browse">Browse the typologies<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+</div>
+<p class="l-credit caption">Website concept by Facelift. Not the official website of Risk indicator.</p>
+</div>
+</section>
+</div>
 
 </main>
 <footer class="site-footer"><div class="wrap">
@@ -125,10 +272,10 @@
 <p class="foot-brand"><svg aria-hidden="true" focusable="false"><use href="#m-brand"/></svg>FC Risk Indicators</p>
 <p>Draft v0.1: AI-drafted and unreviewed. Indicators are red flags, not proof of crime. Nothing here is legal or compliance advice. Code <a href="https://github.com/banksy2560/fc-risk-indicators/blob/main/LICENSE">Apache-2.0</a>, content <a href="https://github.com/banksy2560/fc-risk-indicators/blob/main/LICENSE-CONTENT">CC-BY-4.0</a>.</p>
 </div>
-<nav class="foot-links" aria-label="Footer"><a href="/">Linkage</a><a href="/product">Product mapper</a><a href="/about">About</a><a href="https://github.com/banksy2560/fc-risk-indicators">Source on GitHub</a></nav>
+<nav class="foot-links" aria-label="Footer"><a href="/browse">Linkage</a><a href="/product">Product mapper</a><a href="/about">About</a><a href="https://github.com/banksy2560/fc-risk-indicators">Source on GitHub</a></nav>
 </div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script defer src="/assets/common.49b9fac9.js"></script>
-<script defer src="/assets/linkage.96144ab6.js"></script>
+<script defer src="/assets/landing.a9638e2b.js"></script><script type="module" src="/assets/landing-3d.442eae91.js"></script>
 </body>
 </html>

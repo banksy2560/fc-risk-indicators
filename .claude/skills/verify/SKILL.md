@@ -22,7 +22,7 @@ python3 tools/check_site.py --shots /tmp/shots
 
 The Validate workflow runs the same checks and also fails if `build/` or `site/` was not regenerated, so commit both with the change that caused them.
 
-`check_site.py` opens the built site in Chrome at 390 px and 1440 px and uses it: search, details, deep links, an old route, broken links, the product mapper, the 404 page and the dark theme. It fails on console errors, third-party requests, sideways scrolling, a control under 44 px and a missing draft notice. It also opens each page either side of every layout width.
+`check_site.py` opens the built site in Chrome at 390 px and 1440 px and uses it: the landing page, search, details, deep links, old addresses, broken links, the product mapper, the 404 page and the dark theme. It fails on console errors, third-party requests, sideways scrolling, a control under 44 px and a missing draft notice. It also opens each page either side of every layout width.
 
 `check_design.py` reads the styles without a browser and fails on any value that is not in `docs/DESIGN-SYSTEM.md`.
 

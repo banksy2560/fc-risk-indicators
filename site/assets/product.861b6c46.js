@@ -353,7 +353,7 @@ function shell() {
   tabsFor(); barFor();
   offerResume();
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { resSeen = es.some(e => e.isIntersecting); dock(); }).observe($('#results'));
-  matchMedia('(max-width:1000px)').addEventListener('change', dock);
+  matchMedia('(width<840px)').addEventListener('change', dock);
   $('#results').addEventListener('scroll', fade, { passive: true });
   window.addEventListener('resize', fade, { passive: true });
 }
@@ -363,7 +363,7 @@ let resSeen = false, dockOk = false;
 function dock() {
   const d = $('#pmdock'); if (!d) return;
   const on = !S.g && dockOk && !resSeen;
-  d.hidden = !on; document.body.classList.toggle('has-dock', on && matchMedia('(max-width:1000px)').matches);
+  d.hidden = !on; document.body.classList.toggle('has-dock', on && matchMedia('(width<840px)').matches);
 }
 /* ---------- remembered answers: opt-in resume ---------- */
 function describeSaved() {

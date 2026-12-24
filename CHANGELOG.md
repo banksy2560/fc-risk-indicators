@@ -2,6 +2,19 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-24: a landing page at the front door
+No catalogue content changed.
+- Added a landing page at `/`. The linkage catalogue moved to `/browse`. Older links, such as `/#ML-MULE`, `/controls#CTL-012` and `/?...`, still open the same entry.
+- The page uses the shared header, draft notice, footer, theme choice and design system. `tools/check_design.py` now reads every stylesheet, and `tools/check_site.py` uses the landing page in both themes.
+- Every figure on the page is counted from the catalogue when the site is built, and the browser check compares them.
+- The 3D model is self-hosted three.js. It loads after the page and is replaced by a drawing where the browser cannot show it.
+
+## 2026-12-24: one design system for the site
+No catalogue content changed.
+- Added [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md): one spacing scale, one type scale and one set of layout widths, chosen from Apple's Human Interface Guidelines, Material 3, Fluent 2, Carbon, Atlassian and Ant Design. Every page and component now follows it.
+- Added `tools/check_design.py`, which fails on a style outside those rules. The Validate workflow runs it. `tools/check_site.py` now also checks target sizes, and opens each page either side of every layout width.
+- Fixed: the header did not line up with the linkage page; opening details on a laptop squeezed the diagram until words broke apart; some small text, field edges and the dark theme's filled buttons were below their contrast minimum; many controls were under 44 px with a mouse.
+
 ## 2026-12-24: browser checks and written principles
 No catalogue content changed.
 - Added `tools/check_site.py`, which uses the built site in Chrome at phone and desktop size, and a `verify` skill that puts every check in one place. The Validate workflow now runs the browser check on each pull request and keeps its screenshots.

@@ -7,10 +7,11 @@ Usage:
   python3 tools/check_site.py --base-url URL           check a deployed copy instead
 
 Runs the pages a visitor uses: the landing page, the linkage view, search, the
-detail drawer, deep links, an old route, broken links, the product mapper, About,
-the 404 page and the dark theme. Catalogue pages must show the draft notice.
-Every page must load without console errors, failed requests or third-party
-requests, and not scroll sideways.
+detail drawer, deep links, old addresses, broken links, the product mapper,
+About, the 404 page and the dark theme. Every page must show the draft notice,
+load without console errors, failed requests or third-party requests, not scroll
+sideways, and have no control under 44 px. Each page is also opened either side
+of every width at which the layout changes.
 Exits 1 if any check fails.
 
 Needs Chrome or Chromium (set CHROME to its path if it is not on PATH) and
@@ -23,6 +24,7 @@ from urllib.parse import urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SIZES = [("phone", 390, 844, True), ("desktop", 1440, 900, False)]
+WIDTHS = (320, 599, 600, 839, 840, 1199, 1200, 1599, 1600)  # either side of each layout width in docs/DESIGN-SYSTEM.md
 WAIT = 10  # seconds allowed for the page to reach an expected state
 
 
@@ -141,16 +143,9 @@ class Page:
 
     def press(self, selector):
         """Tap or click the first match. Returns False if it is missing or something covers it."""
-        self.js("""(() => {
-          const el = document.querySelector(%s); if (el) el.scrollIntoView({ block: 'center', behavior: 'instant' });
-        })()""" % json.dumps(selector))
-        # The landing page uses smooth scrolling, so wait until the page stops moving.
-        self.until("""(() => {
-          const y = scrollY;
-          return new Promise(done => requestAnimationFrame(() => done(scrollY === y)));
-        })()""")
         point = self.js("""(() => {
           const el = document.querySelector(%s); if (!el) return null;
+          el.scrollIntoView({ block: 'center', behavior: 'instant' });
           const r = el.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
           const top = document.elementFromPoint(x, y);
           return top && (el.contains(top) || top.contains(el)) ? [x, y] : null;
@@ -182,13 +177,12 @@ class Checks:
         else:
             self.failed.append(f"{self.page.name} {where}: {what}" + (f" ({detail})" if detail else ""))
 
-    def settled(self, where, shot, banner=True):
+    def settled(self, where, shot):
         """What must hold on every page, whatever it shows."""
         page = self.page
         page.js("new Promise(done => setTimeout(done, 500))")  # late errors and the entrance fade
-        if banner:
-            self.expect(where, "shows the draft notice", page.js(
-                "(e => !!e && e.getClientRects().length > 0 && /unreviewed/i.test(e.innerText))(document.querySelector('.banner'))"))
+        self.expect(where, "shows the draft notice", page.js(
+            "(e => !!e && e.getClientRects().length > 0 && /unreviewed/i.test(e.innerText))(document.querySelector('.banner'))"))
         self.expect(where, "has a main heading", page.js("!!document.querySelector('h1')?.innerText.trim()"))
         self.expect(where, "finished loading", page.js("!document.querySelector('#main .loading')"))
         wide = page.js("""(limit => document.documentElement.scrollWidth <= limit + 1 ? '' :
@@ -197,6 +191,11 @@ class Checks:
             .slice(0, 3).map(e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.classList[0] ? '.' + e.classList[0] : '')).join(', ')
           )(%s)""" % (page.width if page.mobile else "document.documentElement.clientWidth"))
         self.expect(where, "does not scroll sideways", not wide, wide)
+        small = page.js("""[...document.querySelectorAll('a, button, summary, select, input[type=search], label.opt, label.chk, [role=option]')]
+          .filter(e => !e.closest('p:not(.acts), li:not([role]), .banner, .drawer:not(.open), .toast:not(.on), .skip') && !e.matches('.dchip, .fchip, .fclear, .skip'))
+          .map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.width && r.height && (r.width < 43.5 || r.height < 43.5))
+          .slice(0, 3).map(([e, r]) => e.tagName.toLowerCase() + (e.classList[0] ? '.' + e.classList[0] : '') + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)).join(', ')""")
+        self.expect(where, "controls are at least 44 px", not small, small)
         problems = list(dict.fromkeys(page.problems))
         self.expect(where, "loads cleanly", not problems, "; ".join(problems[:4]))
         if self.shots:
@@ -208,34 +207,22 @@ class Checks:
         diagram = "document.querySelectorAll('#view .node').length > 0"
 
         page.open("/")
-        self.expect("landing", "shows the supplied heading", page.until(
-            "document.querySelector('h1')?.innerText.replace(/\\s+/g, ' ').includes('Spot the red flag.')"))
-        self.expect("landing", "keeps the static drawing or starts the 3D model", page.until(
-            "!!document.querySelector('.scene-fallback svg') && (!!document.querySelector('.scene.is-live canvas') || !document.querySelector('.scene.is-live'))"))
-        self.expect("landing", "browse stays in this deployment", page.js(
-            "[...document.querySelectorAll('a')].filter(a => /Browse the typologies/.test(a.textContent)).every(a => a.getAttribute('href') === '/browse')"))
-        self.settled("landing", "landing", banner=False)
-        if page.mobile:
-            self.expect("landing", "the menu can be opened", page.press("#toggle") and page.until(
-                "document.querySelector('#toggle')?.getAttribute('aria-expanded') === 'true' && document.querySelector('#panel')?.classList.contains('open')"))
-            self.settled("landing menu", "landing-menu", banner=False)
-            page.key("Escape", 27)
-            self.expect("landing", "Escape closes the menu", page.until(
-                "document.querySelector('#toggle')?.getAttribute('aria-expanded') === 'false' && getComputedStyle(document.querySelector('#panel')).visibility === 'hidden'"))
-        self.expect("landing", "a typology tab can be pressed", page.press("#tabs button[data-c='12']"))
-        self.expect("landing", "the tab changes the preview", page.until(
-            "document.querySelector('#hubName')?.textContent === 'Casinos and Gaming' && document.querySelector('#numC')?.textContent === '12'"))
-        opened = False
-        for _ in range(3):
-            page.press(".qs details:nth-of-type(2) summary")
-            if page.until("document.querySelector('.qs details:nth-of-type(2)')?.open"):
-                opened = True
-                break
-        self.expect("landing", "a question can be opened", opened)
-        self.expect("landing", "the answer is shown", page.js(
-            "document.querySelector('.qs details:nth-of-type(2) p')?.getClientRects().length > 0"))
-        self.settled("landing interactions", "landing-open", banner=False)
-        self.expect("landing", "Browse the typologies opens the catalogue", page.press(".hero-act a.btn[href='/browse']") and page.until(
+        self.expect("landing", "keeps the drawing or starts the 3D model", page.until(
+            "!!document.querySelector('.l-drawing svg') && (!document.querySelector('.is-live') || !!document.querySelector('.is-live canvas'))"))
+        self.expect("landing", "figures match the data", page.until("""FC.loadIndex().then(d => {
+          const by = Object.fromEntries(d.T.map(t => [t.n, t]));
+          return [...document.querySelectorAll('#tabs button')].every(b => +b.dataset.i === by[b.textContent].ni && +b.dataset.c === by[b.textContent].nc)
+            && document.querySelectorAll('.l-dots i').length === d.T.length && document.querySelectorAll('.l-rows li').length === d.domains.length;
+        })"""))
+        self.settled("landing", "landing")
+        self.expect("landing", "a typology tab can be pressed", page.press("#tabs button:nth-child(2)"))
+        self.expect("landing", "the tab changes the preview", page.until("""(b => b.getAttribute('aria-selected') === 'true'
+          && document.querySelector('#hubName').textContent === b.textContent && document.querySelector('#numC').textContent === b.dataset.c
+          && document.querySelectorAll('#threads circle').length === +b.dataset.i + +b.dataset.c)(document.querySelector('#tabs button:nth-child(2)'))"""))
+        self.expect("landing", "a question can be opened", page.press(".l-qs details:nth-of-type(2) summary") and page.until(
+            "document.querySelector('.l-qs details:nth-of-type(2)').open && document.querySelector('.l-qs details:nth-of-type(2) p').getClientRects().length > 0"))
+        self.settled("landing question", "landing-question")
+        self.expect("landing", "Browse the typologies opens the catalogue", page.press(".l-hero .btn[href='/browse']") and page.until(
             "location.pathname === '/browse' && " + diagram))
 
         page.open("/browse")
@@ -311,10 +298,31 @@ class Checks:
         self.settled("missing page", "404")
 
         page.js("localStorage.setItem('fc-theme', 'dark')")
+        page.open("/")
+        self.expect("dark landing", "is applied", page.js(
+            "getComputedStyle(document.body).backgroundColor.match(/[\\d.]+/g).slice(0, 3).every(v => v < 80)"))
+        self.settled("dark landing", "landing-dark")
         page.open("/browse")
         self.expect("dark theme", "is applied", page.until(diagram) and page.js(
             "getComputedStyle(document.body).backgroundColor.match(/[\\d.]+/g).slice(0, 3).every(v => v < 80)"))
         self.settled("dark theme", "dark")
+
+
+def check_widths(page):
+    """Open each page either side of every layout width; return (passed, failures)."""
+    passed, failed = 0, []
+    for width in WIDTHS:
+        page.send("Emulation.setDeviceMetricsOverride", width=width, height=900, deviceScaleFactor=1, mobile=False)
+        for path, ready in (("/", "!!document.querySelector('#threads circle')"), ("/browse", "!!document.querySelector('#view .node')"), ("/product", "!!document.querySelector('#steps input')"),
+                            ("/about", "true"), ("/no-such-page", "true")):
+            page.open(path)
+            page.until(ready)
+            over = page.js("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            if over > 1:
+                failed.append(f"{width}px {path}: scrolls sideways by {over}px")
+            else:
+                passed += 1
+    return passed, failed
 
 
 def main():
@@ -350,6 +358,9 @@ def main():
                 checks.failed.append(f"{size[0]}: stopped early: {exc}")
             failed += checks.failed
             print(f"{size[0]} {size[1]}x{size[2]}: {checks.passed} passed, {len(checks.failed)} failed")
+        passed, wide = check_widths(Page(port, base, SIZES[1]))
+        failed += wide
+        print(f"layout widths: {passed} passed, {len(wide)} failed")
     finally:
         for process in reversed(running):
             process.terminate()

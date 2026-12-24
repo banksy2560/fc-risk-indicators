@@ -11,7 +11,6 @@ Reads controls/, indicators/, typologies/, vocab.yaml and questionnaire/question
   site/data/questionnaire.json questions, options and example profiles, validated against vocab.yaml
   site/assets/<name>.<hash>.<ext>  content-hashed copies of tools/site_src/assets/*
   site/*.html                  pages assembled from tools/site_src/layout.html + pages/*.html
-                               (pages/index.html is the standalone landing page and is written as-is)
 Needs only pyyaml. Usage: python3 tools/build_site.py [repo_root]
 The questionnaire is built from questionnaire/questions_v2.yaml (consumer-bank scope); the old v1 file is ignored.
 The build exits non-zero on any unresolved link or any tag value that is not in vocab.yaml.
@@ -303,7 +302,8 @@ def main():
     for old in glob.glob(os.path.join(SITE, '*.html')):
         os.remove(old)
 
-    dump(os.path.join(SITE, 'data', 'questionnaire.json'), build_questionnaire(vocab, problems))
+    questionnaire = build_questionnaire(vocab, problems)
+    dump(os.path.join(SITE, 'data', 'questionnaire.json'), questionnaire)
 
     for tid in order:
         t = typ[tid]
@@ -355,11 +355,8 @@ def main():
     asset_files = sorted(glob.glob(os.path.join(SRC, 'assets', '*')))
     raws = {os.path.basename(f): open(f, 'rb').read() for f in asset_files}
     font_name = 'public-sans.%s.woff2' % hash8(raws['public-sans.woff2']) if 'public-sans.woff2' in raws else None
-    geist_name = 'geist.%s.woff2' % hash8(raws['geist.woff2']) if 'geist.woff2' in raws else None
     if font_name and 'app.css' in raws:
         raws['app.css'] = raws['app.css'].replace(b'public-sans.woff2', font_name.encode('ascii'))
-    if geist_name and 'landing.css' in raws:
-        raws['landing.css'] = raws['landing.css'].replace(b'geist.woff2', geist_name.encode('ascii'))
 
     def hashed_name(name, raw):
         base, ext = os.path.splitext(name)
@@ -390,6 +387,15 @@ def main():
 
     # ---- pages
     layout = open(os.path.join(SRC, 'layout.html'), encoding='utf-8').read()
+    # Every figure on a page is counted here, so the pages cannot fall behind the catalogue.
+    counts = {t['id']: {'NI': t['ni'], 'NC': t['nc']} for t in index['T']}
+    by_domain = sorted(((d, sum(typ[k]['domain'] == d for k in typ)) for d in present), key=lambda x: -x[1])
+    figures = {
+        '{{N_TYP}}': f'{len(typ):,}', '{{N_IND}}': f'{len(ind):,}', '{{N_CTL}}': f'{len(ctl):,}',
+        '{{N_DOM}}': str(len(present)), '{{N_Q}}': str(len(questionnaire['questions'])),
+        '{{DOMAIN_ROWS}}': '\n'.join('  <li data-n="%d"><b>%s</b><span class="n">%d</span><span class="l-dots" aria-hidden="true">%s</span></li>' % (
+            n, labels['dom'][d], n, '<i></i>' * n) for d, n in by_domain),
+    }
     npages = 0
     for f in sorted(glob.glob(os.path.join(SRC, 'pages', '*.html'))):
         raw = open(f, encoding='utf-8').read()
@@ -401,19 +407,22 @@ def main():
         url = BASE_URL + ('/' if name == 'index' else '/' + name)
         canon = ('<meta name="robots" content="noindex">' if meta.get('noindex') else
                  '<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">' % (url, url))
-        if meta.get('standalone'):
-            page = raw[m.end():].replace('{{CANON}}', canon).replace('{{BASE}}', BASE_URL)
-        else:
-            scripts = ''.join('<script defer src="{{ASSET:%s}}"></script>' % s.strip() for s in meta.get('scripts', '').split(',') if s.strip())
-            page = layout
-            nav = meta.get('nav', '')
-            page = re.sub(r' data-nav="([^"]*)"', lambda mm: ' aria-current="page"' if mm.group(1) == nav else '', page)
-            vals = {'{{CANON}}': canon, '{{BASE}}': BASE_URL, '{{TITLE}}': meta['title'], '{{DESC}}': meta['description'], '{{PAGE}}': name,
-                    '{{SCRIPTS}}': scripts, '{{DVER}}': dver,
-                    '{{N_TYP}}': f'{len(typ):,}', '{{N_IND}}': f'{len(ind):,}', '{{N_CTL}}': f'{len(ctl):,}', '{{BODY}}': raw[m.end():]}
-            for _ in range(2):
-                for k, v in vals.items():
-                    page = page.replace(k, v)
+        def tags(key, form):
+            return ''.join(form % x.strip() for x in meta.get(key, '').split(',') if x.strip())
+        page = layout
+        nav = meta.get('nav', '')
+        page = re.sub(r' data-nav="([^"]*)"', lambda mm: ' aria-current="page"' if mm.group(1) == nav else '', page)
+        vals = {'{{CANON}}': canon, '{{BASE}}': BASE_URL, '{{TITLE}}': meta['title'], '{{DESC}}': meta['description'], '{{PAGE}}': name,
+                '{{HEAD}}': tags('head', '<script src="{{ASSET:%s}}"></script>\n'),
+                '{{STYLES}}': tags('styles', '\n<link rel="stylesheet" href="{{ASSET:%s}}">'),
+                '{{SCRIPTS}}': tags('scripts', '<script defer src="{{ASSET:%s}}"></script>') + tags('modules', '<script type="module" src="{{ASSET:%s}}"></script>'),
+                '{{DVER}}': dver, '{{BODY}}': raw[m.end():], **figures}
+        for _ in range(2):
+            for k, v in vals.items():
+                page = page.replace(k, v)
+        # {{NI:ID}} and {{NC:ID}}: how many indicators or controls a typology links to
+        page = re.sub(r'\{\{(N[IC]):([A-Z0-9-]+)\}\}', lambda mm: str(counts[mm.group(2)][mm.group(1)]) if mm.group(2) in counts
+                      else problems.append('%s: no typology %s' % (name, mm.group(2))) or '', page)
         page = re.sub(r'\{\{ASSET:([^}]+)\}\}', lambda mm: amap.get(mm.group(1)) or problems.append('missing asset ' + mm.group(1)) or '', page)
         left = re.findall(r'\{\{[A-Za-z_:.-]+\}\}', page)
         if left:

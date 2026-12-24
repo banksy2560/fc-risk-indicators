@@ -166,5 +166,5 @@ document.addEventListener('DOMContentLoaded', () => {
   b.addEventListener('click', () => set(!top.classList.contains('menu-open')));
   document.addEventListener('click', e => { if (!top.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('menu-open')) { set(false); b.focus(); } });
-  matchMedia('(min-width:761px)').addEventListener('change', e => { if (e.matches) set(false); });
+  matchMedia('(width>=840px)').addEventListener('change', e => { if (e.matches) set(false); });
 })();

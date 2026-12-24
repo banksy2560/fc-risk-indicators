@@ -1,14 +1,14 @@
-import * as THREE from './three.module.min.js';
-import { RoomEnvironment } from './RoomEnvironment.js';
-import { RoundedBoxGeometry } from './RoundedBoxGeometry.js';
+/* The landing page's 3D model. It is an extra: the page shows a drawing until this has loaded, and keeps
+   the drawing where WebGL is missing or the visitor has asked their browser to save data.
+   Nothing loops. The model moves in answer to a scroll, a drag, a choice or a theme change, then stops. */
 
 /* one canvas, three places to show it: it moves to whichever slot is on screen */
 const slots = [...document.querySelectorAll('[data-scene]')];
 let wrap = slots[0];
 const canvas = wrap && wrap.querySelector('canvas');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const small = matchMedia('(max-width: 720px)').matches;
-let renderer = null;
+const small = matchMedia('(width<840px)').matches;
+let renderer = null, THREE, RoomEnvironment, RoundedBoxGeometry;
 /* Probe on a spare canvas. three.js logs a console error if WebGLRenderer itself fails,
    and the site check treats console errors as failures. The hero canvas stays unused so
    the static drawing can remain. */
@@ -18,7 +18,12 @@ const webgl = (() => {
     return !!(probe.getContext('webgl2') || probe.getContext('webgl'));
   } catch (e) { return false; }
 })();
-try { if (canvas && webgl) renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { /* no WebGL: the drawing stays */ }
+if (canvas && webgl && !navigator.connection?.saveData) {
+  if (document.readyState !== 'complete') await new Promise((done) => addEventListener('load', done, { once: true }));
+  [THREE, { RoomEnvironment }, { RoundedBoxGeometry }] = await Promise.all([
+    import('./three.module.min.js'), import('./RoomEnvironment.js'), import('./RoundedBoxGeometry.js')]);
+}
+try { if (THREE) renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { /* no WebGL: the drawing stays */ }
 
 if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
@@ -32,11 +37,17 @@ if (renderer) {
   key.position.set(3, 4, 5);
   scene.add(key);
 
-  const css = getComputedStyle(document.documentElement);
-  const token = (name) => new THREE.Color(css.getPropertyValue(name).trim());
+  /* the colour a token has in the current theme: light-dark() only resolves on a real property */
+  const token = (name) => {
+    const probe = document.body.appendChild(document.createElement('i'));
+    probe.style.color = `var(${name})`;
+    const colour = new THREE.Color(getComputedStyle(probe).color);
+    probe.remove();
+    return colour;
+  };
 
-  /* rig follows the pointer, tilt sets the resting angle, model turns slowly
-     around its long axis so red stays on the left and indigo on the right */
+  /* rig turns with the scroll and the drag, tilt sets the resting angle, so red stays
+     on the left and indigo on the right */
   const rig = new THREE.Group(), tilt = new THREE.Group(), model = new THREE.Group();
   tilt.rotation.set(0, -0.3, 0.14);
   scene.add(rig);
@@ -51,14 +62,15 @@ if (renderer) {
 
   /* the same spheres play two parts: the linked indicators and controls of one
      typology, or every typology in the catalogue beside the domains list */
-  const steps = [...document.querySelectorAll('.steps li')];
-  const rows = [...document.querySelectorAll('.rows li')];
+  const steps = [...document.querySelectorAll('.l-steps li')];
+  const rows = [...document.querySelectorAll('.l-rows li')];
   const band = rows.flatMap((row, i) => Array(+row.dataset.n).fill(i));
-  const FLAGS = 13, CONTROLS = 19, LINKS = FLAGS + CONTROLS, TOTAL = Math.max(LINKS, band.length);
+  const tabs = [...document.querySelectorAll('#tabs [role=tab]')];
+  const FLAGS = Math.max(...tabs.map((t) => +t.dataset.i)), CONTROLS = Math.max(...tabs.map((t) => +t.dataset.c)), LINKS = FLAGS + CONTROLS, TOTAL = Math.max(LINKS, band.length);
   const ball = small ? new THREE.SphereGeometry(1, 20, 16) : new THREE.SphereGeometry(1, 32, 24);
   const balls = new THREE.InstancedMesh(ball, new THREE.MeshStandardMaterial({ roughness: 0.32 }), TOTAL);
   const rods = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 10), new THREE.MeshStandardMaterial({ roughness: 0.5 }), TOTAL);
-  const flag = token('--flag'), control = token('--indigo'), ink = token('--ink'), pale = new THREE.Color('#8898aa');
+  const flag = token('--flag'), control = token('--accent'), ink = token('--ink'), pale = token('--rule-strong');
   const nodes = [];
   for (let i = 0; i < TOTAL; i++) {
     const paint = i < FLAGS ? flag : control;
@@ -114,8 +126,8 @@ if (renderer) {
     balls.instanceColor.needsUpdate = rods.instanceColor.needsUpdate = true;
   };
 
-  const pressed = document.querySelector('#tabs [aria-pressed="true"]');
-  const pick = pressed ? { i: +pressed.dataset.i, c: +pressed.dataset.c } : { i: FLAGS, c: CONTROLS };
+  const chosen = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+  const pick = { i: +chosen.dataset.i, c: +chosen.dataset.c };
   web(pick.i, pick.c);
   if (reduce) place(null);
 
@@ -132,19 +144,20 @@ if (renderer) {
   slots.forEach((s) => sizes.observe(s));
   fit();
 
-  document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => {
-    pick.i = +b.dataset.i;
-    pick.c = +b.dataset.c;
-    if (reduce) { web(pick.i, pick.c); place(null); renderer.render(scene, camera); }
-  }));
+  /* with reduced motion there is no loop: a change is drawn at once */
+  let wake = () => { web(pick.i, pick.c); place(null); renderer.render(scene, camera); };
+  document.addEventListener('fc-preview', (e) => { pick.i = e.detail.i; pick.c = e.detail.c; wake(); });
+  const repaint = () => {
+    flag.copy(token('--flag'));
+    control.copy(token('--accent'));
+    ink.copy(token('--ink'));
+    pale.copy(token('--rule-strong'));
+    core.material.color.copy(ink);
+    wake();
+  };
+  new MutationObserver(repaint).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
 
-  const pointer = { x: 0, y: 0 };
-  addEventListener('pointermove', (e) => {
-    pointer.x = (e.clientX / innerWidth) * 2 - 1;
-    pointer.y = -(e.clientY / innerHeight) * 2 + 1;
-  }, { passive: true });
-
-  const pause = document.querySelector('#pause');
   const { damp, clamp } = THREE.MathUtils;
   const mark = (list, now) => list.forEach((el, i) => el.classList.toggle('now', i === now));
   let yaw = 0, coreSize = 1, hover = -1;
@@ -175,10 +188,10 @@ if (renderer) {
 
   /* drag to spin: carries on a little after release, then settles back */
   const drag = { on: false, x: 0, y: 0, moveX: 0, moveY: 0, flingX: 0, flingY: 0 };
-  const lean = { x: 0, y: 0 };
   const FULL = Math.PI * 2;
-  let spin = 0, settle = 0, grow = 1, last = 0;
+  let turnY = 0, spin = 0, settle = 0, grow = 1, last = 0;
 
+  /* draw one frame; true while anything is still on its way */
   const tick = (time) => {
     const dt = clamp((time - last) / 1000, 0.001, 0.1);
     last = time;
@@ -197,16 +210,18 @@ if (renderer) {
       settle = damp(settle, 1.8, 0.8, dt);
       spin = damp(spin, Math.round(spin / FULL) * FULL, settle, dt);
     }
-    lean.y = damp(lean.y, pointer.x * 0.4 + yaw, 4, dt);
-    lean.x = damp(lean.x, -pointer.y * 0.25, 4, dt);
-    rig.rotation.set(lean.x, lean.y + spin, 0);
-    grow = damp(grow, 1, 3.5, dt);
+    turnY = damp(turnY, yaw, 4, dt);
+    rig.rotation.set(0, turnY + spin, 0);
+    grow = damp(grow, 1, 6, dt);
     rig.scale.setScalar(grow);
     core.scale.setScalar(damp(core.scale.x, coreSize, 4, dt));
-    if (!pause || pause.getAttribute('aria-pressed') !== 'true') model.rotation.x += dt * 0.14;
     place(dt);
     renderer.render(scene, camera);
     wrap.classList.add('is-live');
+    const near = (a, b, by = 0.002) => Math.abs(a - b) < by;
+    return drag.on || !(near(drag.flingX, 0, 0.01) && near(drag.flingY, 0, 0.01) && near(spin, Math.round(spin / FULL) * FULL)
+      && near(turnY, yaw) && near(grow, 1) && near(core.scale.x, coreSize)
+      && nodes.every((n) => n.pos.distanceToSquared(n.goal) < 1e-5 && near(n.size, n.goalSize) && near(n.color.r, n.paint.r, 0.01) && near(n.color.b, n.paint.b, 0.01)));
   };
 
   /* move the one canvas into another slot; the slot it leaves shows its drawing again */
@@ -216,7 +231,7 @@ if (renderer) {
     wrap = next;
     wrap.appendChild(canvas);
     canvas.setAttribute('aria-label', wrap.dataset.label);
-    grow = 0.5;
+    grow = 0.9;
     fit();
   };
 
@@ -224,8 +239,8 @@ if (renderer) {
   else {
     document.documentElement.classList.add('has-3d');
     rows.forEach((row, i) => {
-      row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = i; });
-      row.addEventListener('pointerleave', () => { if (hover === i) hover = -1; });
+      row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = i; wake(); });
+      row.addEventListener('pointerleave', () => { if (hover === i) hover = -1; wake(); });
     });
 
     /* The supplied file ended here. The rest restores drag, slot hopping and the frame loop
@@ -237,6 +252,7 @@ if (renderer) {
       drag.y = e.clientY;
       drag.moveX = drag.moveY = 0;
       wrap.classList.add('is-held');
+      wake();
       try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
     };
     const onMove = (e) => {
@@ -268,13 +284,21 @@ if (renderer) {
         if (ratio > score + 0.05) { best = slot; score = ratio; }
       });
       if (best !== wrap && score > 0.2) hop(best);
+      wake();
     }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
     slots.forEach((slot) => spy.observe(slot));
 
+    let running = false;
     const loop = (time) => {
-      tick(time);
-      requestAnimationFrame(loop);
+      running = tick(time);
+      if (running) requestAnimationFrame(loop);
     };
-    requestAnimationFrame(loop);
+    wake = () => {
+      if (running) return;
+      running = true;
+      requestAnimationFrame((time) => { last = time - 16; loop(time); });
+    };
+    addEventListener('scroll', () => { if ((seen.get(wrap) || 0) > 0) wake(); }, { passive: true });
+    wake();
   }
 }

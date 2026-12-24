@@ -9,7 +9,7 @@ An open-source catalogue of financial crime **risk indicators (red flags)** orga
 - A reusable **input** to an institution's own ML/TF/fraud risk assessment, control design and monitoring scenarios.
 - **Typology is the unit of analysis.** Products, channels, payment rails and customer segments are exposure dimensions, not separate registers.
 - **Not** a risk register, RCSA, scoring model or alternative methodology. It prescribes no residual-risk calculation and no worst-of aggregation. `severity` means indicative signal strength only.
-- See [docs/PRODUCT.md](docs/PRODUCT.md) for who it is for and what counts as evidence, [DESIGN.md](DESIGN.md) for design principles, [docs/SECURITY.md](docs/SECURITY.md) for the threat model, [SCHEMA.md](SCHEMA.md) for the format and [docs/architecture.md](docs/architecture.md) for the research-agent design.
+- See [docs/PRODUCT.md](docs/PRODUCT.md) for who it is for and what counts as evidence, [DESIGN.md](DESIGN.md) for design principles, [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md) for how the site looks and behaves, [docs/SECURITY.md](docs/SECURITY.md) for the threat model, [SCHEMA.md](SCHEMA.md) for the format and [docs/architecture.md](docs/architecture.md) for the research-agent design.
 - **Public sources only.** Nothing internal to any employer or institution is used or accepted.
 
 ## Layout
@@ -22,12 +22,14 @@ ingest/seen.json              # hash of each publication already seen, and when
 ingest/new/                   # genuinely new items from a weekly ingest run
 ingest/quarantine/            # sources that failed to fetch or parse
 docs/PRODUCT.md               # who it is for, scope and evidence rules
+docs/DESIGN-SYSTEM.md         # how the site looks and behaves, with every token
 docs/SECURITY.md              # threat model and security principles
 docs/architecture.md          # target design of the research agent that feeds this repo
 CHANGELOG.md                  # one entry per scan / release
 build/                        # generated reverse views (control -> typologies etc.), with current counts
 tools/validate.py             # integrity + duplicate checks (needs pyyaml)
 tools/check_links.py          # checks typology source URLs; fails on HTTP 404/410
+tools/check_design.py         # site styles follow docs/DESIGN-SYSTEM.md
 tools/check_site.py           # uses the built site in Chrome at phone and desktop size
 tools/build_index.py          # regenerates build/
 tools/ingest.py               # fetches public listings and de-duplicates them

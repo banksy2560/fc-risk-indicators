@@ -16,18 +16,21 @@ python3 tools/validate.py . --strict      # content: 0 errors and 0 warnings
 python3 tools/check_links.py .            # sources: 0 dead links
 python3 tools/build_index.py .
 python3 tools/build_site.py .             # the generated build/ and site/
+python3 tools/check_design.py             # styles: 0 problems
 python3 tools/check_site.py --shots /tmp/shots
 ```
 
 The Validate workflow runs the same checks and also fails if `build/` or `site/` was not regenerated, so commit both with the change that caused them.
 
-`check_site.py` opens the built site in Chrome at 390 px and 1440 px and uses it: search, details, deep links, an old route, broken links, the product mapper, the 404 page and the dark theme. It fails on console errors, third-party requests, sideways scrolling and a missing draft notice.
+`check_site.py` opens the built site in Chrome at 390 px and 1440 px and uses it: the landing page, search, details, deep links, old addresses, broken links, the product mapper, the 404 page and the dark theme. It fails on console errors, third-party requests, sideways scrolling, a control under 44 px and a missing draft notice. It also opens each page either side of every layout width.
+
+`check_design.py` reads the styles without a browser and fails on any value that is not in `docs/DESIGN-SYSTEM.md`.
 
 ## Then look
 
 A script cannot tell whether a page is right, only that it works.
 
-- **Look at the screenshots**, phone ones first. Check for text that is cut off, overlapping or hard to read, and for anything that no longer matches the tokens in `site/README.md`.
+- **Look at the screenshots**, phone ones first. Check for text that is cut off, overlapping or hard to read, and for anything that no longer matches `docs/DESIGN-SYSTEM.md`.
 - **Open what you changed.** For an entry, open it on the site and read it against its source and the evidence rules in `docs/PRODUCT.md`. For a new feature or a bug, use it the way a visitor would, and add a check to `check_site.py` when it is something that could break again.
 - **Read the change against `docs/SECURITY.md`** if it touches site code, workflows, the ingest or dependencies.
 - **For the ingest,** run `python3 tools/ingest.py --dry-run .`, which writes nothing. For a changed filter, run `--score` on a saved `ingest/new` file.

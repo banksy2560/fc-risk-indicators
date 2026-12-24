@@ -97,7 +97,6 @@ html:not(.js) .l-board .pmtabs{display:none}
 .l-final .btn{border-color:transparent}
 .l-final :focus-visible{outline-color:var(--on-accent)}
 .l-final>svg{display:none;position:absolute;right:0;top:0;width:480px;height:100%}
-.l-credit{margin-top:var(--s-5)}
 
 /* ---------- widths ---------- */
 @media (width<840px) and (height>=600px){

@@ -3,8 +3,8 @@
 window.FC_SIMILAR = {
   abroad: ['overseas', 'foreign'],
   bought: ['purchase'],
-  busy: ['activity', 'high'],
-  coached: ['accompanied', 'instructed', 'scripted', 'directed'],
+  busy: ['activity'],
+  coached: ['accompanied', 'instructed', 'scripted'],
   crypto: ['cryptocurrency', 'virtual'],
   elderly: ['older', 'vulnerable'],
   fake: ['fictitious', 'forged', 'counterfeit'],
@@ -12,11 +12,11 @@ window.FC_SIMILAR = {
   limit: ['threshold'],
   many: ['multiple', 'repeated', 'frequent'],
   match: ['mismatch', 'inconsistent'],
-  overseas: ['foreign', 'jurisdiction'],
+  overseas: ['foreign'],
   quickly: ['rapid', 'shortly'],
   sent: ['transfer', 'outbound'],
   staff: ['employee'],
-  student: ['young', 'youth'],
+  student: ['young'],
   suddenly: ['rapid', 'spike'],
   under: ['below']
 };

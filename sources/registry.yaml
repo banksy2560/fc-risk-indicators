@@ -1,15 +1,13 @@
-# Source registry (layer 1-2 of docs/architecture.md). AI-maintained, unreviewed.
 meta:
   description: Registry of public, authoritative sources scanned by the typology research agent. Public
-    sources only; never internal or institution-specific data. tools/ingest.py reads fetch and
-    feed_url. fetch is rss, atom, html (a server-rendered listing), json (a public JSON listing
-    when there is no feed) or manual (no reliable machine-readable listing). Set enabled to false
-    to skip a source. Optional transport curl fetches with HTTP/2 and a browser User-Agent when
-    ordinary HTTP/1.1 clients are stalled. Optional html_title_class names the element whose text
-    is the publication title. Optional html_item_class or html_item_tag limits an HTML listing to
-    those elements. prefilter.keep is a list of regular expressions; a match keeps the item. Each
-    source may set drop to id/pattern pairs matched against the title and the URL. A dropped item
-    is counted and recorded as seen, and is not opened on the pull request.
+    sources only; never internal or institution-specific data. tools/ingest.py reads fetch and feed_url.
+    fetch is rss, atom, html (a server-rendered listing), json (a public JSON listing when there is no
+    feed) or manual (no reliable machine-readable listing). Set enabled to false to skip a source. Optional
+    transport curl fetches with HTTP/2 and a browser User-Agent when ordinary HTTP/1.1 clients are stalled.
+    Optional html_title_class names the element whose text is the publication title. Optional html_item_class
+    or html_item_tag limits an HTML listing to those elements. prefilter.keep is a list of regular expressions;
+    a match keeps the item. Each source may set drop to id/pattern pairs matched against the title and
+    the URL. A dropped item is counted and recorded as seen, and is not opened on the pull request.
   updated: '2026-12-24'
   status_values:
   - extracted
@@ -24,14 +22,13 @@ meta:
   - manual
 prefilter:
   keep:
-  - '(?i)typolog'
-  - '(?i)alert'
-  - '(?i)advisor'
-  - '(?i)red[\s-]?flag'
-  - '(?i)guidan'
-  - '(?i)scam'
-  - '(?i)case[\s-]?stud'
-# Removed 2026-12, out of key-market scope: SRC-FINTRAC (Canada), SRC-EGMONT, SRC-EBA, SRC-WOLFSBERG, SRC-DFAT.
+  - (?i)typolog
+  - (?i)alert
+  - (?i)advisor
+  - (?i)red[\s-]?flag
+  - (?i)guidan
+  - (?i)scam
+  - (?i)case[\s-]?stud
 sources:
 - id: SRC-FATF
   authority: Financial Action Task Force (FATF)
@@ -50,7 +47,7 @@ sources:
     challenge and returns the listing. A failure is quarantined and does not fail the run.
   drop:
   - id: speech
-    pattern: '(?i)\b(keynote speech|speech by|speech at|speech to)\b'
+    pattern: (?i)\b(keynote speech|speech by|speech at|speech to)\b
 - id: SRC-AUSTRAC
   authority: AUSTRAC, incl. Fintel Alliance financial crime guides
   type: fiu
@@ -62,10 +59,10 @@ sources:
   transport: curl
   html_title_class: news-card__title
   fetch_note: The media-release RSS at /media-release/rss.xml stopped listing items after 26 Aug 2026.
-    AUSTRAC has said that feed will be replaced by email alerts. This server-rendered news and media
-    releases page is the current public listing (newest first; ingest reads the first page, the newest
-    ten). Akamai stalls ordinary HTTP/1.1 clients, so this source is fetched with curl over HTTP/2 and
-    a browser User-Agent. Titles are read from the news-card title, not the summary.
+    AUSTRAC has said that feed will be replaced by email alerts. This server-rendered news and media releases
+    page is the current public listing (newest first; ingest reads the first page, the newest ten). Akamai
+    stalls ordinary HTTP/1.1 clients, so this source is fetched with curl over HTTP/2 and a browser User-Agent.
+    Titles are read from the news-card title, not the summary.
 - id: SRC-FINCEN
   authority: FinCEN (US Treasury)
   type: fiu
@@ -90,19 +87,19 @@ sources:
   fetch_note: No RSS. The media-release page is client-rendered; this is the public JSON that page loads.
   drop:
   - id: ban
-    pattern: '(?i)\bbans?\b'
+    pattern: (?i)\bbans?\b
   - id: disqualification
-    pattern: '(?i)disqualif'
+    pattern: (?i)disqualif
   - id: penalty
-    pattern: '(?i)(penalt|\bfined\b)'
+    pattern: (?i)(penalt|\bfined\b)
   - id: enforcement
-    pattern: '(?i)(\bsues\b|\bsued\b|suspends? (?:the )?(?:afsl? |afs )?licen|charge against)'
+    pattern: (?i)(\bsues\b|\bsued\b|suspends? (?:the )?(?:afsl? |afs )?licen|charge against)
   - id: insolvency
-    pattern: '(?i)(liquidat|\badministration\b|\binsolvency\b)'
+    pattern: (?i)(liquidat|\badministration\b|\binsolvency\b)
   - id: speech
-    pattern: '(?i)\b(speech by|speech at|speech to|keynote)\b'
+    pattern: (?i)\b(speech by|speech at|speech to|keynote)\b
   - id: appointment
-    pattern: '(?i)\b(appoint|welcomes)\b'
+    pattern: (?i)\b(appoint|welcomes)\b
 - id: SRC-NASC
   authority: National Anti-Scam Centre / Scamwatch (ACCC)
   type: government
@@ -113,10 +110,10 @@ sources:
   feed_url: https://www.scamwatch.gov.au/rss/news-feed.xml
   transport: curl
   fetch_note: The reports-and-publications page is undated section cards, so the HTML parser finds no
-    publications. The NASC /news page is a lazy Drupal view with no rows in the server HTML, and
-    /rss/news_centre.xml/accc_news returns article HTML rather than feed items. This Scamwatch RSS is
-    the chronological listing of alerts and media updates. Akamai denies ordinary clients; curl over
-    HTTP/2 with a browser User-Agent succeeds. The ACCC media-release RSS currently has an empty channel.
+    publications. The NASC /news page is a lazy Drupal view with no rows in the server HTML, and /rss/news_centre.xml/accc_news
+    returns article HTML rather than feed items. This Scamwatch RSS is the chronological listing of alerts
+    and media updates. Akamai denies ordinary clients; curl over HTTP/2 with a browser User-Agent succeeds.
+    The ACCC media-release RSS currently has an empty channel.
 - id: SRC-NCA
   authority: UK National Crime Agency
   type: law_enforcement
@@ -137,11 +134,11 @@ sources:
   fetch_note: Official news RSS. The separate warnings feed is not ingested.
   drop:
   - id: insolvency
-    pattern: '(?i)(liquidat|\badministration\b|\binsolvency\b)'
+    pattern: (?i)(liquidat|\badministration\b|\binsolvency\b)
   - id: speech
-    pattern: '(?i)(/speeches?/|\bspeech by\b|\bspeech at\b|\bspeech to\b|\bkeynote\b)'
+    pattern: (?i)(/speeches?/|\bspeech by\b|\bspeech at\b|\bspeech to\b|\bkeynote\b)
   - id: corporate
-    pattern: '(?i)\b(appoint|vacancy|recruit)\b'
+    pattern: (?i)\b(appoint|vacancy|recruit)\b
 - id: SRC-EUROPOL
   authority: Europol (IOCTA and threat assessments)
   type: law_enforcement
@@ -153,7 +150,7 @@ sources:
   fetch_note: Official newsroom RSS. Items often omit a publication date.
   drop:
   - id: appointment
-    pattern: '(?i)\bappoint'
+    pattern: (?i)\bappoint
 - id: SRC-MAS
   authority: Monetary Authority of Singapore
   type: regulator
@@ -161,7 +158,8 @@ sources:
   url: https://www.mas.gov.sg/
   scan: weekly
   fetch: json
-  feed_url: 'https://www.mas.gov.sg/api/v1/search?json.nl=map&q=*:*&rows=30&start=0&fq=mas_mastercontenttypes_sm:"News"&sort=mas_date_tdt desc&wt=json'
+  feed_url: https://www.mas.gov.sg/api/v1/search?json.nl=map&q=*:*&rows=30&start=0&fq=mas_mastercontenttypes_sm:"News"&sort=mas_date_tdt
+    desc&wt=json
   json_path: response.docs
   json_title: document_title_string_s
   json_url: page_url_s
@@ -170,11 +168,11 @@ sources:
   fetch_note: No RSS. The news page is a client-side search; this is the public API that page calls.
   drop:
   - id: speech
-    pattern: '(?i)\b(speech by|speech at|speech to|keynote)\b'
+    pattern: (?i)\b(speech by|speech at|speech to|keynote)\b
   - id: statistics
-    pattern: '(?i)\bstatistics\b'
+    pattern: (?i)\bstatistics\b
   - id: corporate
-    pattern: '(?i)\b(fintech festival|appoint|resign)\b'
+    pattern: (?i)\b(fintech festival|appoint|resign)\b
 - id: SRC-HKMA
   authority: Hong Kong Monetary Authority
   type: regulator
@@ -186,9 +184,9 @@ sources:
   fetch_note: Official circulars RSS. The press-release feed is mostly tender notices and is not ingested.
   drop:
   - id: prudential
-    pattern: '(?i)(supervisory policy manual|\bprudential\b|\bstatistics\b)'
+    pattern: (?i)(supervisory policy manual|\bprudential\b|\bstatistics\b)
   - id: speech
-    pattern: '(?i)\b(speech by|speech at|speech to|keynote)\b'
+    pattern: (?i)\b(speech by|speech at|speech to|keynote)\b
 - id: SRC-INTERPOL
   authority: INTERPOL
   type: law_enforcement
@@ -206,10 +204,11 @@ sources:
   scan: weekly
   fetch: html
   feed_url: https://www.unodc.org/unodc/en/press/index.html?latest=
-  fetch_note: Server-rendered digital press room. A publications RSS exists but currently carries a single item, so it is not the listing used here.
+  fetch_note: Server-rendered digital press room. A publications RSS exists but currently carries a single
+    item, so it is not the listing used here.
   drop:
   - id: speech
-    pattern: '(?i)\b(speech by|speech at|speech to|keynote)\b'
+    pattern: (?i)\b(speech by|speech at|speech to|keynote)\b
 - id: SRC-OFAC
   authority: US Treasury OFAC
   type: sanctions_authority
@@ -226,9 +225,9 @@ sources:
     in the browser from /recent-actions/index.json (title, url, date). Ingest reads that JSON.
   drop:
   - id: designation
-    pattern: '(?i)\bdesignations?\b'
+    pattern: (?i)\bdesignations?\b
   - id: recent-actions
-    pattern: '(?i)/recent-actions/'
+    pattern: (?i)/recent-actions/
 - id: SRC-AFP
   authority: Australian Federal Police
   type: law_enforcement
@@ -238,15 +237,15 @@ sources:
   fetch: html
   feed_url: https://www.afp.gov.au/news-centre
   transport: curl
-  fetch_note: The media-release path redirects to this server-rendered news centre. It lists general
-    police releases, not a financial-crime subset. Podcast URLs are dropped.
+  fetch_note: The media-release path redirects to this server-rendered news centre. It lists general police
+    releases, not a financial-crime subset. Podcast URLs are dropped.
   drop:
   - id: podcast
-    pattern: '(?i)/podcast'
+    pattern: (?i)/podcast
   - id: speech
-    pattern: '(?i)\b(speech by|speech at|speech to|keynote)\b'
+    pattern: (?i)\b(speech by|speech at|speech to|keynote)\b
   - id: corporate
-    pattern: '(?i)\b(appoint|vacancy|recruit)\b'
+    pattern: (?i)\b(appoint|vacancy|recruit)\b
 - id: SRC-OFSI
   authority: HM Treasury Office of Financial Sanctions Implementation (OFSI)
   type: sanctions_authority
@@ -254,16 +253,16 @@ sources:
   url: https://www.gov.uk/government/organisations/office-of-financial-sanctions-implementation
   scan: weekly
   fetch: atom
-  feed_url: 'https://www.gov.uk/search/all.atom?organisations[]=office-of-financial-sanctions-implementation'
-  fetch_note: Official GOV.UK Atom feed for the OFSI organisation. Guidance is kept. General-licence
-    notices, licence collections and monetary-penalty notices are dropped.
+  feed_url: https://www.gov.uk/search/all.atom?organisations[]=office-of-financial-sanctions-implementation
+  fetch_note: Official GOV.UK Atom feed for the OFSI organisation. Guidance is kept. General-licence notices,
+    licence collections and monetary-penalty notices are dropped.
   drop:
   - id: licence
-    pattern: '(?i)(/government/collections/|general licence)'
+    pattern: (?i)(/government/collections/|general licence)
   - id: penalty
-    pattern: '(?i)monetary penalty'
+    pattern: (?i)monetary penalty
   - id: speech
-    pattern: '(?i)\b(speech by|speech at|speech to|keynote)\b'
+    pattern: (?i)\b(speech by|speech at|speech to|keynote)\b
 - id: SRC-IC3
   authority: FBI Internet Crime Complaint Center (IC3)
   type: law_enforcement
@@ -272,8 +271,8 @@ sources:
   scan: weekly
   fetch: rss
   feed_url: https://www.ic3.gov/PSA/rss
-  fetch_note: Official public-service-announcement RSS. The FBI national press-release feed answers
-    scripted clients with a Cloudflare challenge and is not ingested.
+  fetch_note: Official public-service-announcement RSS. The FBI national press-release feed answers scripted
+    clients with a Cloudflare challenge and is not ingested.
 - id: SRC-SFC
   authority: Hong Kong Securities and Futures Commission
   type: regulator
@@ -285,11 +284,11 @@ sources:
   fetch_note: Official press-release RSS from the SFC RSS feeds page.
   drop:
   - id: speech
-    pattern: '(?i)\b(new speech|speech by|speech at|speech to|keynote)\b'
+    pattern: (?i)\b(new speech|speech by|speech at|speech to|keynote)\b
   - id: ban
-    pattern: '(?i)\bbans?\b'
+    pattern: (?i)\bbans?\b
   - id: corporate
-    pattern: '(?i)\b(welcomes|appoint)\b'
+    pattern: (?i)\b(welcomes|appoint)\b
 - id: SRC-DIA
   authority: New Zealand Department of Internal Affairs (AML/CFT)
   type: regulator
@@ -299,8 +298,8 @@ sources:
   fetch: html
   feed_url: https://www.dia.govt.nz/AML-CFT-News
   html_item_tag: li
-  fetch_note: No RSS. The AML/CFT news page is a server-rendered list; each list item is one update.
-    Undated navigation links are ignored.
+  fetch_note: No RSS. The AML/CFT news page is a server-rendered list; each list item is one update. Undated
+    navigation links are ignored.
 - id: SRC-NZFIU
   authority: New Zealand Police Financial Intelligence Unit
   type: fiu
@@ -310,8 +309,8 @@ sources:
   fetch: html
   feed_url: https://www.police.govt.nz/advice-services/businesses-and-organisations/nz-financial-intelligence-unit-fiu/fiu-reports
   html_item_tag: li
-  fetch_note: No FIU-specific RSS. This server-rendered page lists risk assessments, alerts and CASH
-    reports. The general New Zealand Police news RSS is a crime blotter and is not ingested.
+  fetch_note: No FIU-specific RSS. This server-rendered page lists risk assessments, alerts and CASH reports.
+    The general New Zealand Police news RSS is a crime blotter and is not ingested.
 - id: SRC-FINTRAC
   authority: FINTRAC (Canada)
   type: fiu
@@ -486,12 +485,12 @@ publications:
     of: extracted_text
   status: source_update_only
   indicators: []
-  note: Cited as an updated source on ML-PMLN (crime as a service; cash converted to crypto and moved offshore
-    through shell companies used as corporate money mules). No new indicators; the pattern is already covered.
-    Retrieved by the monthly manual fallback because SRC-AUSTRAC was quarantined.
+  note: Cited as an updated source on ML-PMLN (crime as a service; cash converted to crypto and moved
+    offshore through shell companies used as corporate money mules). No new indicators; the pattern is
+    already covered. Retrieved by the monthly manual fallback because SRC-AUSTRAC was quarantined.
 - id: ASIC-2026-297MR
   source_id: SRC-ASIC
-  title: '26-297MR ASIC warns Australians about AI bots calling to talk about superannuation'
+  title: 26-297MR ASIC warns Australians about AI bots calling to talk about superannuation
   url: https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation
   published: '2026-12-01'
   retrieved: '2026-12-07'
@@ -502,10 +501,12 @@ publications:
   indicators:
   - IND-BEH-128
   - IND-PRD-003
-  note: 'From weekly ingest PR #13 (ingest/new/2026-12-07.json). IND-PRD-003 is an existing indicator; this source was added as evidence. Publication date from the page''s displayed date.'
+  note: 'From weekly ingest PR #13 (ingest/new/2026-12-07.json). IND-PRD-003 is an existing indicator;
+    this source was added as evidence. Publication date from the page''s displayed date.'
 - id: ASIC-2026-299MR
   source_id: SRC-ASIC
-  title: '26-299MR ASIC warns consumers about AI-generated cold calls from Super Support Australia and National Super Support'
+  title: 26-299MR ASIC warns consumers about AI-generated cold calls from Super Support Australia and
+    National Super Support
   url: https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-299mr-asic-warns-consumers-about-ai-generated-cold-calls-from-super-support-australia-and-national-super-support
   published: '2026-12-02'
   retrieved: '2026-12-07'
@@ -515,10 +516,11 @@ publications:
   status: extracted
   indicators:
   - IND-BEH-128
-  note: 'From weekly ingest PR #13. Public warning notice about AI voice-agent lead generation calls on superannuation. Publication date from the page''s displayed date.'
+  note: 'From weekly ingest PR #13. Public warning notice about AI voice-agent lead generation calls on
+    superannuation. Publication date from the page''s displayed date.'
 - id: ASIC-2026-308MR
   source_id: SRC-ASIC
-  title: '26-308MR ASIC bans former Venture Egg adviser Clint Groenmeyer for seven years'
+  title: 26-308MR ASIC bans former Venture Egg adviser Clint Groenmeyer for seven years
   url: https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-308mr-asic-bans-former-venture-egg-adviser-clint-groenmeyer-for-seven-years
   published: '2026-12-04'
   retrieved: '2026-12-07'
@@ -527,7 +529,9 @@ publications:
     of: extracted_text
   status: source_update_only
   indicators: []
-  note: 'From weekly ingest PR #13. Cited on ML-PENSION and its IND-PRD-003 link (advice model using third-party referral partners for fact-finding). No new indicator. Publication date from the page''s displayed date.'
+  note: 'From weekly ingest PR #13. Cited on ML-PENSION and its IND-PRD-003 link (advice model using third-party
+    referral partners for fact-finding). No new indicator. Publication date from the page''s displayed
+    date.'
 - id: EUROPOL-2026-CARGO
   source_id: SRC-EUROPOL
   title: 'Fake carriers, real losses: organised crime exploits Europe''s freight platforms'
@@ -543,10 +547,13 @@ publications:
   - IND-TYP-070
   - IND-CPT-026
   - IND-TXN-101
-  note: 'From weekly ingest PR #13. News release on the Europol Spotlight report Cargo fraud in the digital age: impersonation, deception, and online facilitation. Only the news release was read, not the full report. Basis for new typology FR-CARGO; IND-CPT-026 and IND-TXN-101 are existing indicators with this source added as evidence.'
+  note: 'From weekly ingest PR #13. News release on the Europol Spotlight report Cargo fraud in the digital
+    age: impersonation, deception, and online facilitation. Only the news release was read, not the full
+    report. Basis for new typology FR-CARGO; IND-CPT-026 and IND-TXN-101 are existing indicators with
+    this source added as evidence.'
 - id: EUROPOL-2026-FUELVAT
   source_id: SRC-EUROPOL
-  title: '19 arrested in EUR 153 million fuel fraud crackdown'
+  title: 19 arrested in EUR 153 million fuel fraud crackdown
   url: https://www.europol.europa.eu/media-press/newsroom/news/19-arrested-in-eur-153-million-fuel-fraud-crackdown
   published: '2026-12-01'
   retrieved: '2026-12-07'
@@ -556,10 +563,12 @@ publications:
   status: extracted
   indicators:
   - IND-TYP-053
-  note: 'From weekly ingest PR #13. Fuel VAT fraud network; adds fuel and hydrocarbons to TX-VATFRAUD goods. IND-TYP-053 is an existing indicator; this source was added as evidence.'
+  note: 'From weekly ingest PR #13. Fuel VAT fraud network; adds fuel and hydrocarbons to TX-VATFRAUD
+    goods. IND-TYP-053 is an existing indicator; this source was added as evidence.'
 - id: UNODC-2026-GLOTIP
   source_id: SRC-UNODC
-  title: 'UNODC global human trafficking report: trafficking to run scam operations proliferates worldwide as technology transforms how traffickers recruit, control and exploit victims'
+  title: 'UNODC global human trafficking report: trafficking to run scam operations proliferates worldwide
+    as technology transforms how traffickers recruit, control and exploit victims'
   url: https://www.unodc.org/unodc/en/press/releases/2026/November/unodc-global-human-trafficking-report_-trafficking-to-run-scam-operations-proliferates-worldwide-as-technology-transforms-how-traffickers-recruit--control-and-exploit-victims.html
   published: '2026-11-30'
   retrieved: '2026-12-07'
@@ -569,10 +578,12 @@ publications:
   status: extracted
   indicators:
   - IND-CPT-033
-  note: 'From weekly ingest PR #13. Press release for the Global Report on Trafficking in Persons 2026 (recruiters paid per victim supplied to scam compounds). IND-CPT-033 is an existing indicator, newly linked in FR-SCOMP; also cited on HT-TRAFFICK.'
+  note: 'From weekly ingest PR #13. Press release for the Global Report on Trafficking in Persons 2026
+    (recruiters paid per victim supplied to scam compounds). IND-CPT-033 is an existing indicator, newly
+    linked in FR-SCOMP; also cited on HT-TRAFFICK.'
 - id: AUSTRAC-2026-ENTAIN
   source_id: SRC-AUSTRAC
-  title: 'Entain ordered to pay $185 million penalty for wide-ranging money laundering failures'
+  title: Entain ordered to pay $185 million penalty for wide-ranging money laundering failures
   url: https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures
   published: '2026-12-10'
   retrieved: '2026-12-14'
@@ -584,10 +595,15 @@ publications:
   - IND-BEH-129
   - IND-PRD-072
   - IND-BEH-029
-  note: 'From weekly ingest PR #14 (ingest/new/2026-12-14.json; ingest hash 02fefcf939b00188d3689c6146967e618a6545e5855e8404293762fc4af48bdc). Federal Court civil penalty against an online wagering operator. New indicators on high-risk customers recruited as affiliates, retail-outlet QR cash deposits and commercially driven retention; IND-BEH-029 is an existing indicator that gets this source as evidence. On 2026-12-22 IND-BEH-130 was merged into IND-BEH-029.'
+  note: 'From weekly ingest PR #14 (ingest/new/2026-12-14.json; ingest hash 02fefcf939b00188d3689c6146967e618a6545e5855e8404293762fc4af48bdc).
+    Federal Court civil penalty against an online wagering operator. New indicators on high-risk customers
+    recruited as affiliates, retail-outlet QR cash deposits and commercially driven retention; IND-BEH-029
+    is an existing indicator that gets this source as evidence. On 2026-12-22 IND-BEH-130 was merged into
+    IND-BEH-029.'
 - id: FINCEN-2026-ALERT003-ES
   source_id: SRC-FINCEN
-  title: 'Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión fiscal en la frontera sur asociados con cárteles con sede en México'
+  title: Alerta suplementaria de FinCEN sobre el contrabando de combustible y los esquemas de evasión
+    fiscal en la frontera sur asociados con cárteles con sede en México
   url: https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Fiscal-Fuel-Theft-Spanish.pdf
   published: '2026-06-30'
   retrieved: '2026-12-14'
@@ -596,10 +612,16 @@ publications:
     of: pdf_bytes
   status: extracted
   indicators: []
-  note: 'From weekly ingest PR #14 (ingest hash 4c38a11b9679d3a397f01e4c5af0eba514525e62b51411dee75135ac2605e093). Spanish translation of FIN-2026-Alert003 (fiscal fuel theft, huachicol fiscal). The PDF says the English alert is the only official version. The published date is the alert date printed on the document (30 June 2026); the ingest listing date was 2026-12-11. Excerpts are verbatim Spanish. The English alert was not already in this repo, so this source started the new typology OP-FUELSMUG. Superseded on 2026-12-22: all evidence and typology references now cite the official English alert (FINCEN-2026-ALERT003-EN).'
+  note: 'From weekly ingest PR #14 (ingest hash 4c38a11b9679d3a397f01e4c5af0eba514525e62b51411dee75135ac2605e093).
+    Spanish translation of FIN-2026-Alert003 (fiscal fuel theft, huachicol fiscal). The PDF says the English
+    alert is the only official version. The published date is the alert date printed on the document (30
+    June 2026); the ingest listing date was 2026-12-11. Excerpts are verbatim Spanish. The English alert
+    was not already in this repo, so this source started the new typology OP-FUELSMUG. Superseded on 2026-12-22:
+    all evidence and typology references now cite the official English alert (FINCEN-2026-ALERT003-EN).'
 - id: FINCEN-2026-ALERT003-EN
   source_id: SRC-FINCEN
-  title: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels'
+  title: FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated
+    with Mexico-Based Cartels
   url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
   published: '2026-06-30'
   retrieved: '2026-12-22'
@@ -616,10 +638,14 @@ publications:
   - IND-GEO-046
   - IND-CUS-003
   - IND-BEH-026
-  note: 'Official English version of FIN-2026-Alert003 (30 June 2026). Replaces the Spanish translation as the cited source on 2026-12-22. English excerpts were checked against the PDF through a web reader; the PDF could not be downloaded from this environment, so no snapshot hash is recorded. The IND-DOC-072 excerpt comes from the alert''s description of the scheme, not its red flag list. The red flags are US-Mexico specific (SENER permits, IEPS tax).'
+  note: Official English version of FIN-2026-Alert003 (30 June 2026). Replaces the Spanish translation
+    as the cited source on 2026-12-22. English excerpts were checked against the PDF through a web reader;
+    the PDF could not be downloaded from this environment, so no snapshot hash is recorded. The IND-DOC-072
+    excerpt comes from the alert's description of the scheme, not its red flag list. The red flags are
+    US-Mexico specific (SENER permits, IEPS tax).
 - id: EUROPOL-2026-WASTE
   source_id: SRC-EUROPOL
-  title: 'Major Europol-coordinated operation dismantles hazardous waste trafficking network across Europe'
+  title: Major Europol-coordinated operation dismantles hazardous waste trafficking network across Europe
   url: https://www.europol.europa.eu/media-press/newsroom/news/major-europol-coordinated-operation-dismantles-hazardous-waste-trafficking-network-across-europe
   published: '2026-12-10'
   retrieved: '2026-12-14'
@@ -629,10 +655,13 @@ publications:
   status: extracted
   indicators:
   - IND-DOC-052
-  note: 'From weekly ingest PR #14 (ingest hash d9f937a42063da284cf8df617000febb6e6ae99977a93c35777c7ff1a3212e5f). The ingest item had no date; the date comes from the pages publication timestamp. The page is rendered by JavaScript, so the snapshot hashes the article body text embedded in the page. IND-DOC-052 is an existing indicator, newly linked in EC-WASTE, and its description was widened.'
+  note: 'From weekly ingest PR #14 (ingest hash d9f937a42063da284cf8df617000febb6e6ae99977a93c35777c7ff1a3212e5f).
+    The ingest item had no date; the date comes from the pages publication timestamp. The page is rendered
+    by JavaScript, so the snapshot hashes the article body text embedded in the page. IND-DOC-052 is an
+    existing indicator, newly linked in EC-WASTE, and its description was widened.'
 - id: NCA-2026-UWO
   source_id: SRC-NCA
-  title: 'Luxury London properties forfeited following two further Unexplained Wealth Orders'
+  title: Luxury London properties forfeited following two further Unexplained Wealth Orders
   url: https://www.nationalcrimeagency.gov.uk/news/luxury-london-properties-forfeited-following-two-further-unexplained-wealth-orders
   published: '2026-12-08'
   retrieved: '2026-12-14'
@@ -642,10 +671,12 @@ publications:
   status: extracted
   indicators:
   - IND-PRD-001
-  note: 'From weekly ingest PR #14 (ingest hash a2ccb7b4279cd350afef36dbb8bbecc8bf132c02fe2a56a36eb884344858fa40). UWO settlements over London property allegedly bought with laundered scam-centre money, without a mortgage. IND-PRD-001 is an existing indicator, newly linked in FR-SCOMP and ML-REALESTATE.'
+  note: 'From weekly ingest PR #14 (ingest hash a2ccb7b4279cd350afef36dbb8bbecc8bf132c02fe2a56a36eb884344858fa40).
+    UWO settlements over London property allegedly bought with laundered scam-centre money, without a
+    mortgage. IND-PRD-001 is an existing indicator, newly linked in FR-SCOMP and ML-REALESTATE.'
 - id: HKMA-2026-IAMSMART
   source_id: SRC-HKMA
-  title: 'Circular on Adoption of “iAM Smart” Step-up Authentication'
+  title: Circular on Adoption of “iAM Smart” Step-up Authentication
   url: https://brdr.hkma.gov.hk/eng/doc-ldg/current/20261204-4-EN
   published: '2026-12-04'
   retrieved: '2026-12-14'
@@ -654,7 +685,14 @@ publications:
     of: pdf_bytes
   status: extracted
   indicators: []
-  note: 'From weekly ingest PR #14 (ingest hash ca4a59a5f5456eca19433b3218b0ace3c82f9db9668bfdaddeaeb3aaafdd84c7). Snapshot is the circular PDF (20261204-4-EN.pdf); the annex 20261204-5-EN.pdf (sha256 63712a435652dfc89c8a7709d236ea6e5dc9f649a065e1fd5195a863beb51691) was also read. No indicators. Was the source for control CTL-179, which was removed on 2026-12-22 because the circular could not be found again and the control carried no evidence block. Restore CTL-179 only after a human retrieves the circular. Key text: "Such accounts should initially be subject to a restriction on third-party fund transfers, and should not be lifted until after the customer successfully completes identity verification using “iAM Smart” Step-up Authentication or an appropriate alternative verification process providing a comparable level of assurance."'
+  note: 'From weekly ingest PR #14 (ingest hash ca4a59a5f5456eca19433b3218b0ace3c82f9db9668bfdaddeaeb3aaafdd84c7).
+    Snapshot is the circular PDF (20261204-4-EN.pdf); the annex 20261204-5-EN.pdf (sha256 63712a435652dfc89c8a7709d236ea6e5dc9f649a065e1fd5195a863beb51691)
+    was also read. No indicators. Was the source for control CTL-179, which was removed on 2026-12-22
+    because the circular could not be found again and the control carried no evidence block. Restore CTL-179
+    only after a human retrieves the circular. Key text: "Such accounts should initially be subject to
+    a restriction on third-party fund transfers, and should not be lifted until after the customer successfully
+    completes identity verification using “iAM Smart” Step-up Authentication or an appropriate alternative
+    verification process providing a comparable level of assurance."'
 - id: FCA-2026-MULES
   source_id: SRC-FCA
   title: 'Money mules: mule activity and cashing out findings'
@@ -697,9 +735,9 @@ publications:
   - IND-CPT-069
   - IND-CPT-070
   note: Project Shadow operational alert (November 2025). AUSTRAC is named as a partner. SRC-FINTRAC stays
-    disabled for the weekly key-market ingest. Indicators are not conclusive alone. On 2026-12-23, 12 indicators
-    gained AUSTRAC evidence and IND-TXN-177, IND-TXN-180, IND-PRD-074, IND-CPT-071 and IND-CUS-057 were
-    removed because no in-scope source supported them.
+    disabled for the weekly key-market ingest. Indicators are not conclusive alone. On 2026-12-23, 12
+    indicators gained AUSTRAC evidence and IND-TXN-177, IND-TXN-180, IND-PRD-074, IND-CPT-071 and IND-CUS-057
+    were removed because no in-scope source supported them.
 - id: FINCEN-2025-NTC2
   source_id: SRC-FINCEN
   title: FinCEN Notice on Financially Motivated Sextortion (FIN-2025-NTC2)
@@ -717,8 +755,8 @@ publications:
   - IND-TXN-185
   - IND-PRD-075
   - IND-GEO-048
-  note: Notice FIN-2025-NTC2. Victim and mule red flags for financially motivated sextortion. Snapshot is
-    the PDF bytes.
+  note: Notice FIN-2025-NTC2. Victim and mule red flags for financially motivated sextortion. Snapshot
+    is the PDF bytes.
 - id: AUSPAYPLUS-2026-COP
   source_id: SRC-AUSPAYPLUS
   title: Businesses come on board as Confirmation of Payee enters its second year
@@ -730,11 +768,12 @@ publications:
     of: extracted_text
   status: extracted
   indicators: []
-  note: IND-BEH-132 was removed on 2026-12-22 as a duplicate of IND-CPT-019. Confirmation of Payee anniversary note. One institution reported more than 570,000 payments abandoned
-    after a no-match result. The indicator is the customer who continues.
+  note: IND-BEH-132 was removed on 2026-12-22 as a duplicate of IND-CPT-019. Confirmation of Payee anniversary
+    note. One institution reported more than 570,000 payments abandoned after a no-match result. The indicator
+    is the customer who continues.
 - id: FINCEN-2026-FTA-IDENTITY
   source_id: SRC-FINCEN
-  title: 'FinCEN Analysis Reveals $319 Billion Linked to Identity-Related Suspicious Activity'
+  title: FinCEN Analysis Reveals $319 Billion Linked to Identity-Related Suspicious Activity
   url: https://home.treasury.gov/news/press-releases/sb0718
   published: '2026-12-18'
   retrieved: '2026-12-18'
@@ -743,7 +782,88 @@ publications:
     of: extracted_text
   status: source_update_only
   indicators: []
-  note: 'Press release for the identity-related suspicious activity trend analysis (2019-2025). Account takeover was the fastest-growing fraud typology in that analysis. Cited on FR-ATO, FR-IDT and CY-SYNTHID. The full FTA PDF was not used as the source of new red flags. The press release does not list the operational indicators already held on those typologies.'
+  note: Press release for the identity-related suspicious activity trend analysis (2019-2025). Account
+    takeover was the fastest-growing fraud typology in that analysis. Cited on FR-ATO, FR-IDT and CY-SYNTHID.
+    The full FTA PDF was not used as the source of new red flags. The press release does not list the
+    operational indicators already held on those typologies.
+- id: OFAC-2026-SHAM-TX
+  source_id: SRC-OFAC
+  title: 'Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion'
+  url: https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf
+  published: '2026-03-31'
+  retrieved: '2026-12-28'
+  snapshot:
+    sha256: eaf0f85992ad86b5e8707d8ee961e691f4e0be4cfbc2469ef25237bb04bd315e
+    of: pdf_bytes
+  status: extracted
+  indicators:
+  - IND-TXN-193
+  - IND-BEH-140
+  - IND-CUS-057
+  - IND-OWN-026
+  - IND-CPT-052
+  - IND-OWN-002
+  - IND-BEH-002
+  note: Linked from OFAC recent action 20260331_33 in ingest/new/2026-12-27.json. Lists seven indicia
+    of sham transactions used to conceal a blocked person's continuing property interest.
+- id: OFAC-2026-TEAPOT-OIL
+  source_id: SRC-OFAC
+  title: 'OFAC Alert: Sanctions Risk of Dealing with Teapot Oil Refineries'
+  url: https://ofac.treasury.gov/system/files/2026-04/20260428_teapot_refinery_alert.pdf
+  published: '2026-04-28'
+  retrieved: '2026-12-28'
+  snapshot:
+    sha256: 28bbcbccb70e5034e4aeeeded0eeb7d3f75e4e05d11fed504e042774932817fd
+    of: pdf_bytes
+  status: extracted
+  indicators:
+  - IND-CPT-075
+  - IND-DOC-056
+  - IND-DOC-063
+  note: Linked from OFAC recent action 20260428 in ingest/new/2026-12-27.json. Covers teapot oil refineries,
+    generic intermediary brokers, oil blending/relabelled origin ('Malaysian blend'), and 'zombie vessels'.
+- id: OFAC-2026-HORMUZ
+  source_id: SRC-OFAC
+  title: 'OFAC Alert: Sanctions Risks of Iranian Demands for Strait of Hormuz Passage'
+  url: https://ofac.treasury.gov/system/files/2026-08/20260821_hormuz_alert.pdf
+  published: '2026-08-24'
+  retrieved: '2026-12-28'
+  snapshot:
+    sha256: 989e862cc74e137fc1437ab066a9a98c6c7bf6e3c977fac3271b792097e4393e
+    of: pdf_bytes
+  status: extracted
+  indicators:
+  - IND-TXN-194
+  note: Updated alert linked from OFAC recent action 20260501 in ingest/new/2026-12-27.json. Covers safe-passage
+    tolls/fees paid via fiat, digital assets, swaps, or disguised donations, and prohibited maritime insurance/services.
+- id: INTERPOL-2026-HAECHI-VII
+  source_id: SRC-INTERPOL
+  title: International effort to tackle financial crime seizes USD 142 million in assets
+  url: https://www.interpol.int/en/News-and-Events/News/2026/International-effort-to-tackle-financial-crime-seizes-USD-142-million-in-assets
+  published: '2026-12-21'
+  retrieved: '2026-12-28'
+  snapshot:
+    sha256: 492a880b2bf6556255d9464478a1501f03277dc9a453daae182781f54fc5efb8
+    of: extracted_text
+  status: extracted
+  indicators:
+  - IND-TYP-073
+  note: Operation HAECHI VII release in ingest/new/2026-12-27.json. Documents fake cryptocurrency escrow
+    scam targeting holders of devalued digital tokens (INTERPOL Purple Notice).
+- id: AFP-2026-AVARUS-ML
+  source_id: SRC-AFP
+  title: Taskforce Avarus disrupts alleged money laundering syndicate in multi-state investigation
+  url: https://www.afp.gov.au/news-centre/media-release/taskforce-avarus-disrupts-alleged-money-laundering-syndicate-multi-state
+  published: '2026-12-23'
+  retrieved: '2026-12-28'
+  snapshot:
+    sha256: 72659fda35f2cb2b2654748e88124e1b161b2c8c442988c2478ef1666b3963f7
+    of: extracted_text
+  status: extracted
+  indicators:
+  - IND-BEH-100
+  note: Taskforce Avarus media release in ingest/new/2026-12-27.json. Added as case-study evidence on
+    IND-BEH-100 (bulk cash courier and conversion of criminal cash into cryptocurrency via shell companies).
 queue:
 - title: 'Targeting scams: report of the National Anti-Scam Centre on scams data and activity 2025'
   source_id: SRC-NASC
@@ -791,15 +911,15 @@ queue:
   url: https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/combating-exploitation-international-students-money-mules
   published: unknown
   status: identified_not_extracted
-  note: Fetch failed on 2026-12-18 (HTTP/2 internal error and HTTP/1.1 timeout). Cited on ML-MULE as
-    agent-reviewed. No excerpt stored.
-- title: 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025)'
+  note: Fetch failed on 2026-12-18 (HTTP/2 internal error and HTTP/1.1 timeout). Cited on ML-MULE as agent-reviewed.
+    No excerpt stored.
+- title: FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025)
   source_id: SRC-FATF
   url: https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Fatfgeneral/Online-child-sexual-exploitation.html
   published: '2025-03-12'
   status: identified_not_extracted
-  note: HTTP 403 on 2026-12-18. Cited on HT-OCSE and HT-SEXTORT as agent-reviewed. Indicator text was taken
-    from the FINTRAC alert and the FinCEN sextortion notice, which cite this report.
+  note: HTTP 403 on 2026-12-18. Cited on HT-OCSE and HT-SEXTORT as agent-reviewed. Indicator text was
+    taken from the FINTRAC alert and the FinCEN sextortion notice, which cite this report.
 - title: MAS papers on cyber risks of generative AI and deepfakes (via Singapore MinLaw AML/CFT Division
     notice)
   source_id: SRC-MAS
@@ -810,17 +930,19 @@ queue:
   source_id: SRC-EUROPOL
   title: 'Beyond money laundering: the evolving architecture of criminal finances (EFECTA 2026)'
   url: https://www.europol.europa.eu/cms/sites/default/files/documents/Beyond-money-laundering-criminal-finances-europol-2026.pdf
-  published: '2026-12'
+  published: 2026-12
   retrieved: '2026-12-22'
   status: extracted
   indicators:
   - IND-TYP-072
-  note: 'Full EFECTA 2026 report behind the 16 Dec 2026 Europol press release. Added on 2026-12-22 as the main source for IND-TYP-072. The excerpt was checked through a web reader; the PDF could not be downloaded from this environment, so no snapshot hash is recorded.'
+  note: Full EFECTA 2026 report behind the 16 Dec 2026 Europol press release. Added on 2026-12-22 as the
+    main source for IND-TYP-072. The excerpt was checked through a web reader; the PDF could not be downloaded
+    from this environment, so no snapshot hash is recorded.
 - id: AUSTRAC-2022-CSE-GUIDE
   source_id: SRC-AUSTRAC
   title: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
   url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-  published: '2022-12'
+  published: 2022-12
   retrieved: '2026-12-23'
   status: extracted
   indicators:
@@ -838,17 +960,21 @@ queue:
   snapshot:
     sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
     of: pdf_bytes
-  note: 'AUSTRAC and Fintel Alliance financial crime guide. Added on 2026-12-23 as the in-scope source for indicators first drafted from the FINTRAC alert. PDF downloaded and hashed on 2026-12-24.'
+  note: AUSTRAC and Fintel Alliance financial crime guide. Added on 2026-12-23 as the in-scope source
+    for indicators first drafted from the FINTRAC alert. PDF downloaded and hashed on 2026-12-24.
 - id: AUSTRAC-2019-CSE-INDICATORS
   source_id: SRC-AUSTRAC
   title: 'Combating the sexual exploitation of children for financial gain: Activity indicators'
   url: https://austrac.gov.au/sites/default/files/2019-11/Fintel%20Alliance%20Financial%20Indicators%20Report.pdf
-  published: '2019-11'
+  published: 2019-11
   retrieved: '2026-12-23'
   status: extracted
   indicators:
   - IND-TXN-178
-  note: 'AUSTRAC / Fintel Alliance activity indicators (November 2019). Excerpt checked through a web reader; no snapshot hash. The report says there is no pattern in the timing of payments, which is why IND-TXN-177 was removed. FATF 2025 lists late-night or early-morning timing; that later source is recorded on IND-TXN-191 and is not used alone.'
+  note: AUSTRAC / Fintel Alliance activity indicators (November 2019). Excerpt checked through a web reader;
+    no snapshot hash. The report says there is no pattern in the timing of payments, which is why IND-TXN-177
+    was removed. FATF 2025 lists late-night or early-morning timing; that later source is recorded on
+    IND-TXN-191 and is not used alone.
 - id: AUSTRAC-2024-STUDENT-MULES
   source_id: SRC-AUSTRAC
   title: 'Financial crime guide: Combating the exploitation of international students as money mules'
@@ -877,7 +1003,8 @@ queue:
   - IND-DOC-073
   - IND-TXN-187
   - IND-PRD-077
-  note: Page last updated 7 Dec 2026. Retrieved in headed Chrome because the ordinary fetch returned an interstitial.
+  note: Page last updated 7 Dec 2026. Retrieved in headed Chrome because the ordinary fetch returned an
+    interstitial.
 - id: AUSTRAC-2026-CSE-POSTER
   source_id: SRC-AUSTRAC
   title: Child sexual exploitation (CSE) risk indicators
@@ -902,7 +1029,8 @@ queue:
     of: pdf_bytes
   status: source_update_only
   indicators: []
-  note: Used as typology context on HT-OCSE. No separate indicator; the poster restates that small amounts and single indicators are not conclusive.
+  note: Used as typology context on HT-OCSE. No separate indicator; the poster restates that small amounts
+    and single indicators are not conclusive.
 - id: AUSTRAC-2023-HUNTSMAN
   source_id: SRC-AUSTRAC
   title: AUSTRAC, AFP, ACCCE and industry partners team up to fight child exploitation
@@ -914,7 +1042,8 @@ queue:
     of: extracted_text
   status: source_update_only
   indicators: []
-  note: Operation Huntsman article. Cited on HT-SEXTORT. No new indicator; mule movement of sextortion proceeds is already covered.
+  note: Operation Huntsman article. Cited on HT-SEXTORT. No new indicator; mule movement of sextortion
+    proceeds is already covered.
 - id: FATF-2025-OCSE
   source_id: SRC-FATF
   title: Detecting, Disrupting and Investigating Online Child Sexual Exploitation
@@ -930,7 +1059,8 @@ queue:
   - IND-PRD-078
   - IND-BEH-139
   - IND-TXN-188
-  note: Report text retrieved on 2026-12-24. The PDF returned HTTP 403 to scripted download, so no snapshot hash is recorded.
+  note: Report text retrieved on 2026-12-24. The PDF returned HTTP 403 to scripted download, so no snapshot
+    hash is recorded.
 - id: NCA-2026-LIVESTREAM-BANKS
   source_id: SRC-NCA
   title: NCA launches initiative with banks to stop criminals who livestream child sexual abuse

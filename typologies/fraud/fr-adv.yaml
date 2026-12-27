@@ -42,6 +42,9 @@ typology:
     agent-reviewed]
   - FinCEN, advisories on fraud typologies (general) [too vague, unverified]
   - FATF, guidance on proceeds of fraud (general) [too vague, unverified]
+  - INTERPOL, International effort to tackle financial crime seizes USD 142 million in assets (Operation
+    HAECHI VII) (2026-12-21) <https://www.interpol.int/en/News-and-Events/News/2026/International-effort-to-tackle-financial-crime-seizes-USD-142-million-in-assets>
+    [agent-retrieved 2026-12-28]
   indicators:
   - ref: IND-TXN-028
     legacy_id: FR-ADV-001
@@ -126,3 +129,14 @@ typology:
     - CTL-074
     references:
     - UK Finance, Annual Fraud Report (published annually)
+  - ref: IND-TYP-073
+    context: Holders of devalued digital tokens are lured into selling via a fake crypto escrow platform,
+      shown falsified proof of payment, and asked for additional release fees or personal data.
+    controls:
+    - CTL-068
+    - CTL-074
+    - CTL-149
+    references:
+    - INTERPOL, International effort to tackle financial crime seizes USD 142 million in assets (Operation
+      HAECHI VII) (2026-12-21) <https://www.interpol.int/en/News-and-Events/News/2026/International-effort-to-tackle-financial-crime-seizes-USD-142-million-in-assets>
+      [agent-retrieved 2026-12-28]

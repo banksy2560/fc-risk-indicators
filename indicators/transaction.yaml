@@ -36,11 +36,13 @@ indicators:
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
     source_type: fiu
-    publication: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003)'
+    publication: FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border
+      Associated with Mexico-Based Cartels (FIN-2026-Alert003)
     url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
     published: '2026-06-30'
     retrieved: '2026-12-22'
-    excerpt: 'before immediately transferring the funds to U.S. oil and natural gas companies (i.e., acting as a passthrough account).'
+    excerpt: before immediately transferring the funds to U.S. oil and natural gas companies (i.e., acting
+      as a passthrough account).
     extraction_confidence: high
   review:
     state: unreviewed
@@ -80,8 +82,8 @@ indicators:
     snapshot:
       sha256: efb6e4db3d509656cb433f168b854c6e331c18c03fdaf5ca2333455d1d5980f0
       of: extracted_text
-    excerpt: Crypto cash-outs were lower in volume but larger in value, suggest more selective use as a
-      deliberate laundering route.
+    excerpt: Crypto cash-outs were lower in volume but larger in value, suggest more selective use as
+      a deliberate laundering route.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -1729,7 +1731,8 @@ indicators:
   confidence: unassessed
 - id: IND-TXN-101
   name: Deposits unsupported by supplier or cost-of-sales activity
-  description: Takings or sales receipts are high but there are few payments to suppliers, carriers, rent, wages or tax authorities, as when goods of unclear origin are resold.
+  description: Takings or sales receipts are high but there are few payments to suppliers, carriers, rent,
+    wages or tax authorities, as when goods of unclear origin are resold.
   category: transaction
   severity: high
   detection_type:
@@ -1757,7 +1760,8 @@ indicators:
     snapshot:
       sha256: 307a2e94dc948d470d7fd9b077bb6ca599e3b1d86b4dcd5e717ef884cbbd7fc8
       of: extracted_text
-    excerpt: 'Stolen cargo is often stored in warehouses and moved across multiple countries before being sold, sometimes through seemingly legitimate businesses.'
+    excerpt: Stolen cargo is often stored in warehouses and moved across multiple countries before being
+      sold, sometimes through seemingly legitimate businesses.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -2916,11 +2920,14 @@ indicators:
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
     source_type: fiu
-    publication: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003)'
+    publication: FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border
+      Associated with Mexico-Based Cartels (FIN-2026-Alert003)
     url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
     published: '2026-06-30'
     retrieved: '2026-12-22'
-    excerpt: 'that is receiving digital asset payments from Mexican companies when similar energy transactions would normally be conducted through the traditional fiat systems, wire transfers, and standard trade finance.'
+    excerpt: that is receiving digital asset payments from Mexican companies when similar energy transactions
+      would normally be conducted through the traditional fiat systems, wire transfers, and standard trade
+      finance.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3137,8 +3144,11 @@ indicators:
     decided: null
   added_in: 2026-11-27-scan
 - id: IND-TXN-174
-  name: 'Same-day large payments to a refinery or distributor for fuel exports, then matching inbound payments from unpermitted or newly formed firms'
-  description: 'A fuel trading customer sends many large wires to a major refinery or fuel distributor for exports in a single day, then receives equivalent amounts from a foreign buyer without an import permit or from small, recently formed oil, freight or logistics companies.'
+  name: Same-day large payments to a refinery or distributor for fuel exports, then matching inbound payments
+    from unpermitted or newly formed firms
+  description: A fuel trading customer sends many large wires to a major refinery or fuel distributor
+    for exports in a single day, then receives equivalent amounts from a foreign buyer without an import
+    permit or from small, recently formed oil, freight or logistics companies.
   category: transaction
   severity: high
   detection_type:
@@ -3146,7 +3156,8 @@ indicators:
   data_sources:
   - wire_transfer_data
   - counterparty_data
-  false_positive_notes: 'Traders prepay suppliers and are paid by customers on short cycles; check that buyers are permitted importers and that export documents match.'
+  false_positive_notes: Traders prepay suppliers and are paid by customers on short cycles; check that
+    buyers are permitted importers and that export documents match.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3157,11 +3168,14 @@ indicators:
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
     source_type: fiu
-    publication: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003)'
+    publication: FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border
+      Associated with Mexico-Based Cartels (FIN-2026-Alert003)
     url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
     published: '2026-06-30'
     retrieved: '2026-12-22'
-    excerpt: 'sending a significant amount and volume of large wire transfers to a major U.S. fuel distributor or refinery for fuel exports to Mexico in a single day and later receiving commensurate wire transfers from a Mexican company without a SENER permit'
+    excerpt: sending a significant amount and volume of large wire transfers to a major U.S. fuel distributor
+      or refinery for fuel exports to Mexico in a single day and later receiving commensurate wire transfers
+      from a Mexican company without a SENER permit
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3171,8 +3185,12 @@ indicators:
     decided: null
   added_in: 2026-12-14-ingest
 - id: IND-TXN-175
-  name: 'Urgent transfer just under a common daily limit after a message from someone posing as the customer''s child'
-  description: 'A customer makes an urgent transfer to an account in someone else''s name after a message from someone pretending to be their son or daughter, who claims a broken, lost or damaged phone and no access to online banking. The amount may be just under a common daily transfer limit (for example, just under AUD 5,000), and requests for more money may follow.'
+  name: Urgent transfer just under a common daily limit after a message from someone posing as the customer's
+    child
+  description: A customer makes an urgent transfer to an account in someone else's name after a message
+    from someone pretending to be their son or daughter, who claims a broken, lost or damaged phone and
+    no access to online banking. The amount may be just under a common daily transfer limit (for example,
+    just under AUD 5,000), and requests for more money may follow.
   category: transaction
   severity: high
   detection_type:
@@ -3182,7 +3200,8 @@ indicators:
   - payment_data
   - payee_check_results
   - customer_interaction_logs
-  false_positive_notes: 'Customers legitimately send emergency funds near daily limits to family or payees; combine with new-payee status, account-name mismatch and scam-warning friction responses.'
+  false_positive_notes: Customers legitimately send emergency funds near daily limits to family or payees;
+    combine with new-payee status, account-name mismatch and scam-warning friction responses.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3201,7 +3220,8 @@ indicators:
     snapshot:
       sha256: 5a8e7b6609788c5061750f88c7bf424ca59bb447c1960f74abfce2f0756bb554
       of: extracted_text
-    excerpt: 'The amount of money they ask for may be just under $5000, which is the daily transfer limit many people have on their bank account.'
+    excerpt: The amount of money they ask for may be just under $5000, which is the daily transfer limit
+      many people have on their bank account.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3212,7 +3232,10 @@ indicators:
   added_in: 2026-12-21-scan
 - id: IND-TXN-176
   name: Small repeated remittances to one or two people abroad with no apparent family link
-  description: 'An adult customer sends frequent low-value transfers, generally under $500 each and sometimes several on one day or on consecutive days, to one or a few personal recipients in a jurisdiction assessed as higher risk for child sexual exploitation, with no apparent family or other legitimate connection. Sex, age or nationality alone is not a ground for suspicion.'
+  description: An adult customer sends frequent low-value transfers, generally under $500 each and sometimes
+    several on one day or on consecutive days, to one or a few personal recipients in a jurisdiction assessed
+    as higher risk for child sexual exploitation, with no apparent family or other legitimate connection.
+    Sex, age or nationality alone is not a ground for suspicion.
   category: transaction
   severity: high
   detection_type:
@@ -3222,7 +3245,8 @@ indicators:
   - remittance_data
   - payment_references
   - kyc_file
-  false_positive_notes: "Family support, education payments and diaspora remittances are common and lawful. Look for repetition, the absence of a credible link, and other indicators together."
+  false_positive_notes: Family support, education payments and diaspora remittances are common and lawful.
+    Look for repetition, the absence of a credible link, and other indicators together.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3235,24 +3259,27 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: '2022-12'
+    published: 2022-12
     retrieved: '2026-12-23'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: 'multiple payments being made by an offender to a facilitator on a single day or over a number of consecutive days'
+    excerpt: multiple payments being made by an offender to a facilitator on a single day or over a number
+      of consecutive days
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
-    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    publication: 'Operational alert: Laundering the proceeds of online child sexual exploitation'
     url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
-    published: '2025-11'
+    published: 2025-11
     retrieved: '2026-12-18'
     snapshot:
       sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
       of: extracted_text
-    excerpt: "Frequent transfers of low-value funds by a male to one or a few recipients, often female, located in a jurisdiction(s) at high-risk for child sexual exploitation, in a short timeframe and who has no apparent familial or other legitimate connection to the recipient."
+    excerpt: Frequent transfers of low-value funds by a male to one or a few recipients, often female,
+      located in a jurisdiction(s) at high-risk for child sexual exploitation, in a short timeframe and
+      who has no apparent familial or other legitimate connection to the recipient.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3262,8 +3289,10 @@ indicators:
     decided: null
   added_in: 2026-12-18-briefing
 - id: IND-TXN-178
-  name: 'Payments to a higher-risk country described as school, medical or family support'
-  description: 'Payments to a recipient in a jurisdiction assessed as higher risk for child sexual exploitation carry descriptions such as school fees, medical bills or family support, alongside other indicators. Offenders use support-style descriptions to disguise payments.'
+  name: Payments to a higher-risk country described as school, medical or family support
+  description: Payments to a recipient in a jurisdiction assessed as higher risk for child sexual exploitation
+    carry descriptions such as school fees, medical bills or family support, alongside other indicators.
+    Offenders use support-style descriptions to disguise payments.
   category: transaction
   severity: medium
   detection_type:
@@ -3284,21 +3313,23 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: Activity indicators'
     url: https://austrac.gov.au/sites/default/files/2019-11/Fintel%20Alliance%20Financial%20Indicators%20Report.pdf
-    published: '2019-11'
+    published: 2019-11
     retrieved: '2026-12-23'
-    excerpt: 'These initial payments can appear as support but often enable offending to take place.'
+    excerpt: These initial payments can appear as support but often enable offending to take place.
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
-    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    publication: 'Operational alert: Laundering the proceeds of online child sexual exploitation'
     url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
-    published: '2025-11'
+    published: 2025-11
     retrieved: '2026-12-18'
     snapshot:
       sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
       of: extracted_text
-    excerpt: "Remittance information or transaction details that refer to expenses paid (such as school expenses, family support, medical bills, allowances, allotment) but does not align with the smaller amounts or frequency of the funds that were actually sent."
+    excerpt: Remittance information or transaction details that refer to expenses paid (such as school
+      expenses, family support, medical bills, allowances, allotment) but does not align with the smaller
+      amounts or frequency of the funds that were actually sent.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3309,7 +3340,9 @@ indicators:
   added_in: 2026-12-18-briefing
 - id: IND-TXN-179
   name: Flights or hotels booked close to payments into a higher-risk country
-  description: "Flight, hotel or taxi charges fall shortly before or after transfers to a jurisdiction assessed as higher risk for child sexual exploitation, or the travel is longer or more frequent than expected for that customer."
+  description: Flight, hotel or taxi charges fall shortly before or after transfers to a jurisdiction
+    assessed as higher risk for child sexual exploitation, or the travel is longer or more frequent than
+    expected for that customer.
   category: transaction
   severity: medium
   detection_type:
@@ -3318,7 +3351,7 @@ indicators:
   data_sources:
   - card_transactions
   - remittance_data
-  false_positive_notes: "Ordinary holidays, family visits and business travel produce the same merchants."
+  false_positive_notes: Ordinary holidays, family visits and business travel produce the same merchants.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3331,24 +3364,25 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: '2022-12'
+    published: 2022-12
     retrieved: '2026-12-23'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: 'that occur closely before or after payments to a high-risk country.'
+    excerpt: that occur closely before or after payments to a high-risk country.
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
-    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    publication: 'Operational alert: Laundering the proceeds of online child sexual exploitation'
     url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
-    published: '2025-11'
+    published: 2025-11
     retrieved: '2026-12-18'
     snapshot:
       sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
       of: extracted_text
-    excerpt: "Travel related expenses (e.g., flight bookings, hotel and taxi charges) that occur closely before or after transfers to a jurisdiction at high-risk for child sexual exploitation."
+    excerpt: Travel related expenses (e.g., flight bookings, hotel and taxi charges) that occur closely
+      before or after transfers to a jurisdiction at high-risk for child sexual exploitation.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3359,7 +3393,9 @@ indicators:
   added_in: 2026-12-18-briefing
 - id: IND-TXN-181
   name: Peer-to-peer memos that are sexual or name a social-media or file-sharing site
-  description: "Frequent low-value peer-to-peer transfers carry sexually explicit words, a social-media name, or a reference to a file-sharing or creator-streaming site, including sites said to host artificially generated material."
+  description: Frequent low-value peer-to-peer transfers carry sexually explicit words, a social-media
+    name, or a reference to a file-sharing or creator-streaming site, including sites said to host artificially
+    generated material.
   category: transaction
   severity: high
   detection_type:
@@ -3367,7 +3403,8 @@ indicators:
   data_sources:
   - payment_references
   - account_transactions
-  false_positive_notes: Adults pay lawful creators and use informal language. Slang and namesakes need a second indicator.
+  false_positive_notes: Adults pay lawful creators and use informal language. Slang and namesakes need
+    a second indicator.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3380,24 +3417,27 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: '2022-12'
+    published: 2022-12
     retrieved: '2026-12-23'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: 'social media site titles with reference to where the content is situated'
+    excerpt: social media site titles with reference to where the content is situated
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
-    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    publication: 'Operational alert: Laundering the proceeds of online child sexual exploitation'
     url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
-    published: '2025-11'
+    published: 2025-11
     retrieved: '2026-12-18'
     snapshot:
       sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
       of: extracted_text
-    excerpt: "Frequent, low-value transfers, to or through peer-to-peer funds transfer platforms, often with sexually explicit references, references to social media platforms, and/or references to file sharing and creator-content streaming websites, including those hosting artificial intelligence generated material."
+    excerpt: Frequent, low-value transfers, to or through peer-to-peer funds transfer platforms, often
+      with sexually explicit references, references to social media platforms, and/or references to file
+      sharing and creator-content streaming websites, including those hosting artificial intelligence
+      generated material.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3407,8 +3447,10 @@ indicators:
     decided: null
   added_in: 2026-12-18-briefing
 - id: IND-TXN-182
-  name: 'Payments to child-like doll suppliers, often overseas, with children''s clothing or accessories'
-  description: 'The customer pays a supplier of child-like sex dolls, often overseas, sometimes alongside unusual freight charges or purchases of children''s clothing, school uniforms, toys, doll parts or accessories. AUSTRAC reports typical transaction values between $500 and $2,500.'
+  name: Payments to child-like doll suppliers, often overseas, with children's clothing or accessories
+  description: The customer pays a supplier of child-like sex dolls, often overseas, sometimes alongside
+    unusual freight charges or purchases of children's clothing, school uniforms, toys, doll parts or
+    accessories. AUSTRAC reports typical transaction values between $500 and $2,500.
   category: transaction
   severity: high
   detection_type:
@@ -3417,7 +3459,8 @@ indicators:
   data_sources:
   - card_transactions
   - payment_references
-  false_positive_notes: Lawful adult products and ordinary freight can resemble a single purchase. Assess with profile and any other indicators.
+  false_positive_notes: Lawful adult products and ordinary freight can resemble a single purchase. Assess
+    with profile and any other indicators.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3430,24 +3473,25 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: '2022-12'
+    published: 2022-12
     retrieved: '2026-12-23'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: 'transaction values are between $500 and $2,500'
+    excerpt: transaction values are between $500 and $2,500
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
-    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
+    publication: 'Operational alert: Laundering the proceeds of online child sexual exploitation'
     url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
-    published: '2025-11'
+    published: 2025-11
     retrieved: '2026-12-18'
     snapshot:
       sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
       of: extracted_text
-    excerpt: High-value purchase(s) from sex doll manufacturer(s) that appears excessive or not in line with expected income.
+    excerpt: High-value purchase(s) from sex doll manufacturer(s) that appears excessive or not in line
+      with expected income.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3458,7 +3502,10 @@ indicators:
   added_in: 2026-12-18-briefing
 - id: IND-TXN-183
   name: Young customer sends several small round peer-to-peer payments to a new person
-  description: "A minor or young adult sends a short series of low, round peer-to-peer payments, often tens of dollars and totalling a few hundred dollars or less, to a person they have not paid before. The recipient may be in a jurisdiction named in sextortion reporting, and the young customer may have no connection to that place. The receiving customer may move the funds on at once."
+  description: A minor or young adult sends a short series of low, round peer-to-peer payments, often
+    tens of dollars and totalling a few hundred dollars or less, to a person they have not paid before.
+    The recipient may be in a jurisdiction named in sextortion reporting, and the young customer may have
+    no connection to that place. The receiving customer may move the funds on at once.
   category: transaction
   severity: high
   detection_type:
@@ -3468,7 +3515,8 @@ indicators:
   - account_transactions
   - payment_references
   - kyc_file
-  false_positive_notes: "Pocket money, shared bills and gifts between young people are common. Age alone is not a ground for suspicion."
+  false_positive_notes: Pocket money, shared bills and gifts between young people are common. Age alone
+    is not a ground for suspicion.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3486,7 +3534,9 @@ indicators:
     snapshot:
       sha256: 77e3968de8faaa979e7958d1e3056b5d477a0ead95401ff20999ff3743fb4598
       of: pdf_bytes
-    excerpt: "makes a series of P2P transfers that may be low, round dollar amounts (e.g., between $10-50) that are hundreds of dollars or less over a short period of time to an individual, or individuals, with whom the customer has no prior transaction relationship."
+    excerpt: makes a series of P2P transfers that may be low, round dollar amounts (e.g., between $10-50)
+      that are hundreds of dollars or less over a short period of time to an individual, or individuals,
+      with whom the customer has no prior transaction relationship.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3497,7 +3547,8 @@ indicators:
   added_in: 2026-12-18-briefing
 - id: IND-TXN-184
   name: Payment memo pleads or asks for pictures or videos to be deleted
-  description: "Payment text uses pleading or threatening language, or asks for pictures or videos to be deleted, often late at night or early in the morning."
+  description: Payment text uses pleading or threatening language, or asks for pictures or videos to be
+    deleted, often late at night or early in the morning.
   category: transaction
   severity: high
   detection_type:
@@ -3505,7 +3556,8 @@ indicators:
   data_sources:
   - payment_references
   - payment_timestamps
-  false_positive_notes: "Customers reuse short notes. Read the words with the customer's age, the new payee and the speed of the payments."
+  false_positive_notes: Customers reuse short notes. Read the words with the customer's age, the new payee
+    and the speed of the payments.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3523,7 +3575,8 @@ indicators:
     snapshot:
       sha256: 77e3968de8faaa979e7958d1e3056b5d477a0ead95401ff20999ff3743fb4598
       of: pdf_bytes
-    excerpt: "payment memos with messages indicating extortion (e.g., “delete the pictures,” “please stop”) and typically occur during late night and early morning hours."
+    excerpt: payment memos with messages indicating extortion (e.g., “delete the pictures,” “please stop”)
+      and typically occur during late night and early morning hours.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3534,7 +3587,9 @@ indicators:
   added_in: 2026-12-18-briefing
 - id: IND-TXN-185
   name: Several money orders cashed from strangers who live far away
-  description: "The customer deposits or cashes several money orders, often a few hundred dollars or less, from people they have not dealt with before and who are far from the customer, with no apparent lawful purpose."
+  description: The customer deposits or cashes several money orders, often a few hundred dollars or less,
+    from people they have not dealt with before and who are far from the customer, with no apparent lawful
+    purpose.
   category: transaction
   severity: medium
   detection_type:
@@ -3561,7 +3616,9 @@ indicators:
     snapshot:
       sha256: 77e3968de8faaa979e7958d1e3056b5d477a0ead95401ff20999ff3743fb4598
       of: pdf_bytes
-    excerpt: deposits or cashes multiple money orders that may be hundreds of dollars or less from individuals with whom the customer previously had no interaction and who may be geographically distant from the customer’s location with no business or apparent lawful purpose.
+    excerpt: deposits or cashes multiple money orders that may be hundreds of dollars or less from individuals
+      with whom the customer previously had no interaction and who may be geographically distant from
+      the customer’s location with no business or apparent lawful purpose.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3572,7 +3629,8 @@ indicators:
   added_in: 2026-12-18-briefing
 - id: IND-TXN-186
   name: Cash-out concentrated between the second and fifth mule account
-  description: "Fraud proceeds move through more than one mule account and are cashed out mainly between the second and fifth account in the chain, often once the payments have been split into smaller amounts."
+  description: Fraud proceeds move through more than one mule account and are cashed out mainly between
+    the second and fifth account in the chain, often once the payments have been split into smaller amounts.
   category: transaction
   severity: high
   detection_type:
@@ -3580,7 +3638,8 @@ indicators:
   data_sources:
   - account_transactions
   - payment_data
-  false_positive_notes: Ordinary multi-hop supplier payments and marketplace settlements can cross several accounts.
+  false_positive_notes: Ordinary multi-hop supplier payments and marketplace settlements can cross several
+    accounts.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3593,14 +3652,15 @@ indicators:
   - source_id: SRC-FCA
     authority: UK Financial Conduct Authority
     source_type: regulator
-    publication: "Money mules: mule activity and cashing out findings"
+    publication: 'Money mules: mule activity and cashing out findings'
     url: https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings
     published: '2026-09-23'
     retrieved: '2026-12-18'
     snapshot:
       sha256: efb6e4db3d509656cb433f168b854c6e331c18c03fdaf5ca2333455d1d5980f0
       of: extracted_text
-    excerpt: "cashing out activity was mainly concentrated between the second and fifth mule accounts, with the highest concentration at the second mule account."
+    excerpt: cashing out activity was mainly concentrated between the second and fifth mule accounts,
+      with the highest concentration at the second mule account.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3610,8 +3670,9 @@ indicators:
     decided: null
   added_in: 2026-12-18-briefing
 - id: IND-TXN-187
-  name: 'Low-value test payment or remittance'
-  description: 'A third party sends a micro-transaction as a test payment to confirm that an account is active, or low-value test remittances, usually under $10, appear on the account.'
+  name: Low-value test payment or remittance
+  description: A third party sends a micro-transaction as a test payment to confirm that an account is
+    active, or low-value test remittances, usually under $10, appear on the account.
   category: transaction
   severity: medium
   detection_type:
@@ -3619,7 +3680,8 @@ indicators:
   data_sources:
   - payment_data
   - remittance_data
-  false_positive_notes: 'Customers send small test payments to new payees. The concern is an unexpected inbound or outbound probe followed by other unusual activity.'
+  false_positive_notes: Customers send small test payments to new payees. The concern is an unexpected
+    inbound or outbound probe followed by other unusual activity.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3632,26 +3694,28 @@ indicators:
   - source_id: SRC-AUSTRAC
     authority: AUSTRAC
     source_type: fiu
-    publication: 'Indicators of suspicious activity for the banking sector'
+    publication: Indicators of suspicious activity for the banking sector
     url: https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector
     published: '2026-12-07'
     retrieved: '2026-12-24'
     snapshot:
       sha256: fa08f79a47cc2288a440665984872434ce951a5ea0a0123b4ca21b097a2031ec
       of: extracted_text
-    excerpt: 'a third party conducting a micro-transaction as a ‘test payment’ to confirm if a customer’s account is active.'
+    excerpt: a third party conducting a micro-transaction as a ‘test payment’ to confirm if a customer’s
+      account is active.
     extraction_confidence: high
   - source_id: SRC-AUSTRAC
     authority: AUSTRAC
     source_type: fiu
-    publication: 'Financial crime guide: Combating the exploitation of international students as money mules'
+    publication: 'Financial crime guide: Combating the exploitation of international students as money
+      mules'
     url: https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf
-    published: '2024-06'
+    published: 2024-06
     retrieved: '2026-12-24'
     snapshot:
       sha256: ba1fdb6902299c1b44a0ba489b95b558f87401b7d96d21a05d8873a2e4381b15
       of: pdf_bytes
-    excerpt: 'Low value ‘test’ remittances under $10.'
+    excerpt: Low value ‘test’ remittances under $10.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3661,8 +3725,9 @@ indicators:
     decided: null
   added_in: 2026-12-24-briefing
 - id: IND-TXN-188
-  name: 'Payments to the same overseas recipient continuing over months or years'
-  description: 'Payments to the same overseas recipient continue over a long period, which can indicate an established relationship with that recipient.'
+  name: Payments to the same overseas recipient continuing over months or years
+  description: Payments to the same overseas recipient continue over a long period, which can indicate
+    an established relationship with that recipient.
   category: transaction
   severity: medium
   detection_type:
@@ -3671,7 +3736,8 @@ indicators:
   data_sources:
   - remittance_data
   - payment_data
-  false_positive_notes: 'Long-running family support is common. Look for the absence of a credible family or work link and other indicators.'
+  false_positive_notes: Long-running family support is common. Look for the absence of a credible family
+    or work link and other indicators.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3684,21 +3750,23 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: '2022-12'
+    published: 2022-12
     retrieved: '2026-12-24'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: 'offenders can establish long-term relationships with facilitators and their financial history can extend many years.'
+    excerpt: offenders can establish long-term relationships with facilitators and their financial history
+      can extend many years.
     extraction_confidence: high
   - source_id: SRC-FATF
     authority: Financial Action Task Force (FATF)
     source_type: standard_setter
-    publication: 'Detecting, Disrupting and Investigating Online Child Sexual Exploitation'
+    publication: Detecting, Disrupting and Investigating Online Child Sexual Exploitation
     url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
     published: '2025'
     retrieved: '2026-12-24'
-    excerpt: 'Extended financial history characterised by payments over a long period, signalling a long-term relationship has formed between the consumer and facilitator.'
+    excerpt: Extended financial history characterised by payments over a long period, signalling a long-term
+      relationship has formed between the consumer and facilitator.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3708,8 +3776,9 @@ indicators:
     decided: null
   added_in: 2026-12-24-briefing
 - id: IND-TXN-189
-  name: 'SIM, telecom or phone purchases in a higher-risk country'
-  description: 'The customer pays for a SIM card, payphone card or telecommunications services in a higher-risk country, or buys mobile phones for other people while in that country.'
+  name: SIM, telecom or phone purchases in a higher-risk country
+  description: The customer pays for a SIM card, payphone card or telecommunications services in a higher-risk
+    country, or buys mobile phones for other people while in that country.
   category: transaction
   severity: medium
   detection_type:
@@ -3717,7 +3786,8 @@ indicators:
   data_sources:
   - card_transactions
   - merchant_data
-  false_positive_notes: 'Travellers buy local SIMs and phones. Read with corridor payments and other travel indicators.'
+  false_positive_notes: Travellers buy local SIMs and phones. Read with corridor payments and other travel
+    indicators.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3730,12 +3800,13 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: '2022-12'
+    published: 2022-12
     retrieved: '2026-12-24'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: 'purchase or payment for a SIM card, payphone card or telecommunications services in a high-risk country'
+    excerpt: purchase or payment for a SIM card, payphone card or telecommunications services in a high-risk
+      country
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3745,8 +3816,9 @@ indicators:
     decided: null
   added_in: 2026-12-24-briefing
 - id: IND-TXN-190
-  name: 'Young recipient receives small payments from unrelated people in several places'
-  description: 'A young account holder receives small payments, reported as between $5 and $500, from multiple people who are not family and who may live in different places.'
+  name: Young recipient receives small payments from unrelated people in several places
+  description: A young account holder receives small payments, reported as between $5 and $500, from multiple
+    people who are not family and who may live in different places.
   category: transaction
   severity: high
   detection_type:
@@ -3755,7 +3827,9 @@ indicators:
   data_sources:
   - account_transactions
   - kyc_file
-  false_positive_notes: 'Young people receive gifts and shared payments. Age alone is not a ground for suspicion. Escalate for safeguarding through specialist and law-enforcement channels; do not ask for or view any material.'
+  false_positive_notes: Young people receive gifts and shared payments. Age alone is not a ground for
+    suspicion. Escalate for safeguarding through specialist and law-enforcement channels; do not ask for
+    or view any material.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3768,12 +3842,12 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: '2022-12'
+    published: 2022-12
     retrieved: '2026-12-24'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: 'payments from multiple people not tied to family and from various Australian jurisdictions'
+    excerpt: payments from multiple people not tied to family and from various Australian jurisdictions
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3783,8 +3857,9 @@ indicators:
     decided: null
   added_in: 2026-12-24-briefing
 - id: IND-TXN-191
-  name: 'Transfers to a higher-risk jurisdiction made late at night or early in the morning'
-  description: 'Transfers to a jurisdiction assessed as higher risk for child sexual exploitation are made late at night or early in the morning.'
+  name: Transfers to a higher-risk jurisdiction made late at night or early in the morning
+  description: Transfers to a jurisdiction assessed as higher risk for child sexual exploitation are made
+    late at night or early in the morning.
   category: transaction
   severity: medium
   detection_type:
@@ -3792,7 +3867,9 @@ indicators:
   data_sources:
   - payment_timestamps
   - remittance_data
-  false_positive_notes: "Shift workers and customers in other time zones pay at night. AUSTRAC's 2019 activity indicators said there is no pattern in the timing of payments, so timing alone is not enough. FATF lists late-night or early-morning timing as one indicator among others."
+  false_positive_notes: Shift workers and customers in other time zones pay at night. AUSTRAC's 2019 activity
+    indicators said there is no pattern in the timing of payments, so timing alone is not enough. FATF
+    lists late-night or early-morning timing as one indicator among others.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3803,11 +3880,12 @@ indicators:
   - source_id: SRC-FATF
     authority: Financial Action Task Force (FATF)
     source_type: standard_setter
-    publication: 'Detecting, Disrupting and Investigating Online Child Sexual Exploitation'
+    publication: Detecting, Disrupting and Investigating Online Child Sexual Exploitation
     url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
     published: '2025'
     retrieved: '2026-12-24'
-    excerpt: 'Transactions made late at night or early in the morning (signalling that the consumer may be in a different time zone).'
+    excerpt: Transactions made late at night or early in the morning (signalling that the consumer may
+      be in a different time zone).
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3817,8 +3895,9 @@ indicators:
     decided: null
   added_in: 2026-12-24-briefing
 - id: IND-TXN-192
-  name: "Young customer's account is depleted within hours by a short run of payments"
-  description: "A teenage or young adult customer's funds fall sharply within hours, often in less than a day, during a short run of payments that then stops."
+  name: Young customer's account is depleted within hours by a short run of payments
+  description: A teenage or young adult customer's funds fall sharply within hours, often in less than
+    a day, during a short run of payments that then stops.
   category: transaction
   severity: high
   detection_type:
@@ -3827,7 +3906,8 @@ indicators:
   data_sources:
   - account_transactions
   - kyc_file
-  false_positive_notes: "Young customers can empty an account for travel, gifts or bills. Read with a new payee, the customer's age and any complaint."
+  false_positive_notes: Young customers can empty an account for travel, gifts or bills. Read with a new
+    payee, the customer's age and any complaint.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3838,11 +3918,12 @@ indicators:
   - source_id: SRC-FATF
     authority: Financial Action Task Force (FATF)
     source_type: standard_setter
-    publication: 'Detecting, Disrupting and Investigating Online Child Sexual Exploitation'
+    publication: Detecting, Disrupting and Investigating Online Child Sexual Exploitation
     url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
     published: '2025'
     retrieved: '2026-12-24'
-    excerpt: 'Diminishment of funds in the remitter’s accounts within a matter of hours (usually less than 24 hours).'
+    excerpt: Diminishment of funds in the remitter’s accounts within a matter of hours (usually less than
+      24 hours).
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3851,3 +3932,98 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-24-briefing
+- id: IND-TXN-193
+  name: Commercially unreasonable transfer of property formerly held by a designated person
+  description: Property in which a designated person previously held an interest is transferred on terms
+    that are not commercially reasonable, lack adequate consideration, or do not reflect an arm's-length
+    transaction.
+  category: transaction
+  severity: high
+  detection_type:
+  - document_review
+  - kyc_review
+  - investigator_judgement
+  data_sources:
+  - contracts
+  - valuation_reports
+  - payment_records
+  false_positive_notes: Distressed sales, intra-group restructurings, or estate transfers can occur below
+    market value; assess whether the transfer was between unrelated parties at fair market value in a
+    competitive market.
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - sanctions/SANC-OWNERSHIP
+  evidence:
+  - source_id: SRC-OFAC
+    authority: US Treasury OFAC
+    source_type: sanctions_authority
+    publication: 'Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion'
+    url: https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf
+    published: '2026-03-31'
+    retrieved: '2026-12-28'
+    snapshot:
+      sha256: eaf0f85992ad86b5e8707d8ee961e691f4e0be4cfbc2469ef25237bb04bd315e
+      of: pdf_bytes
+    extraction_confidence: high
+    excerpt: Transfers of property in which a blocked person once held an interest on terms that are not
+      commercially reasonable, lacking adequate consideration, or otherwise not suggestive of an arm’s
+      length transaction may indicate that the blocked person still retains an interest in the property.
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-27-scan
+- id: IND-TXN-194
+  name: Safe-passage fees or disguised payments to sanctioned maritime authorities
+  description: Maritime counterparties pay tolls or fees demanded by a sanctioned state or designated
+    maritime authorities for strait or waterway passage—via fiat currency, digital assets, offsets, informal
+    swaps, or nominally charitable donations to sanctioned-country charities or embassy accounts—or accept
+    marine insurance or passage services from designated maritime entities.
+  category: transaction
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  - screening
+  - document_review
+  data_sources:
+  - wire_messages
+  - trade_documents
+  - vessel_databases
+  false_positive_notes: Legitimate canal, pilotage, and port dues are paid to recognised port authorities
+    and P&I clubs; review payee identity, voyage routing, and whether any fee or service involves a designated
+    authority.
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - proliferation_financing/PF-MARITIME
+  - sanctions/SANC-OILCAP
+  evidence:
+  - source_id: SRC-OFAC
+    authority: US Treasury OFAC
+    source_type: sanctions_authority
+    publication: 'OFAC Alert: Sanctions Risks of Iranian Demands for Strait of Hormuz Passage'
+    url: https://ofac.treasury.gov/system/files/2026-08/20260821_hormuz_alert.pdf
+    published: '2026-08-24'
+    retrieved: '2026-12-28'
+    snapshot:
+      sha256: 989e862cc74e137fc1437ab066a9a98c6c7bf6e3c977fac3271b792097e4393e
+      of: pdf_bytes
+    extraction_confidence: high
+    excerpt: When demanded, tolls or fees could include various forms of payment, including fiat currency,
+      digital assets, offsets, government-to-government deals, informal swaps, or other in-kind payments,
+      such as nominally charitable donations made to, for example, the Iranian Red Crescent Society, Bonyad
+      Mostazafan, or Iranian embassy accounts.
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-27-scan

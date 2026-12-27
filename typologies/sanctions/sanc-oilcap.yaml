@@ -40,6 +40,10 @@ typology:
   - Price Cap Coalition, Advisory for the Maritime Oil Industry and Related Sectors (2023) [unverified]
   - OFSI/HM Government, UK Maritime Services Ban and Oil Price Cap Industry Guidance [replacement suggested,
     unverified]
+  - 'US Treasury OFAC, OFAC Alert: Sanctions Risk of Dealing with Teapot Oil Refineries (2026-04-28) <https://ofac.treasury.gov/system/files/2026-04/20260428_teapot_refinery_alert.pdf>
+    [agent-retrieved 2026-12-28]'
+  - 'US Treasury OFAC, OFAC Alert: Sanctions Risks of Iranian Demands for Strait of Hormuz Passage (2026-08-24)
+    <https://ofac.treasury.gov/system/files/2026-08/20260821_hormuz_alert.pdf> [agent-retrieved 2026-12-28]'
   indicators:
   - ref: IND-DOC-062
     legacy_id: SANC-OILCAP-001
@@ -95,6 +99,10 @@ typology:
     controls:
     - CTL-135
     - CTL-103
+    references:
+    - 'US Treasury OFAC, OFAC Alert: Sanctions Risk of Dealing with Teapot Oil Refineries (2026-04-28)
+      <https://ofac.treasury.gov/system/files/2026-04/20260428_teapot_refinery_alert.pdf> [agent-retrieved
+      2026-12-28]'
   - ref: IND-BEH-017
     legacy_id: SANC-OILCAP-008
     context: Cargo ownership shifts while at sea without clear commercial reason.
@@ -103,3 +111,25 @@ typology:
     controls:
     - CTL-143
     - CTL-029
+  - ref: IND-CPT-075
+    context: Transactions involving independent oil refineries importing sanctioned crude, Asia- or Middle
+      East-based front companies managing onshore storage, or middleman brokers with generic stated business
+      purposes.
+    controls:
+    - CTL-135
+    - CTL-136
+    - CTL-036
+    references:
+    - 'US Treasury OFAC, OFAC Alert: Sanctions Risk of Dealing with Teapot Oil Refineries (2026-04-28)
+      <https://ofac.treasury.gov/system/files/2026-04/20260428_teapot_refinery_alert.pdf> [agent-retrieved
+      2026-12-28]'
+  - ref: IND-TXN-194
+    context: Maritime counterparties paying safe-passage tolls or disguised fees (including via digital
+      assets, informal swaps, or nominally charitable donations) to sanctioned state maritime authorities.
+    controls:
+    - CTL-035
+    - CTL-036
+    - CTL-143
+    references:
+    - 'US Treasury OFAC, OFAC Alert: Sanctions Risks of Iranian Demands for Strait of Hormuz Passage (2026-08-24)
+      <https://ofac.treasury.gov/system/files/2026-08/20260821_hormuz_alert.pdf> [agent-retrieved 2026-12-28]'

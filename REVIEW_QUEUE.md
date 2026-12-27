@@ -87,3 +87,9 @@ Maker/checker pending for the new typology OP-FUELSMUG, 7 new indicators (IND-BE
 ## Data quality
 - Singleton indicators kept original wording and some generic default `detection_type` / `data_sources` / `false_positive_notes`.
 - All citations are unverified (see README).
+
+## Added by weekly scan 2026-12-27 (AI-drafted, unreviewed, sources retrieved)
+Maker/checker pending for 6 new canonical indicators (`IND-TXN-193`, `IND-BEH-140`, `IND-CUS-057`, `IND-CPT-075`, `IND-TXN-194`, `IND-TYP-073`), 7 evidence updates (`IND-OWN-026`, `IND-CPT-052`, `IND-OWN-002`, `IND-BEH-002`, `IND-DOC-056`, `IND-DOC-063`, `IND-BEH-100`), and 8 new typology links across `SANC-OWNERSHIP`, `SANC-OILCAP`, `PF-MARITIME`, `FR-ADV` and `FR-RECOV`. See [CHANGELOG.md](CHANGELOG.md).
+- Confirm whether `IND-DOC-056` ("zombie vessels" evidence from OFAC Teapot Oil Refineries Alert) should remain merged into vessel identity discrepancies or be split into a standalone indicator.
+- `IND-TYP-073` (fake cryptocurrency escrow targeting holders of devalued tokens) is drawn from INTERPOL's Operation HAECHI VII media release (referencing an NCB Abuja Purple Notice); add FIU or regulator guidance when published.
+- OFAC's 2026-12-27 ingest batch included 100 items backfilling 2002-2026 recent-actions; triage focused on the 2026 advisories/alerts (Sham Transactions, Teapot Oil Refineries, Strait of Hormuz Passage; Iran FFI notice 2026-10-05 and Cuba alert 2026-09-29 reviewed with no new standalone indicators). HK SFC cybersecurity resilience press release `26PR217` (2026-12-21) was reviewed at press-release level; revisit if the three underlying circulars are ingested directly.

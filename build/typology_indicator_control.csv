@@ -838,6 +838,9 @@ FR-ADV,fraud,IND-TXN-062,Repeated payments to same beneficiary with escalating n
 FR-ADV,fraud,IND-TYP-023,Scam web domains or phone numbers reported,medium,CTL-082,Threat intelligence and takedown,detective,fraud_prevention_friction
 FR-ADV,fraud,IND-TYP-023,Scam web domains or phone numbers reported,medium,CTL-083,Consortium and external intelligence data,detective,fraud_prevention_friction
 FR-ADV,fraud,IND-TYP-023,Scam web domains or phone numbers reported,medium,CTL-074,Customer education and awareness,preventive,fraud_prevention_friction
+FR-ADV,fraud,IND-TYP-073,Fake cryptocurrency escrow platform targeting holders of devalued digital tokens,high,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
+FR-ADV,fraud,IND-TYP-073,Fake cryptocurrency escrow platform targeting holders of devalued digital tokens,high,CTL-074,Customer education and awareness,preventive,fraud_prevention_friction
+FR-ADV,fraud,IND-TYP-073,Fake cryptocurrency escrow platform targeting holders of devalued digital tokens,high,CTL-149,Counterparty VASP and platform due diligence,preventive,virtual_assets
 FR-APP,fraud,IND-TXN-063,Payment to new payee under apparent time pressure,high,CTL-069,Payee name verification,preventive,fraud_prevention_friction
 FR-APP,fraud,IND-TXN-063,Payment to new payee under apparent time pressure,high,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
 FR-APP,fraud,IND-TXN-063,Payment to new payee under apparent time pressure,high,CTL-071,Cooling-off and delayed release for new payees,preventive,fraud_prevention_friction
@@ -1241,6 +1244,9 @@ FR-RECOV,fraud,IND-CUS-029,Multiple prior scam alerts or repeat victimisation,me
 FR-RECOV,fraud,IND-CUS-029,Multiple prior scam alerts or repeat victimisation,medium,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
 FR-RECOV,fraud,IND-BEH-004,"Customer accompanied, directed or coached by a third party",high,CTL-170,Front-line recognition and conversation training,preventive,training_culture
 FR-RECOV,fraud,IND-BEH-004,"Customer accompanied, directed or coached by a third party",high,CTL-075,Trusted-contact and vulnerable-customer process,preventive,fraud_prevention_friction
+FR-RECOV,fraud,IND-TYP-073,Fake cryptocurrency escrow platform targeting holders of devalued digital tokens,high,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
+FR-RECOV,fraud,IND-TYP-073,Fake cryptocurrency escrow platform targeting holders of devalued digital tokens,high,CTL-074,Customer education and awareness,preventive,fraud_prevention_friction
+FR-RECOV,fraud,IND-TYP-073,Fake cryptocurrency escrow platform targeting holders of devalued digital tokens,high,CTL-149,Counterparty VASP and platform due diligence,preventive,virtual_assets
 FR-ROM,fraud,IND-TXN-078,Escalating transfers to crypto exchanges by a first-time buyer,high,CTL-145,Blockchain analytics and wallet attribution,detective,virtual_assets
 FR-ROM,fraud,IND-TXN-078,Escalating transfers to crypto exchanges by a first-time buyer,high,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
 FR-ROM,fraud,IND-TXN-078,Escalating transfers to crypto exchanges by a first-time buyer,high,CTL-091,Behavioural biometrics and session analytics,detective,behavioural_device_analytics
@@ -2336,6 +2342,9 @@ PF-MARITIME,proliferation_financing,IND-DOC-056,Vessel identity discrepancies,hi
 PF-MARITIME,proliferation_financing,IND-GEO-025,Port calls at locations of concern followed by false next port,medium,CTL-143,Vessel due diligence and tracking analytics,preventive,trade_and_supply_chain
 PF-MARITIME,proliferation_financing,IND-TXN-023,"Payments for bunkers, port fees or crew from unrelated parties",medium,CTL-046,Third-party payer and depositor controls,preventive,transaction_monitoring
 PF-MARITIME,proliferation_financing,IND-DOC-057,"Insurance, classification or P&I cover absent or changed abruptly",medium,CTL-143,Vessel due diligence and tracking analytics,preventive,trade_and_supply_chain
+PF-MARITIME,proliferation_financing,IND-TXN-194,Safe-passage fees or disguised payments to sanctioned maritime authorities,high,CTL-035,Embargoed-destination and geographic access restrictions,preventive,sanctions_specific
+PF-MARITIME,proliferation_financing,IND-TXN-194,Safe-passage fees or disguised payments to sanctioned maritime authorities,high,CTL-036,Sanctions escalation and legal clearance,governance,sanctions_specific
+PF-MARITIME,proliferation_financing,IND-TXN-194,Safe-passage fees or disguised payments to sanctioned maritime authorities,high,CTL-143,Vessel due diligence and tracking analytics,preventive,trade_and_supply_chain
 PF-TRADEFIN,proliferation_financing,IND-GEO-041,Routing via transshipment hubs unconnected to buyer or seller,high,CTL-126,Route plausibility and transshipment screening,detective,trade_and_supply_chain
 PF-TRADEFIN,proliferation_financing,IND-GEO-041,Routing via transshipment hubs unconnected to buyer or seller,high,CTL-154,"Country, corridor and port risk rating framework",governance,governance_policy
 PF-TRADEFIN,proliferation_financing,IND-DOC-058,Letter of credit terms that are unusually flexible or amended repeatedly,medium,CTL-132,Trade amendment monitoring,detective,trade_and_supply_chain
@@ -2445,6 +2454,12 @@ SANC-OILCAP,sanctions,IND-DOC-063,"Discrepancy between loading port, origin docu
 SANC-OILCAP,sanctions,IND-DOC-063,"Discrepancy between loading port, origin documents and tracking",high,CTL-103,"Funds hold, freeze and recall procedure",corrective,corrective_response
 SANC-OILCAP,sanctions,IND-BEH-017,Repeated changes of buyer or consignee mid-voyage,medium,CTL-143,Vessel due diligence and tracking analytics,preventive,trade_and_supply_chain
 SANC-OILCAP,sanctions,IND-BEH-017,Repeated changes of buyer or consignee mid-voyage,medium,CTL-029,Sanctions and restricted-party screening,preventive,screening
+SANC-OILCAP,sanctions,IND-CPT-075,Independent oil refinery or generic intermediary broker in sanctioned-oil supply chain,high,CTL-135,"Origin, provenance and chain-of-custody verification",preventive,trade_and_supply_chain
+SANC-OILCAP,sanctions,IND-CPT-075,Independent oil refinery or generic intermediary broker in sanctioned-oil supply chain,high,CTL-136,Supply-chain mapping and traceability,preventive,trade_and_supply_chain
+SANC-OILCAP,sanctions,IND-CPT-075,Independent oil refinery or generic intermediary broker in sanctioned-oil supply chain,high,CTL-036,Sanctions escalation and legal clearance,governance,sanctions_specific
+SANC-OILCAP,sanctions,IND-TXN-194,Safe-passage fees or disguised payments to sanctioned maritime authorities,high,CTL-035,Embargoed-destination and geographic access restrictions,preventive,sanctions_specific
+SANC-OILCAP,sanctions,IND-TXN-194,Safe-passage fees or disguised payments to sanctioned maritime authorities,high,CTL-036,Sanctions escalation and legal clearance,governance,sanctions_specific
+SANC-OILCAP,sanctions,IND-TXN-194,Safe-passage fees or disguised payments to sanctioned maritime authorities,high,CTL-143,Vessel due diligence and tracking analytics,preventive,trade_and_supply_chain
 SANC-OWNERSHIP,sanctions,IND-OWN-026,Recent ownership reductions by a designated person around designation date,high,CTL-034,Aggregated ownership and control assessment,preventive,sanctions_specific
 SANC-OWNERSHIP,sanctions,IND-OWN-026,Recent ownership reductions by a designated person around designation date,high,CTL-031,Re-screening on list updates,preventive,screening
 SANC-OWNERSHIP,sanctions,IND-OWN-027,Aggregate designated-party ownership just below the threshold,high,CTL-034,Aggregated ownership and control assessment,preventive,sanctions_specific
@@ -2462,6 +2477,15 @@ SANC-OWNERSHIP,sanctions,IND-BEH-001,Customer unwilling or unable to explain own
 SANC-OWNERSHIP,sanctions,IND-BEH-001,Customer unwilling or unable to explain ownership or control,medium,CTL-036,Sanctions escalation and legal clearance,governance,sanctions_specific
 SANC-OWNERSHIP,sanctions,IND-OWN-028,"Shared addresses, phone numbers or advisers with designated entities",medium,CTL-049,Shared-identifier clustering and entity linkage,detective,transaction_monitoring
 SANC-OWNERSHIP,sanctions,IND-OWN-028,"Shared addresses, phone numbers or advisers with designated entities",medium,CTL-171,Typology-focused staff training,preventive,training_culture
+SANC-OWNERSHIP,sanctions,IND-TXN-193,Commercially unreasonable transfer of property formerly held by a designated person,high,CTL-034,Aggregated ownership and control assessment,preventive,sanctions_specific
+SANC-OWNERSHIP,sanctions,IND-TXN-193,Commercially unreasonable transfer of property formerly held by a designated person,high,CTL-036,Sanctions escalation and legal clearance,governance,sanctions_specific
+SANC-OWNERSHIP,sanctions,IND-TXN-193,Commercially unreasonable transfer of property formerly held by a designated person,high,CTL-141,Independent valuation and appraisal,preventive,trade_and_supply_chain
+SANC-OWNERSHIP,sanctions,IND-BEH-140,Continued involvement of a designated person in purportedly divested property,high,CTL-034,Aggregated ownership and control assessment,preventive,sanctions_specific
+SANC-OWNERSHIP,sanctions,IND-BEH-140,Continued involvement of a designated person in purportedly divested property,high,CTL-036,Sanctions escalation and legal clearance,governance,sanctions_specific
+SANC-OWNERSHIP,sanctions,IND-BEH-140,Continued involvement of a designated person in purportedly divested property,high,CTL-086,Independent verification of underlying transaction,preventive,fraud_prevention_friction
+SANC-OWNERSHIP,sanctions,IND-CUS-057,Transferee of formerly designated property lacks relevant experience or apparent business purpose,medium,CTL-034,Aggregated ownership and control assessment,preventive,sanctions_specific
+SANC-OWNERSHIP,sanctions,IND-CUS-057,Transferee of formerly designated property lacks relevant experience or apparent business purpose,medium,CTL-036,Sanctions escalation and legal clearance,governance,sanctions_specific
+SANC-OWNERSHIP,sanctions,IND-CUS-057,Transferee of formerly designated property lacks relevant experience or apparent business purpose,medium,CTL-133,Counterparty capacity and trade profile assessment,preventive,trade_and_supply_chain
 SANC-SETTLE,sanctions,IND-TXN-165,Exposure to a sanctions-linked settlement stablecoin or its wrapped versions,high,CTL-145,Blockchain analytics and wallet attribution,detective,virtual_assets
 SANC-SETTLE,sanctions,IND-TXN-165,Exposure to a sanctions-linked settlement stablecoin or its wrapped versions,high,CTL-029,Sanctions and restricted-party screening,preventive,screening
 SANC-SETTLE,sanctions,IND-TXN-165,Exposure to a sanctions-linked settlement stablecoin or its wrapped versions,high,CTL-036,Sanctions escalation and legal clearance,governance,sanctions_specific

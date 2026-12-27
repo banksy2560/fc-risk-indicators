@@ -2,6 +2,18 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-28: weekly ingest review 2026-12-27 (PR #38)
+Scope: 123 publications in `ingest/new/2026-12-27.json` (branch `ingest/2026-12-27`) only. Every added or updated entry is AI-drafted, `status: draft` and `review.state: unreviewed` (maker/checker pending).
+
+Added
+- 6 canonical indicators: IND-TXN-193 (commercially unreasonable transfer of formerly designated property), IND-BEH-140 (continued involvement of a designated person in purportedly divested property) and IND-CUS-057 (transferee lacking relevant experience or apparent business purpose), from US Treasury OFAC *Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion* (2026-03-31); IND-CPT-075 (independent oil refinery or generic intermediary broker in sanctioned-oil supply chain), from OFAC *Sanctions Risk of Dealing with Teapot Oil Refineries* (2026-04-28); IND-TXN-194 (safe-passage fees or disguised payments to sanctioned maritime authorities), from OFAC *Sanctions Risks of Iranian Demands for Strait of Hormuz Passage* (2026-08-24); IND-TYP-073 (fake cryptocurrency escrow platform targeting holders of devalued digital tokens), from INTERPOL Operation HAECHI VII (2026-12-21).
+- 8 typology-indicator links: 3 on SANC-OWNERSHIP (IND-TXN-193, IND-BEH-140, IND-CUS-057), 2 on SANC-OILCAP (IND-CPT-075, IND-TXN-194), 1 on PF-MARITIME (IND-TXN-194), 1 on FR-ADV (IND-TYP-073) and 1 on FR-RECOV (IND-TYP-073).
+
+Updated
+- Primary source evidence added to 7 existing canonical indicators: IND-OWN-026, IND-CPT-052, IND-OWN-002 and IND-BEH-002 (OFAC Sham Transactions Advisory, 2026-03-31); IND-DOC-056 ("zombie vessels") and IND-DOC-063 (oil blending / "Malaysian blend" relabelling) (OFAC Teapot Oil Refineries Alert, 2026-04-28); IND-BEH-100 (bulk cash courier and shell-company cash-to-crypto conversion, AFP Taskforce Avarus, 2026-12-23).
+- Typology sources and link references updated in SANC-OWNERSHIP, SANC-OILCAP, PF-MARITIME, FR-ADV and FR-RECOV.
+- `sources/registry.yaml`: 5 publications recorded (OFAC-2026-SHAM-TX, OFAC-2026-TEAPOT-OIL, OFAC-2026-HORMUZ, INTERPOL-2026-HAECHI-VII, AFP-2026-AVARUS-ML). `build/` and `site/` regenerated.
+
 ## 2026-12-27: wording brought back to the sources on three indicators
 Scope: three entries where a trial of the `source-checker` agent found wording that went further than the cited document. Requested by the maintainer. No new indicators, links, evidence or sources. Every touched entry stays `status: draft` and `review.state: unreviewed`; this was an AI check, not a human review.
 

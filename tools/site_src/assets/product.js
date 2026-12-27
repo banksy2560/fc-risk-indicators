@@ -162,7 +162,7 @@ function chipsFor(r, C) {
 function card(t, inner, kind, hid) {
   const off = S.x.has(t.id), nm = '<span class="sr"> ' + esc(t.n) + '</span>';
   return '<article class="mcard' + (off ? ' off' : '') + '" data-t="' + t.id + '"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span class="nm" dir="auto">' + esc(t.n) + '</span></h4><div class="acts">' +
-    '<a class="btn quiet sm" href="/browse#' + t.id + '" data-focus="open-' + t.id + '">Open linkage' + nm + '</a>' +
+    '<a class="btn quiet sm" href="/browse#' + t.id + '" data-focus="open-' + t.id + '">Follow the flow' + nm + '</a>' +
     (kind === 'manual' ? '<button type="button" class="btn quiet sm sub" data-rm="' + t.id + '" data-focus="rm-' + t.id + '">Remove' + nm + '</button>' :
       kind === 'plain' ? '' : '<button type="button" class="btn quiet sm sub" data-tog="' + t.id + '" data-focus="tog-' + t.id + '">' + (off ? 'Include' : 'Exclude') + nm + '</button>') +
     '</div></div><p class="dom">' + (off ? '<b class="offtag">Excluded from export</b> ' : '') + esc(lab.dom[t.d] || '') + ' · ' + nOf(t.ni, 'indicator') + ' · ' + nOf(t.nc, 'control') + '</p>' + (inner ? '<div class="why">' + inner + '</div>' : '') + '</article>';
@@ -244,7 +244,13 @@ function renderResults() {
   $$('#steps .clr', root).forEach(b => { b.hidden = !QBY[b.dataset.clr].o.some(o => S.a.has(o.id)); });
   const dp = $('#dockpack'); if (dp) dp.disabled = !ok;
   dockOk = ok; dock(); fade();
-  window.FC_PM = { C, included: included(C) };
+  const inc = included(C);
+  if (flowDraw && !S.g) {
+    $('#pmsay').textContent = ok ? typs(inc.length) + ' in the pack for ' + lab.cp[C.prod.id] + ', by channel, fit and domain.' : C.prod ? 'Tick a channel below to see how each typology fits ' + lab.cp[C.prod.id] + '.' : 'Seven products, four channels. Pick a product here or in step 1.';
+    $('#pmwidth').textContent = 'Width counts typologies linked in this draft' + (ok ? ', each one once.' : ', once for each product.') + ' It does not show risk.';
+    flowDraw(C, inc);
+  }
+  window.FC_PM = { C, included: inc };
 }
 /* desktop: the results panel scrolls on its own, so its bottom edge fades while there is more below */
 function fade() {
@@ -316,13 +322,13 @@ function gridHtml() {
     const body = groups.map(x => {
       const cards = x.ts.map(t => {
         const hid = fold && !all && k++ >= GFOLD;
-        return '<article class="mcard"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span class="nm" dir="auto">' + esc(t.n) + '</span></h4><div class="acts"><a class="btn quiet sm" href="/browse#' + t.id + '">Open linkage<span class="sr"> ' + esc(t.n) + '</span></a></div></div><p class="dom">' + nOf(t.ni, 'indicator') + ' · ' + nOf(t.nc, 'control') + '</p></article>';
+        return '<article class="mcard"' + (hid ? ' hidden' : '') + '><div class="top2"><h4>' + MARK.t + '<span class="nm" dir="auto">' + esc(t.n) + '</span></h4><div class="acts"><a class="btn quiet sm" href="/browse#' + t.id + '">Follow the flow<span class="sr"> ' + esc(t.n) + '</span></a></div></div><p class="dom">' + nOf(t.ni, 'indicator') + ' · ' + nOf(t.nc, 'control') + '</p></article>';
       });
       const allHid = cards.every(h => h.startsWith('<article class="mcard" hidden'));
       return '<section class="gdom"' + (allHid ? ' hidden' : '') + '><h3 class="gdh">' + esc(lab.dom[x.d] || x.d) + ' <span class="n">(' + x.ts.length + ')</span></h3><div class="rows">' + cards.join('') + '</div></section>';
     }).join('');
     h += '<div class="glist" id="glist" tabindex="-1"><h2>' + esc(lab.cp[p]) + ' via ' + esc(lab.cc[c]) + ' <span class="n">(' + l.length + ')</span></h2>' +
-      '<p class="acts"><button type="button" class="btn quiet sm" data-backgrid data-focus="backgrid">Back to grid</button><a class="btn sm" href="/browse#cb=' + p + '~' + c + '">Browse in the linkage view</a><button type="button" class="btn sm" data-assess="' + p + '~' + c + '">Assess this product</button></p>' +
+      '<p class="acts"><button type="button" class="btn quiet sm" data-backgrid data-focus="backgrid">Back to grid</button><a class="btn sm" href="/browse#cb=' + p + '~' + c + '">Browse in the catalogue</a><button type="button" class="btn sm" data-assess="' + p + '~' + c + '">Assess this product</button></p>' +
       '<div id="glbody">' + body + '</div>' +
       (fold ? '<button type="button" class="more gmore" data-gmore aria-controls="glbody" aria-expanded="' + all + '" data-focus="gmore">' + (all ? 'Show fewer' : 'Show all ' + l.length + ' typologies') + '</button>' : '') + '</div>';
   } else h += '<p class="note gsel">Select a cell to list its typologies.</p>';
@@ -345,7 +351,8 @@ function shell() {
     /* Copy link is the everyday action; Reset (undoable) sits after it as a quiet text button */
     '<div class="acts"><button type="button" class="btn" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>Copy link</button><button type="button" class="btn quiet" id="reset">Reset</button></div>' +
     '<p id="profnote" class="pnote"></p></div>' +
-    '<div class="pmbody" id="pmassess" role="tabpanel" aria-labelledby="tab-assess"' + (S.g ? ' hidden' : '') + '><div class="qcol" id="qcol" tabindex="-1"><div id="steps"></div></div><aside class="res" id="results" aria-label="Results" tabindex="-1"></aside></div>' +
+    '<div class="pmbody" id="pmassess" role="tabpanel" aria-labelledby="tab-assess"' + (S.g ? ' hidden' : '') + '><section class="pmflow" aria-label="How the typologies got here"><p class="flowsay" id="pmsay"></p><div id="pmstage"></div><div class="stagefoot"><p class="caption" id="pmwidth"></p><button type="button" class="btn quiet st-motion" data-motionbtn hidden></button></div></section>' +
+    '<div class="qcol" id="qcol" tabindex="-1"><div id="steps"></div></div><aside class="res" id="results" aria-label="Results" tabindex="-1"></aside></div>' +
     '<div id="pmgrid" role="tabpanel" aria-labelledby="tab-grid"' + (S.g ? '' : ' hidden') + '></div>' +
     '<p class="sr" id="pmlive" aria-live="polite"></p>' +
     '<div class="pmdock" id="pmdock" role="region" aria-label="Results summary" hidden><div class="dtxt"><p id="docktally"></p><p id="dockprog"></p></div><button type="button" class="btn sm" id="dockview">Results<span class="sr"> below</span></button><button type="button" class="btn pri sm" id="dockpack" disabled>Export</button></div>';
@@ -416,7 +423,7 @@ function applyTab() {
 /* the grid tab ignores the example profile and answers, so their controls step aside there, and the heading and lede
    say what is shown */
 const H1 = $('h1.pagetitle'), DOCT = document.title;
-const LEDE = $('.wrap > .lede');
+const LEDE = $('.pmhead > .lede');
 const GH1 = 'Typologies by product and channel';
 const GLEDE = 'Every consumer product against every channel. Each cell counts the typologies linked to that pair in the catalogue; select one to list them. The grid does not use your answers.';
 /* both versions of the heading and of the lede share one grid cell and the inactive one is hidden (visibility, so it
@@ -430,10 +437,21 @@ function barFor() {
   document.title = g ? 'Product by channel grid | ' + DOCT : DOCT;
 }
 function setTab(g) { S.g = g; save(); applyTab(); }
-const focusFirst = sel => { const el = $(sel, root); if (el) el.focus({ preventScroll: true }); return el; };
-shell(); renderResults();
-
 let lastQ = null;   // the last answer touched, so "Back to questions" returns to it
+let flowDraw = null;
+const focusFirst = sel => { const el = $(sel, root); if (el) el.focus({ preventScroll: true }); return el; };
+shell();
+/* the flow above the questions: picking a product there is the same as ticking it in step 1 */
+flowDraw = FC.mapperFlow($('#pmstage'), { X,
+  pick(p) {
+    const o = Q01.o.find(o => o.m.pr && o.m.pr[0] === p); if (!o) return;
+    Q01.o.forEach(x => S.a.delete(x.id)); S.a.add(o.id); lastQ = o.id; changed(true);
+    if (FC.input === 'kbd') focusFirst('#step1 input:checked');
+  },
+  jump(k) { const h = $('#tier-' + ({ across_all: 'across', manual: 'man' }[k] || k) + '-h'); if (h) { h.tabIndex = -1; h.scrollIntoView({ block: 'center' }); h.focus({ preventScroll: true }); } }
+});
+renderResults();
+
 root.addEventListener('change', e => {
   const inp = e.target;
   if (inp.id === 'prof') {

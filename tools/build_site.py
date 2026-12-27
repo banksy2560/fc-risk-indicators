@@ -2,7 +2,8 @@
 """Build the static site (data, versioned assets, pages) into site/.
 
 Reads controls/, indicators/, typologies/, vocab.yaml and questionnaire/questions_v2.yaml and writes:
-  site/data/search.json        compact text for the Linkage search (id, name, description; key terms for typologies), fetched lazily
+  site/data/search.json        compact text for the catalogue search (id, name, description; key terms for typologies), fetched lazily
+  site/data/trace.json         each typology's red flags as worded there, for tracing typed words, fetched lazily
   site/data/index.json         small index for search, the typology picker, reverse views and the product mapper
                                (typologies + exposure, indicator and control names, every typology->indicator->control link)
   site/data/t/<ID>.json        linkage for one typology (nodes, per-link controls, contexts, sources)
@@ -10,12 +11,12 @@ Reads controls/, indicators/, typologies/, vocab.yaml and questionnaire/question
   site/data/c/<ID>.json        canonical control detail (same)
   site/data/questionnaire.json questions, options and example profiles, validated against vocab.yaml
   site/assets/<name>.<hash>.<ext>  content-hashed copies of tools/site_src/assets/*
-  site/*.html                  pages assembled from tools/site_src/layout.html + pages/*.html
+  site/*.html                  pages assembled from tools/site_src/layout.html + pages/*.html, with flow-app.html and typology-list.html where a page asks for them
 Needs only pyyaml. Usage: python3 tools/build_site.py [repo_root]
 The questionnaire is built from questionnaire/questions_v2.yaml (consumer-bank scope); the old v1 file is ignored.
 The build exits non-zero on any unresolved link or any tag value that is not in vocab.yaml.
 """
-import glob, hashlib, json, os, re, shutil, sys
+import glob, hashlib, html, json, os, re, shutil, sys
 from collections import defaultdict
 import yaml
 
@@ -342,60 +343,52 @@ def main():
             'im': c.get('implementation', ''), 'aka': [norm(a) for a in c.get('also_known_as', [])]})
     dump(os.path.join(SITE, 'data', 'index.json'), index)
     dump(os.path.join(SITE, 'data', 'search.json'), build_search(typ, ind, ctl))
+    # what a red flag is called in a typology, when that differs from its catalogue name, and how it shows up there
+    trace = {}
+    for tid in order:
+        trace[tid] = []
+        for l in typ[tid].get('indicators', []):
+            if l['ref'] in ind:
+                own, name = norm(l.get('name_in_typology')), norm(ind[l['ref']]['name'])
+                trace[tid].append([l['ref'], '' if own == name else own, norm(l.get('context'))])
+    dump(os.path.join(SITE, 'data', 'trace.json'), trace)
     dver = hash8(open(os.path.join(SITE, 'data', 'index.json'), 'rb').read() +
                  open(os.path.join(SITE, 'data', 'search.json'), 'rb').read() +
+                 open(os.path.join(SITE, 'data', 'trace.json'), 'rb').read() +
                  open(os.path.join(SITE, 'data', 'questionnaire.json'), 'rb').read() +
                  b''.join(open(f, 'rb').read() for f in sorted(glob.glob(os.path.join(SITE, 'data', 't', '*.json')))))
 
     # ---- content-hashed assets
-    # ES modules import each other by file name, so a module is rewritten to the hashed
-    # names of the files it imports, then hashed itself. Leaves first.
     amap = {}
     os.makedirs(os.path.join(SITE, 'assets'))
-    asset_files = sorted(glob.glob(os.path.join(SRC, 'assets', '*')))
-    raws = {os.path.basename(f): open(f, 'rb').read() for f in asset_files}
-    font_name = 'public-sans.%s.woff2' % hash8(raws['public-sans.woff2']) if 'public-sans.woff2' in raws else None
-    if font_name and 'app.css' in raws:
-        raws['app.css'] = raws['app.css'].replace(b'public-sans.woff2', font_name.encode('ascii'))
+    raws = {os.path.basename(f): open(f, 'rb').read() for f in sorted(glob.glob(os.path.join(SRC, 'assets', '*')))}
 
-    def hashed_name(name, raw):
+    def hashed_name(name):
         base, ext = os.path.splitext(name)
-        return '%s.%s%s' % (base, hash8(raw), ext)
+        return '%s.%s%s' % (base, hash8(raws[name]), ext)
 
-    def publish(name, raw):
-        out = hashed_name(name, raw)
-        open(os.path.join(SITE, 'assets', out), 'wb').write(raw)
-        amap[name] = '/assets/' + out
-        return out
-
-    module_order = ['three.core.min.js', 'three.module.min.js', 'RoomEnvironment.js', 'RoundedBoxGeometry.js', 'landing-3d.js']
+    # the stylesheet names its fonts, so it is rewritten to their hashed names before it is hashed itself
     for name in raws:
-        if name not in module_order:
-            publish(name, raws[name])
-    publish('three.core.min.js', raws['three.core.min.js'])
-    core = os.path.basename(amap['three.core.min.js'])
-    raws['three.module.min.js'] = raws['three.module.min.js'].replace(b'./three.core.js', ('./' + core).encode('ascii'))
-    module = publish('three.module.min.js', raws['three.module.min.js'])
-    for name in ('RoomEnvironment.js', 'RoundedBoxGeometry.js'):
-        raws[name] = raws[name].replace(b"from 'three'", ("from './%s'" % module).encode('ascii'))
-        publish(name, raws[name])
-    raws['landing-3d.js'] = (raws['landing-3d.js']
-        .replace(b"'./three.module.min.js'", ("'./%s'" % module).encode('ascii'))
-        .replace(b"'./RoomEnvironment.js'", ("'./%s'" % os.path.basename(amap['RoomEnvironment.js'])).encode('ascii'))
-        .replace(b"'./RoundedBoxGeometry.js'", ("'./%s'" % os.path.basename(amap['RoundedBoxGeometry.js'])).encode('ascii')))
-    publish('landing-3d.js', raws['landing-3d.js'])
+        if name.endswith('.woff2'):
+            raws['app.css'] = raws['app.css'].replace(name.encode('ascii'), hashed_name(name).encode('ascii'))
+    for name, raw in raws.items():
+        open(os.path.join(SITE, 'assets', hashed_name(name)), 'wb').write(raw)
+        amap[name] = '/assets/' + hashed_name(name)
 
     # ---- pages
     layout = open(os.path.join(SRC, 'layout.html'), encoding='utf-8').read()
     # Every figure on a page is counted here, so the pages cannot fall behind the catalogue.
-    counts = {t['id']: {'NI': t['ni'], 'NC': t['nc']} for t in index['T']}
-    by_domain = sorted(((d, sum(typ[k]['domain'] == d for k in typ)) for d in present), key=lambda x: -x[1])
+    esc = lambda t: html.escape(t, quote=True)
+    by_domain = lambda d: [k for k in order if typ[k]['domain'] == d]
+    typ_index = '\n'.join('<details open data-dom="%s"><summary><h3>%s</h3><span class="n">%d</span></summary><ul>%s</ul></details>' % (
+        d, esc(labels['dom'][d]), len(by_domain(d)),
+        ''.join('<li><a href="/browse#%s" data-t="%s">%s</a></li>' % (k, k, esc(norm(typ[k]['name']))) for k in by_domain(d))) for d in present)
     figures = {
+        '{{TYP_INDEX}}': typ_index,
         '{{N_TYP}}': f'{len(typ):,}', '{{N_IND}}': f'{len(ind):,}', '{{N_CTL}}': f'{len(ctl):,}',
         '{{N_DOM}}': str(len(present)), '{{N_Q}}': str(len(questionnaire['questions'])),
-        '{{DOMAIN_ROWS}}': '\n'.join('  <li data-n="%d"><b>%s</b><span class="n">%d</span><span class="l-dots" aria-hidden="true">%s</span></li>' % (
-            n, labels['dom'][d], n, '<i></i>' * n) for d, n in by_domain),
     }
+    partial = lambda f: open(os.path.join(SRC, f), encoding='utf-8').read()
     npages = 0
     for f in sorted(glob.glob(os.path.join(SRC, 'pages', '*.html'))):
         raw = open(f, encoding='utf-8').read()
@@ -415,14 +408,11 @@ def main():
         vals = {'{{CANON}}': canon, '{{BASE}}': BASE_URL, '{{TITLE}}': meta['title'], '{{DESC}}': meta['description'], '{{PAGE}}': name,
                 '{{HEAD}}': tags('head', '<script src="{{ASSET:%s}}"></script>\n'),
                 '{{STYLES}}': tags('styles', '\n<link rel="stylesheet" href="{{ASSET:%s}}">'),
-                '{{SCRIPTS}}': tags('scripts', '<script defer src="{{ASSET:%s}}"></script>') + tags('modules', '<script type="module" src="{{ASSET:%s}}"></script>'),
-                '{{DVER}}': dver, '{{BODY}}': raw[m.end():], **figures}
+                '{{SCRIPTS}}': tags('scripts', '<script defer src="{{ASSET:%s}}"></script>\n'),
+                '{{DVER}}': dver, '{{BODY}}': raw[m.end():], '{{FLOW_APP}}': partial('flow-app.html'), '{{TYP_LIST}}': partial('typology-list.html'), '{{H1}}': meta.get('h1', ''), **figures}
         for _ in range(2):
             for k, v in vals.items():
                 page = page.replace(k, v)
-        # {{NI:ID}} and {{NC:ID}}: how many indicators or controls a typology links to
-        page = re.sub(r'\{\{(N[IC]):([A-Z0-9-]+)\}\}', lambda mm: str(counts[mm.group(2)][mm.group(1)]) if mm.group(2) in counts
-                      else problems.append('%s: no typology %s' % (name, mm.group(2))) or '', page)
         page = re.sub(r'\{\{ASSET:([^}]+)\}\}', lambda mm: amap.get(mm.group(1)) or problems.append('missing asset ' + mm.group(1)) or '', page)
         left = re.findall(r'\{\{[A-Za-z_:.-]+\}\}', page)
         if left:
@@ -444,7 +434,7 @@ def main():
 
     sz = lambda p: os.path.getsize(os.path.join(SITE, p))
     print('typologies %d, indicators %d, controls %d, links %d' % (len(typ), len(ind), len(ctl), sum(len(v) for v in links.values())))
-    print('search.json %d bytes' % sz('data/search.json'))
+    print('search.json %d bytes; trace.json %d bytes' % (sz('data/search.json'), sz('data/trace.json')))
     print('index.json %d bytes; questionnaire.json %d bytes (%s); largest t/*.json %d bytes; %d pages; data version %s' % (
         sz('data/index.json'), sz('data/questionnaire.json'),
         'from questionnaire/questions_v2.yaml',

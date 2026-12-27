@@ -46,32 +46,37 @@ scripts:
  <li><strong>Control.</strong> A candidate control that can mitigate that indicator.</li>
 </ol>
 <p>Indicators and controls are defined once and linked many times, so the same control can serve many typologies.</p>
-<figure class="dia" id="dia">
- <svg class="dia-n" viewBox="0 0 320 326" role="img" aria-label="A typology at the top links to the indicators you would observe, below it, and to the controls that mitigate them, at the bottom">
-  <g class="dl dl-v"><path d="M160 46V68M160 182V206"/></g>
-  <g class="dn c-t"><rect x="95.5" y="6.5" width="129" height="39" rx="10"/><text x="160" y="32" text-anchor="middle">Typology</text></g>
-  <g class="dn c-i"><rect x="10.5" y="68.5" width="299" height="33" rx="8"/><text x="24" y="90">Indicator A</text>
-   <rect x="10.5" y="108.5" width="299" height="33" rx="8"/><text x="24" y="130">Indicator B</text>
-   <rect x="10.5" y="148.5" width="299" height="33" rx="8"/><text x="24" y="170">Indicator C</text></g>
-  <g class="dn c-c"><rect x="10.5" y="206.5" width="299" height="33" rx="8"/><text x="24" y="228">Control 1</text>
-   <rect x="10.5" y="246.5" width="299" height="33" rx="8"/><text x="24" y="268">Control 2</text>
-   <rect x="10.5" y="286.5" width="299" height="33" rx="8"/><text x="24" y="308">Control 3</text></g>
- </svg>
- <svg class="dia-w" viewBox="0 0 640 150" role="img" aria-label="A typology in the centre links to the indicators you would observe, on the left, and to the controls that mitigate them, on the right">
-  <g class="dl dl-l"><path d="M255 75C222 75 222 28 190 28M255 75H190M255 75C222 75 222 122 190 122"/></g>
-  <g class="dl dl-r"><path d="M385 75C418 75 418 28 450 28M385 75H450M385 75C418 75 418 122 450 122"/></g>
-  <g class="dn c-i"><rect x="10.5" y="10.5" width="179" height="35" rx="8"/><text x="24" y="33">Indicator A</text>
-   <rect x="10.5" y="57.5" width="179" height="35" rx="8"/><text x="24" y="80">Indicator B</text>
-   <rect x="10.5" y="104.5" width="179" height="35" rx="8"/><text x="24" y="127">Indicator C</text></g>
-  <g class="dn c-t"><rect x="255.5" y="53.5" width="129" height="43" rx="10"/><text x="320" y="81" text-anchor="middle">Typology</text></g>
-  <g class="dn c-c"><rect x="450.5" y="10.5" width="179" height="35" rx="8"/><text x="464" y="33">Control 1</text>
-   <rect x="450.5" y="57.5" width="179" height="35" rx="8"/><text x="464" y="80">Control 2</text>
-   <rect x="450.5" y="104.5" width="179" height="35" rx="8"/><text x="464" y="127">Control 3</text></g>
- </svg>
- <figcaption class="caption">How a typology links to indicators and controls, laid out as in the linkage view.</figcaption>
+<figure class="dia">
+ <svg class="dia-n" viewBox="0 0 320 260" role="img" aria-label="A flow from left to right: one typology splits into three red flags, and each red flag runs on to one or two controls. Control 1 and control 2 each take two red flags">
+  <defs><linearGradient id="g-dia-n" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="312" y2="0"><stop class="ga"/><stop class="gb" offset=".5"/><stop class="gc" offset="1"/></linearGradient></defs>
+  <path fill="url(#g-dia-n)" fill-opacity=".45" d="M8 97.5C64 97.5 64 39.5 120 39.5V52.5C64 52.5 64 110.5 8 110.5zM8 110.5C64 110.5 64 117 120 117V143C64 143 64 136.5 8 136.5zM8 136.5C64 136.5 64 201 120 201V227C64 227 64 162.5 8 162.5zM126 39.5C219 39.5 219 33 312 33V46C219 46 219 52.5 126 52.5zM126 117C219 117 219 46 312 46V59C219 59 219 130 126 130zM126 130C219 130 219 117 312 117V130C219 130 219 143 126 143zM126 201C219 201 219 130 312 130V143C219 143 219 214 126 214zM126 214C219 214 219 207.5 312 207.5V220.5C219 220.5 219 227 126 227z"/>
+  <g fill="url(#g-dia-n)"><rect x="2" y="97.5" width="6" height="65" rx="3"/><rect x="120" y="39.5" width="6" height="13" rx="3"/><rect x="120" y="117.0" width="6" height="26" rx="3"/><rect x="120" y="201.0" width="6" height="26" rx="3"/><rect x="312" y="33.0" width="6" height="26" rx="3"/><rect x="312" y="117.0" width="6" height="26" rx="3"/><rect x="312" y="207.5" width="6" height="13" rx="3"/></g>
+  <text x="2" y="88">Typology</text>
+  <text x="120" y="30">Red flag A</text>
+  <text x="318" y="24" text-anchor="end">Control 1</text>
+  <text x="120" y="108">Red flag B</text>
+  <text x="318" y="108" text-anchor="end">Control 2</text>
+  <text x="120" y="192">Red flag C</text>
+  <text x="318" y="198" text-anchor="end">Control 3</text>
+  </svg>
+ <svg class="dia-w" viewBox="0 0 640 260" role="img" aria-label="A flow from left to right: one typology splits into three red flags, and each red flag runs on to one or two controls. Control 1 and control 2 each take two red flags">
+  <defs><linearGradient id="g-dia-w" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="630" y2="0"><stop class="ga"/><stop class="gb" offset=".5"/><stop class="gc" offset="1"/></linearGradient></defs>
+  <path fill="url(#g-dia-w)" fill-opacity=".45" d="M8 97.5C119 97.5 119 39.5 230 39.5V52.5C119 52.5 119 110.5 8 110.5zM8 110.5C119 110.5 119 117 230 117V143C119 143 119 136.5 8 136.5zM8 136.5C119 136.5 119 201 230 201V227C119 227 119 162.5 8 162.5zM236 39.5C433 39.5 433 33 630 33V46C433 46 433 52.5 236 52.5zM236 117C433 117 433 46 630 46V59C433 59 433 130 236 130zM236 130C433 130 433 117 630 117V130C433 130 433 143 236 143zM236 201C433 201 433 130 630 130V143C433 143 433 214 236 214zM236 214C433 214 433 207.5 630 207.5V220.5C433 220.5 433 227 236 227z"/>
+  <g fill="url(#g-dia-w)"><rect x="2" y="97.5" width="6" height="65" rx="3"/><rect x="230" y="39.5" width="6" height="13" rx="3"/><rect x="230" y="117.0" width="6" height="26" rx="3"/><rect x="230" y="201.0" width="6" height="26" rx="3"/><rect x="630" y="33.0" width="6" height="26" rx="3"/><rect x="630" y="117.0" width="6" height="26" rx="3"/><rect x="630" y="207.5" width="6" height="13" rx="3"/></g>
+  <text x="2" y="88">Typology</text>
+  <text x="230" y="30">Red flag A</text>
+  <text x="636" y="24" text-anchor="end">Control 1</text>
+  <text x="230" y="108">Red flag B</text>
+  <text x="636" y="108" text-anchor="end">Control 2</text>
+  <text x="230" y="192">Red flag C</text>
+  <text x="636" y="198" text-anchor="end">Control 3</text>
+  </svg>
+ <figcaption class="caption">How a typology links to red flags and controls, drawn as in the catalogue. A wider stream carries more links.</figcaption>
 </figure>
-<p>On the linkage page, browse typologies by domain or filter the list by name, then open an indicator to read how it shows up in that typology, what else it might be, and which controls mitigate it here. The detail also lists every other typology that uses the same indicator or control.</p>
-<p>Search works the other way: an indicator or a control goes in the centre, with every typology it belongs to beside it. Domain chips, the list filter, and the consumer bank product and channel view narrow the typology list. Active filters appear as chips you can clear.</p>
+<p>In the catalogue, pick a domain and then a typology, and the flow narrows to its red flags and controls. Open a red flag to read how it shows up in that typology, what else it might be, and which controls mitigate it here. The detail also lists every other typology that uses the same red flag or control. The site calls an indicator a red flag; they are the same thing.</p>
+<p>The width of a stream counts links in this draft. It does not show risk, or how common a crime is.</p>
+<p>It works from the other end too. Look up a red flag or a control and the flow shows every typology it belongs to. Or describe what you are seeing: your words are matched to the names and descriptions in the catalogue, along with a short list of similar words, and the closest red flags are shown. No AI model runs when you do this, and a match is not a finding.</p>
+<p>The consumer bank view narrows the catalogue to typologies tagged for a product and channel.</p>
 </div>
 </section>
 
@@ -103,12 +108,15 @@ scripts:
 <section class="ab-sec" aria-labelledby="stored">
 <h2 id="stored">What is stored, and where</h2>
 <div class="ab-body">
-<p>Nothing is sent to a server, and there are no cookies or analytics. Your selected answers, manual includes and excludes, chosen example profile and tab are kept in two places in your own browser:</p>
+<p>What you type or answer is not sent to a server, and there are no cookies or analytics.</p>
+<p>In the catalogue, the entry you are looking at and any words you type under “What are you seeing?” are put in the page address after the <code>#</code>, so a link reproduces your view. Your browser keeps that address in its history, and anyone you send the link to can read the words. Describe the behaviour, not the customer.</p>
+<p>In the product mapper, your selected answers, manual includes and excludes, chosen example profile and tab are kept in two places in your own browser:</p>
 <ul>
  <li>the page address after the <code>#</code>, so a link reproduces your view;</li>
  <li>one short text value in this browser’s local storage, under the key <code>fc-product-v2</code>.</li>
 </ul>
 <p>Opening <code>/product</code> without answers in the address starts blank. If a saved value exists, you can resume your last assessment on this device or forget the saved answers, which deletes them. Reset, or answering afresh, also replaces the saved value, and clearing site data in your browser removes it. On a shared computer, forget the saved answers when you finish.</p>
+<p>Two display choices are also kept in local storage: the theme (<code>fc-theme</code>) and whether motion is paused (<code>fc-motion</code>).</p>
 </div>
 </section>
 

@@ -92,22 +92,13 @@ FC.copy = async text => {
 };
 FC.tagCls = g => /unverified|untagged/.test(g) ? 'cite warn' : 'cite';
 
-/* Entrance on first render of a set: a 200ms opacity fade (no rise: the linkage connectors are measured from the
-   node boxes while it plays, and a transform would misplace them); delay = base + 30ms steps capped at 2 steps, so
+/* Entrance on first render of a set: a 200ms opacity fade; delay = base + 30ms steps capped at 2 steps, so
    the whole sequence ends within 300ms. Skipped for keyboard-driven renders and data-motion=off. */
 FC.enter = (els, base) => {
   if (!FC.motionOK()) return;
   els.forEach((el, k) => { el.style.animationDelay = (base + Math.min(k, 2) * 30) + 'ms'; el.classList.add('enter'); });
   setTimeout(() => els.forEach(el => { el.classList.remove('enter'); el.style.animationDelay = ''; }), 400);
 };
-
-/* about page: reveal the diagram once as it scrolls into view (CSS keeps it visible for keyboard, reduced or no motion) */
-document.addEventListener('DOMContentLoaded', () => {
-  const dia = $('#dia'); if (!dia) return;
-  if (!('IntersectionObserver' in window) || !FC.motionOK()) { dia.classList.add('on'); return; }
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { dia.classList.add('on'); io.disconnect(); } }, { threshold: .1 });
-  io.observe(dia);
-});
 
 /* sticky header: a hairline appears once content scrolls under it */
 document.addEventListener('DOMContentLoaded', () => {
@@ -117,16 +108,16 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 })();
 
-/* theme (colour scheme): Light by default. Light, Dark or System (follow the device) are kept on this browser under
-   fc-theme; with nothing stored the site is light. boot.js in <head> applies it before first paint. */
+/* theme (colour scheme): Dark by default. Light, Dark or System (follow the device) are kept on this browser under
+   fc-theme; with nothing stored the site is dark. boot.js in <head> applies it before first paint. */
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.getElementById('theme'), pop = document.getElementById('themepop');
   if (!btn || !pop) return;
   const root = document.documentElement;
   const NAME = { system: 'System', light: 'Light', dark: 'Dark' };
-  const COL = { light: '#f6f9fc', dark: '#0b1220' };
+  const COL = { light: '#fbf7fb', dark: '#170f1f' };
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  const saved = () => { let s = null; try { s = localStorage.getItem('fc-theme'); } catch (e) {} return s === 'dark' || s === 'system' ? s : 'light'; };
+  const saved = () => { let s = null; try { s = localStorage.getItem('fc-theme'); } catch (e) {} return s === 'light' || s === 'system' ? s : 'dark'; };
   const sync = () => {
     const mode = saved();
     root.dataset.theme = mode;

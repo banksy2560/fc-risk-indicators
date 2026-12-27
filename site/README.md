@@ -19,7 +19,7 @@ Old routes redirect (see `vercel.json`): `/typologies`, `/indicators`, `/control
 | `#cb=product~channel`, or added to any of these with `&` | The consumer bank view |
 
 ## Tracing typed words
-`trace.js` matches the words typed under "What are you seeing?" to red flag names, how each shows up in a typology, and typology names. Word endings are ignored and rarer words count for more. `similar.js` is a short list of similar words, written by hand, and the page lists the ones it used. There is no AI model and nothing is sent anywhere: the words go in the address after the `#`. The closest seven are drawn and the rest are listed.
+`trace.js` matches the words typed under "What are you seeing?" to red flag names and descriptions, how each shows up in a typology, and typology names. Word endings are ignored and rarer words count for more. `similar.js` is a short list of similar words, written by hand, and the page lists the ones it used. There is no AI model and nothing is sent anywhere: the words go in the address after the `#`. The closest seven are drawn and the rest are listed.
 
 ## Rebuild
 ```

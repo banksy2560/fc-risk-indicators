@@ -13,12 +13,13 @@ FC.mapperFlow = function (host, { X, pick, jump }) {
     onpick(k) { const n = flow.node(k); if (n.prod) pick(n.prod); else if (n.fit) jump(n.fit); },
     onhover(k) { const n = k && flow.node(k); flow.light(n ? p => p.p[n.c] === k : null); }
   });
-  const count = (paths, at, k) => ', ' + Math.round(paths.filter(p => p.p[at] === k).reduce((s, p) => s + p.w, 0)) + ' typologies';
+  /* read out after a name: how many different typologies pass through it, not the width */
+  const count = (paths, at, k) => { const n = new Set(paths.filter(p => p.p[at] === k).map(p => p.t)).size; return ', ' + n + (n === 1 ? ' typology' : ' typologies'); };
   function draw(C, inc) {
     last = [C, inc]; const ph = phone.matches, chosen = !!(C.prod && C.chs.length), rows = [];
-    if (chosen) inc.forEach(o => { const cs = o.r ? o.r.mc : ['none']; cs.forEach(c => rows.push([C.prod.id, c, o.tier, o.t.d, 1 / cs.length])); });
-    else X.T.forEach(t => { if (!t.x && t.cn.r) t.cn.p.filter(p => !C.prod || p === C.prod.id).forEach(p => t.cn.c.forEach(c => rows.push([p, c, '', t.d, 1 / t.cn.c.length]))); });
-    const paths = rows.map(([p, c, f, d, w]) => ({ p: chosen ? (ph ? [p, f, 'd-' + d] : [p, c, f, 'd-' + d]) : ph ? [p, 'd-' + d] : [p, c, 'd-' + d], w }));
+    if (chosen) inc.forEach(o => { const cs = o.r ? o.r.mc : ['none']; cs.forEach(c => rows.push([C.prod.id, c, o.tier, o.t.d, 1 / cs.length, o.t.id])); });
+    else X.T.forEach(t => { if (!t.x && t.cn.r) t.cn.p.filter(p => !C.prod || p === C.prod.id).forEach(p => t.cn.c.forEach(c => rows.push([p, c, '', t.d, 1 / t.cn.c.length, t.id]))); });
+    const paths = rows.map(([p, c, f, d, w, t]) => ({ t, p: chosen ? (ph ? [p, f, 'd-' + d] : [p, c, f, 'd-' + d]) : ph ? [p, 'd-' + d] : [p, c, 'd-' + d], w }));
     const ends = ph ? { side: 'l', x: W => W - 6, w: W => W * .42 } : { side: 'l', x: W => W - 6, w: () => 200 };
     const cols = [], at = () => cols.length;
     cols.push(chosen ? { head: 'Product', x: () => 0, w: ph ? null : W => Math.min(150, W * .16), side: 'r', cap: 200, nodes: [{ k: C.prod.id, l: lab.cp[C.prod.id], still: true }] }

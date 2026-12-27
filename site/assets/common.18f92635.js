@@ -7,9 +7,7 @@ FC.$$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 FC.esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const mk = k => '<svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><use href="#m-' + k + '"/></svg>';
 FC.MARK = { t: mk('t'), i: mk('i'), c: mk('c') };
-FC.KIND = { t: 'Typology', i: 'Indicator', c: 'Control' };
 FC.SEV = { low: 'Low', medium: 'Medium', high: 'High' };
-FC.sig = s => s ? '<span class="sig" data-s="' + FC.esc(s) + '"><i aria-hidden="true"><b></b><b></b><b></b></i>' + FC.esc(FC.SEV[s] || s) + '<span class="sr"> signal strength</span></span>' : '';
 /* counts are grouped (1,284), never shown raw; a missing count reads as 0, never NaN */
 const NF = new Intl.NumberFormat('en-AU');
 FC.num = n => NF.format(Number(n) || 0);
@@ -31,9 +29,10 @@ FC.fail = () => { const n = $('#nofetch'); if (n) n.hidden = false; const l = $(
 FC.loadIndex = async function () {
   const d = await FC.getJSON('/data/index.json');
   if (!d.TM) {
-    d.TM = {}; d.IM = {}; d.CM = {};
+    const map = () => Object.create(null);   // no built-in names, so an address such as #constructor is simply unknown
+    d.TM = map(); d.IM = map(); d.CM = map();
     d.T.forEach(t => d.TM[t.id] = t); d.I.forEach(i => d.IM[i.id] = i); d.C.forEach(c => d.CM[c.id] = c);
-    d.indTyps = {}; d.ctlTyps = {}; d.ctlInds = {}; // ctlInds[cid][tid] = [iid]
+    d.indTyps = map(); d.ctlTyps = map(); d.ctlInds = map(); // ctlInds[cid][tid] = [iid]
     Object.keys(d.L).forEach(tid => d.L[tid].forEach(([iid, cs]) => {
       (d.indTyps[iid] = d.indTyps[iid] || []).push(tid);
       cs.forEach(c => {
@@ -99,6 +98,9 @@ FC.enter = (els, base) => {
   els.forEach((el, k) => { el.style.animationDelay = (base + Math.min(k, 2) * 30) + 'ms'; el.classList.add('enter'); });
   setTimeout(() => els.forEach(el => { el.classList.remove('enter'); el.style.animationDelay = ''; }), 400);
 };
+
+/* the skip link moves focus and leaves the address alone, because in the catalogue the address is the entry being read */
+document.addEventListener('click', e => { if (e.target.closest('.skip')) { e.preventDefault(); const m = $('#main'); m.scrollIntoView(); m.focus({ preventScroll: true }); } });
 
 /* sticky header: a hairline appears once content scrolls under it */
 document.addEventListener('DOMContentLoaded', () => {

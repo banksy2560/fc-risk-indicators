@@ -405,7 +405,7 @@ def main():
         page = layout
         nav = meta.get('nav', '')
         page = re.sub(r' data-nav="([^"]*)"', lambda mm: ' aria-current="page"' if mm.group(1) == nav else '', page)
-        vals = {'{{CANON}}': canon, '{{BASE}}': BASE_URL, '{{TITLE}}': meta['title'], '{{DESC}}': meta['description'], '{{PAGE}}': name,
+        vals = {'{{CANON}}': canon, '{{BASE}}': BASE_URL, '{{TITLE}}': meta['title'], '{{DESC}}': meta['description'], '{{PAGE}}': name, '{{BODYCLASS}}': ' class="at-home"' if name == 'index' else '',
                 '{{HEAD}}': tags('head', '<script src="{{ASSET:%s}}"></script>\n'),
                 '{{STYLES}}': tags('styles', '\n<link rel="stylesheet" href="{{ASSET:%s}}">'),
                 '{{SCRIPTS}}': tags('scripts', '<script defer src="{{ASSET:%s}}"></script>\n'),

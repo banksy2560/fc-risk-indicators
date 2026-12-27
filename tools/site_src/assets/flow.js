@@ -4,12 +4,12 @@
 'use strict';
 const { $, $$, esc } = FC;
 let X;
-try { X = await FC.loadIndex(); } catch (e) { FC.fail(); return; }
+try { X = await FC.loadIndex(); } catch (e) { document.documentElement.removeAttribute('data-deep'); FC.fail(); return; }
 const { TM, IM, CM, labels: lab } = X;
 const panel = $('#panel'), stage = $('#stage'), cards = $('#cards'), under = $('#under'), foot = $('#stagefoot'), sheet = $('#sheet'), sheetBody = $('#sheetbody');
 const phone = matchMedia('(width<840px)'), side = matchMedia('(width>=1200px)');
 const cnt = (n, w) => FC.num(n) + ' ' + (n === 1 ? w : w.replace(/y$/, 'ie') + 's');
-const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
+const lower = s => /^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;   // leaves AUSTRAC and ATM alone
 const calm = () => FC.input === 'kbd' || !FC.motion.moving();
 const KINDS = [['TXN', 'Transactions'], ['BEH', 'Behaviour'], ['PRD', 'Product and channel'], ['CPT', 'Counterparties'], ['DOC', 'Documents'], ['TYP', 'Specific to the crime'], ['CUS', 'Customer profile'], ['GEO', 'Geography'], ['OWN', 'Ownership']];
 /* the same kinds in fewer words, for a phone */
@@ -21,18 +21,20 @@ const kindOf = id => id.split('-')[1];
 const TRY = ['Student account suddenly busy', 'Cash deposits just under a limit', 'Elderly customer, new payee', 'Invoice does not match the goods'];
 
 /* ---------- state and address ---------- */
-let S = { v: 'all' }, CB = null, cur = null, tok = 0, asked = null, open = {}, paths = [];
+let HOME = '', S = { v: 'all' }, CB = null, cur = null, tok = 0, asked = null, open = {}, paths = [];
 const slug = d => d.replace(/_/g, '-'), undom = s => X.domains.find(d => slug(d) === s || d === s);
+const clip = q => Array.from(q.trim()).slice(0, 200).join('');   // whole characters, so half an emoji never reaches the address
 function parse(hash) {
-  let h = hash.replace(/^#/, ''); const o = {};
+  let h = hash.replace(/^#/, ''); const o = Object.create(null);
+  if (!/[&=]/.test(h)) try { h = decodeURIComponent(h); } catch (e) {}   // some mail and chat apps encode the & and =
   h.split('&').forEach((p, n) => {
     const at = p.indexOf('='); let k = at < 0 ? '' : p.slice(0, at), v = at < 0 ? p : p.slice(at + 1);
     try { v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}   // a stray % is an unknown entry, not an error
     if (at < 0) { if (!n) o.id = v; } else o[k] = v;
   });
-  const id = o.t || o.id || '', cb = o.cb == null ? null : (([p, c]) => ({ p: lab.cp[p] ? p : '', c: lab.cc[c] ? c : '' }))(o.cb.split('~'));
+  const id = o.t || o.id || '', cb = o.cb == null ? null : (([p, c]) => ({ p: Object.hasOwn(lab.cp, p) ? p : '', c: Object.hasOwn(lab.cc, c || '') ? c : '' }))(o.cb.split('~'));
   const from = TM[o.from] ? o.from : '';
-  if (o.q != null && o.q.trim()) return { s: { v: 'q', q: o.q.trim().slice(0, 200) }, cb };
+  if (o.q != null && o.q.trim()) return { s: { v: 'q', q: clip(o.q) }, cb };
   if (o.d) return undom(o.d) ? { s: { v: 'dom', id: undom(o.d) }, cb } : { s: { v: 'miss', id: o.d }, cb };
   if (TM[id]) return { s: { v: 't', id, sel: o.sel || '' }, cb };
   if (IM[id]) return { s: { v: 'i', id, sel: o.sel || '', from }, cb };
@@ -52,14 +54,17 @@ const same = (a, b) => a.v === b.v && a.id === b.id && a.q === b.q;
 /* what is on screen, so that jumping to a section of the page does not redraw the flow */
 let shown = ''; const screen = () => location.pathname + address(Object.assign({}, S, { sel: '' }), CB);
 const keepY = () => history.replaceState({ y: Math.round(scrollY) }, '');
-history.scrollRestoration = 'manual'; addEventListener('pagehide', keepY);
+let yTimer = 0; const yLater = () => { clearTimeout(yTimer); yTimer = setTimeout(keepY, 250); };
+history.scrollRestoration = 'manual'; addEventListener('pagehide', keepY); addEventListener('scroll', yLater, { passive: true });
 /* s: where to go; cb: the consumer bank view, or null; swap: change this step of the history instead of adding one */
 function go(s, cb = CB, swap) {
-  keepY();
+  clearTimeout(yTimer); keepY();
   history[swap && location.pathname === '/browse' ? 'replaceState' : 'pushState'](null, '', '/browse' + (location.pathname === '/browse' ? location.search : '') + address(s, cb));
   CB = cb; S = s; return render(!swap);
 }
 async function moved_to(e) {
+  clearTimeout(yTimer);
+  if (location.pathname === '/' && !HOME) { location.reload(); return; }   // this document has no front page in it
   const r = parse(location.hash); if (e.type === 'hashchange' && screen() === shown && (S.sel || '') === (r.s.sel || '')) return;
   const was = S.sel || ''; CB = r.cb; S = r.s;
   if (screen() === shown) { if ((S.sel || '') !== was) select(S.sel); return; }
@@ -72,18 +77,19 @@ document.addEventListener('click', e => {
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault(); const u = new URL(a.href), r = parse(u.hash);
   if (sheet.open) sheet.close();
-  go(r.s, r.cb || CB);
+  /* the consumer bank view stays on inside the catalogue; the header and the examples start fresh */
+  go(r.s, r.cb || (a.closest('main') && !a.closest('.tries') ? CB : null));
 });
 
 /* ---------- the flow ---------- */
 const flow = FC.stream(stage, {
   label: 'Flow from typologies through red flags to controls',
-  onpick(k, e) {
+  onpick(k) {
     const n = flow.node(k);
     if (n.more) { open[n.more] = true; draw(); const f = $$('.st-n[data-c="' + n.c + '"]', stage)[FOLD]; if (f && FC.input === 'kbd') f.focus(); return; }
     if (n.href) return;                       // a link: the handler above moves to it
     if (n.only) { hold = hold === k ? null : k; flow.light(hold ? n.only : null); flow.mark(hold); return; }
-    select(n.sel === S.sel && !e.detail ? '' : n.sel);
+    select(n.sel === S.sel ? '' : n.sel);
   },
   onhover(k) { if (S.sel || hold) return; const n = k && flow.node(k); flow.light(n && !n.more ? n.only || (p => p.p[n.c] === k) : null); },
   ontap(k) { if (k === null) { if (hold) { hold = null; flow.light(null); flow.mark(null); } else if (S.sel) select(''); return; } const c = $('#cards .card[data-k="' + k + '"]'); if (c) scrollTo({ top: scrollY + c.getBoundingClientRect().top - stage.getBoundingClientRect().height - 16, behavior: calm() ? 'auto' : 'smooth' }); }
@@ -205,21 +211,21 @@ function bankView() {
   return '<div class="bank"><label class="chk"><input type="checkbox" id="cbon"' + (CB ? ' checked' : '') + '> Consumer bank view</label>' + (CB ? '<div class="cbrow"><div class="field"><label for="cbp">Product</label><select id="cbp">' + o(lab.cp, 'Any product', CB.p) + '</select></div><div class="field"><label for="cbc">Channel</label><select id="cbc">' + o(lab.cc, 'Any channel', CB.c) + '</select></div></div>' +
     '<p class="caption" role="status">' + cnt(ts.length - x, 'typology') + ' relevant to ' + (CB.p ? esc(lab.cp[CB.p]) : 'any product') + ' via ' + (CB.c ? esc(lab.cc[CB.c]) : 'any channel') + (x ? ', plus ' + x + ' that apply across all products' : '') + '. Tags are AI-inferred, not any institution’s assessed exposure.</p>' : '') + '</div>';
 }
-const bankTag = () => CB ? '<p class="caption"><span class="illus">Consumer bank view on</span></p>' : '';
+const bankTag = () => CB ? '<p class="caption banknote">Consumer bank view is on. It narrows the catalogue and its domains, not this page.</p>' : '';
 const acts = csv => '<p class="acts"><button type="button" class="btn" data-copy>Copy link</button>' + (csv ? '<button type="button" class="btn" data-csv>Export CSV</button>' : '') + '</p>';
 const hint = '<p class="caption hint">Pick a red flag or a control to trace it and read about it.</p>';
 const title = n => { document.title = (n ? n + ' | ' : '') + 'Catalogue | FC Risk Indicators'; };
-const HOME = document.body.dataset.page === 'index' ? document.title : '';
+HOME = document.body.dataset.page === 'index' ? document.title : '';
 
 async function render(moved) {
   const my = ++tok, at = location.pathname === '/'; shown = screen(); open = {}; asked = null; act = null; closeSheet();
-  document.body.classList.toggle('at-home', at); document.body.classList.toggle('has-mini', mini() && (S.v === 't' || S.v === 'q'));
+  document.body.classList.toggle('at-home', at); document.body.classList.toggle('moved', !at); document.body.classList.toggle('has-mini', mini() && (S.v === 't' || S.v === 'q'));
   { const a = $('[data-nav="browse"]'); if (a) { if (at) a.removeAttribute('aria-current'); else a.setAttribute('aria-current', 'page'); } }
   cards.innerHTML = ''; under.innerHTML = ''; panel.setAttribute('aria-busy', 'true');
   const index = $('#index'); if (index) index.hidden = S.v !== 'all' && S.v !== 'miss';
   if (S.v === 'all') {
     if (at && HOME) document.title = HOME; else title('');
-    panel.innerHTML = '<h1 class="pagetitle">' + (at ? '<span>Spot the red flag.</span> <span>Find the control.</span>' : 'Every crime, red flag and control, linked') + '</h1><p class="lede">' + cnt(X.T.length, 'typology') + ', ' + cnt(X.I.length, 'red flag') + ' and ' + cnt(X.C.length, 'control') + '. Describe what you are seeing and the flow re-forms around it, or pick a domain.</p>' + box() + tries + bankView() + (CB ? acts(true) : '');
+    panel.innerHTML = '<h1 class="pagetitle">' + (at ? '<span>Spot the red flag.</span> <span>Find the control.</span>' : 'Every crime, red flag and control, linked') + '</h1><p class="lede">' + cnt(X.T.length, 'typology') + ', ' + cnt(X.I.length, 'red flag') + ' and ' + cnt(X.C.length, 'control') + '. Describe what you are seeing and the flow re-forms around it, or pick a domain.</p>' + box() + tries + bankView() + (at ? '' : acts(true));
     filterIndex();
   } else if (S.v === 'dom') {
     title(lab.dom[S.id]); const ts = inView();
@@ -229,14 +235,14 @@ async function render(moved) {
     try { d = await FC.getJSON('/data/t/' + S.id + '.json'); } catch (e) { if (my === tok) fail(); return; }
     if (my !== tok) return;
     cur = Object.assign({}, d, { ind: d.ind.slice().sort((a, b) => SEV[a.s] - SEV[b.s] || a.n.localeCompare(b.n)) });
-    panel.innerHTML = crumbs(back(), [lab.dom[d.d], url({ v: 'dom', id: d.d })]) + '<h1 class="pagetitle" dir="auto">' + esc(d.n) + '</h1><p class="did">' + esc(d.id) + '</p><p class="lede">' + esc(d.ds) + '</p>' + bankTag() + acts(true) + hint + '<div id="read" class="detail" aria-live="polite"></div>';
+    panel.innerHTML = crumbs(back(), [lab.dom[d.d], url({ v: 'dom', id: d.d })]) + '<h1 class="pagetitle" dir="auto">' + esc(d.n) + '</h1><p class="did">' + esc(d.id) + '</p><p class="lede">' + esc(d.ds) + '</p>' + box() + bankTag() + acts(true) + hint + '<div id="read" class="detail" aria-live="polite"></div>';
     under.innerHTML = typologyMore(d);
     if (phone.matches) cards.innerHTML = cur.ind.map(i => card(i, d.id)).join('');
   } else if (S.v === 'i' || S.v === 'c') {
     const r = (S.v === 'i' ? IM : CM)[S.id]; title(r.n); let html;
     try { html = await detail(S.id, '', phone.matches); } catch (e) { if (my === tok) fail(); return; }
     if (my !== tok) return;
-    panel.innerHTML = crumbs(back(), S.from && [TM[S.from].n, url({ v: 't', id: S.from, sel: S.id })]) + '<div class="detail">' + html.replace('<h2 dir="auto">', '<h1 class="pagetitle" dir="auto">').replace('</h2>', '</h1>') + '</div>' + acts(true) + hint + '<div id="read" class="detail" aria-live="polite"></div>';
+    panel.innerHTML = crumbs(back(), S.from && [TM[S.from].n, url({ v: 't', id: S.from, sel: S.id })]) + '<div class="detail">' + html.replace('<h2 dir="auto">', '<h1 class="pagetitle" dir="auto">').replace('</h2>', '</h1>') + '</div>' + bankTag() + box() + acts(true) + hint + '<div id="read" class="detail" aria-live="polite"></div>';
     /* the small flow on a phone has no names on it, so what it joins is listed under it */
     if (phone.matches) {
       const cs = [...new Set(X.indTyps[S.id] ? X.indTyps[S.id].flatMap(t => X.L[t].find(l => l[0] === S.id)[1]) : [])], is = S.v === 'c' ? [...new Set(X.ctlTyps[S.id].flatMap(t => X.ctlInds[S.id][t]))].sort(byName(IM)) : [];
@@ -244,11 +250,11 @@ async function render(moved) {
       under.innerHTML = '<div class="detail">' + also(S.v, S.id) + (cs.length ? show('Controls that can mitigate it', cs.sort(byName(CM)).map(cBtn), 'ctls') : '') + (is.length ? show('Mitigates ' + cnt(is.length, 'red flag'), is.map(iBtn)) : '') + '</div>';
     }
   } else if (S.v === 'q') {
-    title(S.q); panel.innerHTML = crumbs(back()) + '<h1 class="pagetitle small">What you are seeing</h1>' + box(S.q) + '<p class="loading">Matching your words…</p>'; let r;
+    title(S.q); panel.innerHTML = crumbs(back()) + '<h1 class="pagetitle small">What you are seeing</h1>' + box(S.q) + bankTag() + '<p class="loading">Matching your words…</p>'; let r;
     try { r = await FC.trace(X, S.q); } catch (e) { if (my === tok) fail(); return; }
     if (my !== tok) return;
     $('.loading', panel).remove();
-    if (!r.hits.length) { asked = { near: [] }; panel.insertAdjacentHTML('beforeend', '<div class="notice" id="nohit"><p><strong>Nothing in the catalogue uses those words.</strong> Try a plainer word, such as cash, invoice, crypto or coached.</p></div>' + tries); }
+    if (!r.hits.length) { asked = { near: [] }; panel.insertAdjacentHTML('beforeend', '<div class="notice" id="nohit"><p><strong>' + (r.empty ? 'Those words are too common to trace.' : 'No red flag uses those words.') + '</strong> Try a plainer or more specific word, such as cash, invoice, crypto or coached.</p></div>' + tries); }
     else {
       const near = r.hits.slice(0, NEAR), rank = new Map(); near.forEach(h => h.at.forEach(([t, s]) => rank.set(t, (rank.get(t) || 0) + s)));
       const tops = [...rank].sort((a, b) => b[1] - a[1] || byName(TM)(a[0], b[0])).slice(0, NEAR).map(x => x[0]);
@@ -270,7 +276,7 @@ async function render(moved) {
   }
   panel.removeAttribute('aria-busy');
   draw(); wireBox();
-  if (moved) { scrollTo(0, 0); if (FC.input === 'kbd') { const h = $('h1', panel); h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  if (moved) { scrollTo(0, 0); const h = $('h1', panel); h.tabIndex = -1; h.focus({ preventScroll: true }); }
   if (S.sel) { const id = S.sel; if (!valid(id)) { S.sel = ''; history.replaceState(null, '', location.pathname + location.search + address(S, CB)); } else read(id, true); }
   follow();
 }
@@ -284,18 +290,20 @@ function select(id) {
   if (id && !flow.node(id)) draw(); else { flow.light(id ? picks(id) : null); flow.mark(id || null); }
   read(id);
 }
+let arriving = true;
 async function read(id, quiet) {
   const el = $('#read'); if (el && !id) { el.innerHTML = ''; return; }
   if (!id) return;
-  if (phone.matches && quiet) { const p = paths.find(picks(id)), c = p && $('#cards .card[data-k="' + p.i + '"]'); if (c) c.scrollIntoView({ block: 'center' }); return; }
+  const show = !quiet || arriving;   // a copied link opens what it names
+  if (phone.matches && quiet && IM[id]) { const p = paths.find(picks(id)), c = p && $('#cards .card[data-k="' + p.i + '"]'); if (c) c.scrollIntoView({ block: 'center' }); return; }
   let html; try { html = await detail(id, home(id)); } catch (e) { FC.toast('Could not load that entry'); return; }
   if (S.sel !== id) return;
   if (side.matches) { if (!el) return; el.innerHTML = html + '<p><button type="button" class="btn" data-unselect>Clear selection</button></p>'; if (!quiet) { panel.scrollTo({ top: el.offsetTop - 24, behavior: calm() ? 'auto' : 'smooth' }); if (FC.input === 'kbd') { el.tabIndex = -1; el.focus({ preventScroll: true }); } } }
-  else if (!quiet) openSheet(html);
+  else if (show) openSheet(html);
 }
 /* a card for each red flag, for phones: the flow stays above and lights the one being read */
 function card(i, t, ts) {
-  return '<article class="card" data-k="' + i.id + '" data-t="' + t + '"><p class="kindline k-i">Red flag, ' + esc(lower(FC.SEV[i.s] || i.s)) + ' signal</p><h3 dir="auto">' + esc(i.n) + '</h3><p>' + esc(i.cx || i.ds) + '</p>' + (i.fp ? '<p class="quiet">Could also be: ' + esc(lower(i.fp)) + '</p>' : '') +
+  return '<article class="card" data-k="' + i.id + '" data-t="' + t + '"><p class="kindline k-i">Red flag</p><h3 dir="auto">' + esc(i.n) + '</h3>' + sig(i.s) + '<p>' + esc(i.cx || i.ds) + '</p>' + (i.fp ? '<p class="quiet">Could also be: ' + esc(lower(i.fp)) + '</p>' : '') +
     '<h4>Controls that can mitigate it</h4>' + list(i.c.map(cBtn), 'ctls') + (ts ? '<h4>Appears in</h4>' + list(ts.map(x => tLink(x, i.id))) : '') + '<button type="button" class="btn quiet" data-open="' + i.id + '">More about this red flag</button></article>';
 }
 let act = null;
@@ -310,10 +318,11 @@ function follow() {
 let fq = 0; addEventListener('scroll', () => { if (!fq) fq = requestAnimationFrame(() => { fq = 0; follow(); }); }, { passive: true });
 
 /* ---------- sheet: details on phones and tablets ---------- */
-function openSheet(html) { sheetBody.innerHTML = html; sheetBody.scrollTop = 0; if (!sheet.open) sheet.showModal(); }
+let over = '';   // the entry the sheet was opened over
+function openSheet(html) { over = shown; sheetBody.innerHTML = html; sheetBody.scrollTop = 0; if (!sheet.open) sheet.showModal(); }
 function closeSheet() { if (sheet.open) sheet.close(); }
 sheet.addEventListener('click', e => { if (e.target === sheet || e.target.closest('[data-close]')) sheet.close(); });
-sheet.addEventListener('close', () => { if (S.sel && !side.matches && !phone.matches) select(''); });
+sheet.addEventListener('close', () => { if (S.sel && !side.matches && over === screen()) select(''); });
 let pull = null; const grip = $('#sheethead');
 grip.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; pull = { y: e.clientY, t: e.timeStamp }; grip.setPointerCapture(e.pointerId); });
 grip.addEventListener('pointermove', e => { if (pull && !calm()) sheet.style.translate = '0 ' + Math.max(0, e.clientY - pull.y) + 'px'; });
@@ -321,7 +330,7 @@ grip.addEventListener('pointermove', e => { if (pull && !calm()) sheet.style.tra
 
 document.addEventListener('click', async e => {
   const o = e.target.closest('[data-open]');
-  if (o) { const id = o.dataset.open, c = o.closest('.card'); if (side.matches) { select(id); return; } try { openSheet(await detail(id, c ? c.dataset.t : S.v === 't' ? S.id : home(id))); } catch (x) { FC.toast('Could not load that entry'); } return; }
+  if (o) { const id = o.dataset.open, c = o.closest('.card'), my = tok; if (side.matches) { select(id); return; } try { const html = await detail(id, c ? c.dataset.t : S.v === 't' ? S.id : home(id)); if (my === tok) openSheet(html); } catch (x) { FC.toast('Could not load that entry'); } return; }
   if (e.target.closest('[data-unselect]')) { const k = S.sel; select(''); const n = $('.st-n[data-k="' + k + '"]', stage); if (n && FC.input === 'kbd') n.focus(); }
   else if (e.target.closest('[data-retry]')) render(false);
   else if (e.target.closest('[data-copy]')) FC.copy(location.origin + url(S));
@@ -362,7 +371,7 @@ function wireBox() {
     e.preventDefault(); const text = q.value.trim(); if (!text) { q.focus(); return; }
     if (at >= 0) { choose(res[at]); return; }
     const r = FC.lookup(X, text, 1); if (r.exact) { choose(r.exact); return; }
-    shut(); q.blur(); go({ v: 'q', q: text.slice(0, 200) });
+    shut(); q.blur(); go({ v: 'q', q: clip(text) });
   });
 }
 
@@ -385,11 +394,12 @@ function exportCsv() {
   FC.download('catalogue-' + (S.v === 'q' ? 'words' : S.v === 'dom' ? slug(S.id) : S.id || 'all') + '.csv', FC.csv(rows)); FC.toast('CSV downloaded');
 }
 
-[phone, side].forEach(m => m.addEventListener('change', () => { act = null; render(false); }));
+[phone, side].forEach(m => m.addEventListener('change', () => { const typed = $('#q') ? $('#q').value : ''; render(false).then(() => { if (typed && $('#q')) $('#q').value = typed; }); }));
 const first = parse(location.hash); CB = first.cb; S = first.s;
 const y0 = history.state && history.state.y;
 await render(false);
-document.documentElement.removeAttribute('data-deep');
+document.documentElement.removeAttribute('data-deep'); arriving = false;
 if (y0 != null) scrollTo(0, y0);
+else if (location.pathname === '/' && location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
 window.FC_READY = true;
 })();

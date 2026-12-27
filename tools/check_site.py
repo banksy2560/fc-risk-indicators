@@ -206,7 +206,6 @@ class Checks:
           )(%s)""" % (page.width if page.mobile else "document.documentElement.clientWidth"))
         self.expect(where, "does not scroll sideways", not wide, wide)
         small = page.js("""[...document.querySelectorAll('a, button, summary, select, input[type=search], label.opt, label.chk, [role=option]')]
-          .filter(e => e.tagName !== 'SPAN')
           .filter(e => !e.closest('p:not(.acts), .prose li, .home p, .banner, .toast:not(.on), .skip'))
           .map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.width && r.height && (r.width < 43.5 || r.height < 43.5))
           .slice(0, 3).map(([e, r]) => e.tagName.toLowerCase() + (e.classList[0] ? '.' + e.classList[0] : '') + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)).join(', ')""")
@@ -267,6 +266,26 @@ class Checks:
         page.js("history.forward()")
         self.expect("forward", "goes to the domain again", page.until(f"location.hash.startsWith('#d=') && {drawn}"))
 
+        page.js("history.back()")
+        page.until("location.pathname === '/'")
+        page.js("history.forward()")
+        page.until(f"location.hash.startsWith('#d=') && {drawn}")
+        page.js("location.reload()")
+        page.until(f"performance.getEntriesByType('navigation')[0].type === 'reload' && {drawn}")
+        page.js("history.back()")
+        self.expect("back after a reload", "still has the whole front page", page.until(
+            "location.pathname === '/' && !!document.querySelector('.home')?.getClientRects().length"))
+
+        page.open("/#questions")
+        page.until(drawn)
+        self.expect("section link", "scrolls to its section", page.until(
+            "(r => r.top >= 0 && r.top < innerHeight)(document.querySelector('#questions').getBoundingClientRect())"))
+        page.send("Emulation.setScriptExecutionDisabled", value=True)
+        page.open("/")
+        self.expect("no script", "keeps the words and the list of typologies", page.js(
+            "document.querySelector('#status').getClientRects().length > 0 && document.querySelectorAll('#index a').length > 100"))
+        page.send("Emulation.setScriptExecutionDisabled", value=False)
+
         page.open("/browse")
         self.expect("catalogue", "draws the flow", page.until(drawn))
         self.expect("catalogue", "the site name links back to the front page", page.js(
@@ -298,6 +317,8 @@ class Checks:
             self.expect("copied link", "restores the selection", page.until("!!document.querySelector('#read h2') && !!document.querySelector('.st-n[aria-pressed=true]')"), kept)
             page.key("Escape", 27)
             self.expect("typology", "Escape clears the selection", page.until("!document.querySelector('#read h2') && !/sel=/.test(location.hash)"))
+        page.js("document.querySelector('.skip').click()")
+        self.expect("typology", "the skip link keeps the entry", page.js("document.activeElement.id === 'main' && /^#[A-Z]+-/.test(location.hash) && !document.querySelector('.hashmiss')"))
         self.expect("typology", "shows its sources with their tags", page.js("document.querySelectorAll('#under .src .cite').length > 0"))
 
         page.open("/browse")
@@ -340,7 +361,7 @@ class Checks:
         self.expect("old query link", "keeps the query on the catalogue", page.until(
             f"location.pathname === '/browse' && location.search === '?shared=1' && {drawn}"))
 
-        for label, address in (("unknown link", "/#NOPE-123"), ("damaged link", "/#%")):
+        for label, address in (("unknown link", "/#NOPE-123"), ("built-in name", "/#constructor"), ("damaged link", "/#%")):
             page.open(address)
             self.expect(label, "shows the not-found notice", page.until(
                 "location.pathname === '/browse' && !!document.querySelector('.hashmiss')"))
@@ -394,7 +415,9 @@ def check_widths(page):
         for path, ready in (("/", "window.FC_READY"), ("/browse#d=fraud", "window.FC_READY"), ("/browse#ML-MULE", "window.FC_READY"), ("/browse#q=cash%20deposits", "window.FC_READY"),
                             ("/product", "!!document.querySelector('#steps input')"), ("/about", "true"), ("/no-such-page", "true")):
             page.open(path)
-            page.until(ready)
+            if not page.until(ready):
+                failed.append(f"{width}px {path}: did not finish loading")
+                continue
             over = page.js("document.documentElement.scrollWidth - document.documentElement.clientWidth")
             if over > 1:
                 failed.append(f"{width}px {path}: scrolls sideways by {over}px")

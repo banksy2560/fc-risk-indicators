@@ -62,15 +62,16 @@ FC.lookup = (X, text, max) => {
 
 /* ---------- typed words to red flags ---------- */
 const STOP = new Set('a an and are as at be been but by do does for from had has have he her his i if in into is it its just keep me more my not of on or our she so some than that the their them then there they this to us very was we were what when which who will with you your account accounts customer customers'.split(' '));
-const same = {}; Object.keys(window.FC_SIMILAR || {}).forEach(k => { same[stem(k)] = window.FC_SIMILAR[k].map(w => [stem(w), w]); });
+const same = Object.create(null); Object.keys(window.FC_SIMILAR || {}).forEach(k => { same[stem(k)] = window.FC_SIMILAR[k].map(w => [stem(w), w]); });
 let rows = null, seen = null;
 FC.trace = async (X, text) => {
   const ask = [...new Map(words(text).filter(w => !STOP.has(w) && w.length > 1).map(w => [stem(w), w]))].slice(0, 12);
   if (!ask.length) return { hits: [], used: [], empty: true };
-  if (!rows) {
-    const d = await FC.getJSON('/data/trace.json'); rows = []; seen = new Map();
+  if (!rows) {   // names, descriptions, how each shows up in a typology, and the typology's name
+    const [d, all] = await Promise.all([FC.getJSON('/data/trace.json'), FC.getJSON('/data/search.json')]), about = new Map(all.I.map(r => [r[0], stems(r[2])]));
+    rows = []; seen = new Map();
     Object.keys(d).forEach(t => d[t].forEach(([i, own, cx]) => {
-      const r = { t, i, n: new Set(stems(X.IM[i].n + ' ' + own)), c: new Set(stems(cx)), h: new Set(stems(X.TM[t].n)) };
+      const r = { t, i, n: new Set(stems(X.IM[i].n + ' ' + own)), c: new Set(stems(cx).concat(about.get(i) || [])), h: new Set(stems(X.TM[t].n)) };
       rows.push(r); new Set([...r.n, ...r.c, ...r.h]).forEach(w => seen.set(w, (seen.get(w) || 0) + 1));
     }));
   }

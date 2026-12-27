@@ -1,5 +1,5 @@
 /* The flow engine. Draws columns of nodes joined by streams, on canvas, with real links and buttons for labels.
-   FC.stream(host, { label, onpick(key), onhover(key or null), ontap(key) }) returns { draw, light, nodes, destroy }.
+   FC.stream(host, { label, onpick(key), onhover(key or null), ontap(key) }) returns { draw, light, mark, node, wake }.
      draw({ cols, paths, minH, mini, ramp, settled }):  settled skips the opening sweep, for a small change to the same view
        cols:  [{ head, x(W), w(W), side: 'l' or 'r', min, gap, cap, nodes: [{ k, l, href, g, sr, still }] }]
               x is the bar's left edge, w the label width (0: no labels), side puts the label left or right of the bar;
@@ -73,7 +73,7 @@ FC.stream = function (host, opt) {
       const inner = '<span class="st-l" dir="auto"><span>' + esc(n.l) + '</span></span>' + (n.sr ? '<span class="sr">' + esc(n.sr) + '</span>' : '');
       const at = ' class="st-n' + (c.side === 'l' ? ' st-left' : '') + (n.more ? ' st-more' : '') + '" data-k="' + esc(n.k) + '" data-c="' + i + '"';
       return (n.g ? '<b class="st-g" data-g="' + esc(n.k) + '">' + esc(n.g) + '</b>' : '') +
-        (n.still ? '<span' + at + '>' + inner + '</span>' : n.href ? '<a href="' + esc(n.href) + '"' + at + '>' + inner + '</a>' : '<button type="button"' + at + ' aria-pressed="false">' + inner + '</button>');
+        (n.still ? '<span' + at + '>' + inner + '</span>' : n.href ? '<a href="' + esc(n.href) + '"' + at + '>' + inner + '</a>' : '<button type="button"' + at + (n.sel || n.only ? ' aria-pressed="false"' : '') + '>' + inner + '</button>');
     }).join('')).join('');
   }
 
@@ -172,7 +172,7 @@ FC.stream = function (host, opt) {
     for (const n of nodes.values()) if (n.el) n.el.classList.toggle('st-lit', !!on && lit(n));
     seed(); paint();
   }
-  function mark(k) { labels.querySelectorAll('button.st-n').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); }
+  function mark(k) { labels.querySelectorAll('.st-n[aria-pressed]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); }
   function draw(m) {
     build(m); on = null; labels.classList.remove('st-pick'); place(true);
     /* one tab stop a column; arrows move inside it */
@@ -184,6 +184,7 @@ FC.stream = function (host, opt) {
   labels.addEventListener('pointerover', e => { const n = e.target.closest('.st-n'); if (n && e.pointerType === 'mouse' && opt.onhover) opt.onhover(n.dataset.k); });
   labels.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && opt.onhover) opt.onhover(null); });
   labels.addEventListener('focusin', e => { const n = e.target.closest('.st-n'); if (n && FC.input === 'kbd' && opt.onhover) opt.onhover(n.dataset.k); });
+  labels.addEventListener('focusout', e => { if (FC.input === 'kbd' && !labels.contains(e.relatedTarget) && opt.onhover) opt.onhover(null); });
   box.addEventListener('click', e => {
     if (e.target.closest('.st-n') || !M || !opt.ontap) return;
     if (!M.mini) { opt.ontap(null); return; }
@@ -204,7 +205,7 @@ FC.stream = function (host, opt) {
     e.preventDefault(); all(+to.dataset.c).forEach(x => { x.tabIndex = -1; }); to.tabIndex = 0; to.focus();
   });
 
-  let wide = 0; const ro = new ResizeObserver(() => { if (box.clientWidth === wide) return; wide = box.clientWidth; if (M) { place(false); born = 0; paint(); if (opt.onresize) opt.onresize(); } });
+  let wide = 0; const ro = new ResizeObserver(() => { if (box.clientWidth === wide) return; wide = box.clientWidth; if (M) { place(false); born = 0; paint(); } });
   ro.observe(box);
   const io = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) wake(); }); io.observe(box);
   const recolour = () => { ramp = null; paint(); };
@@ -212,7 +213,7 @@ FC.stream = function (host, opt) {
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolour);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
   if (document.fonts) document.fonts.ready.then(() => { if (M) { place(false); paint(); } });
-  const self = { draw, light, mark, wake, node: k => nodes.get(k), get mini() { return !!(M && M.mini); } };
+  const self = { draw, light, mark, wake, node: k => nodes.get(k) };
   live.add(self); FC.motion.sync();
   return self;
 };

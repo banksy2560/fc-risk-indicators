@@ -7,9 +7,7 @@ FC.$$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 FC.esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const mk = k => '<svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><use href="#m-' + k + '"/></svg>';
 FC.MARK = { t: mk('t'), i: mk('i'), c: mk('c') };
-FC.KIND = { t: 'Typology', i: 'Indicator', c: 'Control' };
 FC.SEV = { low: 'Low', medium: 'Medium', high: 'High' };
-FC.sig = s => s ? '<span class="sig" data-s="' + FC.esc(s) + '"><i aria-hidden="true"><b></b><b></b><b></b></i>' + FC.esc(FC.SEV[s] || s) + '<span class="sr"> signal strength</span></span>' : '';
 /* counts are grouped (1,284), never shown raw; a missing count reads as 0, never NaN */
 const NF = new Intl.NumberFormat('en-AU');
 FC.num = n => NF.format(Number(n) || 0);
@@ -31,9 +29,10 @@ FC.fail = () => { const n = $('#nofetch'); if (n) n.hidden = false; const l = $(
 FC.loadIndex = async function () {
   const d = await FC.getJSON('/data/index.json');
   if (!d.TM) {
-    d.TM = {}; d.IM = {}; d.CM = {};
+    const map = () => Object.create(null);   // no built-in names, so an address such as #constructor is simply unknown
+    d.TM = map(); d.IM = map(); d.CM = map();
     d.T.forEach(t => d.TM[t.id] = t); d.I.forEach(i => d.IM[i.id] = i); d.C.forEach(c => d.CM[c.id] = c);
-    d.indTyps = {}; d.ctlTyps = {}; d.ctlInds = {}; // ctlInds[cid][tid] = [iid]
+    d.indTyps = map(); d.ctlTyps = map(); d.ctlInds = map(); // ctlInds[cid][tid] = [iid]
     Object.keys(d.L).forEach(tid => d.L[tid].forEach(([iid, cs]) => {
       (d.indTyps[iid] = d.indTyps[iid] || []).push(tid);
       cs.forEach(c => {
@@ -92,8 +91,7 @@ FC.copy = async text => {
 };
 FC.tagCls = g => /unverified|untagged/.test(g) ? 'cite warn' : 'cite';
 
-/* Entrance on first render of a set: a 200ms opacity fade (no rise: the linkage connectors are measured from the
-   node boxes while it plays, and a transform would misplace them); delay = base + 30ms steps capped at 2 steps, so
+/* Entrance on first render of a set: a 200ms opacity fade; delay = base + 30ms steps capped at 2 steps, so
    the whole sequence ends within 300ms. Skipped for keyboard-driven renders and data-motion=off. */
 FC.enter = (els, base) => {
   if (!FC.motionOK()) return;
@@ -101,13 +99,8 @@ FC.enter = (els, base) => {
   setTimeout(() => els.forEach(el => { el.classList.remove('enter'); el.style.animationDelay = ''; }), 400);
 };
 
-/* about page: reveal the diagram once as it scrolls into view (CSS keeps it visible for keyboard, reduced or no motion) */
-document.addEventListener('DOMContentLoaded', () => {
-  const dia = $('#dia'); if (!dia) return;
-  if (!('IntersectionObserver' in window) || !FC.motionOK()) { dia.classList.add('on'); return; }
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { dia.classList.add('on'); io.disconnect(); } }, { threshold: .1 });
-  io.observe(dia);
-});
+/* the skip link moves focus and leaves the address alone, because in the catalogue the address is the entry being read */
+document.addEventListener('click', e => { if (e.target.closest('.skip')) { e.preventDefault(); const m = $('#main'); m.scrollIntoView(); m.focus({ preventScroll: true }); } });
 
 /* sticky header: a hairline appears once content scrolls under it */
 document.addEventListener('DOMContentLoaded', () => {
@@ -117,16 +110,16 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 })();
 
-/* theme (colour scheme): Light by default. Light, Dark or System (follow the device) are kept on this browser under
-   fc-theme; with nothing stored the site is light. boot.js in <head> applies it before first paint. */
+/* theme (colour scheme): Dark by default. Light, Dark or System (follow the device) are kept on this browser under
+   fc-theme; with nothing stored the site is dark. boot.js in <head> applies it before first paint. */
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.getElementById('theme'), pop = document.getElementById('themepop');
   if (!btn || !pop) return;
   const root = document.documentElement;
   const NAME = { system: 'System', light: 'Light', dark: 'Dark' };
-  const COL = { light: '#f6f9fc', dark: '#0b1220' };
+  const COL = { light: '#fbf7fb', dark: '#170f1f' };
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  const saved = () => { let s = null; try { s = localStorage.getItem('fc-theme'); } catch (e) {} return s === 'dark' || s === 'system' ? s : 'light'; };
+  const saved = () => { let s = null; try { s = localStorage.getItem('fc-theme'); } catch (e) {} return s === 'light' || s === 'system' ? s : 'dark'; };
   const sync = () => {
     const mode = saved();
     root.dataset.theme = mode;

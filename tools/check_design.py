@@ -17,10 +17,10 @@ OFFSET = {"top", "right", "bottom", "left", "inset"}
 SIZE = re.compile(r"^(min-|max-)?(width|height)$|^flex(-basis)?$")
 SPACE_VARS = r"var\(--(s-[1-8]|gut|stick|head-h|sat|sar|sab|sal|drawer|sheet|page|tap|icon|l-footnote|dtop,0px)\)"
 # Not spacing: the visually hidden pattern, and a 1px marker that must take up no room.
-PLUMBING = {".sr,.sectitle", ".stuck-sentinel", ".theme-label"}
-SVG_TEXT = {".dia .dn text", ".dia .dn.c-t text"}  # drawn in SVG units, scaled with the diagram
+PLUMBING = {".sr", ".stuck-sentinel", ".theme-label"}
+SVG_TEXT = {".dia text"}  # drawn in SVG units, scaled with the diagram
 TEXT = [("--ink", 4.5), ("--ink-2", 4.5), ("--ink-3", 4.5), ("--link", 4.5), ("--warn", 4.5), ("--flag", 4.5), ("--rule-strong", 3), ("--accent", 3)]
-SPEC_TOKENS = re.compile(r"^--(s-\d|t-|l-|w-|tr-|radius|tap|chip-h|measure|page|d-|ink|link|accent|on-accent|rule-strong|warn$|flag$|bg$|panel)")
+SPEC_TOKENS = re.compile(r"^--(s-\d|t-|l-|w-|tr-|radius|tap|chip-h|measure|page|d-|ink|link|accent|on-accent|rule-strong|warn$|flag$|flow-|bg$|panel)")
 
 
 def rules(css):
@@ -125,6 +125,7 @@ def main():
                 problems.append(f"{path.name}: matchMedia('{query}') does not match the breakpoints")
 
     checked = 0
+    strong = float(re.search(r"g\.fillStyle = wash\((\.\d+)\); links", (src / "assets" / "stream.js").read_text(encoding="utf-8"))[1])  # a lit stream
     for theme, side in (("light", 1), ("dark", 2)):
         def colour(name):
             value = tokens[name]
@@ -142,6 +143,18 @@ def main():
         ratio = contrast(colour("--on-accent"), colour("--accent"))
         if ratio < 4.5:
             problems.append(f"{theme} theme: --on-accent on --accent is {ratio:.2f}:1, needs 4.5:1")
+
+        solid = re.search(r"var\(--bg\) (\d+)%,transparent", tokens["--plate"])
+        solid = int(solid[1]) / 100 if solid else 0
+        # names in the flow sit on a plate that lets a little of the stream through; the brightest stream is the hard case
+        for stream in ("--flow-a", "--flow-b", "--flow-c"):
+            lit = [f * strong + b * (1 - strong) for f, b in zip(colour(stream), colour("--bg"))]
+            plate = [b * solid + v * (1 - solid) for b, v in zip(colour("--bg"), lit)]
+            for name in ("--ink", "--ink-3", "--link"):
+                checked += 1
+                ratio = contrast(colour(name), plate)
+                if ratio < 4.5:
+                    problems.append(f"{theme} theme: {name} on a name plate over {stream} is {ratio:.2f}:1, needs 4.5:1")
 
     spec = (root / "docs" / "DESIGN-SYSTEM.md").read_text(encoding="utf-8")
     listed = {m[1]: m[2] for m in re.finditer(r"^\| `(--[a-z0-9-]+)` \| `([^`]+)` \|", spec, re.M)}

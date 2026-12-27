@@ -10,7 +10,7 @@
   try { id = decodeURIComponent(hash); } catch (e) {}
   var head = id.split('&')[0];
   var key = head.indexOf('=') === -1 ? head : head.split('=')[0];
-  if (location.search || (hash && !stay[key])) {
+  if (location.search || (hash && !Object.prototype.hasOwnProperty.call(stay, key))) {
     location.replace('/browse' + location.search + location.hash);
   }
 })();

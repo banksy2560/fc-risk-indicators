@@ -1,21 +1,22 @@
 # Design system
 
-How the site looks and behaves, and why. One spacing scale, one type scale, one set of widths, used by every page and component. It draws on six published systems, read on 24 December 2026. Apple's Human Interface Guidelines (HIG) decide usability and accessibility. The other five were compared for spacing, grid, type and responsive layout.
+How the site looks and behaves, and why. One spacing scale, one type scale, one set of widths, used by every page and component. It draws on six published systems, read on 24 December 2026. Apple's Human Interface Guidelines (HIG) decide usability and accessibility. The other five were compared for spacing, grid, type and responsive layout. On 27 December 2026 the look was rebuilt around the flow: new colours, fonts, corners and page width. The spacing scale, breakpoints and 44px targets did not change.
 
-- [`app.css`](../tools/site_src/assets/app.css) holds the tokens and components. [`landing.css`](../tools/site_src/assets/landing.css) adds the parts only the landing page has, and may use the tokens but not define any.
+- [`app.css`](../tools/site_src/assets/app.css) holds the tokens and components. A page may name a stylesheet of its own, which may use the tokens but not define any.
 - `python3 tools/check_design.py` fails on any value outside these rules, and on any token below whose value differs from the stylesheet.
-- `python3 tools/check_site.py` checks target sizes and sideways scrolling in a real browser.
+- `python3 tools/check_site.py` checks target sizes, sideways scrolling and overlapping names in a real browser.
 - [DESIGN.md](../DESIGN.md) is about the risk method, not the interface.
 
 ## The rules in brief
 
 1. Space comes from eight steps: 4, 8, 12, 16, 24, 32, 48, 64. Nothing in between, and no second scale.
 2. Text comes from five sizes: 14, 16, 20, 24, 32. Only the page title goes larger. Each size has one line height.
-3. The layout changes at 600, 840 and 1200px, and once more at 1600px for the third pane.
-4. Every page uses the same 1280px container and the same margins, so the header always lines up with the content.
-5. Everything that can be pressed is at least 44 by 44px. Filter chips alone drop to 32px high, and only for a mouse.
+3. The layout changes at 600, 840 and 1200px. 1600px stays allowed, though nothing uses it now.
+4. Every page uses the same 1440px container and the same margins, so the header always lines up with the content.
+5. Everything that can be pressed is at least 44 by 44px, names in the flow included.
 6. Text is at least 4.5:1 against every surface it sits on, in both themes. Edges of controls are at least 3:1.
-7. A selected item looks the same everywhere: accent tint plus an accent edge. Its weight never changes, so nothing moves.
+7. A selected item looks the same everywhere: accent tint plus an accent edge, and in the flow a solid name with its streams lit. Its weight never changes, so nothing moves.
+8. The width of a stream counts links. It never stands for risk, and every flow says so in words.
 
 ## What the six systems say
 
@@ -47,12 +48,14 @@ How the site looks and behaves, and why. One spacing scale, one type scale, one 
 **Grid: 12 columns** (Atlassian and Fluent), because halves, thirds and quarters all come out whole. Carbon's 16 and Ant's 24 are finer than three or four panes need.
 
 **Type: 14, 16, 20, 24, 32.** All five sizes are in Fluent and Atlassian, and Ant and Carbon share most of them. Line heights are rounded to 4px, as Fluent, Carbon and Atlassian do. The former 13px captions became 14px: two sizes 1px apart do not read as a hierarchy, and Material warns against small differences.
-- *Apple's 17pt body was not used.* It is set for San Francisco on a phone. Public Sans is wider with a larger x-height, and 16px keeps text in step with the browser's own default when someone enlarges it.
+- *Apple's 17pt body was not used.* It is set for San Francisco on a phone. The site's own font is wider with a larger x-height, and 16px keeps text in step with the browser's own default when someone enlarges it.
 - *12px and under was not used*, although four systems allow it. It passes Apple's minimum but is hard work in a catalogue this dense. Key names such as Esc, at 12.25px, are the one exception.
 
-**Targets: Apple's 44, for a mouse as well as a finger.** Material's 48 is larger than Apple needs, and Atlassian's 32 is too small to touch. Filter chips keep 32px for a mouse, above Apple's 28pt Mac default, because 13 of them share a panel.
+**Targets: Apple's 44, for a mouse as well as a finger.** Material's 48 is larger than Apple needs, and Atlassian's 32 is too small to touch.
 
-**Where the site departs from Apple.** The HIG advises against an appearance setting inside an app. The site keeps its Light, Dark and System choice, because it is light by default and dark is for those who ask for it. System follows the device.
+**Where the site departs from Apple.** The HIG advises against an appearance setting inside an app. The site keeps its Light, Dark and System choice, because it is dark by default, where the flow reads best, and light is for those who ask for it. System follows the device.
+
+**Fonts: Funnel Sans for text, Funnel Display for page and section titles.** They are one family, drawn with curves that open and close like the streams. Both are open source and self-hosted.
 
 ## Tokens
 
@@ -68,7 +71,7 @@ The check compares this table with the stylesheet, so change both together.
 | `--s-4` | `16px` | Inside a panel on small screens; between panels |
 | `--s-5` | `24px` | Inside a panel at 1200px and up; between groups; grid gutter |
 | `--s-6` | `32px` | Between sections on small screens |
-| `--s-7` | `48px` | Between sections at 840px and up. On the landing page, above and below each section, because some have their own background |
+| `--s-7` | `48px` | Between sections at 840px and up. Above and below each section of the front page |
 | `--s-8` | `64px` | At the foot of a page |
 
 Related things sit closer together than unrelated things: item to its detail 4, control to control 8, group to group 24, section to section 32 or 48. A panel's own padding is never smaller than the gaps inside it.
@@ -87,43 +90,41 @@ Not spacing, so not on the scale: hairlines (1px), focus rings (2px), the select
 | `--l-title3` | `1.75rem` | 28px |
 | `--t-title2` | `1.5rem` | 24px. h2, and figures |
 | `--l-title2` | `2rem` | 32px |
-| `--t-title1` | `2rem` | 32px. The three catalogue counts at 840px and up; on the landing page, section titles at 840px and up, and the two link counts |
+| `--t-title1` | `2rem` | 32px. The h1 beside the flow, where a typology's name can be long |
 | `--l-title1` | `2.5rem` | 40px |
-| `--t-page` | `2rem` | h1. 32px, then 40px at 840px and 48px at 1200px |
-| `--l-page` | `2.5rem` | 40px, then 48px and 56px |
+| `--t-page` | `2.5rem` | h1 on every other page. 40px |
+| `--l-page` | `2.75rem` | 44px |
 | `--t-code` | `.875em` | Code and key names, relative to the text around them |
 | `--w-body` | `400` | Text |
 | `--w-strong` | `600` | Labels, buttons, item names, emphasis |
 | `--w-head` | `700` | Titles and figures |
 | `--tr-head` | `-.015em` | Titles of 20 and 24px, and figures |
-| `--tr-page` | `-.03em` | The page title. All other text has no tracking |
+| `--tr-page` | `-.025em` | The page title. All other text has no tracking |
 
-The heading level decides the style: h1 page, h2 title 2, h3 title 3, h4 body strong. The landing page alone sets h2 at title 1 from 840px, because each one opens a full-width section and has no other title near it. Inside the details panel and the diagram columns, h3 is body strong, because the panel already has a title. Sentence case throughout, no capitals for emphasis, left aligned. `--measure` keeps a line to about 75 characters, inside the 80 that WCAG sets at its strictest level. Material prefers 40 to 60, which would leave the wide pages half empty.
+The heading level decides the style: h1 page, h2 title 2, h3 title 3, h4 body strong. Beside the flow the h1 is title 1, and in the details h3 is body strong, because the panel already has a title. Names in the flow are footnote strong. Sentence case throughout, no capitals for emphasis, left aligned. `--measure` keeps a line to about 75 characters, inside the 80 that WCAG sets at its strictest level. Material prefers 40 to 60, which would leave the wide pages half empty.
 
 ### Shape and layout
 
 | Token | Value | Use |
 |---|---|---|
-| `--radius-sm` | `4px` | Tags and key names |
-| `--radius` | `8px` | Buttons, fields, notices, list rows |
-| `--radius-lg` | `12px` | Panels, popovers, the sheet |
-| `--radius-full` | `999px` | Filter chips, progress bar |
-| `--page` | `80rem` | Container, margins included |
+| `--radius-sm` | `6px` | Tags and key names |
+| `--radius` | `12px` | Buttons, fields, notices, list rows |
+| `--radius-lg` | `16px` | Panels, popovers, the sheet |
+| `--radius-full` | `999px` | Chips that can be pressed, the current page in the header, progress bar |
+| `--page` | `90rem` | Container, margins included |
 | `--measure` | `34em` | Longest line of text |
 | `--tap` | `44px` | Least height and width of anything pressed, and the height of fields |
-| `--chip-h` | `32px` | Filter chips with a mouse; 44px on a touch screen |
 
-A row inside a panel has 8px corners and sits 4px in from the panel's 12px corners, so the curves run parallel.
+A row inside a panel has 12px corners and sits 4px in from the panel's 16px corners, so the curves run parallel.
 
 | Width | Margin | Header | Layout |
 |---|---|---|---|
-| Under 600 | 16 | 56, menu | One column |
+| Under 600 | 16 | 56, menu | One column. A typology's flow shrinks to 208px, stays at the top and follows the card being read |
 | 600 to 839 | 24 | 56, menu | One column; definition lists and the About diagram go side by side |
-| 840 to 1199 | 32 | 64, links | Two columns for the mapper, About and the introduction. The diagram has its three columns; the typology list sits above it |
-| 1200 and up | 32 | 64, links | The list sits beside the diagram, 3 columns to 9, and details open at the side |
-| 1600 and up | 32 | 64, links | List, diagram and details together. Between 1200 and 1599 the list steps aside while details are open |
+| 840 to 1199 | 32 | 64, links | Two columns for the mapper and About. The flow has all its names, with the words above it and details in a sheet |
+| 1200 and up | 32 | 64, links | The words and details sit in a panel of 20 to 24rem beside the flow, and the panel scrolls on its own |
 
-Page layouts sit on 12 columns with a 24px gutter: introduction 7 and 5, list and diagram 3 and 9, mapper 6 and 6, About 4 and 8, page not found 7 and 5, landing page 7 and 5 for the opening and 6 and 6 after it. The space for the header when jumping to a section is `--stick`, never a typed number.
+Page layouts sit on 12 columns with a 24px gutter: mapper 6 and 6, About 4 and 8, page not found 7 and 5, front page 6 and 6 below the flow. The space for the header when jumping to a section is `--stick`, never a typed number.
 
 Write widths as ranges, such as `(width>=840px)`, and use the same numbers in `matchMedia`.
 
@@ -131,20 +132,24 @@ Write widths as ranges, such as `(width>=840px)`, and use the same numbers in `m
 
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `light-dark(#f6f9fc,#0b1220)` | Page |
-| `--panel` | `light-dark(#fff,#121a2b)` | Panels, fields, buttons |
-| `--panel-2` | `light-dark(#eef2f7,#1a2436)` | Hover, excluded items |
-| `--ink` | `light-dark(#0a2540,#f6f9fc)` | Main text |
-| `--ink-2` | `light-dark(#425466,#c5d0dc)` | Supporting text |
-| `--ink-3` | `light-dark(#5b6577,#93a2b6)` | Captions, counts, placeholders |
-| `--link` | `light-dark(#4f46e5,#a5b4fc)` | Links and any text in the accent colour |
-| `--accent` | `light-dark(#635bff,#8b85ff)` | Fills, selected edges, connectors, focus. Not for text |
-| `--on-accent` | `light-dark(#fff,#0b1220)` | Text on the accent |
-| `--rule-strong` | `light-dark(#76869a,#7588a0)` | Edges of fields and other controls |
-| `--warn` | `light-dark(#9a3412,#fbbf24)` | Draft and unverified notices |
-| `--flag` | `light-dark(#c42b45,#ff8097)` | Indicators in the landing page's drawings, against the accent for controls. Always with a label or a side of its own. Not for errors or notices |
+| `--bg` | `light-dark(#fbf7fb,#170f1f)` | Page |
+| `--panel` | `light-dark(#ffffff,#21172c)` | Panels, fields, buttons |
+| `--panel-2` | `light-dark(#f2eaf2,#2c2039)` | Hover, excluded items |
+| `--ink` | `light-dark(#1f1229,#fdf7fb)` | Main text |
+| `--ink-2` | `light-dark(#4e4058,#d5c9dc)` | Supporting text |
+| `--ink-3` | `light-dark(#665871,#b5a5bf)` | Captions, counts, placeholders |
+| `--link` | `light-dark(#0f5da3,#8ed2ff)` | Links and any text in the accent colour |
+| `--accent` | `light-dark(#1769b5,#74c9ff)` | Fills, selected edges, connectors, focus. Not for text |
+| `--on-accent` | `light-dark(#ffffff,#170f1f)` | Text on the accent |
+| `--rule-strong` | `light-dark(#857590,#8f7d9c)` | Edges of fields and other controls |
+| `--warn` | `light-dark(#8a4a00,#ffc27a)` | Draft and unverified notices |
+| `--flag` | `light-dark(#bb2f27,#ff8a7d)` | The word Typology and the names of domains, against the link colour for controls. Always with the word itself. Not for errors or notices |
+| `--flow-a` | `light-dark(#e2483b,#ff7466)` | The crime end of a stream. The four `--flow-` colours are for drawing, never for text |
+| `--flow-b` | `light-dark(#b88fa8,#f6d9e4)` | The middle: red flags |
+| `--flow-c` | `light-dark(#1f7fd0,#74c9ff)` | The control end |
+| `--flow-dot` | `light-dark(#1f1229,#ffffff)` | The moving marks, mixed with the stream they are on |
 
-Every text colour is at least 4.5:1 on the page, on both panel colours and on the selected tint. `--rule-strong` and `--accent` are at least 3:1 on the same four. Colour is never the only sign: a selected item also has an edge, a tick or an underline, and a warning tag says what it warns about.
+Every text colour is at least 4.5:1 on the page, on both panel colours and on the selected tint. Names in the flow sit on a plate of 84% page colour, and stay at 4.5:1 with the brightest stream behind it. `--rule-strong` and `--accent` are at least 3:1 on the same four. Colour is never the only sign: a selected item also has an edge, a tick or an underline, and a warning tag says what it warns about.
 
 ### Motion
 
@@ -154,9 +159,8 @@ Every text colour is at least 4.5:1 on the page, on both panel colours and on th
 | `--d-fast` | `150ms` | Hover and selection; closing the details panel |
 | `--d-base` | `200ms` | Something appearing |
 | `--d-slow` | `250ms` | The details panel opening, the largest thing that moves |
-| `--d-reveal` | `400ms` | The About diagram, and landing page sections as they arrive, once each |
 
-Only transform, opacity and clip-path move. Nothing loops. The landing page's 3D model follows the same rule: it moves in answer to a scroll, a drag or a choice, then stops. With reduced motion it does not move at all. Opening takes longer than closing. Keyboard actions do not animate. With reduced motion on, only short fades remain.
+One thing loops: the small marks that run along the streams, because direction is what the flow is for. They move on a canvas under the words, have a Pause next to them that is remembered, and stop off screen. With reduced motion the flow is drawn still. Everything else moves only by transform and opacity, once. Opening takes longer than closing. Keyboard actions do not animate. With reduced motion on, only short fades remain.
 
 ## Component states
 
@@ -164,8 +168,8 @@ Only transform, opacity and clip-path move. Nothing loops. The landing page's 3D
 |---|---|
 | Hover (mouse only) | `--panel-2` fill, and `--rule-strong` on an outlined control. Text links underline |
 | Pressed | 60% opacity at once; buttons also shrink to 97%. Reduced motion keeps only the opacity |
-| Selected | `--sel` fill (10% accent) with an accent edge: a 3px left edge in lists, an outline on tabs, tiles and chips |
-| Related, when tracing a link | The 3px edge at half strength. Unrelated names turn `--ink-3` |
+| Selected | `--sel` fill (10% accent) with an accent edge: a 3px left edge in lists, an outline on tabs and tiles. In the flow, ink and page colours swap on the name and its streams light up |
+| Related, when tracing a link | Streams at full strength and names in `--ink`. Unrelated names turn `--ink-3` and their streams fade |
 | Focus | 2px `--focus` ring, 2px clear of the control, or 2px inside where a container would clip it. Never removed |
 | Disabled | 45% opacity, and the reason in words beside it |
 | Excluded | `--panel-2` fill, struck-through name and an "Excluded from export" tag |
@@ -175,10 +179,11 @@ Only transform, opacity and clip-path move. Nothing loops. The landing page's 3D
 
 - **Buttons.** Three looks at one height: accent fill for the likeliest action, outline for the rest, plain text for lesser actions. One filled button in a view, as Apple advises using style and not size to mark the preferred choice.
 - **Fields and menus.** 44px high, so a field and a button in one row line up. Always a visible label; the placeholder is only an example.
-- **Tags and filter chips.** Tags state a fact, have 4px corners and cannot be pressed. Chips filter, are pill shaped and can.
+- **Tags and filter chips.** Tags state a fact, have 6px corners and cannot be pressed. Chips can, and are pill shaped.
 - **Lists.** Rows have 8 by 12 padding and touch each other, so there is no dead gap between targets.
-- **Details panel.** A sheet from the bottom under 1200px, with a grabber, a Close button, swipe to dismiss and up to 56% of the height, so the item it describes stays in view. A side panel from 1200px.
-- **Notices.** Warm tint, 8px corners. The draft notice shows on every page.
+- **Details.** In the panel beside the flow from 1200px. Under that, a sheet from the bottom with a grabber, a Close button and swipe to dismiss.
+- **The flow.** Columns of bars joined by streams, drawn by `stream.js`. Every name is a real link or button, 44px high, with one tab stop a column and arrow keys inside it. A name never overlaps another: heights are measured before the streams are placed. A column of more than 22 names folds after 20.
+- **Notices.** Warm tint, 12px corners. The draft notice shows on every page.
 
 ## Changing something
 

@@ -219,7 +219,7 @@ class Checks:
         if self.shots:
             page.js("document.documentElement.dataset.motion = 'off'")  # a still flow: Chrome can stall on a picture of a moving one
             data = page.send("Page.captureScreenshot", format="png")["data"]
-            page.js("delete document.documentElement.dataset.motion")
+            page.js("delete document.documentElement.dataset.motion; document.dispatchEvent(new Event('visibilitychange'))")  # wake the flow again
             (self.shots / f"{page.name}-{shot}.png").write_bytes(base64.b64decode(data))
 
     def run(self):

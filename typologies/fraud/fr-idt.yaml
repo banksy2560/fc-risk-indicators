@@ -165,8 +165,8 @@ typology:
     - 'AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>
       [agent-retrieved 2026-12-24]'
   - ref: IND-TXN-187
-    context: A micro-transaction is used as a test payment to confirm that an account opened or accessed
-      with stolen or cloned identity details is active.
+    context: AUSTRAC lists a third party conducting a micro-transaction as a test payment to confirm if
+      a customer's account is active. It lists the use of stolen identity documents separately.
     false_positive_context: Genuine account-confirmation payments.
     controls:
     - CTL-037

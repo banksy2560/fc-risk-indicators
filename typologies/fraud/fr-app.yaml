@@ -171,7 +171,7 @@ typology:
     references:
     - UK Finance, Annual Fraud Report (published annually)
   - ref: IND-TXN-175
-    context: 'Victim-side: after a "Hi Mum" / "Hey Dad" message claiming a broken or lost phone, the customer sends an urgent payment pitched just below their daily transfer limit (for example, just under AUD 5,000) to a third-party account, followed by further payment requests.'
+    context: 'Victim-side: after a "Hi Mum" / "Hey Dad" message claiming a broken or lost phone, the customer sends an urgent payment, which may be just under a common daily transfer limit (for example, just under AUD 5,000), to an account in someone else''s name. Requests for more money may follow.'
     false_positive_context: Genuine urgent family assistance near daily transfer limits; differentiate using payee-name mismatch and out-of-band call-back checks.
     controls:
     - CTL-068

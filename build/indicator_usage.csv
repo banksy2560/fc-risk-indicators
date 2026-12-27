@@ -202,7 +202,7 @@ IND-CPT-064,Receiving exchange or remitter advertises 'no KYC' or claims false r
 IND-CPT-065,Payment provider rebrands to distance itself from a marketplace hit by enforcement or takedown,counterparty,medium,1,CY-GUARANTEE
 IND-CPT-066,Depositor names or contact details appear fictitious or are reused across many deposits,counterparty,medium,1,ML-CUCKOO
 IND-CPT-067,"Business spend on telecoms, numbers, hosting or computing capacity out of line with its profile",counterparty,medium,1,FR-SCOMP
-IND-CPT-068,Purported recruiting or counterparty firm operates from a newly registered or lookalike domain with sparse digital footprint,counterparty,medium,1,PF-DPRKREV
+IND-CPT-068,"Purported recruiting firm uses a lookalike domain, or a newly registered one with a sparse digital footprint",counterparty,medium,1,PF-DPRKREV
 IND-CPT-069,"Payments to adult websites, adult content or related social platforms",counterparty,medium,1,HT-OCSE
 IND-CPT-070,"Payments to webcam, dating or adult sites that include a chat function",counterparty,medium,1,HT-OCSE
 IND-CPT-072,Payments for domain registration or website hosting not explained by the profile,counterparty,medium,1,HT-OCSE
@@ -668,7 +668,7 @@ IND-TXN-169,One card or phone number used to make cash deposits into many unrela
 IND-TXN-170,Repeated very low-value payments to one recipient carrying messages,transaction,medium,1,OP-PAYTEXT
 IND-TXN-171,"High volume of small payments through phone-number payment aliases, quickly forwarded",transaction,high,2,OP-GAMBLE;OP-SCAMBLE
 IND-TXN-174,"Same-day large payments to a refinery or distributor for fuel exports, then matching inbound payments from unpermitted or newly formed firms",transaction,high,1,OP-FUELSMUG
-IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,transaction,high,2,FR-APP;FR-IMP
+IND-TXN-175,Urgent transfer just under a common daily limit after a message from someone posing as the customer's child,transaction,high,2,FR-APP;FR-IMP
 IND-TXN-176,Small repeated remittances to one or two people abroad with no apparent family link,transaction,high,1,HT-OCSE
 IND-TXN-178,"Payments to a higher-risk country described as school, medical or family support",transaction,medium,1,HT-OCSE
 IND-TXN-179,Flights or hotels booked close to payments into a higher-risk country,transaction,medium,1,HT-OCSE
@@ -678,7 +678,7 @@ IND-TXN-183,Young customer sends several small round peer-to-peer payments to a 
 IND-TXN-184,Payment memo pleads or asks for pictures or videos to be deleted,transaction,high,1,HT-SEXTORT
 IND-TXN-185,Several money orders cashed from strangers who live far away,transaction,medium,1,HT-SEXTORT
 IND-TXN-186,Cash-out concentrated between the second and fifth mule account,transaction,high,3,CY-ATOMULE;FR-XBMULE;ML-MULE
-IND-TXN-187,Low-value test payment used to confirm an account or remittance rail,transaction,medium,3,FR-ATO;FR-IDT;ML-MULE
+IND-TXN-187,Low-value test payment or remittance,transaction,medium,3,FR-ATO;FR-IDT;ML-MULE
 IND-TXN-188,Payments to the same overseas recipient continuing over months or years,transaction,medium,1,HT-OCSE
 IND-TXN-189,"SIM, telecom or phone purchases in a higher-risk country",transaction,medium,1,HT-OCSE
 IND-TXN-190,Young recipient receives small payments from unrelated people in several places,transaction,high,1,HT-OCSE

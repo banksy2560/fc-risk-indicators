@@ -1312,8 +1312,8 @@ indicators:
     decided: null
   added_in: 2026-11-27-scan
 - id: IND-CPT-068
-  name: 'Purported recruiting or counterparty firm operates from a newly registered or lookalike domain with sparse digital footprint'
-  description: 'A purported blockchain, cryptocurrency or investment firm approaching staff or counterparties uses a newly registered domain or a domain closely resembling a legitimate company, alongside sparse website content, minimal social media presence and simulated collaboration platforms, without verifiable presence in business registries or credible industry sources.'
+  name: 'Purported recruiting firm uses a lookalike domain, or a newly registered one with a sparse digital footprint'
+  description: 'A purported blockchain, cryptocurrency or investment firm that approaches staff with unsolicited job offers uses a domain closely resembling a legitimate company''s, or a newly registered domain with sparse website content and minimal social media presence. It may also invite targets to collaboration platforms set up to look like a real organisation.'
   category: counterparty
   severity: medium
   detection_type:

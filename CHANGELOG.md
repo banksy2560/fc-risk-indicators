@@ -2,6 +2,14 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2026-12-27: wording brought back to the sources on three indicators
+Scope: three entries where a trial of the `source-checker` agent found wording that went further than the cited document. Requested by the maintainer. No new indicators, links, evidence or sources. Every touched entry stays `status: draft` and `review.state: unreviewed`; this was an AI check, not a human review.
+
+Reworded
+- IND-TXN-175: Scamwatch describes messages from someone posing as a son or daughter, an account in someone else's name, an amount that may be just under $5,000 and possible later requests for more money. Removed "family member", "fast payment", "unfamiliar", "often" and "rapid". FR-APP and FR-IMP contexts match.
+- IND-TXN-187: removed "to confirm that a transfer rail works". AUSTRAC gives a purpose only for the micro-transaction, and none for the test remittances under $10. The FR-IDT context no longer joins test payments to stolen identity documents, which AUSTRAC lists separately.
+- IND-CPT-068: removed "counterparty firm", approaches to counterparties and absence from business registries. The FBI alert describes approaches to staff, and checking registries is its advice to readers. The PF-DPRKREV context now separates the tactics the FBI lists from its general warning signs.
+
 ## 2026-12-24: a landing page at the front door
 No catalogue content changed.
 - Added a landing page at `/`. The linkage catalogue moved to `/browse`. Older links, such as `/#ML-MULE`, `/controls#CTL-012` and `/?...`, still open the same entry.

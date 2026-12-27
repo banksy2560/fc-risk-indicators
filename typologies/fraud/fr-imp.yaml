@@ -187,7 +187,7 @@ typology:
       <https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-microsoft-pop-up-it-support-scams>
       [agent-retrieved 2026-12-01]'
   - ref: IND-TXN-175
-    context: 'Victim-side: scammer impersonating a child or family member via SMS or messaging avoids voice or video calls, asks about transfer limits, and induces an urgent payment just under the customer daily bank limit.'
+    context: 'Victim-side: a scammer sends messages pretending to be the customer''s son or daughter, avoids voice or video calls, may ask about transfer limits, and induces an urgent payment that may be just under a common daily transfer limit.'
     false_positive_context: Legitimate family transfers made under time pressure.
     controls:
     - CTL-068

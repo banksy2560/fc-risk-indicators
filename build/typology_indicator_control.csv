@@ -868,10 +868,10 @@ FR-APP,fraud,IND-TXN-029,Payment narrative or reference suggests safe-account or
 FR-APP,fraud,IND-CUS-029,Multiple prior scam alerts or repeat victimisation,medium,CTL-075,Trusted-contact and vulnerable-customer process,preventive,fraud_prevention_friction
 FR-APP,fraud,IND-CUS-029,Multiple prior scam alerts or repeat victimisation,medium,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
 FR-APP,fraud,IND-CUS-029,Multiple prior scam alerts or repeat victimisation,medium,CTL-094,Case management and cross-team escalation,governance,investigation_reporting
-FR-APP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
-FR-APP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-069,Payee name verification,preventive,fraud_prevention_friction
-FR-APP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-071,Cooling-off and delayed release for new payees,preventive,fraud_prevention_friction
-FR-APP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-072,Risk-based transaction and account limits,preventive,fraud_prevention_friction
+FR-APP,fraud,IND-TXN-175,Urgent transfer just under a common daily limit after a message from someone posing as the customer's child,high,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
+FR-APP,fraud,IND-TXN-175,Urgent transfer just under a common daily limit after a message from someone posing as the customer's child,high,CTL-069,Payee name verification,preventive,fraud_prevention_friction
+FR-APP,fraud,IND-TXN-175,Urgent transfer just under a common daily limit after a message from someone posing as the customer's child,high,CTL-071,Cooling-off and delayed release for new payees,preventive,fraud_prevention_friction
+FR-APP,fraud,IND-TXN-175,Urgent transfer just under a common daily limit after a message from someone posing as the customer's child,high,CTL-072,Risk-based transaction and account limits,preventive,fraud_prevention_friction
 FR-ATO,fraud,IND-BEH-008,"Login from new device, country or emulator",high,CTL-090,Device intelligence and fingerprinting,detective,behavioural_device_analytics
 FR-ATO,fraud,IND-BEH-008,"Login from new device, country or emulator",high,CTL-073,Strong authentication and step-up,preventive,fraud_prevention_friction
 FR-ATO,fraud,IND-BEH-008,"Login from new device, country or emulator",high,CTL-091,Behavioural biometrics and session analytics,detective,behavioural_device_analytics
@@ -902,8 +902,8 @@ FR-ATO,fraud,IND-BEH-060,Session shows automated or scripted interaction,medium,
 FR-ATO,fraud,IND-DOC-073,Stolen identity documents used to access an existing account,high,CTL-002,Identity and supporting document authentication,preventive,customer_due_diligence
 FR-ATO,fraud,IND-DOC-073,Stolen identity documents used to access an existing account,high,CTL-073,Strong authentication and step-up,preventive,fraud_prevention_friction
 FR-ATO,fraud,IND-DOC-073,Stolen identity documents used to access an existing account,high,CTL-001,Electronic identity verification with liveness,preventive,customer_due_diligence
-FR-ATO,fraud,IND-TXN-187,Low-value test payment used to confirm an account or remittance rail,medium,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
-FR-ATO,fraud,IND-TXN-187,Low-value test payment used to confirm an account or remittance rail,medium,CTL-071,Cooling-off and delayed release for new payees,preventive,fraud_prevention_friction
+FR-ATO,fraud,IND-TXN-187,Low-value test payment or remittance,medium,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
+FR-ATO,fraud,IND-TXN-187,Low-value test payment or remittance,medium,CTL-071,Cooling-off and delayed release for new payees,preventive,fraud_prevention_friction
 FR-BEC,fraud,IND-CPT-020,Change of beneficiary bank details close to a payment,high,CTL-078,Vendor master-data and bank-detail change control,preventive,fraud_prevention_friction
 FR-BEC,fraud,IND-CPT-020,Change of beneficiary bank details close to a payment,high,CTL-070,Out-of-band call-back verification,preventive,fraud_prevention_friction
 FR-BEC,fraud,IND-CPT-020,Change of beneficiary bank details close to a payment,high,CTL-069,Payee name verification,preventive,fraud_prevention_friction
@@ -1052,8 +1052,8 @@ FR-IDT,fraud,IND-PRD-032,Rapid account opening across multiple institutions,medi
 FR-IDT,fraud,IND-DOC-073,Stolen identity documents used to access an existing account,high,CTL-002,Identity and supporting document authentication,preventive,customer_due_diligence
 FR-IDT,fraud,IND-DOC-073,Stolen identity documents used to access an existing account,high,CTL-001,Electronic identity verification with liveness,preventive,customer_due_diligence
 FR-IDT,fraud,IND-DOC-073,Stolen identity documents used to access an existing account,high,CTL-083,Consortium and external intelligence data,detective,fraud_prevention_friction
-FR-IDT,fraud,IND-TXN-187,Low-value test payment used to confirm an account or remittance rail,medium,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
-FR-IDT,fraud,IND-TXN-187,Low-value test payment used to confirm an account or remittance rail,medium,CTL-004,Duplicate and synthetic identity checks at onboarding,preventive,customer_due_diligence
+FR-IDT,fraud,IND-TXN-187,Low-value test payment or remittance,medium,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
+FR-IDT,fraud,IND-TXN-187,Low-value test payment or remittance,medium,CTL-004,Duplicate and synthetic identity checks at onboarding,preventive,customer_due_diligence
 FR-IMP,fraud,IND-BEH-069,Customer reports unsolicited call or text from 'the bank',high,CTL-074,Customer education and awareness,preventive,fraud_prevention_friction
 FR-IMP,fraud,IND-BEH-069,Customer reports unsolicited call or text from 'the bank',high,CTL-082,Threat intelligence and takedown,detective,fraud_prevention_friction
 FR-IMP,fraud,IND-BEH-069,Customer reports unsolicited call or text from 'the bank',high,CTL-070,Out-of-band call-back verification,preventive,fraud_prevention_friction
@@ -1088,10 +1088,10 @@ FR-IMP,fraud,IND-BEH-122,"Cash, bank cards, gold or other valuables handed to a 
 FR-IMP,fraud,IND-BEH-122,"Cash, bank cards, gold or other valuables handed to a courier at the customer's home",high,CTL-170,Front-line recognition and conversation training,preventive,training_culture
 FR-IMP,fraud,IND-BEH-007,Screen-sharing app installed at a fake support caller's request,high,CTL-091,Behavioural biometrics and session analytics,detective,behavioural_device_analytics
 FR-IMP,fraud,IND-BEH-007,Screen-sharing app installed at a fake support caller's request,high,CTL-170,Front-line recognition and conversation training,preventive,training_culture
-FR-IMP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
-FR-IMP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-069,Payee name verification,preventive,fraud_prevention_friction
-FR-IMP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-071,Cooling-off and delayed release for new payees,preventive,fraud_prevention_friction
-FR-IMP,fraud,IND-TXN-175,Urgent transfer pitched just below daily bank limit after family-impersonation contact,high,CTL-072,Risk-based transaction and account limits,preventive,fraud_prevention_friction
+FR-IMP,fraud,IND-TXN-175,Urgent transfer just under a common daily limit after a message from someone posing as the customer's child,high,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
+FR-IMP,fraud,IND-TXN-175,Urgent transfer just under a common daily limit after a message from someone posing as the customer's child,high,CTL-069,Payee name verification,preventive,fraud_prevention_friction
+FR-IMP,fraud,IND-TXN-175,Urgent transfer just under a common daily limit after a message from someone posing as the customer's child,high,CTL-071,Cooling-off and delayed release for new payees,preventive,fraud_prevention_friction
+FR-IMP,fraud,IND-TXN-175,Urgent transfer just under a common daily limit after a message from someone posing as the customer's child,high,CTL-072,Risk-based transaction and account limits,preventive,fraud_prevention_friction
 FR-IMP,fraud,IND-CPT-019,Beneficiary account name mismatch or no-match result,medium,CTL-069,Payee name verification,preventive,fraud_prevention_friction
 FR-IMP,fraud,IND-CPT-019,Beneficiary account name mismatch or no-match result,medium,CTL-068,Dynamic payment friction and scam warnings,preventive,fraud_prevention_friction
 FR-IMP,fraud,IND-CPT-019,Beneficiary account name mismatch or no-match result,medium,CTL-070,Out-of-band call-back verification,preventive,fraud_prevention_friction
@@ -1802,8 +1802,8 @@ ML-MULE,money_laundering,IND-CPT-060,Repeated fraud recalls or return requests a
 ML-MULE,money_laundering,IND-BEH-138,"Account travel spend, a pause, then new accounts opened online",high,CTL-054,Tightened monitoring for new accounts and entities,detective,transaction_monitoring
 ML-MULE,money_laundering,IND-BEH-138,"Account travel spend, a pause, then new accounts opened online",high,CTL-017,Dormant account reactivation controls,preventive,customer_due_diligence
 ML-MULE,money_laundering,IND-BEH-138,"Account travel spend, a pause, then new accounts opened online",high,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
-ML-MULE,money_laundering,IND-TXN-187,Low-value test payment used to confirm an account or remittance rail,medium,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
-ML-MULE,money_laundering,IND-TXN-187,Low-value test payment used to confirm an account or remittance rail,medium,CTL-054,Tightened monitoring for new accounts and entities,detective,transaction_monitoring
+ML-MULE,money_laundering,IND-TXN-187,Low-value test payment or remittance,medium,CTL-037,"Velocity, volume and threshold rules",detective,transaction_monitoring
+ML-MULE,money_laundering,IND-TXN-187,Low-value test payment or remittance,medium,CTL-054,Tightened monitoring for new accounts and entities,detective,transaction_monitoring
 ML-NPO,money_laundering,IND-TXN-013,Donations inconsistent with fundraising profile,high,CTL-042,Profile-versus-activity deviation monitoring,detective,transaction_monitoring
 ML-NPO,money_laundering,IND-TXN-013,Donations inconsistent with fundraising profile,high,CTL-012,Source of funds verification,preventive,customer_due_diligence
 ML-NPO,money_laundering,IND-TXN-034,Large anonymous or cash donations,medium,CTL-062,Cash acceptance and settlement limits,preventive,cash_controls
@@ -2302,9 +2302,9 @@ PF-DPRKREV,proliferation_financing,IND-BEH-131,Unsolicited recruitment outreach 
 PF-DPRKREV,proliferation_financing,IND-BEH-131,Unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified code,high,CTL-177,Privileged access and user-activity monitoring,detective,data_and_technology
 PF-DPRKREV,proliferation_financing,IND-BEH-131,Unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified code,high,CTL-082,Threat intelligence and takedown,detective,fraud_prevention_friction
 PF-DPRKREV,proliferation_financing,IND-BEH-131,Unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified code,high,CTL-171,Typology-focused staff training,preventive,training_culture
-PF-DPRKREV,proliferation_financing,IND-CPT-068,Purported recruiting or counterparty firm operates from a newly registered or lookalike domain with sparse digital footprint,medium,CTL-010,Substance and physical presence verification,preventive,customer_due_diligence
-PF-DPRKREV,proliferation_financing,IND-CPT-068,Purported recruiting or counterparty firm operates from a newly registered or lookalike domain with sparse digital footprint,medium,CTL-082,Threat intelligence and takedown,detective,fraud_prevention_friction
-PF-DPRKREV,proliferation_financing,IND-CPT-068,Purported recruiting or counterparty firm operates from a newly registered or lookalike domain with sparse digital footprint,medium,CTL-032,Adverse media and enforcement screening,detective,screening
+PF-DPRKREV,proliferation_financing,IND-CPT-068,"Purported recruiting firm uses a lookalike domain, or a newly registered one with a sparse digital footprint",medium,CTL-010,Substance and physical presence verification,preventive,customer_due_diligence
+PF-DPRKREV,proliferation_financing,IND-CPT-068,"Purported recruiting firm uses a lookalike domain, or a newly registered one with a sparse digital footprint",medium,CTL-082,Threat intelligence and takedown,detective,fraud_prevention_friction
+PF-DPRKREV,proliferation_financing,IND-CPT-068,"Purported recruiting firm uses a lookalike domain, or a newly registered one with a sparse digital footprint",medium,CTL-032,Adverse media and enforcement screening,detective,screening
 PF-DUALUSE,proliferation_financing,IND-CUS-049,Customer or counterparty business inconsistent with technical goods traded,high,CTL-011,Purpose and intended nature of relationship,preventive,customer_due_diligence
 PF-DUALUSE,proliferation_financing,IND-CUS-049,Customer or counterparty business inconsistent with technical goods traded,high,CTL-133,Counterparty capacity and trade profile assessment,preventive,trade_and_supply_chain
 PF-DUALUSE,proliferation_financing,IND-CUS-049,Customer or counterparty business inconsistent with technical goods traded,high,CTL-130,Control-list and dual-use goods screening,preventive,trade_and_supply_chain

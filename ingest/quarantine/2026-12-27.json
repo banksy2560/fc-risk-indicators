@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-27",
+  "failures": [
+    {
+      "source_id": "SRC-FATF",
+      "authority": "Financial Action Task Force (FATF)",
+      "fetch": "html",
+      "feed_url": "https://www.fatf-gafi.org/en/publications.html",
+      "error": "HTTP 403 from https://www.fatf-gafi.org/en/publications.html (blocked or transient)"
+    }
+  ]
+}

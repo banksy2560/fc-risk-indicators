@@ -49,9 +49,6 @@ typology:
   - FinCEN (US Treasury), FinCEN Alert on Money Laundering Activity Associated with Digital Asset Investment
     Scam Centers (FIN-2026-Alert005) (2026-09-03) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Scam-Centers.pdf>
     [agent-retrieved 2026-11-27]
-  - INTERPOL, International effort to tackle financial crime seizes USD 142 million in assets (Operation
-    HAECHI VII) (2026-12-21) <https://www.interpol.int/en/News-and-Events/News/2026/International-effort-to-tackle-financial-crime-seizes-USD-142-million-in-assets>
-    [agent-retrieved 2026-12-28]
   indicators:
   - ref: IND-CPT-063
     context: A prior scam victim pays a 'recovery' firm or 'lawyer' that cannot show it is genuine.
@@ -104,14 +101,3 @@ typology:
     - FinCEN (US Treasury), FinCEN Alert on Money Laundering Activity Associated with Digital Asset Investment
       Scam Centers (FIN-2026-Alert005) (2026-09-03) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Scam-Centers.pdf>
       [agent-retrieved 2026-11-27]
-  - ref: IND-TYP-073
-    context: Victims holding devalued digital tokens are targeted by fake escrow platforms promising a
-      sale, sent falsified payment proof, and then pressed for release fees or personal information.
-    controls:
-    - CTL-068
-    - CTL-074
-    - CTL-149
-    references:
-    - INTERPOL, International effort to tackle financial crime seizes USD 142 million in assets (Operation
-      HAECHI VII) (2026-12-21) <https://www.interpol.int/en/News-and-Events/News/2026/International-effort-to-tackle-financial-crime-seizes-USD-142-million-in-assets>
-      [agent-retrieved 2026-12-28]

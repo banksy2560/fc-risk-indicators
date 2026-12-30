@@ -42,8 +42,6 @@ typology:
     2024) [replacement suggested, unverified]
   - 'US Treasury OFAC, OFAC Alert: Sanctions Risk of Dealing with Teapot Oil Refineries (2026-04-28) <https://ofac.treasury.gov/system/files/2026-04/20260428_teapot_refinery_alert.pdf>
     [agent-retrieved 2026-12-28]'
-  - 'US Treasury OFAC, OFAC Alert: Sanctions Risks of Iranian Demands for Strait of Hormuz Passage (2026-08-24)
-    <https://ofac.treasury.gov/system/files/2026-08/20260821_hormuz_alert.pdf> [agent-retrieved 2026-12-28]'
   indicators:
   - ref: IND-TYP-047
     legacy_id: PF-MARITIME-001
@@ -109,14 +107,3 @@ typology:
     false_positive_context: Cover changes with market conditions.
     controls:
     - CTL-143
-  - ref: IND-TXN-194
-    context: Vessels transiting strategic chokepoints pay safe-passage tolls or accept marine insurance
-      or passage services from designated maritime authorities, including via disguised donations or alternative
-      payment rails.
-    controls:
-    - CTL-035
-    - CTL-036
-    - CTL-143
-    references:
-    - 'US Treasury OFAC, OFAC Alert: Sanctions Risks of Iranian Demands for Strait of Hormuz Passage (2026-08-24)
-      <https://ofac.treasury.gov/system/files/2026-08/20260821_hormuz_alert.pdf> [agent-retrieved 2026-12-28]'

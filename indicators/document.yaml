@@ -811,8 +811,7 @@ indicators:
   confidence: unassessed
 - id: IND-DOC-052
   name: Goods in transit declared to low-tax or non-EU destinations but not arriving
-  description: Duty-suspended shipments, or shipments declared as leaving for treatment or sale abroad
-    (such as waste sent for recovery), disappear, never leave or end up in domestic markets.
+  description: 'Duty-suspended shipments, or shipments declared as leaving for treatment or sale abroad (such as waste sent for recovery), disappear, never leave or end up in domestic markets.'
   category: document
   severity: high
   detection_type:
@@ -833,17 +832,14 @@ indicators:
   - source_id: SRC-EUROPOL
     authority: Europol (IOCTA and threat assessments)
     source_type: law_enforcement
-    publication: Major Europol-coordinated operation dismantles hazardous waste trafficking network across
-      Europe
+    publication: 'Major Europol-coordinated operation dismantles hazardous waste trafficking network across Europe'
     url: https://www.europol.europa.eu/media-press/newsroom/news/major-europol-coordinated-operation-dismantles-hazardous-waste-trafficking-network-across-europe
     published: '2026-12-10'
     retrieved: '2026-12-14'
     snapshot:
       sha256: 3b863b6ad67f5d47db9310b2ea974b465657d92bbdfac513289b077f4d642002
       of: extracted_text
-    excerpt: the suspects created false shipping records, customs declarations, and recovery certificates
-      to simulate the lawful transport and processing of waste in authorised facilities across other EU
-      countries. In reality, the waste never left Poland.
+    excerpt: 'the suspects created false shipping records, customs declarations, and recovery certificates to simulate the lawful transport and processing of waste in authorised facilities across other EU countries. In reality, the waste never left Poland.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -915,8 +911,10 @@ indicators:
   false_positive_notes: Data entry errors occur.
   status: draft
   provenance: ai_drafted
-  evidence_basis: regulator_typology
+  evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - proliferation_financing/PF-MARITIME
   evidence:
   - source_id: SRC-OFAC
     authority: US Treasury OFAC
@@ -928,16 +926,15 @@ indicators:
     snapshot:
       sha256: 28bbcbccb70e5034e4aeeeded0eeb7d3f75e4e05d11fed504e042774932817fd
       of: pdf_bytes
+    excerpt: 'Sanctioned Iran-related vessels may also engage in other data manipulation techniques to mask their identities, such as reporting identifying information for non-sanctioned vessels or scrapped vessels that are no longer in operation, sometimes referred to as “zombie vessels.”'
     extraction_confidence: high
-    excerpt: Sanctioned Iran-related vessels may also engage in other data manipulation techniques to
-      mask their identities, such as reporting identifying information for non-sanctioned vessels or scrapped
-      vessels that are no longer in operation, sometimes referred to as “zombie vessels.”
   review:
     state: unreviewed
     workflow: maker_checker_pending
     maker: null
     checker: null
     decided: null
+  updated_in: 2026-12-27-ingest
 - id: IND-DOC-057
   name: Insurance, classification or P&I cover absent or changed abruptly
   description: Cover is cancelled, provided by unknown insurers or classification society changes.
@@ -1046,29 +1043,8 @@ indicators:
   false_positive_notes: Port calls vary with operational changes.
   status: draft
   provenance: ai_drafted
-  evidence_basis: regulator_typology
+  evidence_basis: ai_draft_unreviewed
   confidence: unassessed
-  evidence:
-  - source_id: SRC-OFAC
-    authority: US Treasury OFAC
-    source_type: sanctions_authority
-    publication: 'OFAC Alert: Sanctions Risk of Dealing with Teapot Oil Refineries'
-    url: https://ofac.treasury.gov/system/files/2026-04/20260428_teapot_refinery_alert.pdf
-    published: '2026-04-28'
-    retrieved: '2026-12-28'
-    snapshot:
-      sha256: 28bbcbccb70e5034e4aeeeded0eeb7d3f75e4e05d11fed504e042774932817fd
-      of: pdf_bytes
-    extraction_confidence: high
-    excerpt: In some instances, Iranian oil is blended with oil from third countries to further disguise
-      its origins, or forged documents will relabel the oil as the product of another jurisdiction, most
-      commonly as “Malaysian blend.”
-  review:
-    state: unreviewed
-    workflow: maker_checker_pending
-    maker: null
-    checker: null
-    decided: null
 - id: IND-DOC-064
   name: Free-text fields containing instructions to avoid mention of certain parties
   description: Messages instruct downstream banks not to reference parties or contain unusual remarks.
@@ -1253,10 +1229,8 @@ indicators:
     decided: null
   added_in: 2026-11-27-scan
 - id: IND-DOC-072
-  name: Fuel cargoes declared as waste oils, lubricants, additives or other goods outside fuel excise
-  description: Customs or shipping documents describe tanker, rail or container cargoes linked to a fuel
-    trader as waste or residual oils, lubricants, additives, petroleum residues or hazardous waste, so
-    that fuel excise or import tax is not paid.
+  name: 'Fuel cargoes declared as waste oils, lubricants, additives or other goods outside fuel excise'
+  description: 'Customs or shipping documents describe tanker, rail or container cargoes linked to a fuel trader as waste or residual oils, lubricants, additives, petroleum residues or hazardous waste, so that fuel excise or import tax is not paid.'
   category: document
   severity: high
   detection_type:
@@ -1266,8 +1240,7 @@ indicators:
   - customs_data
   - trade_documents
   - invoices
-  false_positive_notes: Waste oils, lubricants and additives are traded legitimately; compare declared
-    goods with prices, volumes and the trader’s purchases of refined fuel.
+  false_positive_notes: 'Waste oils, lubricants and additives are traded legitimately; compare declared goods with prices, volumes and the trader’s purchases of refined fuel.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -1278,13 +1251,11 @@ indicators:
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
     source_type: fiu
-    publication: FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border
-      Associated with Mexico-Based Cartels (FIN-2026-Alert003)
+    publication: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003)'
     url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
     published: '2026-06-30'
     retrieved: '2026-12-22'
-    excerpt: falsifying customs documents to intentionally misrepresent the shipments as "waste oils,"
-      "lubricants," "additives,"
+    excerpt: 'falsifying customs documents to intentionally misrepresent the shipments as "waste oils," "lubricants," "additives,"'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -1294,8 +1265,8 @@ indicators:
     decided: null
   added_in: 2026-12-14-ingest
 - id: IND-DOC-073
-  name: Stolen identity documents used to access an existing account
-  description: A third party uses stolen identity documents to gain access to a customer's bank account.
+  name: 'Stolen identity documents used to access an existing account'
+  description: "A third party uses stolen identity documents to gain access to a customer's bank account."
   category: document
   severity: high
   detection_type:
@@ -1306,8 +1277,7 @@ indicators:
   - id_documents
   - authentication_logs
   - case_notes
-  false_positive_notes: A customer may replace lost documents or authorise a representative. Confirm the
-    person presenting the documents is the account holder.
+  false_positive_notes: 'A customer may replace lost documents or authorise a representative. Confirm the person presenting the documents is the account holder.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -1319,15 +1289,14 @@ indicators:
   - source_id: SRC-AUSTRAC
     authority: AUSTRAC
     source_type: fiu
-    publication: Indicators of suspicious activity for the banking sector
+    publication: 'Indicators of suspicious activity for the banking sector'
     url: https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector
     published: '2026-12-07'
     retrieved: '2026-12-24'
     snapshot:
       sha256: fa08f79a47cc2288a440665984872434ce951a5ea0a0123b4ca21b097a2031ec
       of: extracted_text
-    excerpt: third parties using stolen identity documents to gain access to a customer’s bank account
-      to steal funds
+    excerpt: 'third parties using stolen identity documents to gain access to a customer’s bank account to steal funds'
     extraction_confidence: high
   review:
     state: unreviewed

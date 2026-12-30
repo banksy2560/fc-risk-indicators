@@ -19,6 +19,30 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - cross_cutting/XC-CUSTOMER
+  - money_laundering/ML-TCSP
+  - sanctions/SANC-OWNERSHIP
+  evidence:
+  - source_id: SRC-OFAC
+    authority: US Treasury OFAC
+    source_type: sanctions_authority
+    publication: 'Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion'
+    url: https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf
+    published: '2026-03-31'
+    retrieved: '2026-12-28'
+    snapshot:
+      sha256: eaf0f85992ad86b5e8707d8ee961e691f4e0be4cfbc2469ef25237bb04bd315e
+      of: pdf_bytes
+    excerpt: 'Evasive or vague responses, or failures to respond to questions from counterparties, key intermediaries, or gatekeepers regarding a blocked person’s involvement in property may be evidence of intent to conceal a continuing interest.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  updated_in: 2026-12-27-ingest
 - id: IND-BEH-002
   name: Refusal or delay in answering due diligence requests
   description: Customer or counterparty delays, refuses or gives incomplete or evasive responses to KYC,
@@ -37,29 +61,8 @@ indicators:
     repeat patterns.
   status: draft
   provenance: ai_drafted
-  evidence_basis: regulator_typology
+  evidence_basis: ai_draft_unreviewed
   confidence: unassessed
-  evidence:
-  - source_id: SRC-OFAC
-    authority: US Treasury OFAC
-    source_type: sanctions_authority
-    publication: 'Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion'
-    url: https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf
-    published: '2026-03-31'
-    retrieved: '2026-12-28'
-    snapshot:
-      sha256: eaf0f85992ad86b5e8707d8ee961e691f4e0be4cfbc2469ef25237bb04bd315e
-      of: pdf_bytes
-    extraction_confidence: high
-    excerpt: Evasive or vague responses, or failures to respond to questions from counterparties, key
-      intermediaries, or gatekeepers regarding a blocked person’s involvement in property may be evidence
-      of intent to conceal a continuing interest.
-  review:
-    state: unreviewed
-    workflow: maker_checker_pending
-    maker: null
-    checker: null
-    decided: null
 - id: IND-BEH-003
   name: Unable or unwilling to explain transaction purpose or origin
   description: When asked about a transaction, the customer gives vague, rehearsed, inconsistent or shifting
@@ -533,13 +536,11 @@ indicators:
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
     source_type: fiu
-    publication: FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border
-      Associated with Mexico-Based Cartels (FIN-2026-Alert003)
+    publication: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003)'
     url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
     published: '2026-06-30'
     retrieved: '2026-12-22'
-    excerpt: has outgoing transactions to, or expenditures related to, companies with no apparent nexus
-      to the industry, such as companies involved in the sale of luxury goods
+    excerpt: 'has outgoing transactions to, or expenditures related to, companies with no apparent nexus to the industry, such as companies involved in the sale of luxury goods'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -587,9 +588,7 @@ indicators:
   confidence: unassessed
 - id: IND-BEH-029
   name: Weak AML governance and oversight
-  description: Board and senior management receive limited or irregular financial crime reporting and
-    there is unclear accountability, or high-risk customer relationships are kept for revenue despite
-    known criminal links.
+  description: 'Board and senior management receive limited or irregular financial crime reporting and there is unclear accountability, or high-risk customer relationships are kept for revenue despite known criminal links.'
   category: behavioural
   severity: high
   detection_type:
@@ -610,29 +609,26 @@ indicators:
   - source_id: SRC-AUSTRAC
     authority: AUSTRAC
     source_type: fiu
-    publication: Entain ordered to pay $185 million penalty for wide-ranging money laundering failures
+    publication: 'Entain ordered to pay $185 million penalty for wide-ranging money laundering failures'
     url: https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures
     published: '2026-12-10'
     retrieved: '2026-12-14'
     snapshot:
       sha256: 3d9a2af174cb5137baf056549ef52e2f7d1ac5195a923421c3fe08c655cb2157
       of: extracted_text
-    excerpt: Entain's board and senior management also failed to exercise adequate oversight of the company’s
-      AML/CTF program.
+    excerpt: 'Entain''s board and senior management also failed to exercise adequate oversight of the company’s AML/CTF program.'
     extraction_confidence: high
   - source_id: SRC-AUSTRAC
     authority: AUSTRAC
     source_type: fiu
-    publication: Entain ordered to pay $185 million penalty for wide-ranging money laundering failures
+    publication: 'Entain ordered to pay $185 million penalty for wide-ranging money laundering failures'
     url: https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures
     published: '2026-12-10'
     retrieved: '2026-12-14'
     snapshot:
       sha256: 3d9a2af174cb5137baf056549ef52e2f7d1ac5195a923421c3fe08c655cb2157
       of: extracted_text
-    excerpt: In some cases, Entain continued the customer relationship and continued accepting revenue
-      for months or years despite being aware of high ML/TF risks, including in relation to customers
-      with suspected criminal profiles and associations.
+    excerpt: 'In some cases, Entain continued the customer relationship and continued accepting revenue for months or years despite being aware of high ML/TF risks, including in relation to customers with suspected criminal profiles and associations.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -1917,28 +1913,30 @@ indicators:
     indicators.
   status: draft
   provenance: ai_drafted
-  evidence_basis: case_study
+  evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - other_predicate/OP-DRUGS
   evidence:
   - source_id: SRC-AFP
     authority: Australian Federal Police
     source_type: law_enforcement
-    publication: Taskforce Avarus disrupts alleged money laundering syndicate in multi-state investigation
+    publication: 'Taskforce Avarus disrupts alleged money laundering syndicate in multi-state investigation'
     url: https://www.afp.gov.au/news-centre/media-release/taskforce-avarus-disrupts-alleged-money-laundering-syndicate-multi-state
     published: '2026-12-23'
     retrieved: '2026-12-28'
     snapshot:
       sha256: 72659fda35f2cb2b2654748e88124e1b161b2c8c442988c2478ef1666b3963f7
       of: extracted_text
+    excerpt: 'The man is accused of being part of a money laundering syndicate and it will be alleged he collected the cash in Melbourne before driving to the airport, where it was expected to be delivered to another person.'
     extraction_confidence: high
-    excerpt: The AFP will allege this network converted large amounts of criminal cash into cryptocurrency
-      to disguise the origins of the money and avoid law enforcement detection.
   review:
     state: unreviewed
     workflow: maker_checker_pending
     maker: null
     checker: null
     decided: null
+  updated_in: 2026-12-27-ingest
 - id: IND-BEH-101
   name: Proceeds spent on assets, vehicles or in casinos and then converted
   description: Lifestyle spending and asset purchases funded by cash.
@@ -2577,10 +2575,8 @@ indicators:
     decided: null
   added_in: 2026-11-27-scan
 - id: IND-BEH-128
-  name: Superannuation switch or rollover soon after an unsolicited call offering a free super review
-  description: The member asks to switch funds, roll over or move their superannuation shortly after an
-    unsolicited call, sometimes from an AI voice agent that does not say it is automated, offering a free
-    super review or health check and a follow-up call from a consultant or adviser.
+  name: 'Superannuation switch or rollover soon after an unsolicited call offering a free super review'
+  description: 'The member asks to switch funds, roll over or move their superannuation shortly after an unsolicited call, sometimes from an AI voice agent that does not say it is automated, offering a free super review or health check and a follow-up call from a consultant or adviser.'
   category: behavioural
   severity: medium
   detection_type:
@@ -2589,8 +2585,7 @@ indicators:
   data_sources:
   - customer_contact_notes
   - transaction_data
-  false_positive_notes: Members review, consolidate or switch super for genuine reasons, including after
-    contact from their own fund or an adviser they chose themselves.
+  false_positive_notes: 'Members review, consolidate or switch super for genuine reasons, including after contact from their own fund or an adviser they chose themselves.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -2601,29 +2596,26 @@ indicators:
   - source_id: SRC-ASIC
     authority: ASIC
     source_type: regulator
-    publication: 26-297MR ASIC warns Australians about AI bots calling to talk about superannuation
+    publication: '26-297MR ASIC warns Australians about AI bots calling to talk about superannuation'
     url: https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation
     published: '2026-12-01'
     retrieved: '2026-12-07'
     snapshot:
       sha256: e25cdbf57605418c5d8903704221c117aeaed0913e833718ffac434bede87a48
       of: extracted_text
-    excerpt: some lead generators using AI bots to make unsolicited calls offering free super reviews
-      or health checks, then referring consumers to a financial adviser who encourages them to switch
-      super funds
+    excerpt: 'some lead generators using AI bots to make unsolicited calls offering free super reviews or health checks, then referring consumers to a financial adviser who encourages them to switch super funds'
     extraction_confidence: high
   - source_id: SRC-ASIC
     authority: ASIC
     source_type: regulator
-    publication: 26-299MR ASIC warns consumers about AI-generated cold calls from Super Support Australia
-      and National Super Support
+    publication: '26-299MR ASIC warns consumers about AI-generated cold calls from Super Support Australia and National Super Support'
     url: https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-299mr-asic-warns-consumers-about-ai-generated-cold-calls-from-super-support-australia-and-national-super-support
     published: '2026-12-02'
     retrieved: '2026-12-07'
     snapshot:
       sha256: 8074515b8931571811522d62269410a444f5ef6a5233c71ca427e21b92ba354b
       of: extracted_text
-    excerpt: not voluntarily disclosed that it is an AI voice agent, only indicating “I am AI” when pressed
+    excerpt: 'not voluntarily disclosed that it is an AI voice agent, only indicating “I am AI” when pressed'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -2633,10 +2625,8 @@ indicators:
     decided: null
   added_in: 2026-12-07-ingest
 - id: IND-BEH-129
-  name: Wagering operator recruits a high-risk customer as a paid affiliate
-  description: A betting or gaming customer already assessed as high risk, or with suspected criminal
-    links, is signed up as an affiliate, introducer or promoter and paid commissions for referring new
-    customers, sometimes while also accessing or trying to access the accounts of the customers they referred.
+  name: 'Wagering operator recruits a high-risk customer as a paid affiliate'
+  description: 'A betting or gaming customer already assessed as high risk, or with suspected criminal links, is signed up as an affiliate, introducer or promoter and paid commissions for referring new customers, sometimes while also accessing or trying to access the accounts of the customers they referred.'
   category: behavioural
   severity: high
   detection_type:
@@ -2646,8 +2636,7 @@ indicators:
   - affiliate_records
   - commission_payments
   - account_access_logs
-  false_positive_notes: Legitimate affiliate and referral programmes recruit active customers; the concern
-    is high customer risk, unexplained source of funds or access to referred accounts.
+  false_positive_notes: 'Legitimate affiliate and referral programmes recruit active customers; the concern is high customer risk, unexplained source of funds or access to referred accounts.'
   status: draft
   provenance: ai_drafted
   evidence_basis: case_study
@@ -2658,15 +2647,14 @@ indicators:
   - source_id: SRC-AUSTRAC
     authority: AUSTRAC
     source_type: fiu
-    publication: Entain ordered to pay $185 million penalty for wide-ranging money laundering failures
+    publication: 'Entain ordered to pay $185 million penalty for wide-ranging money laundering failures'
     url: https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures
     published: '2026-12-10'
     retrieved: '2026-12-14'
     snapshot:
       sha256: 3d9a2af174cb5137baf056549ef52e2f7d1ac5195a923421c3fe08c655cb2157
       of: extracted_text
-    excerpt: Instead, Entain invited the customer to become an ‘affiliate’ responsible for promoting Entain
-      and generating new customers.
+    excerpt: 'Instead, Entain invited the customer to become an ‘affiliate’ responsible for promoting Entain and generating new customers.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -2676,13 +2664,8 @@ indicators:
     decided: null
   added_in: 2026-12-14-ingest
 - id: IND-BEH-131
-  name: Unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified
-    code
-  description: Technical staff (such as DevOps or engineering personnel at blockchain, cryptocurrency
-    or fintech firms) receive unsolicited job offers or recruitment messages via professional networking
-    platforms and are asked to complete a code review test or skill assessment by cloning and executing
-    an unverified Git repository on a corporate or personal device, enabling malware installation, credential
-    theft, privilege escalation and virtual-asset exfiltration.
+  name: 'Unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified code'
+  description: 'Technical staff (such as DevOps or engineering personnel at blockchain, cryptocurrency or fintech firms) receive unsolicited job offers or recruitment messages via professional networking platforms and are asked to complete a code review test or skill assessment by cloning and executing an unverified Git repository on a corporate or personal device, enabling malware installation, credential theft, privilege escalation and virtual-asset exfiltration.'
   category: behavioural
   severity: high
   detection_type:
@@ -2692,9 +2675,7 @@ indicators:
   - endpoint_detection_logs
   - corporate_network_logs
   - security_incident_reports
-  false_positive_notes: Technical hiring routinely uses take-home coding tests; risk is concentrated in
-    unsolicited outreach from unverified firms directing candidates to run code outside sandboxed environments
-    on work or BYOD devices.
+  false_positive_notes: 'Technical hiring routinely uses take-home coding tests; risk is concentrated in unsolicited outreach from unverified firms directing candidates to run code outside sandboxed environments on work or BYOD devices.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -2705,17 +2686,14 @@ indicators:
   - source_id: SRC-IC3
     authority: FBI Internet Crime Complaint Center (IC3)
     source_type: law_enforcement
-    publication: North Korean TraderTraitor Operated Fictitious Company "CITA Lab" to Target Blockchain
-      and Cryptocurrency Company DevOps Employees (Alert I-121726-PSA)
+    publication: 'North Korean TraderTraitor Operated Fictitious Company "CITA Lab" to Target Blockchain and Cryptocurrency Company DevOps Employees (Alert I-121726-PSA)'
     url: https://www.ic3.gov/PSA/2026/PSA261217
     published: '2026-12-17'
     retrieved: '2026-12-21'
     snapshot:
       sha256: ae4fb8183c10c9677863cfb38eeaead78cf31294e608d6e244a644886167c5e1
       of: extracted_text
-    excerpt: recruiters tasked targets with taking a skills test or reviewing code that required them
-      to clone a repository hosted on git.citalab[.]com or git.citalab[.]net. The staged repository contained
-      malware that enabled TraderTraitor actors to gain access to victim devices
+    excerpt: 'recruiters tasked targets with taking a skills test or reviewing code that required them to clone a repository hosted on git.citalab[.]com or git.citalab[.]net. The staged repository contained malware that enabled TraderTraitor actors to gain access to victim devices'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -2725,10 +2703,8 @@ indicators:
     decided: null
   added_in: 2026-12-21-scan
 - id: IND-BEH-133
-  name: Spend on VPN, encryption or tools that wipe online tracking
-  description: The customer pays vendors of VPNs, encryption, encrypted email, or software that clears
-    online tracking or other anonymity tools, and the spend does not fit the occupation or the rest of
-    the profile.
+  name: "Spend on VPN, encryption or tools that wipe online tracking"
+  description: "The customer pays vendors of VPNs, encryption, encrypted email, or software that clears online tracking or other anonymity tools, and the spend does not fit the occupation or the rest of the profile."
   category: behavioural
   severity: medium
   detection_type:
@@ -2750,26 +2726,24 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: 2022-12
+    published: '2022-12'
     retrieved: '2026-12-23'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: Payments for virtual private networks can be an indicator of a child offender
+    excerpt: 'Payments for virtual private networks can be an indicator of a child offender'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
-    publication: 'Operational alert: Laundering the proceeds of online child sexual exploitation'
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
     url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
-    published: 2025-11
+    published: '2025-11'
     retrieved: '2026-12-18'
     snapshot:
       sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
       of: extracted_text
-    excerpt: Purchases at vendors that offer online encryption tools, virtual private network services,
-      software to clear online tracking, or other tools or services for online privacy and anonymity,
-      including encrypted email services.
+    excerpt: "Purchases at vendors that offer online encryption tools, virtual private network services, software to clear online tracking, or other tools or services for online privacy and anonymity, including encrypted email services."
     extraction_confidence: high
   review:
     state: unreviewed
@@ -2780,8 +2754,7 @@ indicators:
   added_in: 2026-12-18-briefing
 - id: IND-BEH-134
   name: Repeated purchases on chat games known to be used by children
-  description: The customer repeatedly pays online gaming platforms that are known to be used by minors
-    and that have chat functions.
+  description: The customer repeatedly pays online gaming platforms that are known to be used by minors and that have chat functions.
   category: behavioural
   severity: medium
   detection_type:
@@ -2790,8 +2763,7 @@ indicators:
   data_sources:
   - card_transactions
   - merchant_data
-  false_positive_notes: Parents, relatives and adult players buy games and credits. This indicator is
-    not a basis for suspicion on its own.
+  false_positive_notes: "Parents, relatives and adult players buy games and credits. This indicator is not a basis for suspicion on its own."
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -2804,25 +2776,24 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: 2022-12
+    published: '2022-12'
     retrieved: '2026-12-23'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: purchases on online gaming platforms or gaming stores
+    excerpt: 'purchases on online gaming platforms or gaming stores'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
-    publication: 'Operational alert: Laundering the proceeds of online child sexual exploitation'
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
     url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
-    published: 2025-11
+    published: '2025-11'
     retrieved: '2026-12-18'
     snapshot:
       sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
       of: extracted_text
-    excerpt: Frequent purchases at online gaming platforms that are known to be frequented by minors and
-      have chat functions.
+    excerpt: Frequent purchases at online gaming platforms that are known to be frequented by minors and have chat functions.
     extraction_confidence: high
   review:
     state: unreviewed
@@ -2833,9 +2804,7 @@ indicators:
   added_in: 2026-12-18-briefing
 - id: IND-BEH-135
   name: Spend on screen-capture or livestream software that does not fit the job
-  description: The customer pays for software that captures video from websites or other platforms, or
-    for photography or video equipment, and that spend does not fit the stated occupation or expected
-    business activity.
+  description: "The customer pays for software that captures video from websites or other platforms, or for photography or video equipment, and that spend does not fit the stated occupation or expected business activity."
   category: behavioural
   severity: medium
   detection_type:
@@ -2844,7 +2813,7 @@ indicators:
   data_sources:
   - card_transactions
   - kyc_file
-  false_positive_notes: Creators, teachers, journalists and IT staff buy capture and video tools for work.
+  false_positive_notes: "Creators, teachers, journalists and IT staff buy capture and video tools for work."
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -2857,20 +2826,19 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: 2022-12
+    published: '2022-12'
     retrieved: '2026-12-23'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: payments to vendors supplying software for capturing video from websites or social media
-      platforms
+    excerpt: 'payments to vendors supplying software for capturing video from websites or social media platforms'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
-    publication: 'Operational alert: Laundering the proceeds of online child sexual exploitation'
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
     url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
-    published: 2025-11
+    published: '2025-11'
     retrieved: '2026-12-18'
     snapshot:
       sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
@@ -2886,8 +2854,7 @@ indicators:
   added_in: 2026-12-18-briefing
 - id: IND-BEH-136
   name: Same account used again for muling and for more than one fraud type
-  description: An account is used more than once for suspected mule activity before it is closed, or it
-    is used across more than one scam or fraud type.
+  description: "An account is used more than once for suspected mule activity before it is closed, or it is used across more than one scam or fraud type."
   category: behavioural
   severity: high
   detection_type:
@@ -2896,8 +2863,7 @@ indicators:
   data_sources:
   - case_notes
   - account_transactions
-  false_positive_notes: A customer can be a repeat victim. Separate complicit repeat use from a second
-    victimisation.
+  false_positive_notes: A customer can be a repeat victim. Separate complicit repeat use from a second victimisation.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -2909,15 +2875,14 @@ indicators:
   - source_id: SRC-FCA
     authority: UK Financial Conduct Authority
     source_type: regulator
-    publication: 'Money mules: mule activity and cashing out findings'
+    publication: "Money mules: mule activity and cashing out findings"
     url: https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings
     published: '2026-09-23'
     retrieved: '2026-12-18'
     snapshot:
       sha256: efb6e4db3d509656cb433f168b854c6e331c18c03fdaf5ca2333455d1d5980f0
       of: extracted_text
-    excerpt: Some accounts had been used multiple times for mule activity before firms shut them down,
-      and there were accounts across multiple scam and fraud types.
+    excerpt: "Some accounts had been used multiple times for mule activity before firms shut them down, and there were accounts across multiple scam and fraud types."
     extraction_confidence: high
   review:
     state: unreviewed
@@ -2927,9 +2892,8 @@ indicators:
     decided: null
   added_in: 2026-12-18-briefing
 - id: IND-BEH-137
-  name: Payments sent from a family member's or friend's account
-  description: The customer uses an account belonging to a family member or friend, which they can access,
-    to send payments.
+  name: "Payments sent from a family member's or friend's account"
+  description: 'The customer uses an account belonging to a family member or friend, which they can access, to send payments.'
   category: behavioural
   severity: medium
   detection_type:
@@ -2939,8 +2903,7 @@ indicators:
   - account_mandates
   - kyc_file
   - payment_data
-  false_positive_notes: Family members commonly operate shared accounts. The concern is use of another
-    person's account together with other indicators.
+  false_positive_notes: "Family members commonly operate shared accounts. The concern is use of another person's account together with other indicators."
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -2953,13 +2916,12 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: 2022-12
+    published: '2022-12'
     retrieved: '2026-12-24'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: may use the account of a family member or friend that they have access to in order to send
-      payments.
+    excerpt: 'may use the account of a family member or friend that they have access to in order to send payments.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -2969,9 +2931,8 @@ indicators:
     decided: null
   added_in: 2026-12-24-briefing
 - id: IND-BEH-138
-  name: Account travel spend, a pause, then new accounts opened online
-  description: A customer buys plane tickets or other travel, activity then pauses, and shortly afterwards
-    the online banking profile is used to open further accounts.
+  name: 'Account travel spend, a pause, then new accounts opened online'
+  description: 'A customer buys plane tickets or other travel, activity then pauses, and shortly afterwards the online banking profile is used to open further accounts.'
   category: behavioural
   severity: high
   detection_type:
@@ -2981,8 +2942,7 @@ indicators:
   - card_transactions
   - account_opening_records
   - session_logs
-  false_positive_notes: Students and temporary residents commonly travel home. The later online opening
-    of further accounts is the distinguishing step.
+  false_positive_notes: 'Students and temporary residents commonly travel home. The later online opening of further accounts is the distinguishing step.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -2993,18 +2953,14 @@ indicators:
   - source_id: SRC-AUSTRAC
     authority: AUSTRAC
     source_type: fiu
-    publication: 'Financial crime guide: Combating the exploitation of international students as money
-      mules'
+    publication: 'Financial crime guide: Combating the exploitation of international students as money mules'
     url: https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf
-    published: 2024-06
+    published: '2024-06'
     retrieved: '2026-12-24'
     snapshot:
       sha256: ba1fdb6902299c1b44a0ba489b95b558f87401b7d96d21a05d8873a2e4381b15
       of: pdf_bytes
-    excerpt: Purchases for plane tickets and travel-related expenses may be seen before activity temporarily
-      ceases, indicating the individual has departed Australia. Shortly after, online banking profiles
-      are used by the network to open new accounts, indicating they are under the control of the criminal
-      network.
+    excerpt: 'Purchases for plane tickets and travel-related expenses may be seen before activity temporarily ceases, indicating the individual has departed Australia. Shortly after, online banking profiles are used by the network to open new accounts, indicating they are under the control of the criminal network.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3014,8 +2970,8 @@ indicators:
     decided: null
   added_in: 2026-12-24-briefing
 - id: IND-BEH-139
-  name: Spyware or surveillance applications purchased
-  description: The customer pays for spyware or surveillance applications.
+  name: 'Spyware or surveillance applications purchased'
+  description: 'The customer pays for spyware or surveillance applications.'
   category: behavioural
   severity: medium
   detection_type:
@@ -3024,8 +2980,7 @@ indicators:
   data_sources:
   - card_transactions
   - merchant_data
-  false_positive_notes: Parental-control and device-management apps are lawful. Read with other indicators
-    and the customer profile.
+  false_positive_notes: 'Parental-control and device-management apps are lawful. Read with other indicators and the customer profile.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3039,21 +2994,21 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: 2022-12
+    published: '2022-12'
     retrieved: '2026-12-24'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: purchase of spyware applications
+    excerpt: 'purchase of spyware applications'
     extraction_confidence: high
   - source_id: SRC-FATF
     authority: Financial Action Task Force (FATF)
     source_type: standard_setter
-    publication: Detecting, Disrupting and Investigating Online Child Sexual Exploitation
+    publication: 'Detecting, Disrupting and Investigating Online Child Sexual Exploitation'
     url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
     published: '2025'
     retrieved: '2026-12-24'
-    excerpt: Acquisition of spyware or surveillance applications.
+    excerpt: 'Acquisition of spyware or surveillance applications.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -3063,10 +3018,8 @@ indicators:
     decided: null
   added_in: 2026-12-24-briefing
 - id: IND-BEH-140
-  name: Continued involvement of a designated person in purportedly divested property
-  description: Facts or circumstances suggest that a designated person remains involved in the use, management,
-    or disposition of property—directly or through proxies or intermediaries—after ownership was purportedly
-    transferred to a non-designated party.
+  name: 'Continued involvement of a designated person in purportedly divested property'
+  description: 'Facts or circumstances suggest that a designated person remains involved in the use, management or disposition of property, directly or through proxies or intermediaries, after ownership was purportedly transferred to a non-designated party.'
   category: behavioural
   severity: high
   detection_type:
@@ -3077,8 +3030,7 @@ indicators:
   - kyc_file
   - adverse_media
   - communications_records
-  false_positive_notes: Transitional handovers or legacy references in outdated records can occur after
-    a genuine divestment; corroborate with current governance, signatory, and usage evidence.
+  false_positive_notes: 'Transitional handovers or legacy references in outdated records can occur after a genuine divestment; corroborate with current governance, signatory, and usage evidence.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -3096,14 +3048,12 @@ indicators:
     snapshot:
       sha256: eaf0f85992ad86b5e8707d8ee961e691f4e0be4cfbc2469ef25237bb04bd315e
       of: pdf_bytes
+    excerpt: 'Facts or circumstances suggesting a blocked person remains involved in the use, management, or disposition of property—including through proxies or intermediaries—may indicate that the blocked person continues to retain an interest in property.'
     extraction_confidence: high
-    excerpt: Facts or circumstances suggesting a blocked person remains involved in the use, management,
-      or disposition of property—including through proxies or intermediaries—may indicate that the blocked
-      person continues to retain an interest in property.
   review:
     state: unreviewed
     workflow: maker_checker_pending
     maker: null
     checker: null
     decided: null
-  added_in: 2026-12-27-scan
+  added_in: 2026-12-27-ingest

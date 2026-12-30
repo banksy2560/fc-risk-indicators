@@ -333,7 +333,7 @@ indicators:
     snapshot:
       sha256: 5a8e7b6609788c5061750f88c7bf424ca59bb447c1960f74abfce2f0756bb554
       of: extracted_text
-    excerpt: They ask you to make a payment to an account that is in someone else's name.
+    excerpt: "They ask you to make a payment to an account that is in someone else's name."
     extraction_confidence: high
   review:
     state: unreviewed
@@ -471,7 +471,7 @@ indicators:
     snapshot:
       sha256: 307a2e94dc948d470d7fd9b077bb6ca599e3b1d86b4dcd5e717ef884cbbd7fc8
       of: extracted_text
-    excerpt: Posing as established logistics companies, they offer competitive rates to secure shipments.
+    excerpt: 'Posing as established logistics companies, they offer competitive rates to secure shipments.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -596,15 +596,14 @@ indicators:
   - source_id: SRC-UNODC
     authority: UNODC
     source_type: intergovernmental
-    publication: 'UNODC global human trafficking report: trafficking to run scam operations proliferates
-      worldwide as technology transforms how traffickers recruit, control and exploit victims'
+    publication: 'UNODC global human trafficking report: trafficking to run scam operations proliferates worldwide as technology transforms how traffickers recruit, control and exploit victims'
     url: https://www.unodc.org/unodc/en/press/releases/2026/November/unodc-global-human-trafficking-report_-trafficking-to-run-scam-operations-proliferates-worldwide-as-technology-transforms-how-traffickers-recruit--control-and-exploit-victims.html
     published: '2026-11-30'
     retrieved: '2026-12-07'
     snapshot:
       sha256: e5118c5f6a6403742e23767546f96a19d7b5d3653b0d62da9df027a37b46520b
       of: extracted_text
-    excerpt: Such recruiters are paid for each victim identified and brought to the compounds.
+    excerpt: 'Such recruiters are paid for each victim identified and brought to the compounds.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -911,8 +910,10 @@ indicators:
   false_positive_notes: Family businesses commonly pass to relatives.
   status: draft
   provenance: ai_drafted
-  evidence_basis: regulator_typology
+  evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - sanctions/SANC-OWNERSHIP
   evidence:
   - source_id: SRC-OFAC
     authority: US Treasury OFAC
@@ -924,16 +925,15 @@ indicators:
     snapshot:
       sha256: eaf0f85992ad86b5e8707d8ee961e691f4e0be4cfbc2469ef25237bb04bd315e
       of: pdf_bytes
+    excerpt: 'Transfers by a blocked person to a family member or close associate can be evidence of a sham transaction. Such family members or close associates may be acting as a proxy, facilitator, money manager, or agent for the blocked person.'
     extraction_confidence: high
-    excerpt: Transfers by a blocked person to a family member or close associate can be evidence of a
-      sham transaction. Such family members or close associates may be acting as a proxy, facilitator,
-      money manager, or agent for the blocked person.
   review:
     state: unreviewed
     workflow: maker_checker_pending
     maker: null
     checker: null
     decided: null
+  updated_in: 2026-12-27-ingest
 - id: IND-CPT-053
   name: Sender or intermediary with history of message-quality deficiencies
   description: Peer institution frequently sends payments with data gaps.
@@ -1334,12 +1334,8 @@ indicators:
     decided: null
   added_in: 2026-11-27-scan
 - id: IND-CPT-068
-  name: Purported recruiting firm uses a lookalike domain, or a newly registered one with a sparse digital
-    footprint
-  description: A purported blockchain, cryptocurrency or investment firm that approaches staff with unsolicited
-    job offers uses a domain closely resembling a legitimate company's, or a newly registered domain with
-    sparse website content and minimal social media presence. It may also invite targets to collaboration
-    platforms set up to look like a real organisation.
+  name: 'Purported recruiting firm uses a lookalike domain, or a newly registered one with a sparse digital footprint'
+  description: 'A purported blockchain, cryptocurrency or investment firm that approaches staff with unsolicited job offers uses a domain closely resembling a legitimate company''s, or a newly registered domain with sparse website content and minimal social media presence. It may also invite targets to collaboration platforms set up to look like a real organisation.'
   category: counterparty
   severity: medium
   detection_type:
@@ -1349,8 +1345,7 @@ indicators:
   - domain_whois_data
   - corporate_registry
   - threat_intelligence
-  false_positive_notes: Genuine early-stage startups can have newly registered domains and small public
-    footprints; corroborate through independent registries, investors and known industry contacts.
+  false_positive_notes: 'Genuine early-stage startups can have newly registered domains and small public footprints; corroborate through independent registries, investors and known industry contacts.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -1361,16 +1356,14 @@ indicators:
   - source_id: SRC-IC3
     authority: FBI Internet Crime Complaint Center (IC3)
     source_type: law_enforcement
-    publication: North Korean TraderTraitor Operated Fictitious Company "CITA Lab" to Target Blockchain
-      and Cryptocurrency Company DevOps Employees (Alert I-121726-PSA)
+    publication: 'North Korean TraderTraitor Operated Fictitious Company "CITA Lab" to Target Blockchain and Cryptocurrency Company DevOps Employees (Alert I-121726-PSA)'
     url: https://www.ic3.gov/PSA/2026/PSA261217
     published: '2026-12-17'
     retrieved: '2026-12-21'
     snapshot:
       sha256: ae4fb8183c10c9677863cfb38eeaead78cf31294e608d6e244a644886167c5e1
       of: extracted_text
-    excerpt: Newly registered domains, sparse website content, and minimal social media presence may indicate
-      a fabricated entity.
+    excerpt: 'Newly registered domains, sparse website content, and minimal social media presence may indicate a fabricated entity.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -1380,10 +1373,8 @@ indicators:
     decided: null
   added_in: 2026-12-21-scan
 - id: IND-CPT-069
-  name: Payments to adult websites, adult content or related social platforms
-  description: The customer makes repeated payments to adult websites, for adult content or to related
-    social platforms, or frequent low-value payments to processors that serve adult-entertainment or file-hosting
-    merchants, alongside other indicators.
+  name: 'Payments to adult websites, adult content or related social platforms'
+  description: 'The customer makes repeated payments to adult websites, for adult content or to related social platforms, or frequent low-value payments to processors that serve adult-entertainment or file-hosting merchants, alongside other indicators.'
   category: counterparty
   severity: medium
   detection_type:
@@ -1405,25 +1396,24 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: 2022-12
+    published: '2022-12'
     retrieved: '2026-12-23'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: payments to adult websites and social platforms
+    excerpt: 'payments to adult websites and social platforms'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
-    publication: 'Operational alert: Laundering the proceeds of online child sexual exploitation'
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
     url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
-    published: 2025-11
+    published: '2025-11'
     retrieved: '2026-12-18'
     snapshot:
       sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
       of: extracted_text
-    excerpt: Frequent, low-value transfers, to payment service providers, particularly those serving high-risk
-      merchants in the adult entertainment industry or file sharing and hosting vendors/providers.
+    excerpt: "Frequent, low-value transfers, to payment service providers, particularly those serving high-risk merchants in the adult entertainment industry or file sharing and hosting vendors/providers."
     extraction_confidence: high
   review:
     state: unreviewed
@@ -1433,9 +1423,8 @@ indicators:
     decided: null
   added_in: 2026-12-18-briefing
 - id: IND-CPT-070
-  name: Payments to webcam, dating or adult sites that include a chat function
-  description: The customer pays webcam or livestream platforms, dating platforms, or adult-entertainment
-    sites, particularly those with chat or those suspected of hosting illegal content.
+  name: "Payments to webcam, dating or adult sites that include a chat function"
+  description: "The customer pays webcam or livestream platforms, dating platforms, or adult-entertainment sites, particularly those with chat or those suspected of hosting illegal content."
   category: counterparty
   severity: medium
   detection_type:
@@ -1444,8 +1433,7 @@ indicators:
   data_sources:
   - card_transactions
   - merchant_data
-  false_positive_notes: Adults use dating, webcam and adult sites lawfully. Merchant category alone is
-    a weak signal.
+  false_positive_notes: "Adults use dating, webcam and adult sites lawfully. Merchant category alone is a weak signal."
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -1458,37 +1446,36 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: 2022-12
+    published: '2022-12'
     retrieved: '2026-12-23'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: purchases on webcam or livestreaming platforms, including those providing adult entertainment
+    excerpt: 'purchases on webcam or livestreaming platforms, including those providing adult entertainment'
     extraction_confidence: medium
   - source_id: SRC-AUSTRAC
     authority: AUSTRAC
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: 2022-12
+    published: '2022-12'
     retrieved: '2026-12-23'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: purchases on dating platforms, dating websites or websites that also offer adult entertainment
+    excerpt: 'purchases on dating platforms, dating websites or websites that also offer adult entertainment'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
-    publication: 'Operational alert: Laundering the proceeds of online child sexual exploitation'
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
     url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
-    published: 2025-11
+    published: '2025-11'
     retrieved: '2026-12-18'
     snapshot:
       sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
       of: extracted_text
-    excerpt: Purchases on webcam/livestreaming platforms, dating platforms, and/or websites offering adult
-      entertainment, particularly those that have chat functions and those suspected to host illegal content.
+    excerpt: "Purchases on webcam/livestreaming platforms, dating platforms, and/or websites offering adult entertainment, particularly those that have chat functions and those suspected to host illegal content."
     extraction_confidence: high
   review:
     state: unreviewed
@@ -1498,9 +1485,8 @@ indicators:
     decided: null
   added_in: 2026-12-18-briefing
 - id: IND-CPT-072
-  name: Payments for domain registration or website hosting not explained by the profile
-  description: The customer pays for domain registration, website hosting or online file-sharing services
-    in amounts or patterns that the occupation or expected activity does not explain.
+  name: 'Payments for domain registration or website hosting not explained by the profile'
+  description: 'The customer pays for domain registration, website hosting or online file-sharing services in amounts or patterns that the occupation or expected activity does not explain.'
   category: counterparty
   severity: medium
   detection_type:
@@ -1508,7 +1494,7 @@ indicators:
   data_sources:
   - card_transactions
   - merchant_data
-  false_positive_notes: Businesses, students and creators pay for storage and hosting.
+  false_positive_notes: "Businesses, students and creators pay for storage and hosting."
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -1521,19 +1507,19 @@ indicators:
     source_type: fiu
     publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
     url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: 2022-12
+    published: '2022-12'
     retrieved: '2026-12-23'
     snapshot:
       sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
       of: pdf_bytes
-    excerpt: payments made for domain registration or to website hosting companies
+    excerpt: 'payments made for domain registration or to website hosting companies'
     extraction_confidence: medium
   - source_id: SRC-FINTRAC
     authority: FINTRAC (Canada)
     source_type: fiu
-    publication: 'Operational alert: Laundering the proceeds of online child sexual exploitation'
+    publication: "Operational alert: Laundering the proceeds of online child sexual exploitation"
     url: https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng
-    published: 2025-11
+    published: '2025-11'
     retrieved: '2026-12-18'
     snapshot:
       sha256: 833e7146dd2b74aaf3c1e6934a954a8f10d4cfdeacaa09e242385417c27733e3
@@ -1548,8 +1534,8 @@ indicators:
     decided: null
   added_in: 2026-12-18-briefing
 - id: IND-CPT-073
-  name: Received remittances withdrawn immediately
-  description: Money received by remittance is withdrawn immediately.
+  name: 'Received remittances withdrawn immediately'
+  description: 'Money received by remittance is withdrawn immediately.'
   category: counterparty
   severity: medium
   detection_type:
@@ -1557,7 +1543,7 @@ indicators:
   data_sources:
   - remittance_data
   - cash_withdrawals
-  false_positive_notes: Recipients often withdraw remittances promptly for ordinary expenses.
+  false_positive_notes: 'Recipients often withdraw remittances promptly for ordinary expenses.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -1568,11 +1554,11 @@ indicators:
   - source_id: SRC-FATF
     authority: Financial Action Task Force (FATF)
     source_type: standard_setter
-    publication: Detecting, Disrupting and Investigating Online Child Sexual Exploitation
+    publication: 'Detecting, Disrupting and Investigating Online Child Sexual Exploitation'
     url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
     published: '2025'
     retrieved: '2026-12-24'
-    excerpt: Money remittances are usually withdrawn immediately.
+    excerpt: 'Money remittances are usually withdrawn immediately.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -1582,9 +1568,8 @@ indicators:
     decided: null
   added_in: 2026-12-24-briefing
 - id: IND-CPT-074
-  name: High volume of payments to social media, app stores or creator platforms
-  description: An account has a high volume of transactions to social media sites, app stores or creator-content
-    platforms.
+  name: 'High volume of payments to social media, app stores or creator platforms'
+  description: 'An account has a high volume of transactions to social media sites, app stores or creator-content platforms.'
   category: counterparty
   severity: medium
   detection_type:
@@ -1592,7 +1577,7 @@ indicators:
   data_sources:
   - card_transactions
   - merchant_data
-  false_positive_notes: Social media and app-store spend is common. Read with profile and other indicators.
+  false_positive_notes: 'Social media and app-store spend is common. Read with profile and other indicators.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -1603,12 +1588,11 @@ indicators:
   - source_id: SRC-FATF
     authority: Financial Action Task Force (FATF)
     source_type: standard_setter
-    publication: Detecting, Disrupting and Investigating Online Child Sexual Exploitation
+    publication: 'Detecting, Disrupting and Investigating Online Child Sexual Exploitation'
     url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
     published: '2025'
     retrieved: '2026-12-24'
-    excerpt: Accounts or customers that have a high volume of transactions to Facebook, Microsoft, Google
-      Play, OnlyFans, TikTok, Instagram or other social media sites (such as Micous).
+    excerpt: 'Accounts or customers that have a high volume of transactions to Facebook, Microsoft, Google Play, OnlyFans, TikTok, Instagram or other social media sites (such as Micous).'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -1618,10 +1602,8 @@ indicators:
     decided: null
   added_in: 2026-12-24-briefing
 - id: IND-CPT-075
-  name: Independent oil refinery or generic intermediary broker in sanctioned-oil supply chain
-  description: Transactions involve independent oil refineries in regions known to import sanctioned crude,
-    or intermediary brokers with generic or non-descript stated business purposes, front companies managing
-    onshore storage, or local berthing and logistics agencies facilitating sanctioned oil cargoes.
+  name: 'Transactions with an independent oil refinery that may be handling sanctioned oil'
+  description: 'Transactions involve an independent (''teapot'') oil refinery in a location where there is a heightened risk that the oil comes from a sanctioned country.'
   category: counterparty
   severity: high
   detection_type:
@@ -1632,8 +1614,7 @@ indicators:
   - trade_documents
   - corporate_registry
   - wire_messages
-  false_positive_notes: Independent refineries and regional oil brokers also handle non-sanctioned crude;
-    verify cargo origin, supply-chain counterparties, and supporting contracts.
+  false_positive_notes: 'Independent refineries also handle non-sanctioned crude; verify cargo origin, supply-chain counterparties, and supporting contracts.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -1651,13 +1632,12 @@ indicators:
     snapshot:
       sha256: 28bbcbccb70e5034e4aeeeded0eeb7d3f75e4e05d11fed504e042774932817fd
       of: pdf_bytes
+    excerpt: 'U.S. and foreign financial institutions should carefully review any transactions involving China-based teapot refineries, particularly in Shandong Province, given the heightened risk that transactions with these refineries could involve Iranian-origin oil.'
     extraction_confidence: high
-    excerpt: Iran has also used middlemen—typically Asia-based companies with generic or non-descript
-      stated business purposes—to act as brokers between the Iranian sellers and teapot refineries.
   review:
     state: unreviewed
     workflow: maker_checker_pending
     maker: null
     checker: null
     decided: null
-  added_in: 2026-12-27-scan
+  added_in: 2026-12-27-ingest

@@ -94,7 +94,9 @@ typology:
     - CTL-104
   - ref: IND-DOC-063
     legacy_id: SANC-OILCAP-007
-    context: Declared origin differs from vessel tracking and port records.
+    context: Declared origin differs from vessel tracking and port records. OFAC reports Iranian oil that
+      is blended with oil from third countries, or relabelled with forged documents as the product of another
+      jurisdiction, most commonly as 'Malaysian blend'.
     false_positive_context: Port calls vary with operational changes.
     controls:
     - CTL-135
@@ -112,9 +114,11 @@ typology:
     - CTL-143
     - CTL-029
   - ref: IND-CPT-075
-    context: Transactions involving independent oil refineries importing sanctioned crude, Asia- or Middle
-      East-based front companies managing onshore storage, or middleman brokers with generic stated business
-      purposes.
+    context: OFAC asks financial institutions to review transactions involving independent refineries in
+      China, particularly in Shandong Province, because of the heightened risk of Iranian-origin oil. It
+      also describes front companies in Asia and the United Arab Emirates that broker shipments and facilitate
+      payments, and middlemen, typically Asia-based companies with generic or non-descript stated business
+      purposes, that act as brokers between the Iranian sellers and the refineries.
     controls:
     - CTL-135
     - CTL-136
@@ -124,8 +128,10 @@ typology:
       <https://ofac.treasury.gov/system/files/2026-04/20260428_teapot_refinery_alert.pdf> [agent-retrieved
       2026-12-28]'
   - ref: IND-TXN-194
-    context: Maritime counterparties paying safe-passage tolls or disguised fees (including via digital
-      assets, informal swaps, or nominally charitable donations) to sanctioned state maritime authorities.
+    context: OFAC warns of Iranian demands for tolls or fees in exchange for safe passage through the Strait
+      of Hormuz, and says that the sanctions risk exists regardless of payment method or structure. It also
+      warns against accepting insurance or other services from designated Iranian maritime bodies, even where
+      no payment is made.
     controls:
     - CTL-035
     - CTL-036

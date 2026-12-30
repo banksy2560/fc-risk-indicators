@@ -122,6 +122,10 @@ typology:
     controls:
     - CTL-006
     - CTL-036
+    references:
+    - 'US Treasury OFAC, Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion (2026-03-31)
+      <https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf> [agent-retrieved
+      2026-12-28]'
   - ref: IND-OWN-028
     legacy_id: SANC-OWNERSHIP-008
     context: Entities share contact details, advisers or bank accounts with designated persons.
@@ -130,8 +134,9 @@ typology:
     - CTL-049
     - CTL-171
   - ref: IND-TXN-193
-    context: Purported divestment of a blocked person's property on commercially unreasonable terms, lacking
-      adequate consideration or not at arm's length, indicating a sham transaction.
+    context: Property in which a blocked person once held an interest changes hands on terms that are not
+      commercially reasonable, for inadequate consideration or not at arm's length. OFAC lists this as a
+      sign that the transfer may be a sham, and says that no single factor is determinative.
     controls:
     - CTL-034
     - CTL-036
@@ -141,8 +146,9 @@ typology:
       <https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf> [agent-retrieved
       2026-12-28]'
   - ref: IND-BEH-140
-    context: A blocked person continues to use, manage, or direct the disposition of property—directly
-      or through proxies or intermediaries—after transferring formal title to a non-blocked party.
+    context: A blocked person appears to remain involved in the use, management or disposition of property,
+      directly or through proxies or intermediaries, after purportedly transferring it to a non-blocked
+      party.
     controls:
     - CTL-034
     - CTL-036
@@ -151,7 +157,7 @@ typology:
     - 'US Treasury OFAC, Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion (2026-03-31)
       <https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf> [agent-retrieved
       2026-12-28]'
-  - ref: IND-CUS-057
+  - ref: IND-CUS-058
     context: Property formerly held by a blocked person is transferred without an apparent business purpose
       or to an individual lacking relevant experience or expertise with the asset.
     controls:

@@ -209,7 +209,7 @@ IND-CPT-070,"Payments to webcam, dating or adult sites that include a chat funct
 IND-CPT-072,Payments for domain registration or website hosting not explained by the profile,counterparty,medium,1,HT-OCSE
 IND-CPT-073,Received remittances withdrawn immediately,counterparty,medium,1,HT-OCSE
 IND-CPT-074,"High volume of payments to social media, app stores or creator platforms",counterparty,medium,1,HT-OCSE
-IND-CPT-075,Independent oil refinery or generic intermediary broker in sanctioned-oil supply chain,counterparty,high,1,SANC-OILCAP
+IND-CPT-075,Transactions with an independent oil refinery that may be handling sanctioned oil,counterparty,high,1,SANC-OILCAP
 IND-CUS-001,Wealth or spending inconsistent with known means,customer,high,6,BC-KLEPTO;ML-HVG;ML-PENSION;ML-PEP;ML-REALESTATE;TX-SKIM
 IND-CUS-002,Account activity inconsistent with declared occupation or income,customer,medium,6,CY-ATOMULE;CY-DARKNET;CY-MVTS;CY-NEOBANK;ML-MULE;ML-STRUCT
 IND-CUS-003,Adverse media on customer or associates,customer,high,9,BC-KLEPTO;EC-FISHING;EC-LOGGING;EC-WASTE;EC-WILDLIFE;HT-OCSE;OP-FUELSMUG;TF-LONEACTOR;XC-CUSTOMER
@@ -266,7 +266,7 @@ IND-CUS-053,Operator account with transactions inconsistent with a retail remitt
 IND-CUS-054,Operating-company profile with scam-infrastructure spending and no business footprint,customer,medium,1,FR-SCOMP
 IND-CUS-055,"OTC or block-trading crypto firm with sudden unexplained growth, thin online presence and short history",customer,medium,1,SANC-SETTLE
 IND-CUS-056,Gambling account holder does not match the payment method used to fund or withdraw,customer,medium,1,ML-CASINO
-IND-CUS-057,Transferee of formerly designated property lacks relevant experience or apparent business purpose,customer,medium,1,SANC-OWNERSHIP
+IND-CUS-058,"Transfer of a designated person's former property with no apparent business purpose, or to someone without relevant experience",customer,medium,1,SANC-OWNERSHIP
 IND-DOC-001,Vague invoices for unspecified services,document,medium,2,BC-FBRIBE;TX-TRANSFERPRICE
 IND-DOC-002,Frequent contract variations or change orders,document,medium,1,BC-KICKBACK
 IND-DOC-003,Emergency or single-source award with weak justification,document,medium,1,BC-KICKBACK
@@ -688,7 +688,7 @@ IND-TXN-190,Young recipient receives small payments from unrelated people in sev
 IND-TXN-191,Transfers to a higher-risk jurisdiction made late at night or early in the morning,transaction,medium,1,HT-OCSE
 IND-TXN-192,Young customer's account is depleted within hours by a short run of payments,transaction,high,1,HT-SEXTORT
 IND-TXN-193,Commercially unreasonable transfer of property formerly held by a designated person,transaction,high,1,SANC-OWNERSHIP
-IND-TXN-194,Safe-passage fees or disguised payments to sanctioned maritime authorities,transaction,high,2,PF-MARITIME;SANC-OILCAP
+IND-TXN-194,Payment to a sanctioned state for safe passage through a strait,transaction,high,1,SANC-OILCAP
 IND-TYP-001,Same external wallet used by multiple unrelated customers,typology_specific,high,2,CY-ATM;CY-UNHOSTED
 IND-TYP-002,Destination wallet linked to scam or fraud clusters,typology_specific,high,2,CY-ATM;FR-SCOMP
 IND-TYP-003,Operator lacks effective transaction monitoring,typology_specific,medium,1,CY-ATM
@@ -761,4 +761,4 @@ IND-TYP-069,"Exposure to guarantee-marketplace wallets, tokens or shared infrast
 IND-TYP-070,Carrier secures freight loads at keen rates then subcontracts or reroutes them mid-transit,typology_specific,medium,1,FR-CARGO
 IND-TYP-071,Fuel sale payments come from a foreign buyer without the permit needed to import fuel,typology_specific,high,1,OP-FUELSMUG
 IND-TYP-072,Money laundering-as-a-service (MLaaS) infrastructure reused to facilitate sanctions circumvention,typology_specific,high,2,ML-PMLN;SANC-ENABLERS
-IND-TYP-073,Fake cryptocurrency escrow platform targeting holders of devalued digital tokens,typology_specific,high,2,FR-ADV;FR-RECOV
+IND-TYP-073,Fake cryptocurrency escrow platform targeting holders of devalued digital tokens,typology_specific,high,1,FR-ADV

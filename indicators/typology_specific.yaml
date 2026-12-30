@@ -608,16 +608,14 @@ indicators:
   - source_id: SRC-EUROPOL
     authority: Europol (IOCTA and threat assessments)
     source_type: law_enforcement
-    publication: 'Beyond money laundering: Europol exposes the financial architecture of organised crime
-      (EFECTA 2026)'
+    publication: 'Beyond money laundering: Europol exposes the financial architecture of organised crime (EFECTA 2026)'
     url: https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime
     published: '2026-12-16'
     retrieved: '2026-12-21'
     snapshot:
       sha256: 861c2e14307e7c6bb70c11f2b1fc681bace5a1d2a798473a1c3a3a305f53a246
       of: extracted_text
-    excerpt: Specialised money laundering networks are operating a parallel financial system, combining
-      licit and illicit business structures to service multiple criminal markets.
+    excerpt: 'Specialised money laundering networks are operating a parallel financial system, combining licit and illicit business structures to service multiple criminal markets.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -847,8 +845,8 @@ indicators:
   confidence: unassessed
 - id: IND-TYP-053
   name: Goods are high-value, low-weight and easily moved
-  description: Trade in mobile phones, chips, precious metals, fuel and other hydrocarbons, or CO2 allowances
-    with no storage or transport evidence.
+  description: Trade in mobile phones, chips, precious metals, fuel and other hydrocarbons, or CO2 allowances with no
+    storage or transport evidence.
   category: typology_specific
   severity: medium
   detection_type:
@@ -869,26 +867,23 @@ indicators:
   - source_id: SRC-EUROPOL
     authority: Europol (IOCTA and threat assessments)
     source_type: law_enforcement
-    publication: 19 arrested in EUR 153 million fuel fraud crackdown
+    publication: '19 arrested in EUR 153 million fuel fraud crackdown'
     url: https://www.europol.europa.eu/media-press/newsroom/news/19-arrested-in-eur-153-million-fuel-fraud-crackdown
     published: '2026-12-01'
     retrieved: '2026-12-07'
     snapshot:
       sha256: 04ac17f9035660d2504c10ecb747ef7af3353923182c5abe7ec75f7496c7ab3e
       of: extracted_text
-    excerpt: a network of companies operating across multiple jurisdictions was used to evade tax obligations
-      in the hydrocarbon sector
+    excerpt: 'a network of companies operating across multiple jurisdictions was used to evade tax obligations in the hydrocarbon sector'
     extraction_confidence: high
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
     source_type: fiu
-    publication: FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border
-      Associated with Mexico-Based Cartels (FIN-2026-Alert003)
+    publication: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003)'
     url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
     published: '2026-06-30'
     retrieved: '2026-12-22'
-    excerpt: A customer is a U.S. or Mexican company in the oil and natural gas industry with significant
-      transactional activity but no apparent infrastructure to store and transport fuel.
+    excerpt: 'A customer is a U.S. or Mexican company in the oil and natural gas industry with significant transactional activity but no apparent infrastructure to store and transport fuel.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -1228,10 +1223,8 @@ indicators:
     decided: null
   added_in: 2026-11-27-scan
 - id: IND-TYP-070
-  name: Carrier secures freight loads at keen rates then subcontracts or reroutes them mid-transit
-  description: A carrier, often new to the shipper or found through an online freight exchange, wins loads
-    of high-demand goods with competitive rates, then hands them to other carriers or changes the delivery
-    destination while the goods are in transit.
+  name: 'Carrier secures freight loads at keen rates then subcontracts or reroutes them mid-transit'
+  description: 'A carrier, often new to the shipper or found through an online freight exchange, wins loads of high-demand goods with competitive rates, then hands them to other carriers or changes the delivery destination while the goods are in transit.'
   category: typology_specific
   severity: medium
   detection_type:
@@ -1241,8 +1234,7 @@ indicators:
   data_sources:
   - shipping_documents
   - logistics_data
-  false_positive_notes: Subcontracting and route changes are routine in road freight because of capacity,
-    congestion or customer instructions.
+  false_positive_notes: 'Subcontracting and route changes are routine in road freight because of capacity, congestion or customer instructions.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -1260,8 +1252,7 @@ indicators:
     snapshot:
       sha256: 307a2e94dc948d470d7fd9b077bb6ca599e3b1d86b4dcd5e717ef884cbbd7fc8
       of: extracted_text
-    excerpt: Once a contract is secured, criminals either collect goods themselves (using forged or fake
-      vehicle plates) or subcontract to unsuspecting carriers, rerouting shipments mid-transit.
+    excerpt: 'Once a contract is secured, criminals either collect goods themselves (using forged or fake vehicle plates) or subcontract to unsuspecting carriers, rerouting shipments mid-transit.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -1271,10 +1262,8 @@ indicators:
     decided: null
   added_in: 2026-12-07-ingest
 - id: IND-TYP-071
-  name: Fuel sale payments come from a foreign buyer without the permit needed to import fuel
-  description: An oil, gas or fuel trading customer receives wire payments for fuel exports directly from
-    a foreign company that does not hold the import permit the destination country requires, or from a
-    domestic distributor that is not allowed to import.
+  name: 'Fuel sale payments come from a foreign buyer without the permit needed to import fuel'
+  description: 'An oil, gas or fuel trading customer receives wire payments for fuel exports directly from a foreign company that does not hold the import permit the destination country requires, or from a domestic distributor that is not allowed to import.'
   category: typology_specific
   severity: high
   detection_type:
@@ -1285,8 +1274,7 @@ indicators:
   - wire_transfer_data
   - export_documents
   - permit_registers
-  false_positive_notes: Payments may legitimately come from a group treasury or a permitted importer paying
-    on behalf of an affiliate; confirm the permit holder and the export documents.
+  false_positive_notes: 'Payments may legitimately come from a group treasury or a permitted importer paying on behalf of an affiliate; confirm the permit holder and the export documents.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -1297,12 +1285,11 @@ indicators:
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
     source_type: fiu
-    publication: FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border
-      Associated with Mexico-Based Cartels (FIN-2026-Alert003)
+    publication: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003)'
     url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
     published: '2026-06-30'
     retrieved: '2026-12-22'
-    excerpt: receiving wire transfers for fuel purchases from a Mexico-based company without a SENER permit
+    excerpt: 'receiving wire transfers for fuel purchases from a Mexico-based company without a SENER permit'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -1312,11 +1299,8 @@ indicators:
     decided: null
   added_in: 2026-12-14-ingest
 - id: IND-TYP-072
-  name: Money laundering-as-a-service (MLaaS) infrastructure reused to facilitate sanctions circumvention
-  description: A specialised money laundering network combining licit and illicit corporate structures,
-    professional enablers, informal value transfer systems and crypto rails is observed servicing both
-    predicate-crime laundering and sanctions circumvention flows through shared company-formation, transaction-execution
-    and asset-management infrastructure.
+  name: 'Money laundering-as-a-service (MLaaS) infrastructure reused to facilitate sanctions circumvention'
+  description: 'A specialised money laundering network combining licit and illicit corporate structures, professional enablers, informal value transfer systems and crypto rails is observed servicing both predicate-crime laundering and sanctions circumvention flows through shared company-formation, transaction-execution and asset-management infrastructure.'
   category: typology_specific
   severity: high
   detection_type:
@@ -1327,9 +1311,7 @@ indicators:
   - corporate_registry
   - sanctions_screening_alerts
   - cross_channel_logs
-  false_positive_notes: Multi-jurisdictional trading groups and corporate service providers legitimately
-    serve diverse clients across sectors; focus on shared control links to designated parties, opaque
-    parallel settlement and unexplained mixing of flows.
+  false_positive_notes: 'Multi-jurisdictional trading groups and corporate service providers legitimately serve diverse clients across sectors; focus on shared control links to designated parties, opaque parallel settlement and unexplained mixing of flows.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -1343,24 +1325,21 @@ indicators:
     source_type: law_enforcement
     publication: 'Beyond money laundering: the evolving architecture of criminal finances (EFECTA 2026)'
     url: https://www.europol.europa.eu/cms/sites/default/files/documents/Beyond-money-laundering-criminal-finances-europol-2026.pdf
-    published: 2026-12
+    published: '2026-12'
     retrieved: '2026-12-22'
-    excerpt: Corporate, trade, banking or crypto infrastructures used by ML networks thus become shared
-      resources of the underground criminal world.
+    excerpt: 'Corporate, trade, banking or crypto infrastructures used by ML networks thus become shared resources of the underground criminal world.'
     extraction_confidence: medium
   - source_id: SRC-EUROPOL
     authority: Europol (IOCTA and threat assessments)
     source_type: law_enforcement
-    publication: 'Beyond money laundering: Europol exposes the financial architecture of organised crime
-      (EFECTA 2026)'
+    publication: 'Beyond money laundering: Europol exposes the financial architecture of organised crime (EFECTA 2026)'
     url: https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime
     published: '2026-12-16'
     retrieved: '2026-12-21'
     snapshot:
       sha256: 861c2e14307e7c6bb70c11f2b1fc681bace5a1d2a798473a1c3a3a305f53a246
       of: extracted_text
-    excerpt: Money laundering networks are also leveraging their tools to facilitate sanctions circumvention,
-      particularly in relation to Russia’s war of aggression against Ukraine.
+    excerpt: 'Money laundering networks are also leveraging their tools to facilitate sanctions circumvention, particularly in relation to Russia’s war of aggression against Ukraine.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -1370,11 +1349,8 @@ indicators:
     decided: null
   added_in: 2026-12-21-scan
 - id: IND-TYP-073
-  name: Fake cryptocurrency escrow platform targeting holders of devalued digital tokens
-  description: Holders of devalued digital tokens are approached through social engineering to sell their
-    holdings via a fraudulent escrow platform; victims transfer cryptocurrency after receiving falsified
-    proof of payment and are then asked to pay additional fees or provide personal information before
-    funds can be released.
+  name: 'Fake cryptocurrency escrow platform targeting holders of devalued digital tokens'
+  description: 'Holders of devalued digital tokens are approached through social engineering to sell their holdings via a fraudulent escrow platform; victims transfer cryptocurrency after receiving falsified proof of payment and are then asked to pay additional fees or provide personal information before funds can be released.'
   category: typology_specific
   severity: high
   detection_type:
@@ -1385,34 +1361,30 @@ indicators:
   - blockchain_analytics
   - customer_complaints
   - threat_intel
-  false_positive_notes: Legitimate OTC desks and regulated escrow services exist for digital asset sales;
-    check platform registration, independent reviews, and whether upfront release fees are demanded.
+  false_positive_notes: 'Legitimate OTC desks and regulated escrow services exist for digital asset sales; check platform registration, independent reviews, and whether upfront release fees are demanded.'
   status: draft
   provenance: ai_drafted
   evidence_basis: case_study
   confidence: unassessed
   taxonomy_nodes:
   - fraud/FR-ADV
-  - fraud/FR-RECOV
   evidence:
   - source_id: SRC-INTERPOL
     authority: INTERPOL
     source_type: law_enforcement
-    publication: International effort to tackle financial crime seizes USD 142 million in assets
+    publication: 'International effort to tackle financial crime seizes USD 142 million in assets'
     url: https://www.interpol.int/en/News-and-Events/News/2026/International-effort-to-tackle-financial-crime-seizes-USD-142-million-in-assets
     published: '2026-12-21'
     retrieved: '2026-12-28'
     snapshot:
       sha256: 492a880b2bf6556255d9464478a1501f03277dc9a453daae182781f54fc5efb8
       of: extracted_text
+    excerpt: 'Investigators in Nigeria also uncovered a cryptocurrency escrow scam targeting holders of devalued digital tokens. The fraud method, later disseminated through an INTERPOL Purple Notice issued by NCB Abuja, involved criminals using social engineering techniques to identify victims and entice them to sell their holdings through fake escrow platforms under their control. Victims transferred their cryptocurrency after receiving falsified proof of payment and were then asked to pay additional fees or provide personal information before funds could be released, leading to financial losses and data theft.'
     extraction_confidence: high
-    excerpt: Victims transferred their cryptocurrency after receiving falsified proof of payment and were
-      then asked to pay additional fees or provide personal information before funds could be released,
-      leading to financial losses and data theft.
   review:
     state: unreviewed
     workflow: maker_checker_pending
     maker: null
     checker: null
     decided: null
-  added_in: 2026-12-27-scan
+  added_in: 2026-12-27-ingest

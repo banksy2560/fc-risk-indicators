@@ -75,12 +75,11 @@ indicators:
   - source_id: SRC-FINCEN
     authority: FinCEN (US Treasury)
     source_type: fiu
-    publication: FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border
-      Associated with Mexico-Based Cartels (FIN-2026-Alert003)
+    publication: 'FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003)'
     url: https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf
     published: '2026-06-30'
     retrieved: '2026-12-22'
-    excerpt: that is connected to huachicol-related activities according to U.S. or Mexican media reporting.
+    excerpt: 'that is connected to huachicol-related activities according to U.S. or Mexican media reporting.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -283,15 +282,14 @@ indicators:
   - source_id: SRC-AUSTRAC
     authority: AUSTRAC, incl. Fintel Alliance financial crime guides
     source_type: fiu
-    publication: Your reporting makes a real world of difference
+    publication: 'Your reporting makes a real world of difference'
     url: https://www.austrac.gov.au/news-and-media/article/your-reporting-makes-real-world-difference
     published: '2026-12-15'
     retrieved: '2026-12-21'
     snapshot:
       sha256: 92853e32905087b9ea4dc807dc7bd7ea70d099a2656125155b53a7c9ab725df4
       of: extracted_text
-    excerpt: our analysis of reports from a regulated payment platform identified businesses whose revenue
-      didn’t match their stated business models.
+    excerpt: 'our analysis of reports from a regulated payment platform identified businesses whose revenue didn’t match their stated business models.'
     extraction_confidence: high
   review:
     state: unreviewed
@@ -1060,11 +1058,9 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-11-27-scan
-- id: IND-CUS-057
-  name: Transferee of formerly designated property lacks relevant experience or apparent business purpose
-  description: Property previously held by a designated person is transferred without an apparent business
-    purpose, or to an individual who has little or no relevant experience or expertise with respect to
-    the transferred property.
+- id: IND-CUS-058
+  name: 'Transfer of a designated person''s former property with no apparent business purpose, or to someone without relevant experience'
+  description: 'Property previously held by a designated person is transferred without an apparent business purpose, or to an individual who has little or no relevant experience or expertise with respect to that property.'
   category: customer
   severity: medium
   detection_type:
@@ -1074,8 +1070,7 @@ indicators:
   - kyc_file
   - corporate_registry
   - source_of_wealth
-  false_positive_notes: Passive investors or heirs may acquire specialised assets legitimately and appoint
-    independent professional managers; assess the transferee's independence and funding source.
+  false_positive_notes: 'Passive investors or heirs may acquire specialised assets legitimately and appoint independent professional managers; assess the transferee''s independence and funding source.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -1093,15 +1088,12 @@ indicators:
     snapshot:
       sha256: eaf0f85992ad86b5e8707d8ee961e691f4e0be4cfbc2469ef25237bb04bd315e
       of: pdf_bytes
+    excerpt: 'Transfers lacking apparent business purpose may indicate an attempt to obfuscate a blocked person’s continued interest in property. Likewise, transfers to an individual with little or no relevant experience or expertise with respect to the transferred property may be evidence of a sham transaction.'
     extraction_confidence: high
-    excerpt: Transfers lacking apparent business purpose may indicate an attempt to obfuscate a blocked
-      person’s continued interest in property. Likewise, transfers to an individual with little or no
-      relevant experience or expertise with respect to the transferred property may be evidence of a sham
-      transaction.
   review:
     state: unreviewed
     workflow: maker_checker_pending
     maker: null
     checker: null
     decided: null
-  added_in: 2026-12-27-scan
+  added_in: 2026-12-27-ingest

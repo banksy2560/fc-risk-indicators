@@ -195,7 +195,7 @@ function typologyMore(d) {
   const cn = d.cn, dims = ['ch', 'rl', 'sg', 'pr'].filter(s => d.e[s].length).map(s => '<h4>' + esc(lab.dim[s]) + '</h4>' + tags(d.e[s], lab.tag[s])).join('');
   return '<div class="cols"><section><h2>Sources</h2>' + (d.src.length ? '<ul class="src">' + d.src.map(s => '<li>' + (s.u ? '<a href="' + esc(s.u) + '" rel="noopener">' + esc(s.t) + '</a>' : esc(s.t)) + ' <span class="' + FC.tagCls(s.g) + '">' + esc(s.g) + '</span></li>').join('') + '</ul>' : '<p>No sources listed.</p>') +
     '<p class="quiet">No human has confirmed any citation. <a href="/about#citations">What the tags mean</a></p></section>' +
-    '<section><h2>Where it typically shows up <span class="illus">AI-inferred</span></h2>' + (d.st.length || d.sc.length ? '<h4>Stage and sectors</h4>' + tags(d.st.concat(d.sc), lab.sec) : '') + dims +
+    '<section><h2>Where it typically shows up <span class="illus">AI-inferred</span></h2>' + (d.st.length || d.sc.length ? '<h4>Stage and sectors</h4>' + tags(d.st.map(s => s[0].toUpperCase() + s.slice(1)).concat(d.sc), lab.sec) : '') + dims +
     '<h4>Consumer bank</h4>' + (cn.r ? d.x ? '<p>Applies across all products.</p>' : tags(cn.p.map(p => lab.cp[p]).concat(cn.c.map(c => lab.cc[c]))) : '<p>Not flagged as relevant to a consumer bank.</p>') +
     (d.rat ? '<p>' + esc(d.rat) + '</p>' : '') + '<p class="quiet">Not any institution’s assessed exposure.</p></section></div>';
 }
@@ -235,7 +235,7 @@ async function render(moved) {
     try { d = await FC.getJSON('/data/t/' + S.id + '.json'); } catch (e) { if (my === tok) fail(); return; }
     if (my !== tok) return;
     cur = Object.assign({}, d, { ind: d.ind.slice().sort((a, b) => SEV[a.s] - SEV[b.s] || a.n.localeCompare(b.n)) });
-    panel.innerHTML = crumbs(back(), [lab.dom[d.d], url({ v: 'dom', id: d.d })]) + '<h1 class="pagetitle" dir="auto">' + esc(d.n) + '</h1><p class="did">' + esc(d.id) + '</p><p class="lede">' + esc(d.ds) + '</p>' + box() + bankTag() + acts(true) + hint + '<div id="read" class="detail" aria-live="polite"></div>';
+    panel.innerHTML = crumbs(back(), [lab.dom[d.d], url({ v: 'dom', id: d.d })]) + kick('t', d.id) + '<h1 class="pagetitle" dir="auto">' + esc(d.n) + '</h1><p class="lede">' + esc(d.ds) + '</p>' + box() + bankTag() + acts(true) + hint + '<div id="read" class="detail" aria-live="polite"></div>';
     under.innerHTML = typologyMore(d);
     if (phone.matches) cards.innerHTML = cur.ind.map(i => card(i, d.id)).join('');
   } else if (S.v === 'i' || S.v === 'c') {

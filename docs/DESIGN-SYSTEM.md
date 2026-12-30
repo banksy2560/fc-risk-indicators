@@ -1,6 +1,6 @@
 # Design system
 
-How the site looks and behaves, and why. One spacing scale, one type scale, one set of widths, used by every page and component. It draws on six published systems, read on 24 December 2026. Apple's Human Interface Guidelines (HIG) decide usability and accessibility. The other five were compared for spacing, grid, type and responsive layout. On 27 December 2026 the look was rebuilt around the flow: new colours, fonts, corners and page width. The spacing scale, breakpoints and 44px targets did not change.
+How the site looks and behaves, and why. One spacing scale, one type scale, one set of widths, used by every page and component. It draws on six published systems, read on 24 December 2026. Apple's Human Interface Guidelines (HIG) decide usability and accessibility. The other five were compared for spacing, grid, type and responsive layout. On 27 December 2026 the look was rebuilt around the flow: new colours, fonts, corners and page width. On 30 December corners were sorted into sizes and leftover decoration was removed. The spacing scale, breakpoints and 44px targets did not change.
 
 - [`app.css`](../tools/site_src/assets/app.css) holds the tokens and components. A page may name a stylesheet of its own, which may use the tokens but not define any.
 - `python3 tools/check_design.py` fails on any value outside these rules, and on any token below whose value differs from the stylesheet.
@@ -108,14 +108,15 @@ The heading level decides the style: h1 page, h2 title 2, h3 title 3, h4 body st
 | Token | Value | Use |
 |---|---|---|
 | `--radius-sm` | `6px` | Tags and key names |
-| `--radius` | `12px` | Buttons, fields, notices, list rows |
-| `--radius-lg` | `16px` | Panels, popovers, the sheet |
-| `--radius-full` | `999px` | Chips that can be pressed, the current page in the header, progress bar |
+| `--radius` | `8px` | Buttons, fields, links in the header, list rows, grid cells |
+| `--radius-md` | `12px` | Cards, option tiles, notices, popovers, the tab bar, the 56px question box |
+| `--radius-lg` | `16px` | Panels, the sheet, the results bar on a phone |
+| `--radius-full` | `999px` | Chips that can be pressed, step numbers, radio buttons, progress bar |
 | `--page` | `90rem` | Container, margins included |
 | `--measure` | `34em` | Longest line of text |
 | `--tap` | `44px` | Least height and width of anything pressed, and the height of fields |
 
-A row inside a panel has 12px corners and sits 4px in from the panel's 16px corners, so the curves run parallel.
+Corners grow with the size of the thing. A nested corner is the outer one less the inset, so the curves run parallel: 8px rows sit 4px inside a 12px popover, the 8px arrow button 4px inside the 12px question box, and 8px buttons 8px inside the 16px results bar.
 
 | Width | Margin | Header | Layout |
 |---|---|---|---|
@@ -178,12 +179,15 @@ One thing loops: the small marks that run along the streams, because direction i
 ## Components
 
 - **Buttons.** Three looks at one height: accent fill for the likeliest action, outline for the rest, plain text for lesser actions. One filled button in a view, as Apple advises using style and not size to mark the preferred choice.
+- **Tick boxes and radio buttons.** 20px, drawn in the site's colours: an accent fill with a tick or a dot. Print and forced colours use the browser's own.
 - **Fields and menus.** 44px high, so a field and a button in one row line up. Always a visible label; the placeholder is only an example.
 - **Tags and filter chips.** Tags state a fact, have 6px corners and cannot be pressed. Chips can, and are pill shaped.
 - **Lists.** Rows have 8 by 12 padding and touch each other, so there is no dead gap between targets.
 - **Details.** In the panel beside the flow from 1200px. Under that, a sheet from the bottom with a grabber, a Close button and swipe to dismiss.
 - **The flow.** Columns of bars joined by streams, drawn by `stream.js`. Every name is a real link or button, 44px high, with one tab stop a column and arrow keys inside it. A name never overlaps another: heights are measured before the streams are placed. A column of more than 22 names folds after 20.
+- **Header.** The page colour, solid, so the streams do not show through it. A hairline appears once something scrolls under it.
 - **Notices.** Warm tint, 12px corners. The draft notice shows on every page.
+- **Decoration.** A gradient is allowed only where it shows position in the chain (the streams, the mark) or a scale (the grid's key). No glow, no blur, and one light shadow, on things that float. The coral and blue of the flow are never used to mean good, bad, yes or no.
 
 ## Changing something
 

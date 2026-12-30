@@ -111,7 +111,7 @@ FC.stream = function (host, opt) {
         const st = n.el.style, lw = M.cols[n.c].lw;
         st.height = Math.max(44, Math.min(n.h, n.min)) + 'px'; st.top = (n.y + n.h / 2 - Math.max(44, Math.min(n.h, n.min)) / 2) + 'px';
         st.left = (M.cols[n.c].side === 'l' ? n.x - lw - 8 : n.x + BAR + 4) + 'px';
-        if (n.ge) { n.ge.style.left = n.x + 'px'; n.ge.style.top = (n.y - 24) + 'px'; }
+        if (n.ge) { n.ge.style.left = (n.x - 4) + 'px'; n.ge.style.top = (n.y - 24) + 'px'; }
       }
     }
     heads.innerHTML = M.cols.map(c => c.head ? '<span>' + esc(c.head) + '</span>' : '').join('');

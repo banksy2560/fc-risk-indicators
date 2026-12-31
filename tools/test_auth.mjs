@@ -121,7 +121,7 @@ const siteServer = http.createServer(async (req, res) => {
 
 export async function start(port) {
   process.env.WORKOS_API_URL = 'http://127.0.0.1:' + await listen(workosServer);
-  Object.assign(process.env, { WORKOS_API_KEY: 'test-key', WORKOS_CLIENT_ID: 'client_test', OWNER_EMAIL: 'owner@example.com', SESSION_SECRET: 'only-for-tests-0123456789-0123456789' });
+  Object.assign(process.env, { WORKOS_API_KEY: 'test-key', WORKOS_CLIENT_ID: 'client_test', OWNER_EMAIL: 'owner@example.com' });
   proxy = (await import('../site/proxy.js')).default;
   api = (await import('../site/api/auth/[action].js')).default;
   return 'http://localhost:' + await listen(siteServer, port);

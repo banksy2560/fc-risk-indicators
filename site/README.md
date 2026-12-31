@@ -52,7 +52,7 @@ Import the repo, set Root Directory to `site`, Framework Preset "Other", no buil
 ## Accounts
 Nobody sees a page or a data file without signing in. `proxy.js` runs before every request; what is open is listed at its top. The accounts are kept by [WorkOS](https://workos.com/docs/authkit), called from `api/auth/[action].js` without a package.
 
-Set on Vercel, never in the repository: `WORKOS_API_KEY`, `WORKOS_CLIENT_ID`, `SESSION_SECRET` (32 or more random characters) and `OWNER_EMAIL` (the account that sees People). Changing `SESSION_SECRET` signs everyone out. In WorkOS, set the password reset address to `/reset` on this site.
+Set on Vercel, never in the repository: `WORKOS_API_KEY`, `WORKOS_CLIENT_ID` and `OWNER_EMAIL` (the account that sees People). A new API key signs everyone out. In WorkOS, set the password reset address to `/reset` on this site.
 
 `/account` shows a visitor who they are signed in as. The owner also sees everyone with an account, their sign-in times over the last 90 days, and a button to remove or restore access.
 

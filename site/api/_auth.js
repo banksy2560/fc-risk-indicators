@@ -1,7 +1,7 @@
 /* Accounts: the parts shared by the gate (proxy.js) and the sign-in endpoint (api/auth/[action].js).
    WorkOS keeps the accounts, the passwords and the emails. Nothing here stores or logs a password.
-   Needs four environment variables on Vercel, never in the repository:
-   WORKOS_API_KEY, WORKOS_CLIENT_ID, SESSION_SECRET (32 or more random characters) and OWNER_EMAIL. */
+   Needs three environment variables on Vercel, never in the repository:
+   WORKOS_API_KEY (the only secret), WORKOS_CLIENT_ID and OWNER_EMAIL. */
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 export const SESSION = '__Host-fc_session';
@@ -15,7 +15,7 @@ export class ServiceError extends Error {
 
 const env = name => {
   const v = process.env[name];
-  if (!v || (name === 'SESSION_SECRET' && v.length < 32)) throw new Error(name + ' is missing or too short');
+  if (!v) throw new Error(name + ' is missing');
   return v;
 };
 
@@ -42,7 +42,8 @@ export const getUser = id => workos('GET', '/user_management/users/' + encodeURI
 export const setMetadata = (id, metadata) => workos('PUT', '/user_management/users/' + encodeURIComponent(id), { metadata });
 
 /* ---------- the session cookie: who signed in and when, signed so that it cannot be changed or made up ---------- */
-const sign = text => createHmac('sha256', env('SESSION_SECRET')).update('session.' + text).digest('base64url');
+/* the signing key is made from the API key, so there is one secret to look after; a new API key signs everyone out */
+const sign = text => createHmac('sha256', createHmac('sha256', env('WORKOS_API_KEY')).update('fc-session-v1').digest()).update(text).digest('base64url');
 
 export function makeSession(userId, now = Date.now()) {
   const body = Buffer.from(JSON.stringify({ u: userId, t: now })).toString('base64url');

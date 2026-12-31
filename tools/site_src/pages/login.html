@@ -1,0 +1,24 @@
+<!--
+title: Sign in | FC Risk Indicators
+description: Sign in to FC Risk Indicators, a catalogue that links financial crime typologies to red flags and controls.
+nav: none
+noindex: yes
+signedout: yes
+styles: auth.css
+scripts: auth.js
+-->
+<div class="wrap auth">
+<div class="authbox">
+<h1 class="pagetitle">Sign in</h1>
+<p class="authnote" id="note" role="status" hidden></p>
+<form method="post" action="/api/auth/login" data-auth="login" novalidate>
+ <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+ <div class="field"><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="current-password" required></div>
+ <label class="chk"><input type="checkbox" data-show> Show password</label>
+ <p class="autherr" id="err" role="alert"></p>
+ <button class="btn pri" type="submit">Sign in</button>
+</form>
+<nav class="authlinks" aria-label="Account help"><a href="/signup" data-keep>Create an account</a><a href="/reset">Forgot your password?</a></nav>
+<noscript><p class="notice">Signing in needs JavaScript. Turn it on in your browser, then load this page again.</p></noscript>
+</div>
+{{GATE}}</div>

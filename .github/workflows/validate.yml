@@ -41,6 +41,9 @@ jobs:
       - name: Check the styles against the design system
         run: python tools/check_design.py
 
+      - name: Check the sign-in gate and accounts against a stand-in service
+        run: node --test tools/test_auth.mjs
+
       - name: Use the site in a browser at phone and desktop size
         run: python tools/check_site.py --shots "$RUNNER_TEMP/site-screenshots"
 

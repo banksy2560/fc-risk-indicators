@@ -21,8 +21,11 @@ document.addEventListener('pointerdown', () => setIn('ptr'), true);
 /* true when motion should run at all (CSS reduces it to opacity-only fades under prefers-reduced-motion) */
 FC.motionOK = () => document.documentElement.dataset.motion !== 'off' && FC.input !== 'kbd';
 
+/* the sign-in has ended: go and sign in, then come back to this address */
+FC.signIn = () => location.assign('/login?next=' + encodeURIComponent(location.pathname + location.search + location.hash));
 const cache = {};
 FC.getJSON = path => cache[path] || (cache[path] = fetch(path + '?v=' + window.FC_V).then(r => {
+  if (r.status === 401) { FC.signIn(); return new Promise(() => {}); }
   if (!r.ok) throw new Error(path + ' ' + r.status); return r.json();
 }).catch(e => { delete cache[path]; throw e; }));
 FC.fail = () => { const n = $('#nofetch'); if (n) n.hidden = false; const l = $('.loading'); if (l) l.remove(); };

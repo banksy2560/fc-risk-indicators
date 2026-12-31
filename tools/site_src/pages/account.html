@@ -1,0 +1,21 @@
+<!--
+title: Your account | FC Risk Indicators
+description: Who you are signed in as, what the site keeps about you, and how to sign out.
+nav: account
+noindex: yes
+styles: auth.css
+scripts: account.js
+-->
+<div class="wrap account">
+<header class="acc-head">
+<h1 class="pagetitle">Your account</h1>
+<p class="lede" id="who"><span class="loading">Loading your account</span></p>
+<p class="acts"><button type="button" class="btn" id="signout">Sign out</button></p>
+<p class="caption">The site keeps your name, your email address and the times you sign in, so its owner can see who uses it.</p>
+</header>
+<section class="people" id="people" aria-labelledby="people-h" hidden>
+<h2 id="people-h">People</h2>
+<p class="caption" id="people-sum" role="status"></p>
+<ul class="peoplelist" id="people-list"></ul>
+</section>
+</div>

@@ -386,6 +386,11 @@ class Checks:
 
         page.open("/about")
         self.settled("about", "about")
+        for path, name in (("/login", "sign in"), ("/signup", "sign up"), ("/verify", "email code"), ("/reset", "password reset")):
+            page.open(path)
+            self.settled(name, path[1:])
+            self.expect(name, "leads only to pages open to someone signed out", page.js("""[...document.querySelectorAll('a[href^="/"]')]
+              .filter(a => a.getClientRects().length).every(a => ['/', '/login', '/signup', '/reset'].includes(a.getAttribute('href')))"""))
         page.open("/no-such-page")
         self.expect("missing page", "returns 404", page.statuses.get(page.base + "/no-such-page") == 404)
         self.expect("missing page", "says so", page.js("document.querySelector('h1')?.innerText === 'Page not found'"))
@@ -413,7 +418,7 @@ def check_widths(page):
     for width in WIDTHS:
         page.send("Emulation.setDeviceMetricsOverride", width=width, height=900, deviceScaleFactor=1, mobile=False)
         for path, ready in (("/", "window.FC_READY"), ("/browse#d=fraud", "window.FC_READY"), ("/browse#ML-MULE", "window.FC_READY"), ("/browse#q=cash%20deposits", "window.FC_READY"),
-                            ("/product", "!!document.querySelector('#steps input')"), ("/about", "true"), ("/no-such-page", "true")):
+                            ("/product", "!!document.querySelector('#steps input')"), ("/about", "true"), ("/login", "true"), ("/signup", "true"), ("/account", "true"), ("/no-such-page", "true")):
             page.open(path)
             if not page.until(ready):
                 failed.append(f"{width}px {path}: did not finish loading")
@@ -430,7 +435,7 @@ def check_widths(page):
 
 def main():
     parser = argparse.ArgumentParser(description="Check the built site in a real browser.")
-    parser.add_argument("--base-url", help="check a deployed copy at this address instead of site/")
+    parser.add_argument("--base-url", help="check a deployed copy at this address instead of site/; one behind the sign-in gate shows only the sign-in pages")
     parser.add_argument("--shots", type=pathlib.Path, metavar="DIR", help="save a screenshot of each page here")
     parser.add_argument("--only", choices=("phone", "desktop", "widths"), help="run one part, so the parts can run side by side")
     args = parser.parse_args()

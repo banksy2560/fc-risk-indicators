@@ -17,12 +17,15 @@ python3 tools/check_links.py .            # sources: 0 dead links
 python3 tools/build_index.py .
 python3 tools/build_site.py .             # the generated build/ and site/
 python3 tools/check_design.py             # styles: 0 problems
+node --test tools/test_auth.mjs           # sign-in gate and accounts: 0 failures
 python3 tools/check_site.py --shots /tmp/shots
 ```
 
 The Validate workflow runs the same checks and also fails if `build/` or `site/` was not regenerated, so commit both with the change that caused them.
 
 `check_site.py` opens the built site in Chrome at 390 px and 1440 px and uses it: the landing page, search, details, deep links, old addresses, broken links, the product mapper, the 404 page and the dark theme. It fails on console errors, third-party requests, sideways scrolling, a control under 44 px and a missing draft notice. It also opens each page either side of every layout width.
+
+`check_site.py` uses `serve_site.py`, which has no gate, so it proves nothing about who can get in. `test_auth.mjs` does: it asks for every page and data file while signed out, then signs up, signs in, resets a password and removes access. It runs the real gate against a stand-in for WorkOS, so it does not prove that the live service answers in the same way.
 
 `check_design.py` reads the styles without a browser and fails on any value that is not in `docs/DESIGN-SYSTEM.md`.
 
@@ -41,7 +44,7 @@ A script cannot tell whether a page is right, only that it works.
 - **No Chrome, or no way to install it:** do not count the browser check as done. Open the pull request as a draft. The Validate workflow runs the check, and its log lists every failure. To look at the pages, download its `site-screenshots` artifact, or open the preview that Vercel publishes for the pull request with a browser tool.
 - **Source sites blocked by the network:** `check_links.py` reports a blocked site as a warning, so "0 dead" with no links marked ok proves nothing. Use the workflow's result.
 
-After a merge, `python3 tools/check_site.py --base-url https://fc-risk-indicators.vercel.app` checks the live site.
+After a merge, check on the live site that `/browse` and `/data/index.json` are closed when signed out (302 and 401), then sign in and use it. `check_site.py --base-url` cannot sign in, so it no longer works there.
 
 ## Report
 

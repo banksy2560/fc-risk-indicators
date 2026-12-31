@@ -1,6 +1,6 @@
 # FC Risk Indicators: static site
 
-Plain static site, no framework and no build step on the host. The generated output in this folder is committed and deployed as is. Two jobs only:
+Static pages behind a sign-in, with no framework and no build step on the host. The generated output in this folder is committed and deployed as is. Two jobs only:
 
 - `/` Front page: the whole catalogue drawn as a flow, from domains through typologies and red flags to controls, with a box for "What are you seeing?". Below it: how to read the flow, the product mapper, draft status, questions, and every typology as a plain list of links. Picking anything moves to `/browse` without a page load. Old catalogue addresses of the form `/#…` and `/?…` are sent on to `/browse` with the hash and query kept (`old-links.js`).
 - `/browse` Catalogue: the same flow, narrowed to what the address says. A domain shows its typologies; a typology shows its red flags and their controls; a red flag or a control shows every typology it belongs to. Pick a name to light its streams and read its details beside the flow, or in a sheet on a phone or tablet. On a phone a small flow stays at the top and follows the red flag being read. "Consumer bank view" (product and channel) narrows it. Copy link and CSV export act on what is displayed. The width of a stream counts links in the draft, never risk, and every flow says so.
@@ -39,7 +39,8 @@ python3 tools/check_site.py          # uses the site in Chrome at phone and desk
 - `data/questionnaire.json` questions, options, example profiles.
 - `assets/<name>.<hash>.<ext>` content-hashed copies of `tools/site_src/assets/*`.
 - `*.html` assembled from `tools/site_src/layout.html` and `tools/site_src/pages/*.html`. `flow-app.html` and `typology-list.html` are shared by `/` and `/browse`. A page can name its own `scripts`, `styles` and `head` scripts in the comment at its top.
-- `sitemap.xml` the public pages (`/`, `/browse`, `/product`, `/about`).
+- `proxy.js`, `api/` and `package.json` the sign-in gate and accounts. Written by hand here, not generated. See [Accounts](#accounts).
+- `sitemap.xml` the main pages (`/`, `/browse`, `/product`, `/about`).
 The build prints the size of each data file. It fails on any unresolved link, any tag value not in `vocab.yaml` (including `consumer_scope`), a question mapping outside its allowed dimensions, or a bad profile. Edit sources in `tools/site_src/`, never the generated files.
 
 ## Caching
@@ -47,6 +48,15 @@ Asset filenames carry a content hash and data URLs carry `?v=<data hash>`, so `/
 
 ## Deploy (Vercel)
 Import the repo, set Root Directory to `site`, Framework Preset "Other", no build command.
+
+## Accounts
+Nobody sees a page or a data file without signing in. `proxy.js` runs before every request; what is open is listed at its top. The accounts are kept by [WorkOS](https://workos.com/docs/authkit), called from `api/auth/[action].js` without a package.
+
+Set on Vercel, never in the repository: `WORKOS_API_KEY`, `WORKOS_CLIENT_ID`, `SESSION_SECRET` (32 or more random characters) and `OWNER_EMAIL` (the account that sees People). Changing `SESSION_SECRET` signs everyone out. In WorkOS, set the password reset address to `/reset` on this site.
+
+`/account` shows a visitor who they are signed in as. The owner also sees everyone with an account, their sign-in times over the last 90 days, and a button to remove or restore access.
+
+`node --test tools/test_auth.mjs` checks all of it against a stand-in. `node tools/test_auth.mjs --serve 8100` serves the gated site with made-up people. `tools/serve_site.py` serves the pages with no gate.
 
 ## Motion
 The flow (`stream.js`) is drawn on a canvas and its small marks keep moving left to right. It has a Pause, remembered in this browser under `fc-motion`, and stops by itself off screen and in a hidden tab. Everything else animates only transform and opacity, once. Keyboard use (arrows, Enter, Esc) never animates. Under `prefers-reduced-motion` the flow is drawn still and only short opacity fades remain. `data-motion="off"` on `<html>` disables motion.

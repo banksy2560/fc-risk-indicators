@@ -11,7 +11,7 @@ Reads controls/, indicators/, typologies/, vocab.yaml and questionnaire/question
   site/data/c/<ID>.json        canonical control detail (same)
   site/data/questionnaire.json questions, options and example profiles, validated against vocab.yaml
   site/assets/<name>.<hash>.<ext>  content-hashed copies of tools/site_src/assets/*
-  site/*.html                  pages assembled from tools/site_src/layout.html + pages/*.html, with flow-app.html and typology-list.html where a page asks for them
+  site/*.html                  pages assembled from tools/site_src/layout.html + pages/*.html, with flow-app.html, typology-list.html and gate.html where a page asks for them
 Needs only pyyaml. Usage: python3 tools/build_site.py [repo_root]
 The questionnaire is built from questionnaire/questions_v2.yaml (consumer-bank scope); the old v1 file is ignored.
 The build exits non-zero on any unresolved link or any tag value that is not in vocab.yaml.
@@ -405,11 +405,11 @@ def main():
         page = layout
         nav = meta.get('nav', '')
         page = re.sub(r' data-nav="([^"]*)"', lambda mm: ' aria-current="page"' if mm.group(1) == nav else '', page)
-        vals = {'{{CANON}}': canon, '{{BASE}}': BASE_URL, '{{TITLE}}': meta['title'], '{{DESC}}': meta['description'], '{{PAGE}}': name, '{{BODYCLASS}}': ' class="at-home"' if name == 'index' else '',
+        vals = {'{{CANON}}': canon, '{{BASE}}': BASE_URL, '{{TITLE}}': meta['title'], '{{DESC}}': meta['description'], '{{PAGE}}': name, '{{BODYCLASS}}': ' class="at-home"' if name == 'index' else ' class="at-signin"' if meta.get('signedout') else '',
                 '{{HEAD}}': tags('head', '<script src="{{ASSET:%s}}"></script>\n'),
                 '{{STYLES}}': tags('styles', '\n<link rel="stylesheet" href="{{ASSET:%s}}">'),
                 '{{SCRIPTS}}': tags('scripts', '<script defer src="{{ASSET:%s}}"></script>\n'),
-                '{{DVER}}': dver, '{{BODY}}': raw[m.end():], '{{FLOW_APP}}': partial('flow-app.html'), '{{TYP_LIST}}': partial('typology-list.html'), '{{H1}}': meta.get('h1', ''), **figures}
+                '{{DVER}}': dver, '{{BODY}}': raw[m.end():], '{{FLOW_APP}}': partial('flow-app.html'), '{{TYP_LIST}}': partial('typology-list.html'), '{{GATE}}': partial('gate.html'), '{{H1}}': meta.get('h1', ''), **figures}
         for _ in range(2):
             for k, v in vals.items():
                 page = page.replace(k, v)

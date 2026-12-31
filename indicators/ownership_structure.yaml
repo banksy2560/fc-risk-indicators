@@ -67,6 +67,36 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - bribery_corruption/BC-KLEPTO
+  - cross_cutting/XC-CUSTOMER
+  - cross_cutting/XC-OWNERSHIP
+  - environmental_crime/EC-FISHING
+  - money_laundering/ML-GATEKEEPER
+  - money_laundering/ML-SHELL
+  - money_laundering/ML-TCSP
+  - sanctions/SANC-OWNERSHIP
+  - tax_evasion/TX-TRANSFERPRICE
+  evidence:
+  - source_id: SRC-OFAC
+    authority: US Treasury OFAC
+    source_type: sanctions_authority
+    publication: 'Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion'
+    url: https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf
+    published: '2026-03-31'
+    retrieved: '2026-12-28'
+    snapshot:
+      sha256: eaf0f85992ad86b5e8707d8ee961e691f4e0be4cfbc2469ef25237bb04bd315e
+      of: pdf_bytes
+    excerpt: 'The presence of unnecessarily complex legal structures without a discernible legitimate purpose—such as certain multi-layered limited liability companies, partnerships, or trusts—may indicate an effort to conceal an ownership interest.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  updated_in: 2026-12-27-ingest
 - id: IND-OWN-003
   name: High-value asset held through opaque vehicle
   description: Property, art, vessels or other valuables are acquired or held via a company, trust or
@@ -504,6 +534,28 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - sanctions/SANC-OWNERSHIP
+  evidence:
+  - source_id: SRC-OFAC
+    authority: US Treasury OFAC
+    source_type: sanctions_authority
+    publication: 'Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion'
+    url: https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf
+    published: '2026-03-31'
+    retrieved: '2026-12-28'
+    snapshot:
+      sha256: eaf0f85992ad86b5e8707d8ee961e691f4e0be4cfbc2469ef25237bb04bd315e
+      of: pdf_bytes
+    excerpt: 'For example, shortly before or after being designated by OFAC, blocked drug kingpins have transferred shares in non-U.S. companies to offshore shell companies; such transfers should raise U.S. sanctions compliance concerns.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  updated_in: 2026-12-27-ingest
 - id: IND-OWN-027
   name: Aggregate designated-party ownership just below the threshold
   description: Several designated parties each hold stakes that together reach but are individually below

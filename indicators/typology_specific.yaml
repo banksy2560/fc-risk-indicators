@@ -1348,3 +1348,43 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-21-scan
+- id: IND-TYP-073
+  name: 'Fake cryptocurrency escrow platform targeting holders of devalued digital tokens'
+  description: 'Holders of devalued digital tokens are approached through social engineering to sell their holdings via a fraudulent escrow platform; victims transfer cryptocurrency after receiving falsified proof of payment and are then asked to pay additional fees or provide personal information before funds can be released.'
+  category: typology_specific
+  severity: high
+  detection_type:
+  - customer_behaviour
+  - external_intel
+  - transaction_monitoring
+  data_sources:
+  - blockchain_analytics
+  - customer_complaints
+  - threat_intel
+  false_positive_notes: 'Legitimate OTC desks and regulated escrow services exist for digital asset sales; check platform registration, independent reviews, and whether upfront release fees are demanded.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: case_study
+  confidence: unassessed
+  taxonomy_nodes:
+  - fraud/FR-ADV
+  evidence:
+  - source_id: SRC-INTERPOL
+    authority: INTERPOL
+    source_type: law_enforcement
+    publication: 'International effort to tackle financial crime seizes USD 142 million in assets'
+    url: https://www.interpol.int/en/News-and-Events/News/2026/International-effort-to-tackle-financial-crime-seizes-USD-142-million-in-assets
+    published: '2026-12-21'
+    retrieved: '2026-12-28'
+    snapshot:
+      sha256: 492a880b2bf6556255d9464478a1501f03277dc9a453daae182781f54fc5efb8
+      of: extracted_text
+    excerpt: 'Investigators in Nigeria also uncovered a cryptocurrency escrow scam targeting holders of devalued digital tokens. The fraud method, later disseminated through an INTERPOL Purple Notice issued by NCB Abuja, involved criminals using social engineering techniques to identify victims and entice them to sell their holdings through fake escrow platforms under their control. Victims transferred their cryptocurrency after receiving falsified proof of payment and were then asked to pay additional fees or provide personal information before funds could be released, leading to financial losses and data theft.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-27-ingest

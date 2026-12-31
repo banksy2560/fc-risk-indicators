@@ -46,6 +46,9 @@ typology:
   - OFSI, UK Financial Sanctions General Guidance (ownership and control section) [replacement suggested,
     unverified]
   - FATF, Guidance on Beneficial Ownership of Legal Persons (2023) [unverified]
+  - 'US Treasury OFAC, Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion (2026-03-31)
+    <https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf> [agent-retrieved
+    2026-12-28]'
   indicators:
   - ref: IND-OWN-026
     legacy_id: SANC-OWNERSHIP-001
@@ -55,6 +58,10 @@ typology:
     controls:
     - CTL-034
     - CTL-031
+    references:
+    - 'US Treasury OFAC, Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion (2026-03-31)
+      <https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf> [agent-retrieved
+      2026-12-28]'
   - ref: IND-OWN-027
     legacy_id: SANC-OWNERSHIP-002
     context: Several designated parties each hold stakes that together reach but are individually below
@@ -81,6 +88,10 @@ typology:
     controls:
     - CTL-028
     - CTL-034
+    references:
+    - 'US Treasury OFAC, Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion (2026-03-31)
+      <https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf> [agent-retrieved
+      2026-12-28]'
   - ref: IND-OWN-002
     legacy_id: SANC-OWNERSHIP-005
     context: Layers across secrecy-prone jurisdictions with trusts or foundations and no clear commercial
@@ -91,6 +102,10 @@ typology:
     controls:
     - CTL-008
     - CTL-005
+    references:
+    - 'US Treasury OFAC, Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion (2026-03-31)
+      <https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf> [agent-retrieved
+      2026-12-28]'
   - ref: IND-TXN-137
     legacy_id: SANC-OWNERSHIP-006
     context: Capital injections, loans or guarantees come from entities linked to a designated party.
@@ -107,6 +122,10 @@ typology:
     controls:
     - CTL-006
     - CTL-036
+    references:
+    - 'US Treasury OFAC, Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion (2026-03-31)
+      <https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf> [agent-retrieved
+      2026-12-28]'
   - ref: IND-OWN-028
     legacy_id: SANC-OWNERSHIP-008
     context: Entities share contact details, advisers or bank accounts with designated persons.
@@ -114,3 +133,38 @@ typology:
     controls:
     - CTL-049
     - CTL-171
+  - ref: IND-TXN-193
+    context: Property in which a blocked person once held an interest changes hands on terms that are not
+      commercially reasonable, for inadequate consideration or not at arm's length. OFAC lists this as a
+      sign that the transfer may be a sham, and says that no single factor is determinative.
+    controls:
+    - CTL-034
+    - CTL-036
+    - CTL-141
+    references:
+    - 'US Treasury OFAC, Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion (2026-03-31)
+      <https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf> [agent-retrieved
+      2026-12-28]'
+  - ref: IND-BEH-140
+    context: A blocked person appears to remain involved in the use, management or disposition of property,
+      directly or through proxies or intermediaries, after purportedly transferring it to a non-blocked
+      party.
+    controls:
+    - CTL-034
+    - CTL-036
+    - CTL-086
+    references:
+    - 'US Treasury OFAC, Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion (2026-03-31)
+      <https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf> [agent-retrieved
+      2026-12-28]'
+  - ref: IND-CUS-058
+    context: Property formerly held by a blocked person is transferred without an apparent business purpose
+      or to an individual lacking relevant experience or expertise with the asset.
+    controls:
+    - CTL-034
+    - CTL-036
+    - CTL-133
+    references:
+    - 'US Treasury OFAC, Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion (2026-03-31)
+      <https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf> [agent-retrieved
+      2026-12-28]'

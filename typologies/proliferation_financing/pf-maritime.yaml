@@ -40,6 +40,8 @@ typology:
     Illicit Shipping and Sanctions Evasion Practices (2020) [corrected, unverified]
   - UN Security Council 1718 Committee Panel of Experts, Final Report (specify year; mandate ended April
     2024) [replacement suggested, unverified]
+  - 'US Treasury OFAC, OFAC Alert: Sanctions Risk of Dealing with Teapot Oil Refineries (2026-04-28) <https://ofac.treasury.gov/system/files/2026-04/20260428_teapot_refinery_alert.pdf>
+    [agent-retrieved 2026-12-28]'
   indicators:
   - ref: IND-TYP-047
     legacy_id: PF-MARITIME-001
@@ -82,6 +84,10 @@ typology:
     - CTL-143
     - CTL-126
     - CTL-142
+    references:
+    - 'US Treasury OFAC, OFAC Alert: Sanctions Risk of Dealing with Teapot Oil Refineries (2026-04-28)
+      <https://ofac.treasury.gov/system/files/2026-04/20260428_teapot_refinery_alert.pdf> [agent-retrieved
+      2026-12-28]'
   - ref: IND-GEO-025
     legacy_id: PF-MARITIME-006
     context: Vessel declares destinations inconsistent with subsequent movements.

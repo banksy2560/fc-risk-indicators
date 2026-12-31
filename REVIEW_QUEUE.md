@@ -87,3 +87,14 @@ Maker/checker pending for the new typology OP-FUELSMUG, 7 new indicators (IND-BE
 ## Data quality
 - Singleton indicators kept original wording and some generic default `detection_type` / `data_sources` / `false_positive_notes`.
 - All citations are unverified (see README).
+
+## Added by weekly scan 2026-12-27 (AI-drafted, unreviewed, sources retrieved)
+Maker/checker pending for 6 new canonical indicators (`IND-TXN-193`, `IND-BEH-140`, `IND-CUS-058`, `IND-CPT-075`, `IND-TXN-194`, `IND-TYP-073`), 6 evidence updates (`IND-OWN-026`, `IND-CPT-052`, `IND-OWN-002`, `IND-BEH-001`, `IND-DOC-056`, `IND-BEH-100`) and 6 new typology links across `SANC-OWNERSHIP`, `SANC-OILCAP` and `FR-ADV`. See [CHANGELOG.md](CHANGELOG.md).
+- `IND-DOC-056`: the "zombie vessels" evidence stays here, because reporting a scrapped vessel's details is a form of the identity spoofing that the entry already covers. Confirm, or split it into its own indicator.
+- `IND-TXN-194`: no typology covers payments to a sanctioned state's maritime bodies. `SANC-OILCAP` is the nearest. Confirm the link, or move it if a better typology is added.
+- `IND-CPT-075` and `IND-TXN-194`: the names leave out the source's country (China and Iran) and place (Shandong Province, Strait of Hormuz). Both are in the link context.
+- `IND-CPT-075`: brokers with a generic stated business purpose are context only. `IND-DOC-046` (generic or inconsistent business activity) could be linked to `SANC-OILCAP` instead.
+- `IND-TYP-073` rests on one INTERPOL media release, which refers to a Purple Notice issued by NCB Abuja. Add FIU or regulator guidance when published.
+- `IND-BEH-100`: the AFP release reports allegations before the courts. `ML-BULKCASH` does not link this indicator and could.
+- `IND-TXN-134` (asset transfers shortly before or after designation) could take the OFAC passage on transfers completed close in time to a designation.
+- OFAC's 2026-12-27 ingest batch included 100 items backfilling 2002-2026 recent actions; triage focused on the 2026 advisories and alerts (Sham Transactions, Teapot Oil Refineries, Strait of Hormuz Passage; Iran FFI notice 2026-10-05 and Cuba alert 2026-09-29 reviewed with no new standalone indicators). HK SFC cybersecurity resilience press release `26PR217` (2026-12-21) was reviewed at press-release level; revisit if the three underlying circulars are ingested directly.

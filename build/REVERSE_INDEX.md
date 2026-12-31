@@ -1,6 +1,6 @@
 # Reverse index (generated, do not edit)
 
-124 typologies, 757 canonical indicators, 179 canonical controls.
+124 typologies, 763 canonical indicators, 179 canonical controls.
 
 ## Most reused controls
 

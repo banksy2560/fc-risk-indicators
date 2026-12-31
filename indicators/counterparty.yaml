@@ -912,6 +912,28 @@ indicators:
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  taxonomy_nodes:
+  - sanctions/SANC-OWNERSHIP
+  evidence:
+  - source_id: SRC-OFAC
+    authority: US Treasury OFAC
+    source_type: sanctions_authority
+    publication: 'Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion'
+    url: https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf
+    published: '2026-03-31'
+    retrieved: '2026-12-28'
+    snapshot:
+      sha256: eaf0f85992ad86b5e8707d8ee961e691f4e0be4cfbc2469ef25237bb04bd315e
+      of: pdf_bytes
+    excerpt: 'Transfers by a blocked person to a family member or close associate can be evidence of a sham transaction. Such family members or close associates may be acting as a proxy, facilitator, money manager, or agent for the blocked person.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  updated_in: 2026-12-27-ingest
 - id: IND-CPT-053
   name: Sender or intermediary with history of message-quality deficiencies
   description: Peer institution frequently sends payments with data gaps.
@@ -1579,3 +1601,43 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-24-briefing
+- id: IND-CPT-075
+  name: 'Transactions with an independent oil refinery that may be handling sanctioned oil'
+  description: 'Transactions involve an independent (''teapot'') oil refinery in a location where there is a heightened risk that the oil comes from a sanctioned country.'
+  category: counterparty
+  severity: high
+  detection_type:
+  - kyc_review
+  - screening
+  - document_review
+  data_sources:
+  - trade_documents
+  - corporate_registry
+  - wire_messages
+  false_positive_notes: 'Independent refineries also handle non-sanctioned crude; verify cargo origin, supply-chain counterparties, and supporting contracts.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - sanctions/SANC-OILCAP
+  evidence:
+  - source_id: SRC-OFAC
+    authority: US Treasury OFAC
+    source_type: sanctions_authority
+    publication: 'OFAC Alert: Sanctions Risk of Dealing with Teapot Oil Refineries'
+    url: https://ofac.treasury.gov/system/files/2026-04/20260428_teapot_refinery_alert.pdf
+    published: '2026-04-28'
+    retrieved: '2026-12-28'
+    snapshot:
+      sha256: 28bbcbccb70e5034e4aeeeded0eeb7d3f75e4e05d11fed504e042774932817fd
+      of: pdf_bytes
+    excerpt: 'U.S. and foreign financial institutions should carefully review any transactions involving China-based teapot refineries, particularly in Shandong Province, given the heightened risk that transactions with these refineries could involve Iranian-origin oil.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-27-ingest

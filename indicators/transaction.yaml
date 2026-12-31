@@ -3851,3 +3851,83 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-24-briefing
+- id: IND-TXN-193
+  name: 'Commercially unreasonable transfer of property formerly held by a designated person'
+  description: 'Property in which a designated person previously held an interest is transferred on terms that are not commercially reasonable, lack adequate consideration, or do not reflect an arm''s-length transaction.'
+  category: transaction
+  severity: high
+  detection_type:
+  - document_review
+  - kyc_review
+  - investigator_judgement
+  data_sources:
+  - contracts
+  - valuation_reports
+  - payment_records
+  false_positive_notes: 'Distressed sales, intra-group restructurings, or estate transfers can occur below market value; assess whether the transfer was between unrelated parties at fair market value in a competitive market.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - sanctions/SANC-OWNERSHIP
+  evidence:
+  - source_id: SRC-OFAC
+    authority: US Treasury OFAC
+    source_type: sanctions_authority
+    publication: 'Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion'
+    url: https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf
+    published: '2026-03-31'
+    retrieved: '2026-12-28'
+    snapshot:
+      sha256: eaf0f85992ad86b5e8707d8ee961e691f4e0be4cfbc2469ef25237bb04bd315e
+      of: pdf_bytes
+    excerpt: 'Transfers of property in which a blocked person once held an interest on terms that are not commercially reasonable, lacking adequate consideration, or otherwise not suggestive of an arm’s length transaction may indicate that the blocked person still retains an interest in the property.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-27-ingest
+- id: IND-TXN-194
+  name: 'Payment to a sanctioned state for safe passage through a strait'
+  description: 'A toll or fee demanded by a sanctioned state or its representatives for safe passage through a strait is paid in fiat currency or digital assets, or takes the form of an offset, informal swap or in-kind payment, such as a nominally charitable donation or a payment to an embassy account.'
+  category: transaction
+  severity: high
+  detection_type:
+  - transaction_monitoring
+  - screening
+  - document_review
+  data_sources:
+  - wire_messages
+  - trade_documents
+  - vessel_databases
+  false_positive_notes: 'Canal, pilotage and port dues are routinely paid to recognised port authorities. Check who the payee is and which route the vessel took.'
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+  - sanctions/SANC-OILCAP
+  evidence:
+  - source_id: SRC-OFAC
+    authority: US Treasury OFAC
+    source_type: sanctions_authority
+    publication: 'OFAC Alert: Sanctions Risks of Iranian Demands for Strait of Hormuz Passage'
+    url: https://ofac.treasury.gov/system/files/2026-08/20260821_hormuz_alert.pdf
+    published: '2026-08-24'
+    retrieved: '2026-12-28'
+    snapshot:
+      sha256: 989e862cc74e137fc1437ab066a9a98c6c7bf6e3c977fac3271b792097e4393e
+      of: pdf_bytes
+    excerpt: 'When demanded, tolls or fees could include various forms of payment, including fiat currency, digital assets, offsets, government-to-government deals, informal swaps, or other in-kind payments, such as nominally charitable donations made to, for example, the Iranian Red Crescent Society, Bonyad Mostazafan, or Iranian embassy accounts. OFAC is warning U.S. and non-U.S. persons about the sanctions risks of making these payments to, or soliciting guarantees from, the Iranian regime for safe passage.'
+    extraction_confidence: high
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2026-12-27-ingest

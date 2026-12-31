@@ -744,6 +744,78 @@ publications:
   status: source_update_only
   indicators: []
   note: 'Press release for the identity-related suspicious activity trend analysis (2019-2025). Account takeover was the fastest-growing fraud typology in that analysis. Cited on FR-ATO, FR-IDT and CY-SYNTHID. The full FTA PDF was not used as the source of new red flags. The press release does not list the operational indicators already held on those typologies.'
+- id: OFAC-2026-SHAM-TX
+  source_id: SRC-OFAC
+  title: 'Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion'
+  url: https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf
+  published: '2026-03-31'
+  retrieved: '2026-12-28'
+  snapshot:
+    sha256: eaf0f85992ad86b5e8707d8ee961e691f4e0be4cfbc2469ef25237bb04bd315e
+    of: pdf_bytes
+  status: extracted
+  indicators:
+  - IND-TXN-193
+  - IND-BEH-140
+  - IND-CUS-058
+  - IND-OWN-026
+  - IND-CPT-052
+  - IND-OWN-002
+  - IND-BEH-001
+  note: 'Linked from OFAC recent action 20260331_33 in ingest/new/2026-12-27.json. Lists seven indicia of sham transactions used to conceal a blocked person''s continuing property interest, and says that none is determinative.'
+- id: OFAC-2026-TEAPOT-OIL
+  source_id: SRC-OFAC
+  title: 'OFAC Alert: Sanctions Risk of Dealing with Teapot Oil Refineries'
+  url: https://ofac.treasury.gov/system/files/2026-04/20260428_teapot_refinery_alert.pdf
+  published: '2026-04-28'
+  retrieved: '2026-12-28'
+  snapshot:
+    sha256: 28bbcbccb70e5034e4aeeeded0eeb7d3f75e4e05d11fed504e042774932817fd
+    of: pdf_bytes
+  status: extracted
+  indicators:
+  - IND-CPT-075
+  - IND-DOC-056
+  note: 'Linked from OFAC recent action 20260428 in ingest/new/2026-12-27.json. Covers teapot oil refineries and ''zombie vessels''. Front companies, generic intermediary brokers and blended or relabelled oil (''Malaysian blend'') are held as context on SANC-OILCAP.'
+- id: OFAC-2026-HORMUZ
+  source_id: SRC-OFAC
+  title: 'OFAC Alert: Sanctions Risks of Iranian Demands for Strait of Hormuz Passage'
+  url: https://ofac.treasury.gov/system/files/2026-08/20260821_hormuz_alert.pdf
+  published: '2026-08-24'
+  retrieved: '2026-12-28'
+  snapshot:
+    sha256: 989e862cc74e137fc1437ab066a9a98c6c7bf6e3c977fac3271b792097e4393e
+    of: pdf_bytes
+  status: extracted
+  indicators:
+  - IND-TXN-194
+  note: 'Updated alert linked from OFAC recent action 20260501 in ingest/new/2026-12-27.json. Covers demands for safe-passage tolls or fees and the forms they could take. The warning on insurance and other services from designated Iranian maritime bodies is held as context on SANC-OILCAP.'
+- id: INTERPOL-2026-HAECHI-VII
+  source_id: SRC-INTERPOL
+  title: 'International effort to tackle financial crime seizes USD 142 million in assets'
+  url: https://www.interpol.int/en/News-and-Events/News/2026/International-effort-to-tackle-financial-crime-seizes-USD-142-million-in-assets
+  published: '2026-12-21'
+  retrieved: '2026-12-28'
+  snapshot:
+    sha256: 492a880b2bf6556255d9464478a1501f03277dc9a453daae182781f54fc5efb8
+    of: extracted_text
+  status: extracted
+  indicators:
+  - IND-TYP-073
+  note: 'Operation HAECHI VII release in ingest/new/2026-12-27.json. Describes a cryptocurrency escrow scam uncovered in Nigeria and later the subject of an INTERPOL Purple Notice.'
+- id: AFP-2026-AVARUS-ML
+  source_id: SRC-AFP
+  title: 'Taskforce Avarus disrupts alleged money laundering syndicate in multi-state investigation'
+  url: https://www.afp.gov.au/news-centre/media-release/taskforce-avarus-disrupts-alleged-money-laundering-syndicate-multi-state
+  published: '2026-12-23'
+  retrieved: '2026-12-28'
+  snapshot:
+    sha256: 72659fda35f2cb2b2654748e88124e1b161b2c8c442988c2478ef1666b3963f7
+    of: extracted_text
+  status: extracted
+  indicators:
+  - IND-BEH-100
+  note: 'Taskforce Avarus media release in ingest/new/2026-12-27.json. Case-study evidence on IND-BEH-100 for the alleged cash collection and delivery only. The release reports allegations before the courts.'
 queue:
 - title: 'Targeting scams: report of the National Anti-Scam Centre on scams data and activity 2025'
   source_id: SRC-NASC

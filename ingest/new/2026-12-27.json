@@ -1,0 +1,1728 @@
+{
+  "date": "2026-12-27",
+  "generated": "2026-12-27T23:31:20Z",
+  "items": [
+    {
+      "source_id": "SRC-ASIC",
+      "authority": "ASIC",
+      "title": "26-325MR CDPP discontinues charges against lawyer in Members Alliance matter",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-325mr-cdpp-discontinues-charges-against-lawyer-in-members-alliance-matter",
+      "published": "2026-12-23",
+      "hash": "1801f5b5b8dbb91aeab8cecc1c3e0db483e79e8721fa5dd278dffb78af9de064",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "5934c03baa383d811a64c910d58ead32d6ec12dee6ce044aaa5b823b12e89594",
+        "of": "response_body",
+        "bytes": 18876
+      }
+    },
+    {
+      "source_id": "SRC-ASIC",
+      "authority": "ASIC",
+      "title": "26-324MR ASIC cancels AFS licence of Sydney Capital Partners",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-324mr-asic-cancels-afs-licence-of-sydney-capital-partners",
+      "published": "2026-12-22",
+      "hash": "e1f09ebecf670a4bd0642fa30ad595590f618f0037ce61eb634157976636f27d",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "5934c03baa383d811a64c910d58ead32d6ec12dee6ce044aaa5b823b12e89594",
+        "of": "response_body",
+        "bytes": 18876
+      }
+    },
+    {
+      "source_id": "SRC-ASIC",
+      "authority": "ASIC",
+      "title": "26-323MR ASIC cancels AFS licence of CFD issuer GFA Capital Markets Ltd",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-323mr-asic-cancels-afs-licence-of-cfd-issuer-gfa-capital-markets-ltd",
+      "published": "2026-12-21",
+      "hash": "884f413ea831c2b7ebfa17de28923a32484bb9b0d9c3886a8637afe49651428a",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "5934c03baa383d811a64c910d58ead32d6ec12dee6ce044aaa5b823b12e89594",
+        "of": "response_body",
+        "bytes": 18876
+      }
+    },
+    {
+      "source_id": "SRC-NCA",
+      "authority": "UK National Crime Agency",
+      "title": "People smugglers sentenced over Dover lorry plot",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/people-smugglers-sentenced-over-dover-lorry-plot",
+      "published": "2026-12-23",
+      "hash": "da1db80a44b3c5fa432c20ce537da14ea96f9ee290baf70136ad007894984416",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "402bd0a784aaf21d6649749ff25103566783febfc61b558c1c5e2ae9dfaf2bdd",
+        "of": "response_body",
+        "bytes": 17593
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "FCA opens investigation into Own Gold Global Limited",
+      "url": "https://www.fca.org.uk/news/press-releases/fca-opens-investigation-own-gold-global-limited",
+      "published": "2026-12-23",
+      "hash": "d3431a1eb65a07ec382ae1583d0ce625eb15d2913db215817a59cc9830c06ee0",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "ef3efe66f597188abda2b9f884923a1d41c9238df1977773a23087932881f12e",
+        "of": "response_body",
+        "bytes": 63455
+      }
+    },
+    {
+      "source_id": "SRC-FCA",
+      "authority": "UK Financial Conduct Authority",
+      "title": "Raymond Fieldhouse pleads guilty to laundering money stolen from over 100 scam victims",
+      "url": "https://www.fca.org.uk/news/press-releases/raymond-fieldhouse-pleads-guilty-laundering-money-stolen-over-100-scam-victims",
+      "published": "2026-12-22",
+      "hash": "b0c02f9ebfafbccc981b611ed72dacc5c052a96b7f7bee73b26b68d64c787baa",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "ef3efe66f597188abda2b9f884923a1d41c9238df1977773a23087932881f12e",
+        "of": "response_body",
+        "bytes": 63455
+      }
+    },
+    {
+      "source_id": "SRC-MAS",
+      "authority": "Monetary Authority of Singapore",
+      "title": "Consumer Price Developments in November 2026",
+      "url": "https://www.mas.gov.sg/news/consumer-price-developments/2026/consumer-price-developments-in-november-2026",
+      "published": "2026-12-23",
+      "hash": "162de4660fa3705532491a776fb105e0fe688f61673046ffd0b58f733dbee98a",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "a7332cbe105fe543d867edaa3bef6ee36518e29d85909f70cc2a0052cf98ce42",
+        "of": "response_body",
+        "bytes": 39499
+      }
+    },
+    {
+      "source_id": "SRC-HKMA",
+      "authority": "Hong Kong Monetary Authority",
+      "title": "Good practices on climate-related disclosures",
+      "url": "https://brdr.hkma.gov.hk/eng/doc-ldg/current/20261223-1-EN",
+      "published": "2026-12-23",
+      "hash": "bbbc9a7c36b418242db01619a50ddb2252d4a51bbd011abc3afc02fc0af99ac9",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "9ef9b08c589b99d940e69e0a6bd9469be0ca129ba44a0a2d8a83cf5f2f1faa84",
+        "of": "response_body",
+        "bytes": 93052
+      }
+    },
+    {
+      "source_id": "SRC-HKMA",
+      "authority": "Hong Kong Monetary Authority",
+      "title": "Gazettal of revised SPM module CA-G-5 “Supervisory Review Process”",
+      "url": "https://brdr.hkma.gov.hk/eng/doc-ldg/current/20261217-6-EN",
+      "published": "2026-12-18",
+      "hash": "9dc27d27bce0a73d1f6d559b07c8aedac670ffdaa81c8a58cbd2dac97bd5d198",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "9ef9b08c589b99d940e69e0a6bd9469be0ca129ba44a0a2d8a83cf5f2f1faa84",
+        "of": "response_body",
+        "bytes": 93052
+      }
+    },
+    {
+      "source_id": "SRC-INTERPOL",
+      "authority": "INTERPOL",
+      "title": "International effort to tackle financial crime seizes USD 142 million in assets",
+      "url": "https://www.interpol.int/en/News-and-Events/News/2026/International-effort-to-tackle-financial-crime-seizes-USD-142-million-in-assets",
+      "published": "2026-12-21",
+      "hash": "eb1d45cbeb2fe267c1072ae8e8cb5455e4254c5a905de43fcfb5c1455faea2e5",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "e18daf2f3427ec121acce729f8bdfb144e91300c975faf0eb23773c4a3ceeeea",
+        "of": "response_body",
+        "bytes": 35695
+      }
+    },
+    {
+      "source_id": "SRC-INTERPOL",
+      "authority": "INTERPOL",
+      "title": "Global wildlife trafficking operation seizes over 60,000 specimens, identifies over 1,000 suspects",
+      "url": "https://www.interpol.int/en/News-and-Events/News/2026/Global-wildlife-trafficking-operation-seizes-over-60-000-specimens-identifies-over-1-000-suspects",
+      "published": "2026-12-16",
+      "hash": "98ae70ae2cc57d3e187c351099514aae043bce98e677b12b1417f91564f6e334",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "e18daf2f3427ec121acce729f8bdfb144e91300c975faf0eb23773c4a3ceeeea",
+        "of": "response_body",
+        "bytes": 35695
+      }
+    },
+    {
+      "source_id": "SRC-INTERPOL",
+      "authority": "INTERPOL",
+      "title": "148 human trafficking victims rescued across Americas",
+      "url": "https://www.interpol.int/en/News-and-Events/News/2026/148-human-trafficking-victims-rescued-across-Americas",
+      "published": "2026-12-10",
+      "hash": "b44bf665e77a4c988c95d5bf82a825f7b1ce5f799741f27ab83e3259839cfee1",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "e18daf2f3427ec121acce729f8bdfb144e91300c975faf0eb23773c4a3ceeeea",
+        "of": "response_body",
+        "bytes": 35695
+      }
+    },
+    {
+      "source_id": "SRC-INTERPOL",
+      "authority": "INTERPOL",
+      "title": "INTERPOL launches the Silver Notice",
+      "url": "https://www.interpol.int/en/News-and-Events/News/2026/INTERPOL-launches-the-Silver-Notice",
+      "published": "2026-12-01",
+      "hash": "af7ea8cfd8bb431543ed7b2939141f8b1dbf3abf4001192c943f0be85318f78d",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "e18daf2f3427ec121acce729f8bdfb144e91300c975faf0eb23773c4a3ceeeea",
+        "of": "response_body",
+        "bytes": 35695
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Designations Removals; Designations Updates; Publication of Iran-related OFAC Alert; Publication of Amended Iran-related Frequently Asked Question",
+      "url": "https://ofac.treasury.gov/recent-actions/20261005",
+      "published": "2026-10-05",
+      "hash": "d82e6e3b9d2bbe96d70a094e3ceebfcc57809f1d768ea66cf0ca0a3d7451b4dd",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Regulatory Amendments; Publication of Cuba Sanctions Regulations; Issuance of New and Amended Cuba-related Frequently Asked Questions; Publication of Cuba-related OFAC Alert",
+      "url": "https://ofac.treasury.gov/recent-actions/20260929_33",
+      "published": "2026-09-29",
+      "hash": "a6d5e7f07f8817fb4e664de167c2e4ed7a73d1a88d7a30fe0803d7e754b67074",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Iran-related Designations; Issuance of Iran-related General License and Frequently Asked Question; Publication of Iran-related OFAC Alert",
+      "url": "https://ofac.treasury.gov/recent-actions/20260501",
+      "published": "2026-05-01",
+      "hash": "1e50c75847e500320b177d7679b025ba84e4dcf60ee2436c16bbb9e9c58d9b3d",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Counter Terrorism Designation; Iran-related Designations; Issuance of Frequently Asked Question; Publication of Iran-related OFAC Alert",
+      "url": "https://ofac.treasury.gov/recent-actions/20260428",
+      "published": "2026-04-28",
+      "hash": "9e54196e416fe246fe554a79f7dd4bd5fc3ff275de0eabd44ed7fb67e33344d1",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion",
+      "url": "https://ofac.treasury.gov/recent-actions/20260331_33",
+      "published": "2026-03-31",
+      "hash": "b9aca6c108de6145851da86915320f7d08b9153a00a0b35469275dcc6ef449de",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Promoting Accountability for Assad and Regional Stabilization Sanctions (PAARSS)-related Designations Updates; Publication of Amended Tri-Seal Advisory: Sanctions and Export Controls Relief for Syria",
+      "url": "https://ofac.treasury.gov/recent-actions/20251223",
+      "published": "2025-12-23",
+      "hash": "3245d51c0c5d8d824afba7749a4d80b1bd214d732132336554ff47e00d645c6e",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Tri-Seal Advisory: Sanctions and Export Controls Relief for Syria",
+      "url": "https://ofac.treasury.gov/recent-actions/20251110",
+      "published": "2025-11-10",
+      "hash": "03d3ed1c67db8a2618adb9421139025f1ad0d775e491540c60f30ce51bf4037c",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "OFAC Basics Video Series - Requesting OFAC Guidance",
+      "url": "https://ofac.treasury.gov/recent-actions/20250523",
+      "published": "2025-05-23",
+      "hash": "b2f006d43cb7975799fa1facc3608b38f68cacbb64c019de309effafff763dff",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Iran-related Designations; Publication of Updated Iran Shipping Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20250416",
+      "published": "2025-04-16",
+      "hash": "2f0277b039a0bb5f82bdb3cfbabc6edef9328c9cd2a8714cf9ec3e7de122ebc7",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Transnational Criminal Organizations Designation; Publication of a Counter Terrorism-related OFAC Alert",
+      "url": "https://ofac.treasury.gov/recent-actions/20250318",
+      "published": "2025-03-18",
+      "hash": "323060a6ad341602bf3ea763a0e18602ee5e9c45870967394eaf61f5d9374579",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Russia-related Designations and Updates; Issuance of Russia-related General Licenses and Frequently Asked Questions; Publication of Russia-related OFAC Alert",
+      "url": "https://ofac.treasury.gov/recent-actions/20241121",
+      "published": "2024-11-21",
+      "hash": "f832be50094ebd6a919da36a76ba13df3774dee9b127827b52425327e0f3c434",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Counter Narcotics Designations and Designations Updates; Sanctions Compliance Guidance for the Maritime Shipping Industry",
+      "url": "https://ofac.treasury.gov/recent-actions/20241031",
+      "published": "2024-10-31",
+      "hash": "bf47425e2c8a64dc40daf13bffdd88472048cbffcd615b62cc9026d64809164c",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Updated Price Cap Coalition Advisory for the Maritime Oil Industry and Related Sectors",
+      "url": "https://ofac.treasury.gov/recent-actions/20241021",
+      "published": "2024-10-21",
+      "hash": "2bc0b2c62a64ba80431a0e7f3ee5173e9d92c0ed4ece03caa3860ede956c8bfd",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Counterterrorism Designations; Publication of Updated Syria Shipping Advisory; Publication of Interim Final Rule to Extend Recordkeeping Requirements; Publication of Request for Public Comments on Information Collected by OFAC",
+      "url": "https://ofac.treasury.gov/recent-actions/20240911",
+      "published": "2024-09-11",
+      "hash": "53c0ad4f8d732c48bd0822f7f745258f2b42f4f8d7bd2acedbfc0f892cda651d",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Russia-related Designations; Issuance of Russia-related General License; Publication of Russian Sanctions Evasion Alert; Publication of Amended Russia-related Frequently Asked Question",
+      "url": "https://ofac.treasury.gov/recent-actions/20240904",
+      "published": "2024-09-04",
+      "hash": "0f11ab1f30df8d5187a1806f485785da7d5980be480666650f2d6a6dffafe350",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "OFAC Guidance on Extension of Statute of Limitations",
+      "url": "https://ofac.treasury.gov/recent-actions/20240722",
+      "published": "2024-07-22",
+      "hash": "e42d2ea922fa79bb8ea43b5f13b7a2831e3903173640ca36ff4802f8f233c966",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Issuance of OFAC Productions Submission Standards guidance",
+      "url": "https://ofac.treasury.gov/recent-actions/20240705",
+      "published": "2024-07-05",
+      "hash": "0a99cfecb15d3923c6e1c8e8f67188dda26715ba14f3f9e8a409775e2f3668d4",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Technical Notice: 403 Errors on Redirect to OFAC Sanctions List Data",
+      "url": "https://ofac.treasury.gov/sdn-list-data-formats-data-schemas/ofac-technical-actions-in-reverse-chronological-order/20240516_44",
+      "published": "2024-05-16",
+      "hash": "8ec9a135c639bb1ca3fb3edc04322291db0a9902c7360d81b10cea97ea1409e4",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Nicaragua-related Designations; Sudan Designations; Policy Alert on Disrupting Irregular Migration: Best Practices in Response to Recent Developments in the Aviation Sector",
+      "url": "https://ofac.treasury.gov/recent-actions/20240515",
+      "published": "2024-05-15",
+      "hash": "b18996bac563b35e421afe6a38561c1b2da2163c9b59d3dce6c36dad05ab6619",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Counter Terrorism Designation; Issuance of Counter Terrorism General License; Sanctions Compliance Guidance for the Provision of Humanitarian-Related Assistance and Critical Commodities to the Yemeni People",
+      "url": "https://ofac.treasury.gov/recent-actions/20240216",
+      "published": "2024-02-16",
+      "hash": "8bac970eba6ce67864c70aaa18bb7bccaf9ea49fa49ed6eb23a504f91f04ca80",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Price Cap Coalition Alert",
+      "url": "https://ofac.treasury.gov/recent-actions/20240201_33",
+      "published": "2024-02-01",
+      "hash": "3b55452417d1bac9d34226d725b203c7784b8ea0ec908df5e2378e4ada08c43c",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Issuance of new Russia-related Executive Order and related Determinations; Issuance of Russia-related General Licenses and Frequently Asked Questions; Publication of Russia-related Compliance Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20231222",
+      "published": "2023-12-22",
+      "hash": "2222dd5bf66ab23ce037ee13608b90b5459f64803d2a7cafa81448e15979ba91",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Updated Guidance on Implementation of the Price Cap Policy for Crude Oil and Petroleum Products of Russian Federation Origin; Russia-related Designations; Counter Narcotics Designations Removals; Issuance of Russia-related General Licenses",
+      "url": "https://ofac.treasury.gov/recent-actions/20231220",
+      "published": "2023-12-20",
+      "hash": "6ac79d6b818bb4f4029798f606e1bc12c0c67bf2bc6b9a9beaf6b65b8eb5f86c",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Sanctions Compliance Guidance for the Provision of Humanitarian Assistance to the Palestinian People",
+      "url": "https://ofac.treasury.gov/recent-actions/20231114",
+      "published": "2023-11-14",
+      "hash": "d21516edeca77f6968e4d41806a5a7eb04b9708486badce83521332e6b32f30d",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Iran-related Designations; Non-Proliferation Designations; Russia-related Designation Update; North Korea Designation Removal; Publication of Iran Ballistic Missile Procurement Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20231018_33",
+      "published": "2023-10-18",
+      "hash": "7500317bdcae1bdf71bd241981c69e1dff5072853c9d0710121ed6c947b10056",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Russia-related Designations; Publication of Maritime Oil Industry Advisory; Issuance of Russia-related General License",
+      "url": "https://ofac.treasury.gov/recent-actions/20231012",
+      "published": "2023-10-12",
+      "hash": "217a5e020e176ad2bcb112e64a07419d860ac59b674f965e87a16bb1a8d1e0e4",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Sanctions Compliance Guidance for the Provision of Humanitarian Assistance to Syria",
+      "url": "https://ofac.treasury.gov/recent-actions/20230808",
+      "published": "2023-08-08",
+      "hash": "55ce214a69d6687ccc22d2b6fc414a6353fbe811265f4decfa9db8f3b310d20a",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Russia-related Designations and Designation Update; Publication of Africa Gold Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20230627_33",
+      "published": "2023-06-27",
+      "hash": "df82fcebf9a55d012acaed038e7964c5cb827d92e9d498004c7b21fa535dfa89",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Guidance to Industry on Iran’s UAV-Related Activities",
+      "url": "https://ofac.treasury.gov/recent-actions/20230609",
+      "published": "2023-06-09",
+      "hash": "abf126d36be16b495a62e2ea3aa020cc0e66ca079ec7a92db3cfdfb5640bed46",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Alert on Possible Evasion of the Russian Oil Price Cap",
+      "url": "https://ofac.treasury.gov/recent-actions/20230417",
+      "published": "2023-04-17",
+      "hash": "0274cc89945bf01d084c05e7acae653900a00fb0d2c9e5fc365c846c0f842b82",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Burma-related Designations; Belarus Designations and Designation Update; Publication of Belarus Sanctions Regulations; Publication of Jet Fuel Alert",
+      "url": "https://ofac.treasury.gov/recent-actions/20230324",
+      "published": "2023-03-24",
+      "hash": "44682a169e6474b9668a553ff22db143d60131f98e1346e11543b777803739f0",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Counter Narcotics and Iran-related Designations; Russia-related Designations Updates; Issuance of Iran-related General License and Guidance; Publication of Fraud Alert",
+      "url": "https://ofac.treasury.gov/recent-actions/20230302",
+      "published": "2023-03-02",
+      "hash": "91838a826555008305be1250f2d54e7fedabb9b192aae7fa07881988adf5acdb",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Supplemental Guidance for the Provision of Humanitarian Assistance",
+      "url": "https://ofac.treasury.gov/recent-actions/20230227",
+      "published": "2023-02-27",
+      "hash": "ffd323e3709b6846e3ee979900bd68279f6f20fd87f31b13158c8dd38c441f0e",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Sanctions Compliance Guidance for Authorized Transactions Related to Earthquake Relief Efforts in Syria",
+      "url": "https://ofac.treasury.gov/recent-actions/20230221",
+      "published": "2023-02-21",
+      "hash": "df800fcc2dab5e19e9548608ffc5bdeb5b7f65ff179ba68382e9a9b719854f2e",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Guidance on Implementation of the Price Cap Policy for Crude Oil and Petroleum Products of Russian Federation Origin; Publication of Russia-related Determinations; Issuance of Russia-related General Licenses",
+      "url": "https://ofac.treasury.gov/recent-actions/20230203_33",
+      "published": "2023-02-03",
+      "hash": "c67fa0ba27cb7f5b7a57afb3d8b4d300cd68d870252df365194fbc84d445895a",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Preliminary Guidance on Implementation of the Price Cap Policy for Petroleum Products of Russian Federation Origin",
+      "url": "https://ofac.treasury.gov/recent-actions/20221230",
+      "published": "2022-12-30",
+      "hash": "434ec91e063147e8b4625b335e4782b47cc635e823044692a2af31cb9b0e315a",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Guidance on Implementation of the Price Cap Policy for Crude Oil of Russian Federation Origin; Publication of Russia-related Determination; Issuance of Russia-related General Licenses",
+      "url": "https://ofac.treasury.gov/recent-actions/20221122",
+      "published": "2022-11-22",
+      "hash": "f2c90b31a3791490e04583d708ab65385d3381aad6645cf3fadcb01e11be66ae",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of a Russia-related Alert: Impact of Sanctions and Export Controls on Russia’s Military-Industrial Complex; Publication of Russia-related Frequently Asked Question",
+      "url": "https://ofac.treasury.gov/recent-actions/20221014",
+      "published": "2022-10-14",
+      "hash": "8c0af046c3382621565184e96457ef7edd5729adf6fb5643d9b4cfd42e9f73a7",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Sanctions Compliance Guidance for Instant Payment Systems; Settlement Agreement between OFAC and Tango Card, Inc.; Issuance of Libyan Sanctions Regulations",
+      "url": "https://ofac.treasury.gov/recent-actions/20220930_33",
+      "published": "2022-09-30",
+      "hash": "b59672e210a295569a0daa6504f1a459155024f6c8377985dcaf3f6c469b76c2",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Preliminary Guidance on Implementation of a Maritime Services Policy and Related Price Exception for Seaborne Russian Oil",
+      "url": "https://ofac.treasury.gov/recent-actions/20220909_33",
+      "published": "2022-09-09",
+      "hash": "35b4ae104b45d3de61861666d6f40339d1d5ebd33510495970a137657765467e",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Sudan Business Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20220523",
+      "published": "2022-05-23",
+      "hash": "02dd721c0fc8f28476b7c8d86e0323083cc51f0ceb3ed53619adfb725003a45f",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of North Korea Information Technology Workers Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20220516",
+      "published": "2022-05-16",
+      "hash": "841ab6a80ed671d98ff7b7f5205de07f5804804dde97eec4ae6f74b5535cb385",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Business Advisory on Heightened Risks Associated with doing Business in Burma",
+      "url": "https://ofac.treasury.gov/recent-actions/20220126",
+      "published": "2022-01-26",
+      "hash": "884f44f7b918d9ee6b78bf1a0292ea2fc7e4f006771ade8a6f14edf49b1575ed",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Cambodia Business Advisory on High-Risk Investments and Interactions",
+      "url": "https://ofac.treasury.gov/recent-actions/20211110_33",
+      "published": "2021-11-10",
+      "hash": "67c002990b5b9b7c142c59870266f3ce992deb16d50316a0039aa08c4729671f",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Sanctions Compliance Guidance for the Virtual Currency Industry and Updated Frequently Asked Questions",
+      "url": "https://ofac.treasury.gov/recent-actions/20211015",
+      "published": "2021-10-15",
+      "hash": "c9ddc2b397b729d73a3043a81fc18465a119422509193ca408ef59745da1009d",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Updated Ransomware Advisory; Cyber-related Designation",
+      "url": "https://ofac.treasury.gov/recent-actions/20210921",
+      "published": "2021-09-21",
+      "hash": "7ed8fdd7cfebdfc65142411388ddebc8d5c453a8e28c8d2ab5be5359f869beaa",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Hong Kong Business Advisory; Hong Kong-related Designations",
+      "url": "https://ofac.treasury.gov/recent-actions/20210716",
+      "published": "2021-07-16",
+      "hash": "9b03e09a65d12e637ec592a6b79755226f3a57ac14842b2befc85c77f5e43676",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Updated Xinjiang Supply Chain Business Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20210713",
+      "published": "2021-07-13",
+      "hash": "07a31b6629c95baa0bbe2b55ba28a49e738711d1965aeb675db3007af820d809",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Art Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20201030",
+      "published": "2020-10-30",
+      "hash": "7c195e12059ffefbf9344e932c524cf3119089d7c357ef496f82627aa06a3025",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Ransomware Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20201001",
+      "published": "2020-10-01",
+      "hash": "ba3223f4ff71e18271db6e47f1cbd1d16025b6f6e4a52c1637a2e93fcc595db5",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "North Korea Ballistic Missile Procurement Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20200901",
+      "published": "2020-09-01",
+      "hash": "22ea833919ac39b01efb90fb0b215291bbfc41e63a4e494f56690f181c3c7cc8",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Issuance of new Sudan Program and Darfur Sanctions Guidance and a related Frequently Asked Question as well as Frequently Asked Questions Updates and Removals",
+      "url": "https://ofac.treasury.gov/recent-actions/20200811",
+      "published": "2020-08-11",
+      "hash": "b48eb65cef5735a433790c2d4bc3f8d0274f5066dd947f138be176bee02b3310",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Xinjiang Supply Chain Business Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20200701",
+      "published": "2020-07-01",
+      "hash": "c18dd1d377a85ee43edb9a5ad2fcb60b967c4122d35f8b71f33c0c3c740954ef",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Guidance to Address Illicit Shipping and Sanctions Evasion Practices",
+      "url": "https://ofac.treasury.gov/recent-actions/20200514",
+      "published": "2020-05-14",
+      "hash": "0d14a72f8612d6ff70bca898bcc18e9d6ae914b8d4d2cf638389780c66211340",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of an Advisory on the Cyber Threat Posed by North Korea",
+      "url": "https://ofac.treasury.gov/recent-actions/20200415",
+      "published": "2020-04-15",
+      "hash": "59596e72093a1b3d205ecf1edd066ca146a8a97b7997b63057c10df422ade8da",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Executive Order Blocking Property of the Government of Venezuela; Issuance of Venezuela-related General Licenses and Frequently Asked Questions; Publication of Guidance on Humanitarian Assistance and Support to the Venezuelan People",
+      "url": "https://ofac.treasury.gov/recent-actions/20190806",
+      "published": "2019-08-06",
+      "hash": "ffe80563befb4fe84a9eadfe0036780d654d9e76e0b76c43fef13a162cd40057",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Iran-related Civil Aviation Industry Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20190723",
+      "published": "2019-07-23",
+      "hash": "800ef58cb59818013d69178e5cda7ddb5a5db8a59d3fb927799c4368654515d8",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Syria Shipping Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20190325",
+      "published": "2019-03-25",
+      "hash": "dc4a1a7701abe2581a3c7e2f2c532263e284772918e5d35fc6244dcefa7e2869",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "​The U.S. Department of Treasury’s Office of Foreign Assets Control (OFAC) Office of Compliance and Enforcement (“OCE”) is issuing OCE’s Data Delivery Standards Guidance",
+      "url": "https://ofac.treasury.gov/recent-actions/20190226",
+      "published": "2019-02-26",
+      "hash": "27f1a20fb3f849eefee5a6e5e238acbe638a1448588c6990b0d89219b261603d",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Settlement Agreement between the U.S. Department of the Treasury's Office of Foreign Assets Control and Cobham Holdings, Inc.",
+      "url": "https://ofac.treasury.gov/recent-issues/20181127_33",
+      "published": "2018-11-27",
+      "hash": "fef4501b491dc679150361d9f0b3e2db590d18df409d18d012eec577a68b7683",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Counter Terrorism Designations and Designation Update; Syria Designations; Publication of Syria Shipping Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20181120",
+      "published": "2018-11-20",
+      "hash": "95703398dea1ce116c1e55e4ab5fcd987c0a74fa9ab6adce18ff8c0c1f697600",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of North Korea Supply Chain Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20180723",
+      "published": "2018-07-23",
+      "hash": "1f12d90c5ce720685a855cc6c70dfd23d17c7c16f6f34d8367404406215cc94a",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "North Korea Designations; Publication of North Korea Vessel Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20180223",
+      "published": "2018-02-23",
+      "hash": "2589891366e1d67d58a49bf42ce0acb612d1ac957aee2f3054be8ee358fa855b",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Ukraine-/Russia-related CAATSA Guidance",
+      "url": "https://ofac.treasury.gov/recent-actions/20171031",
+      "published": "2017-10-31",
+      "hash": "979a1c442e478e1543936b54847be15fe4a6fb6d71e0cbb03ef92a35ae01217d",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Guidance on the Provision of Certain Services Relating to the Requirements of U.S. Sanctions Laws",
+      "url": "https://ofac.treasury.gov/recent-actions/20170112_33",
+      "published": "2017-01-12",
+      "hash": "39ec6d2ffdd15284c4625f3a4408ceca1de45a9b86e28ebb5cfedb8ff7e56ed7",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Guidance on Certain Publishing Activities",
+      "url": "https://ofac.treasury.gov/recent-actions/20161028",
+      "published": "2016-10-28",
+      "hash": "2a1dff7c661cc5ea2a2096f5e2e082947762fc19792ae2cd83d6384553365178",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Issuance of a Finding of Violation to BMO Harris Bank NA and Guidance Regarding False Hit Lists",
+      "url": "https://ofac.treasury.gov/recent-actions/20151021",
+      "published": "2015-10-21",
+      "hash": "ceb4d734edbec4836e61a0992bf379c4f6b801a71694f72ba4e994e16b1b1346",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Issuance of Revised Guidance on the Continuation of Certain Temporary Sanctions Relief Implementing the Joint Plan of Action, as Extended",
+      "url": "https://ofac.treasury.gov/recent-actions/20150807_33",
+      "published": "2015-08-07",
+      "hash": "21a682da73192dfb7a053039c98f0fc88d7f22ef87548b461921f0a6e2e4dddd",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Ukraine-related Designations; Sectoral Sanctions Identifications; Cote d'Ivoire Designation Removals; Issuance of an Important Crimea Sanctions Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20150730",
+      "published": "2015-07-30",
+      "hash": "a3f700b76b3beaa955d409fee7ed4c75066ddfe2ae0aeff92016c5dd45fd3664",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Guidance Related to Travel Between the United States and Cuba",
+      "url": "https://ofac.treasury.gov/recent-actions/20150505",
+      "published": "2015-05-05",
+      "hash": "d3d9692d542a77d80272b4f1764a058528a451daaf98a751827562696626c661",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Publication of Guidance Relating to the April 2, 2015 Announcement of Parameters for a Joint Comprehensive Plan of Action Regarding the Islamic Republic of Iran’s Nuclear Program",
+      "url": "https://ofac.treasury.gov/recent-actions/20150403",
+      "published": "2015-04-03",
+      "hash": "42d2efc6040170bcaeab77432d6062039251c1030929fb383d49103e24d7f0bf",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Issuance of Guidance Related to the Provision of Humanitarian Assistance by Not-For-Profit Non-Governmental Organizations",
+      "url": "https://ofac.treasury.gov/recent-actions/20141017",
+      "published": "2014-10-17",
+      "hash": "3b940c5720a874865b527dfe7b3e9788b9f13e99196d1ee4f95219a2ab8b394c",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Revised Guidance on Entities Owned by Persons Whose Property and Interests in Property are Blocked",
+      "url": "https://ofac.treasury.gov/recent-actions/20140813",
+      "published": "2014-08-13",
+      "hash": "4c76d30c38520e06a6de365869736c5324f8a340420f75e5579e6732b9e0de83",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "OFAC issues Guidance Relating to an Executive Order Authorizing the Implementation of Certain Sanctions Set Forth in the Iran Freedom and Counter-Proliferation Act of 2012 And Additional Sanctions With Respect To Iran",
+      "url": "https://ofac.treasury.gov/recent-actions/20130603",
+      "published": "2013-06-03",
+      "hash": "472d57fe3cc5c6f341b9fd0c330a85de2e0d57fff645352588ca4ea3416c3c63",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Updated Guidance on Submitting Electronic Documents to OFAC Enforcement",
+      "url": "https://ofac.treasury.gov/recent-actions/20130329",
+      "published": "2013-03-29",
+      "hash": "27eb6fd059870932761bb907a42dee8b0c98b2095f255c8e69a1ea7617505817",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "OFAC issues Guidance relating to key provisions of the Iran Threat Reduction and Syria Human Rights Act of 2012; OFAC Issues Clarifying Guidance on Humanitarian Assistance and Related Exports to the Iranian People",
+      "url": "https://ofac.treasury.gov/recent-actions/20130206",
+      "published": "2013-02-06",
+      "hash": "1edf9739b8271d3f243eb8e0c201dfc8864a4b57cd1849a970510a94c8e1b210",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Advisory on the Use of Exchange Houses and Trading Companies to Evade U.S. Economic Sanctions Against Iran​",
+      "url": "https://ofac.treasury.gov/recent-actions/20130110",
+      "published": "2013-01-10",
+      "hash": "691eb0881b06001331be548b45388a1870c8af5eeab17527f34b0d779aaa6c16",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Guidance on Submitting Electronic Documents to OFAC Enforcement",
+      "url": "https://ofac.treasury.gov/recent-actions/20121022",
+      "published": "2012-10-22",
+      "hash": "0febee5fb487826083869665d0427a051da60c85256a2009839d977805fb631e",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Clarifying Guidance on Humanitarian Assistance to Iran",
+      "url": "https://ofac.treasury.gov/recent-actions/20120814_2",
+      "published": "2012-08-14",
+      "hash": "cb6a95f60ba9fc108f77f3e1a513293c8c21ecc0ba2083713e9549b0ed853fb9",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Important Islamic Republic of Iran Shipping Lines (IRISL) Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20120719",
+      "published": "2012-07-19",
+      "hash": "00a01cdaa644c5560637aa901c60df1cf46e1dfd6d3fbfb651ec68ca33840ffe",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Treasury Issues Guidance Concerning National Defense Authorization Act Sanctions on Iran",
+      "url": "https://ofac.treasury.gov/recent-actions/20120214_33",
+      "published": "2012-02-14",
+      "hash": "e28f4c0b11551a41f863cae6ebb13f4703e35713f1e5847539d64c0207c67470",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Cuba Travel Advisory​",
+      "url": "https://ofac.treasury.gov/recent-actions/20110725_33",
+      "published": "2011-07-25",
+      "hash": "e150514a0a3caf70e4b0477b68e6c5208c1f8be4fceccab0b5c0ffcad26c4815",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "OFAC Guidance on the Donations of Food and Medicine to Iran and the Non-Specified Areas of Sudan​",
+      "url": "https://ofac.treasury.gov/recent-actions/20110620_44",
+      "published": "2011-06-20",
+      "hash": "c2b4196f5e888e5e48cff5d3905ca21cac542b089e589d4bf935823ccd1c1c8a",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Guidance on Sudanese Sanctions Regulations​",
+      "url": "https://ofac.treasury.gov/recent-actions/20110412",
+      "published": "2011-04-12",
+      "hash": "7d16ae1ad7b22e5a3c7f4e6a6385d414f94605fcdae82862a5ce84fc284ef00d",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Nonproliferation and Weapons of Mass Destruction Advisory",
+      "url": "https://ofac.treasury.gov/recent-actions/20110331_33",
+      "published": "2011-03-31",
+      "hash": "970b2afe6c5978735094f6a4631af23c18f8747b7c7f0a6abdde23bf33c51333",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Guidance on Executive Order 13536 (Somalia) Annex",
+      "url": "https://ofac.treasury.gov/recent-actions/20101103_33",
+      "published": "2010-11-03",
+      "hash": "5fe48ff17dac993432db95bac509ce898be678e146c8cfc29464a86ff7b08c8e",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Guidance on Imports from Iran",
+      "url": "https://ofac.treasury.gov/recent-actions/20100812",
+      "published": "2010-08-12",
+      "hash": "8f96b1acbf330c232c835f026ad21d560e2050b7c307fbf9754179de7a1016fb",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Updated Licensing Guidance - Attorney Fees / Release of quarterly TSRA report",
+      "url": "https://ofac.treasury.gov/recent-actions/20100722_33",
+      "published": "2010-07-22",
+      "hash": "88ce0d77c86d8e6573b69f493a1b3034dad426a561afb92e3e64ccb4e4b8749f",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Guidance on exporting or reexporting replacements parts",
+      "url": "https://ofac.treasury.gov/recent-actions/20091007",
+      "published": "2009-10-07",
+      "hash": "119ddcae1b63ff2966abb68fef05cdeadc1afa90dd118993330d78422bd7d1f3",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "New Cuban Assets Control Regulations guidance",
+      "url": "https://ofac.treasury.gov/recent-actions/20090318",
+      "published": "2009-03-18",
+      "hash": "d64124698c0cd501e03c5fd6e84abbebd5035bce179975a010d6272fc87a2ce5",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "New Cuba general license and guidance",
+      "url": "https://ofac.treasury.gov/recent-actions/20090311",
+      "published": "2009-03-11",
+      "hash": "1b3431a9b62267b610d29c989b041b71354999daeb70231d5845e4eaf9461198",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "New guidance on certain financial institution obligations",
+      "url": "https://ofac.treasury.gov/recent-actions/20090224",
+      "published": "2009-02-24",
+      "hash": "85a2195e1027d65402900405bd85472bc2c6bd36ca176764a82aebe1f172df14",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Guidance on legal fees",
+      "url": "https://ofac.treasury.gov/recent-actions/20080721",
+      "published": "2008-07-21",
+      "hash": "9ef6048294d64ea81f34390ff2a37f02848c5f0997ea2f8c4fed0fbf1a7606d3",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Guidance on Belarus Sanctions",
+      "url": "https://ofac.treasury.gov/recent-actions/20080306",
+      "published": "2008-03-06",
+      "hash": "d2cf805f98d8b07ee3ccd821df16302eb54aa8e2a34c9cb889213105e730ef93",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Guidance in dealing in blocked property",
+      "url": "https://ofac.treasury.gov/recent-actions/20080214",
+      "published": "2008-02-14",
+      "hash": "2250153aa2adfafca87fd0a2d3e3c0eb6a5373414a43ef675407663f4a8a0361",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Sudan Sanctions Interpretive Guidance Issued",
+      "url": "https://ofac.treasury.gov/recent-actions/20061117",
+      "published": "2006-11-17",
+      "hash": "eb400101d107b5f3597fd9c07f4f98db4a34dcfc1138bed2035c491125305482",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Guidance on transactions with the Palestinian Authority",
+      "url": "https://ofac.treasury.gov/recent-actions/20060720b",
+      "published": "2006-07-20",
+      "hash": "015e7c37556111a7384fd45eccc2124d346f826d81eae2adf97321004b60c092",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Fraud Alert",
+      "url": "https://ofac.treasury.gov/recent-actions/20050608",
+      "published": "2005-06-08",
+      "hash": "de0792a8ff0918688ef6a5b4e592ac85b6a93f8d07b2dc9af3641ddb643d2b44",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Guidance on Transshipments to Iran",
+      "url": "https://ofac.treasury.gov/recent-actions/20020723",
+      "published": "2002-07-23",
+      "hash": "6f1fbeb14074f1ab28c44ca88315dbba566d7edfeefb0b0347929451b077ac43",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-OFAC",
+      "authority": "US Treasury OFAC",
+      "title": "Recent OFAC Actions",
+      "url": "https://ofac.treasury.gov/recent-action/20020531",
+      "published": "2002-05-31",
+      "hash": "2d87d3a0b6ddc6f23510f6915d15815fb9d51ddd110f91bf2f10df73d6e4dcb6",
+      "fetch": "json",
+      "snapshot": {
+        "sha256": "2e32469a99439cde4f117478bdcef03bc866c91832f8d87321d0ab48d80e1eb4",
+        "of": "response_body",
+        "bytes": 731414
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "First Australian seizure of dangerous drug cocktail ‘Happy Water’ sparks urgent warning",
+      "url": "https://www.afp.gov.au/news-centre/media-release/first-australian-seizure-dangerous-drug-cocktail-happy-water-sparks",
+      "published": "2026-12-28",
+      "hash": "8ecc763ca1d1f64d13610a56e66535172511ff823323fa777a59b63c59a2dbf5",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f489bc9adcb419bc79c8df31c9c6a5ab9519a2f267626a91ecc0f4af74145864",
+        "of": "response_body",
+        "bytes": 93451
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "NSW Central West man charged over alleged production of child abuse material",
+      "url": "https://www.afp.gov.au/news-centre/media-release/nsw-central-west-man-charged-over-alleged-production-child-abuse-material",
+      "published": "2026-12-24",
+      "hash": "9d4df90fb978645a83710bfe98f4d5536e4ececfc0690c043735181dcea232a8",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f489bc9adcb419bc79c8df31c9c6a5ab9519a2f267626a91ecc0f4af74145864",
+        "of": "response_body",
+        "bytes": 93451
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "Make a list, check it twice! Don't forget your child's device",
+      "url": "https://www.afp.gov.au/news-centre/media-release/make-list-check-it-twice-dont-forget-your-childs-device",
+      "published": "2026-12-24",
+      "hash": "a2cf26803c6dbcebca3a74be3235fdd6403d1a14aa7c04d374437a6f5b496521",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f489bc9adcb419bc79c8df31c9c6a5ab9519a2f267626a91ecc0f4af74145864",
+        "of": "response_body",
+        "bytes": 93451
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "Taskforce Avarus disrupts alleged money laundering syndicate in multi-state investigation",
+      "url": "https://www.afp.gov.au/news-centre/media-release/taskforce-avarus-disrupts-alleged-money-laundering-syndicate-multi-state",
+      "published": "2026-12-23",
+      "hash": "43a04704967d5dac5ce816484e75b0b349a0b197b89e50ff0904d7ba8ac353aa",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f489bc9adcb419bc79c8df31c9c6a5ab9519a2f267626a91ecc0f4af74145864",
+        "of": "response_body",
+        "bytes": 93451
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "Melbourne man charged over alleged threat targeted at Commonwealth law enforcement officer",
+      "url": "https://www.afp.gov.au/news-centre/media-release/melbourne-man-charged-over-alleged-threat-targeted-commonwealth-law",
+      "published": "2026-12-23",
+      "hash": "18fb717a2bfff60f32104babba6222c8ad5baee2f5541b07082afe6d7733224e",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f489bc9adcb419bc79c8df31c9c6a5ab9519a2f267626a91ecc0f4af74145864",
+        "of": "response_body",
+        "bytes": 93451
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "WA man charged over alleged series of threatening antisemitic social media posts",
+      "url": "https://www.afp.gov.au/news-centre/media-release/wa-man-charged-over-alleged-series-threatening-antisemitic-social-media",
+      "published": "2026-12-22",
+      "hash": "0c805e59d8e4f9672805a468b7e7c989a0352877736e4ac650b359605c27ef8f",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f489bc9adcb419bc79c8df31c9c6a5ab9519a2f267626a91ecc0f4af74145864",
+        "of": "response_body",
+        "bytes": 93451
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "AFP’s email warning to hundreds of cybercrime-curious Aussies",
+      "url": "https://www.afp.gov.au/news-centre/media-release/afps-email-warning-hundreds-cybercrime-curious-aussies",
+      "published": "2026-12-22",
+      "hash": "f14c03a6247179922f02265f9f139a6480507013542df45cf4907fe72686f647",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f489bc9adcb419bc79c8df31c9c6a5ab9519a2f267626a91ecc0f4af74145864",
+        "of": "response_body",
+        "bytes": 93451
+      }
+    },
+    {
+      "source_id": "SRC-AFP",
+      "authority": "Australian Federal Police",
+      "title": "Give the gift of cyber safety this Christmas: Help protect someone you love",
+      "url": "https://www.afp.gov.au/news-centre/feature/give-gift-cyber-safety-christmas-help-protect-someone-you-love",
+      "published": "2026-12-21",
+      "hash": "8b1d56b13390087640b3a0c986dbacd8238f0d5fe947d56d4b558c91d010f768",
+      "fetch": "html",
+      "snapshot": {
+        "sha256": "f489bc9adcb419bc79c8df31c9c6a5ab9519a2f267626a91ecc0f4af74145864",
+        "of": "response_body",
+        "bytes": 93451
+      }
+    },
+    {
+      "source_id": "SRC-OFSI",
+      "authority": "HM Treasury Office of Financial Sanctions Implementation (OFSI)",
+      "title": "Global human rights and IHL sanctions: guidance",
+      "url": "https://www.gov.uk/government/publications/global-human-rights-and-ihl-sanctions-guidance",
+      "published": "2026-12-23",
+      "hash": "f0cab3d2db0ce3d0900241e753c7aa4e8efb5b43ca3d92effb8cf30446de2f93",
+      "fetch": "atom",
+      "snapshot": {
+        "sha256": "ecf75f78cb51c776e9b6c00152ed721190686cd5cfebeb0525cccedb3abf9f61",
+        "of": "response_body",
+        "bytes": 5295
+      }
+    },
+    {
+      "source_id": "SRC-SFC",
+      "authority": "Hong Kong Securities and Futures Commission",
+      "title": "SFC issues comprehensive guidance to strengthen cybersecurity resilience of financial industry",
+      "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR217",
+      "published": "2026-12-21",
+      "hash": "9b1ba9af15bde9a58b5e988e8594825c8af3f7dfde59cb496a2d264558d6f04c",
+      "fetch": "rss",
+      "snapshot": {
+        "sha256": "9bb0eeb7ab90b91e2a3579ee997bcc896bf7591a4497ea6262073cc2e253c242",
+        "of": "response_body",
+        "bytes": 3386
+      }
+    }
+  ]
+}

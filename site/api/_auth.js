@@ -32,6 +32,8 @@ export async function workos(method, path, body) {
     throw e;
   }
   const data = await r.json().catch(() => ({}));
+  // our own key was refused: that is an outage to log, never a wrong password to blame on the visitor
+  if (r.status === 401 && !data.code && (!data.error || data.error === 'invalid_client')) throw new ServiceError(502, data);
   if (!r.ok) throw new ServiceError(r.status, data);
   return data;
 }

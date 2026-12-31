@@ -306,6 +306,15 @@ if (process.argv.includes('--serve')) {
     assert.equal(await later(soon(), async () => (await get('/data/index.json', c)).status), 200);
   });
 
+  test('if the service refuses our key it is an outage, not a wrong password', async () => {
+    process.env.WORKOS_API_KEY = 'old-key';
+    try {
+      const people = [['login', { email: 'sam@example.com', password: PASS }], ['reset-request', { email: 'sam@example.com' }],
+        ['signup', { name: 'New', email: 'new-key@example.com', password: PASS }]];
+      for (const [action, body] of people) assert.equal((await post(action, body)).status, 503, action);
+    } finally { process.env.WORKOS_API_KEY = 'test-key'; }
+  });
+
   test('a page load asks the service once, not once a file', async () => {
     const c = await login('sam@example.com');
     await later(soon(), async () => {

@@ -1,0 +1,1 @@
+{"id":"IND-TXN-725","n":"Suspected use of personal account for business activities","ds":"Suspected use of personal account for business activities","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

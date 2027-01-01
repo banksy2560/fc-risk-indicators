@@ -1,0 +1,184 @@
+typology:
+  id: TX-PHOENIX
+  name: Illegal phoenix activity
+  domain: tax_evasion
+  description: "A company is deliberately liquidated or abandoned to avoid paying tax, employee entitlements or other debts, and a successor company continues the same business with the same controllers, workers or clients. Labour-hire and payroll structures are a recurring setting."
+  exposure:
+    channels:
+      - online_banking
+      - branch
+    payment_rails:
+      - cash
+      - payroll_expense
+      - fast_payments
+    customer_segments:
+      - sme
+      - professional_intermediary
+    products:
+      - transaction_account
+    basis: ai_inferred
+    rationale: Labour-hire and payroll companies moving receipts through short-lived entities and cash withdrawals.
+    consumer:
+      relevant: false
+      products: []
+      channels: []
+      basis: ai_inferred
+      rationale: Illegal phoenix activity is an employer or labour-hire scheme; consumer accounts are incidental.
+  stage:
+    - placement
+    - integration
+  sectors:
+    - banking
+    - payments
+    - corporate_services
+  sources:
+    - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 9 – Company registration [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Serious financial and organised crime > Phoenixing indicators [unverified]"
+  indicators:
+    - ref: IND-CUS-059
+      context: The company/director will apply to voluntarily de-register the phoenix company
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 9 – Company registration [unverified]"
+    - ref: IND-CUS-060
+      context: "When registering the new company it will have the same or similar name, address and contact details"
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 9 – Company registration [unverified]"
+    - ref: IND-CUS-061
+      context: The director may be linked to previous deregistered companies.
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 9 – Company registration [unverified]"
+    - ref: IND-CUS-062
+      context: Registered with a sole director/shareholder
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 9 – Company registration [unverified]"
+    - ref: IND-CUS-063
+      context: Operating in the same geographical locations
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 9 – Company registration [unverified]"
+    - ref: IND-CUS-064
+      context: "Companies may have common contact details, including email and phone numbers"
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 9 – Company registration [unverified]"
+    - ref: IND-CUS-065
+      context: "Operating in the same labour hire industry segment e.g. cleaning services, construction, agriculture"
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 9 – Company registration [unverified]"
+    - ref: IND-CUS-066
+      context: Have registered addresses that are residential
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 9 – Company registration [unverified]"
+    - ref: IND-TXN-195
+      context: Transfer the majority of funds received for payment of labour hire services to the network payroll company who made the wages payments on their behalf Display minimal business type payments through their bank accounts which related to daily business operations.
+      controls:
+        - CTL-037
+        - CTL-042
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 10 – Bank account [unverified]"
+    - ref: IND-TXN-196
+      context: "Receive funds from multiple “service” related companies, either legitimate or illegitimate, (e.g. cleaning) between $4,000 to $20,000 via domestic bank transfer."
+      controls:
+        - CTL-037
+        - CTL-042
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 10 – Bank account [unverified]"
+    - ref: IND-TXN-197
+      context: Conduct regular bank account withdrawals through attending the same bank branches cashing cheques which were made out to “Cash”
+      controls:
+        - CTL-037
+        - CTL-042
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 10 – Bank account [unverified]"
+    - ref: IND-TXN-006
+      context: "Conduct funds withdrawals on the same, or consecutive days, or within a few days which were under the $10,000 reporting threshold"
+      controls:
+        - CTL-038
+        - CTL-039
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 10 – Bank account [unverified]"
+    - ref: IND-TXN-198
+      context: Conducting multiple domestic electronic outgoing transfers to third party individual’s bank accounts – potentially indicative of wages payments
+      controls:
+        - CTL-037
+        - CTL-042
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 10 – Bank account [unverified]"
+    - ref: IND-TXN-199
+      context: "All funds are withdrawn or transferred, with little or no balance remaining in the account to cover other expenses and regulatory payments."
+      controls:
+        - CTL-037
+        - CTL-042
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 10 – Bank account [unverified]"
+    - ref: IND-TXN-200
+      context: "Compulsory regulatory payment transactions (for example, Superannuation, Payroll Tax and tax payments including GST, PAYGI, PAYGW,) 5 are not being made, or are not proportional to the level of incoming funds being received."
+      controls:
+        - CTL-037
+        - CTL-042
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 10 – Bank account [unverified]"
+    - ref: IND-TXN-201
+      context: The company has a sole director/shareholder and account signatory.
+      controls:
+        - CTL-037
+        - CTL-042
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 10 – Bank account [unverified]"
+    - ref: IND-TXN-202
+      context: The company may have multiple bank accounts with multiple financial institutions.
+      controls:
+        - CTL-037
+        - CTL-042
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 10 – Bank account [unverified]"
+    - ref: IND-TXN-203
+      context: "The bank account of the de-registered labour hire or payroll phoenixed company remains dormant, with no transactions occurring."
+      controls:
+        - CTL-037
+        - CTL-042
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 10 – Bank account [unverified]"
+    - ref: IND-TXN-204
+      context: "Transactions in the bank accounts of the phoenixed company and the newly registered company have the same, or similar transactions and same contact details, indicating they are operating the same business."
+      controls:
+        - CTL-037
+        - CTL-042
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 10 – Bank account [unverified]"
+    - ref: IND-CUS-067
+      context: Legitimate entities that are paying for services rendered will transfer funds to a new beneficiary account held by a new entity with the same customer profile of the entity that was phoenixed.
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "Fintel Alliance, Illegal Phoenix Activity Indicators – Labour Hire/Payroll Services (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Fintel%20Alliance%20phoenix%20activity%20report.pdf>, p. 10 – Bank account [unverified]"
+    - ref: IND-TYP-138
+      context: "is in a higher-risk profession for phoenixing. For example, property, construction, labour hire, security, mining, agriculture, horticulture or transport sectors"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Serious financial and organised crime > Phoenixing indicators [unverified]"

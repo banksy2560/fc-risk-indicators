@@ -2,24 +2,21 @@ typology:
   id: CY-MVTS
   name: Mobile Money and Remittance (MVTS) Abuse
   domain: cyber_enabled
-  description: Money or value transfer services and mobile money wallets move funds quickly across borders,
-    often to cash-based endpoints. Offenders use them to send scam proceeds, structure payments through
-    many senders and receivers, and operate unlicensed or complicit agents. Cyber-enabled aspects include
-    compromised wallets, SIM swaps and automated account farms.
+  description: "Money or value transfer services and mobile money wallets move funds quickly across borders, often to cash-based endpoints. Offenders use them to send scam proceeds, structure payments through many senders and receivers, and operate unlicensed or complicit agents. Cyber-enabled aspects include compromised wallets, SIM swaps and automated account farms."
   exposure:
     channels:
-    - agent_network
-    - mobile_app
+      - agent_network
+      - mobile_app
     payment_rails:
-    - cross_border_remittance
-    - stored_value_wallet
-    - cash
+      - cross_border_remittance
+      - stored_value_wallet
+      - cash
     customer_segments:
-    - retail
-    - new_to_bank
-    - fintech_psp
+      - retail
+      - new_to_bank
+      - fintech_psp
     products:
-    - prepaid_stored_value
+      - prepaid_stored_value
     basis: ai_inferred
     rationale: Mobile money and remittance with agent cash endpoints and SIM-swap abuse.
     consumer:
@@ -27,108 +24,685 @@ typology:
       products: []
       channels: []
       basis: ai_inferred
-      rationale: Mobile money and remittance operator abuse with agent cash endpoints; out of scope for
-        consumer deposit and credit products.
+      rationale: Mobile money and remittance operator abuse with agent cash endpoints; out of scope for consumer deposit and credit products.
   stage:
-  - layering
+    - layering
   sectors:
-  - mvts
-  - payments
-  - fintech
+    - mvts
+    - payments
+    - fintech
   sources:
-  - FATF, Guidance for a Risk-Based Approach to Money or Value Transfer Services (2016) [unverified]
-  - FATF, Guidance for a Risk-Based Approach to Prepaid Cards, Mobile Payments and Internet-Based Payment
-    Services (2013) <https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Fatfrecommendations/Rba-npps-2013.html>
-    [agent-reviewed]
-  - FATF, Recommendation 16 and Interpretive Note on payment transparency [unverified]
+    - "FATF, Guidance for a Risk-Based Approach to Money or Value Transfer Services (2016) [unverified]"
+    - "FATF, Guidance for a Risk-Based Approach to Prepaid Cards, Mobile Payments and Internet-Based Payment Services (2013) <https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Fatfrecommendations/Rba-npps-2013.html> [agent-reviewed]"
+    - "FATF, Recommendation 16 and Interpretive Note on payment transparency [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, Independent remittance dealers in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_IndependentRemittanceDealersInAustralia_Web.pdf>, p. 21 – Common indicators of suspected money laundering [unverified]"
+    - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 20 – Common indicators of suspected money laundering [unverified]"
+    - "AUSTRAC, ML/TF risk indicators for remittance service providers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Remittance_service_providers.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
   indicators:
-  - ref: IND-TXN-004
-    legacy_id: CY-MVTS-001
-    context: Fan-in or fan-out structures with no family or business link.
-    name_in_typology: Many senders paying one beneficiary or many beneficiaries paid by one sender
-    false_positive_context: Diaspora family support or charity collection.
-    controls:
-    - CTL-048
-    - CTL-037
-    - CTL-093
-  - ref: IND-TXN-008
-    legacy_id: CY-MVTS-002
-    context: Repeated sends sized to avoid additional checks.
-    name_in_typology: Transfers just under identification or reporting thresholds
-    false_positive_context: Small recurring family remittances.
-    controls:
-    - CTL-037
-    - CTL-072
-    - CTL-093
-  - ref: IND-CUS-002
-    legacy_id: CY-MVTS-003
-    context: Low-income or newly joined sender moves large sums with vague purpose.
-    name_in_typology: Sender profile does not match volume or purpose
-    false_positive_context: Pooled family funds.
-    controls:
-    - CTL-023
-    - CTL-012
-    - CTL-037
-  - ref: IND-BEH-010
-    legacy_id: CY-MVTS-004
-    context: Number is ported or SIM replaced, then funds drained to new payees.
-    name_in_typology: Wallet SIM swap followed by outbound transfers
-    false_positive_context: Genuine phone replacements.
-    controls:
-    - CTL-073
-    - CTL-091
-    - CTL-103
-  - ref: IND-CPT-012
-    legacy_id: CY-MVTS-005
-    context: Agent location processes volumes far above peers, with suspicious customer splitting.
-    false_positive_context: High-footfall locations.
-    controls:
-    - CTL-057
-    - CTL-093
-    - CTL-162
-  - ref: IND-GEO-018
-    legacy_id: CY-MVTS-006
-    context: Receiving corridors are known for weak controls or sanctions risk.
-    name_in_typology: Beneficiary account in high-risk or uncooperative jurisdiction
-    false_positive_context: Legitimate corridors for diaspora.
-    controls:
-    - CTL-029
-    - CTL-149
-    - CTL-023
-  - ref: IND-BEH-012
-    legacy_id: CY-MVTS-007
-    context: Single device initiates transfers for multiple apparent customers.
-    name_in_typology: Same device or phone used by many senders
-    severity_in_typology: medium
-    false_positive_context: Shared household or shop devices.
-    controls:
-    - CTL-091
-    - CTL-048
-    - CTL-004
-  - ref: IND-TXN-032
-    legacy_id: CY-MVTS-008
-    context: Value passes through several mobile wallets within hours before cash-out.
-    name_in_typology: Rapid wallet-to-wallet hops then cash-out at agent
-    false_positive_context: Peer-to-peer payments.
-    controls:
-    - CTL-051
-    - CTL-048
-    - CTL-037
-  - ref: IND-DOC-015
-    legacy_id: CY-MVTS-009
-    context: Payment messages incomplete, inconsistent or use placeholder data.
-    name_in_typology: Missing or inconsistent originator and beneficiary information
-    severity_in_typology: medium
-    false_positive_context: Poor data from correspondent partners.
-    controls:
-    - CTL-146
-    - CTL-149
-    - CTL-093
-  - ref: IND-TYP-013
-    legacy_id: CY-MVTS-010
-    context: Individuals operate collection points or chat-app based services with no licence.
-    false_positive_context: Informal community services without profit.
-    controls:
-    - CTL-083
-    - CTL-093
-    - CTL-103
+    - ref: IND-TXN-004
+      legacy_id: CY-MVTS-001
+      context: Fan-in or fan-out structures with no family or business link.
+      name_in_typology: Many senders paying one beneficiary or many beneficiaries paid by one sender
+      false_positive_context: Diaspora family support or charity collection.
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+    - ref: IND-TXN-008
+      legacy_id: CY-MVTS-002
+      context: Repeated sends sized to avoid additional checks.
+      name_in_typology: Transfers just under identification or reporting thresholds
+      false_positive_context: Small recurring family remittances.
+      controls:
+        - CTL-037
+        - CTL-072
+        - CTL-093
+    - ref: IND-CUS-002
+      legacy_id: CY-MVTS-003
+      context: Low-income or newly joined sender moves large sums with vague purpose.
+      name_in_typology: Sender profile does not match volume or purpose
+      false_positive_context: Pooled family funds.
+      controls:
+        - CTL-023
+        - CTL-012
+        - CTL-037
+    - ref: IND-BEH-010
+      legacy_id: CY-MVTS-004
+      context: "Number is ported or SIM replaced, then funds drained to new payees."
+      name_in_typology: Wallet SIM swap followed by outbound transfers
+      false_positive_context: Genuine phone replacements.
+      controls:
+        - CTL-073
+        - CTL-091
+        - CTL-103
+    - ref: IND-CPT-012
+      legacy_id: CY-MVTS-005
+      context: "Agent location processes volumes far above peers, with suspicious customer splitting."
+      false_positive_context: High-footfall locations.
+      controls:
+        - CTL-057
+        - CTL-093
+        - CTL-162
+    - ref: IND-GEO-018
+      legacy_id: CY-MVTS-006
+      context: Receiving corridors are known for weak controls or sanctions risk.
+      name_in_typology: Beneficiary account in high-risk or uncooperative jurisdiction
+      false_positive_context: Legitimate corridors for diaspora.
+      controls:
+        - CTL-029
+        - CTL-149
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Serious financial and organised crimes > Child exploitation indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+        - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 20 – Common indicators of suspected money laundering [unverified]"
+    - ref: IND-BEH-012
+      legacy_id: CY-MVTS-007
+      context: Single device initiates transfers for multiple apparent customers.
+      name_in_typology: Same device or phone used by many senders
+      severity_in_typology: medium
+      false_positive_context: Shared household or shop devices.
+      controls:
+        - CTL-091
+        - CTL-048
+        - CTL-004
+    - ref: IND-TXN-032
+      legacy_id: CY-MVTS-008
+      context: Value passes through several mobile wallets within hours before cash-out.
+      name_in_typology: Rapid wallet-to-wallet hops then cash-out at agent
+      false_positive_context: Peer-to-peer payments.
+      controls:
+        - CTL-051
+        - CTL-048
+        - CTL-037
+    - ref: IND-DOC-015
+      legacy_id: CY-MVTS-009
+      context: "Payment messages incomplete, inconsistent or use placeholder data."
+      name_in_typology: Missing or inconsistent originator and beneficiary information
+      severity_in_typology: medium
+      false_positive_context: Poor data from correspondent partners.
+      controls:
+        - CTL-146
+        - CTL-149
+        - CTL-093
+    - ref: IND-TYP-013
+      legacy_id: CY-MVTS-010
+      context: Individuals operate collection points or chat-app based services with no licence.
+      false_positive_context: Informal community services without profit.
+      controls:
+        - CTL-083
+        - CTL-093
+        - CTL-103
+    - ref: IND-DOC-005
+      context: "provides identification information that’s false, misleading, vague or cannot be verified"
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-092
+      context: refuses or is reluctant to provide the identification information required
+      controls:
+        - CTL-146
+        - CTL-149
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-006
+      context: has inconsistencies in information across different identification documents
+      controls:
+        - CTL-002
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-200
+      context: displays a pattern of name variations or uses aliases from one transaction to another
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-336
+      context: alters the transaction amount after being asked for identity documents
+      controls:
+        - CTL-023
+        - CTL-012
+        - CTL-037
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-003
+      context: is identified in adverse media
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-CUS-001
+      context: has sources of wealth or sources of funds that are unexplained or inconsistent with their profile
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-007
+      context: provides post office box information instead of residential address information.
+      controls:
+        - CTL-003
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-BEH-158
+      context: refuses or is reluctant to provide information about beneficial ownership
+      controls:
+        - CTL-073
+        - CTL-091
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-BEH-159
+      context: appears to be acting under the direction of a third party
+      controls:
+        - CTL-073
+        - CTL-091
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-337
+      context: appears to be in doubt or nervous when asked for further details about the transaction
+      controls:
+        - CTL-023
+        - CTL-012
+        - CTL-037
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-DOC-093
+      context: "is in a hurry to complete the transaction, or enquires if they can provide identification information later"
+      controls:
+        - CTL-146
+        - CTL-149
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-338
+      context: shows no interest in fees or the exchange rate or is happy with a poor exchange rate
+      controls:
+        - CTL-023
+        - CTL-012
+        - CTL-037
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-339
+      context: is unwilling to or cannot provide reasonable explanation for remittances
+      controls:
+        - CTL-023
+        - CTL-012
+        - CTL-037
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-149
+      context: "appears nervous, overly defensive or evasive when questioned"
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-202
+      context: "is the subject of law enforcement enquiries, or their activity"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-201
+      context: "makes an unusual enquiry to venue staff about whether they report to government authorities. For example, AUSTRAC, the Australian Taxation Office or law enforcement agencies"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-340
+      context: who don’t appear to be related have common identifiers
+      controls:
+        - CTL-023
+        - CTL-012
+        - CTL-037
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-341
+      context: making similar transactions have common identifiers.
+      controls:
+        - CTL-023
+        - CTL-012
+        - CTL-037
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-TYP-215
+      context: has a sudden and significant increase or decrease in account activity with little to no logical explanation or economic rationale
+      controls:
+        - CTL-083
+        - CTL-093
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-597
+      context: makes transactions that are inconsistent with their established patterns of behaviour
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-598
+      context: has a sudden spike in remittance activity to or from countries with less stringent AML/CTF regimes
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-GEO-089
+      context: sends or receives funds to or from countries known for high levels of corruption and money laundering
+      controls:
+        - CTL-029
+        - CTL-149
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-599
+      context: "makes multiple, rapid transactions to obscure the origin or destination of their funds"
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-600
+      context: splits larger transactions into multiple smaller transactions to avoid scrutiny
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-601
+      context: makes transactions that have no reasonable or logical explanation or apparent economic rationale
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-602
+      context: has discrepancies between the declared purpose of the transaction and their profile
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-603
+      context: "whose size, frequency or patterns of transactions appear to indicate unusual or suspicious activity"
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-342
+      context: sends or receives funds to or from jurisdictions inconsistent with their profile
+      controls:
+        - CTL-023
+        - CTL-012
+        - CTL-037
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-604
+      context: funds transfers with multiple debit cards or cash payments
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-216
+      context: cannot explain or provide evidence for the source of their funds
+      controls:
+        - CTL-083
+        - CTL-093
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-605
+      context: "enquires about reporting thresholds, or a potential customer does"
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-606
+      context: requests that their name be omitted from the transaction
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-607
+      context: makes multiple transactions through multiple agents often on the same day
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-608
+      context: makes multiple high-value transactions in a short time period using an account that was recently created or has been dormant.
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-609
+      context: "remit funds to a single beneficiary, with no apparent connection between the sender and beneficiary"
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-610
+      context: open accounts or undertake transactions in an apparently coordinated manner.
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-PRD-143
+      context: "ships products through one or more jurisdictions, including special economic zones, with no apparent economic rationale"
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - ref: IND-TXN-612
+      context: makes transactions that involve repeatedly amended or extended letters of credit
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - ref: IND-TYP-217
+      context: makes same-day payments to multiple beneficiaries
+      controls:
+        - CTL-083
+        - CTL-093
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Serious financial and organised crimes > Child exploitation indicators [unverified]"
+    - ref: IND-TXN-613
+      context: makes low-value transactions between $15 and $500
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Serious financial and organised crimes > Child exploitation indicators [unverified]"
+    - ref: IND-CUS-343
+      context: "attempts to obfuscate their identity, such as using name variations"
+      controls:
+        - CTL-023
+        - CTL-012
+        - CTL-037
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Serious financial and organised crimes > Child exploitation indicators [unverified]"
+    - ref: IND-TYP-131
+      context: has no work or family links with the jurisdiction they’re sending funds to
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Serious financial and organised crimes > Child exploitation indicators [unverified]"
+    - ref: IND-TXN-460
+      context: "attempts to disguise their activity through describing payments as ‘accommodation’, ‘education’, ‘school’, ‘uniform’ or 'medical bills'"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Serious financial and organised crimes > Child exploitation indicators [unverified]"
+    - ref: IND-TXN-614
+      context: "remits payments for virtual private network software, screen capture and livestreaming programs, or metadata stripping and anonymising software."
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Serious financial and organised crimes > Child exploitation indicators [unverified]"
+    - ref: IND-TYP-218
+      context: has account activity that indicates attempts to raise donations in an unofficial or unregistered manner
+      controls:
+        - CTL-083
+        - CTL-093
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-TYP-141
+      context: is matched through screening against an Australian or international sanctions list
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-TXN-616
+      context: who’s remittance instructions include references to ideologically or religiously motivated extremism terms and/or items
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-CUS-233
+      context: "displays extremist ideologies. For example, social, political, environmental etc."
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-TXN-618
+      context: a non-profit organisation customer uses funds inconsistent with the declared purpose for which it was established
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-GEO-085
+      context: transacts through countries of proliferation financing concern
+      controls:
+        - CTL-047
+        - CTL-151
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-GEO-076
+      context: "enquires about due diligence processes when transacting with individuals, networks, companies or countries of proliferation concern"
+      controls:
+        - CTL-027
+        - CTL-035
+        - CTL-045
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-GEO-091
+      context: "enquires about how to avoid the financial system to transact with individuals, networks, companies or countries of proliferation concern"
+      controls:
+        - CTL-029
+        - CTL-149
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TXN-619
+      context: remits funds to companies linked to countries of proliferation financing
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-OWN-002
+      context: uses complex company or trust structures to obscure the source and beneficial ownership of funds
+      controls:
+        - CTL-008
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-GEO-075
+      context: "uses remittance services or conducts transactions that are physically distanced from the actual trade of goods. For example, an Australian registered company may ship goods from an offshore operational location but use onshore remittance services to receive payment"
+      controls:
+        - CTL-027
+        - CTL-035
+        - CTL-045
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-143
+      context: has trade documentation that lists unusual routes or transhipment points
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-219
+      context: has trade documentation that’s without clear end use or end user
+      controls:
+        - CTL-083
+        - CTL-093
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TXN-491
+      context: "share directors and management, addresses, emails, phone numbers or financial infrastructure with other entities in their networks"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-145
+      context: "obscure their identities and activities by:"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-146
+      context: using aliases and using alternate spellings or versions of company names
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-157
+      context: using subsidiaries or branches
+      controls:
+        - CTL-134
+        - CTL-024
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TXN-492
+      context: including third-country nationals in ownership structures
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-148
+      context: registering in jurisdictions with opaque corporate registers where information on ultimate beneficial ownership is not easily accessible.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TXN-729
+      context: using multiple debit cards or cash payments to fund remittances
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Independent remittance dealers in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_IndependentRemittanceDealersInAustralia_Web.pdf>, p. 21 – Common indicators of suspected money laundering [unverified]"
+    - ref: IND-TXN-730
+      context: remittances to jurisdictions inconsistent with a customer’s profile
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Independent remittance dealers in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_IndependentRemittanceDealersInAustralia_Web.pdf>, p. 21 – Common indicators of suspected money laundering [unverified]"
+    - ref: IND-TXN-731
+      context: funding remittances with structured cash deposits to avoid reporting thresholds
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Independent remittance dealers in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_IndependentRemittanceDealersInAustralia_Web.pdf>, p. 21 – Common indicators of suspected money laundering [unverified]"
+    - ref: IND-TXN-733
+      context: "multiple remittances to the same recipient from multiple individuals, with no apparent connection between the sender and recipient."
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Independent remittance dealers in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_IndependentRemittanceDealersInAustralia_Web.pdf>, p. 21 – Common indicators of suspected money laundering [unverified]"
+    - ref: IND-CUS-456
+      context: payment of purported fines or taxes via remittance rather than into a government account
+      controls:
+        - CTL-023
+        - CTL-012
+        - CTL-037
+      references:
+        - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 25 – Reporting entity indicators [unverified]"
+    - ref: IND-DOC-099
+      context: doesn’t want to provide their identification?
+      controls:
+        - CTL-146
+        - CTL-149
+        - CTL-093
+      references:
+        - "AUSTRAC, ML/TF risk indicators for remittance service providers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Remittance_service_providers.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-CUS-485
+      context: appears to be acting on behalf of another person?
+      controls:
+        - CTL-023
+        - CTL-012
+        - CTL-037
+      references:
+        - "AUSTRAC, ML/TF risk indicators for remittance service providers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Remittance_service_providers.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-CUS-486
+      context: can’t explain their source of funds or purpose of the transaction?
+      controls:
+        - CTL-023
+        - CTL-012
+        - CTL-037
+      references:
+        - "AUSTRAC, ML/TF risk indicators for remittance service providers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Remittance_service_providers.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-GEO-124
+      context: wants to send or receive money to or from countries they don’t have a link to?
+      controls:
+        - CTL-029
+        - CTL-149
+        - CTL-023
+      references:
+        - "AUSTRAC, ML/TF risk indicators for remittance service providers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Remittance_service_providers.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-CUS-487
+      context: is listed on an Australian or international sanctions list?
+      controls:
+        - CTL-023
+        - CTL-012
+        - CTL-037
+      references:
+        - "AUSTRAC, ML/TF risk indicators for remittance service providers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Remittance_service_providers.pdf>, p. 1 – Have you noticed a customer who: [unverified]"

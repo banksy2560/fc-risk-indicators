@@ -1,0 +1,1 @@
+{"id":"IND-TXN-774","n":"Has transactions inconsistent with their business or income?","ds":"has transactions inconsistent with their business or income?","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

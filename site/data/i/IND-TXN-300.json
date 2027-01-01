@@ -1,0 +1,1 @@
+{"id":"IND-TXN-300","n":"Multiple same and consecutive day payments to facilitators","ds":"multiple same and consecutive day payments to facilitators","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

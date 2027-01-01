@@ -1,0 +1,1 @@
+{"id":"IND-TXN-677","n":"Makes large cash payments.","ds":"makes large cash payments.","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

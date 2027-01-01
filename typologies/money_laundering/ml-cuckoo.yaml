@@ -2,119 +2,243 @@ typology:
   id: ML-CUCKOO
   name: Cuckoo smurfing (third-party cash deposits offsetting international transfers)
   domain: money_laundering
-  description: A professional money-laundering network accepts an overseas client's request to send money
-    to someone in another country, then, instead of moving the funds, has local 'smurfs' pay criminal
-    cash into the expecting recipient's account in structured amounts. The recipient is usually unaware.
-    Cross-border value moves by offsetting, without a matching international transfer.
+  description: "A professional money-laundering network accepts an overseas client's request to send money to someone in another country, then, instead of moving the funds, has local 'smurfs' pay criminal cash into the expecting recipient's account in structured amounts. The recipient is usually unaware. Cross-border value moves by offsetting, without a matching international transfer."
   exposure:
     channels:
-    - branch
-    - atm
+      - branch
+      - atm
     payment_rails:
-    - cash
-    - cross_border_remittance
-    - informal_value_transfer
+      - cash
+      - cross_border_remittance
+      - informal_value_transfer
     customer_segments:
-    - retail
-    - non_resident
-    - student_youth
-    - msb_remitter
+      - retail
+      - non_resident
+      - student_youth
+      - msb_remitter
     products:
-    - transaction_account
-    - savings_account
+      - transaction_account
+      - savings_account
     basis: ai_inferred
-    rationale: Cash deposited at branches and deposit machines into personal accounts of people expecting
-      overseas funds.
+    rationale: Cash deposited at branches and deposit machines into personal accounts of people expecting overseas funds.
     consumer:
       relevant: true
       products:
-      - transaction_account
-      - savings_account
+        - transaction_account
+        - savings_account
       channels:
-      - branch
+        - branch
       basis: ai_inferred
-      rationale: Everyday and savings accounts of customers expecting family remittances or property funds
-        from abroad.
+      rationale: Everyday and savings accounts of customers expecting family remittances or property funds from abroad.
   stage:
-  - placement
-  - layering
+    - placement
+    - layering
   sectors:
-  - banking
-  - mvts
-  - payments
+    - banking
+    - mvts
+    - payments
   sources:
-  - 'AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing>
-    [agent-retrieved 2026-11-27]'
+    - "AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing> [agent-retrieved 2026-11-27]"
+    - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Demographic Indicators [unverified]"
+    - "AUSTRAC / AFP, Cuckoo smurfing: How to spot, avoid and protect yourself from this money laundering scheme (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/21-1074%20Cuckoo%20Smurfing%20Factsheet_d04.pdf>, p. 1 – Factsheet [unverified]"
   indicators:
-  - ref: IND-TXN-168
-    context: 'The ''cuckoo''s nest'': the account holder expects an international transfer, but receives
-      cash from strangers instead, sometimes totalling the expected amount.'
-    controls:
-    - CTL-046
-    - CTL-064
-    - CTL-022
-    references:
-    - 'AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing>
-      [agent-retrieved 2026-11-27]'
-  - ref: IND-TXN-169
-    context: A smurf uses one card or mobile number to deposit cash into several unrelated customers'
-      accounts, often favouring one machine.
-    controls:
-    - CTL-046
-    - CTL-049
-    - CTL-048
-    references:
-    - 'AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing>
-      [agent-retrieved 2026-11-27]'
-  - ref: IND-TXN-007
-    context: Same-day cash deposits across multiple branches and deposit machines into the receiving account.
-    controls:
-    - CTL-038
-    - CTL-064
-    references:
-    - 'AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing>
-      [agent-retrieved 2026-11-27]'
-  - ref: IND-TXN-006
-    context: Deposits predominantly under the A$10,000 cash reporting threshold.
-    controls:
-    - CTL-038
-    - CTL-044
-    references:
-    - 'AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing>
-      [agent-retrieved 2026-11-27]'
-  - ref: IND-CPT-035
-    context: The same account receives cash from several different third-party depositors with no apparent
-      relationship to the holder.
-    controls:
-    - CTL-046
-    - CTL-041
-    references:
-    - 'AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing>
-      [agent-retrieved 2026-11-27]'
-  - ref: IND-GEO-046
-    context: Deposits made in a different state or suburb from the account holder, at locations with low
-      surveillance.
-    controls:
-    - CTL-064
-    - CTL-045
-    references:
-    - 'AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing>
-      [agent-retrieved 2026-11-27]'
-  - ref: IND-CPT-066
-    context: Recorded depositor names, initials or phone numbers look invented or recur across deposits
-      by different people.
-    controls:
-    - CTL-046
-    - CTL-049
-    references:
-    - 'AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing>
-      [agent-retrieved 2026-11-27]'
-  - ref: IND-TXN-016
-    context: Value is settled by offsetting between jurisdictions, so no matching incoming international
-      transfer is seen.
-    controls:
-    - CTL-061
-    - CTL-045
-    references:
-    - 'AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing>
-      [agent-retrieved 2026-11-27]'
+    - ref: IND-TXN-168
+      context: "The 'cuckoo's nest': the account holder expects an international transfer, but receives cash from strangers instead, sometimes totalling the expected amount."
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing> [agent-retrieved 2026-11-27]"
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Demographic Indicators [unverified]"
+    - ref: IND-TXN-169
+      context: "A smurf uses one card or mobile number to deposit cash into several unrelated customers' accounts, often favouring one machine."
+      controls:
+        - CTL-046
+        - CTL-049
+        - CTL-048
+      references:
+        - "AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing> [agent-retrieved 2026-11-27]"
+    - ref: IND-TXN-007
+      context: Same-day cash deposits across multiple branches and deposit machines into the receiving account.
+      controls:
+        - CTL-038
+        - CTL-064
+      references:
+        - "AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing> [agent-retrieved 2026-11-27]"
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Depositor Indicators [unverified]"
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Account Indicators [unverified]"
+        - "AUSTRAC / AFP, Cuckoo smurfing: How to spot, avoid and protect yourself from this money laundering scheme (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/21-1074%20Cuckoo%20Smurfing%20Factsheet_d04.pdf>, p. 1 – Factsheet [unverified]"
+    - ref: IND-TXN-006
+      context: "Deposits predominantly under the A$10,000 cash reporting threshold."
+      controls:
+        - CTL-038
+        - CTL-044
+      references:
+        - "AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing> [agent-retrieved 2026-11-27]"
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Account Indicators [unverified]"
+        - "AUSTRAC / AFP, Cuckoo smurfing: How to spot, avoid and protect yourself from this money laundering scheme (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/21-1074%20Cuckoo%20Smurfing%20Factsheet_d04.pdf>, p. 1 – Factsheet [unverified]"
+    - ref: IND-CPT-035
+      context: The same account receives cash from several different third-party depositors with no apparent relationship to the holder.
+      controls:
+        - CTL-046
+        - CTL-041
+      references:
+        - "AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing> [agent-retrieved 2026-11-27]"
+    - ref: IND-GEO-046
+      context: "Deposits made in a different state or suburb from the account holder, at locations with low surveillance."
+      controls:
+        - CTL-064
+        - CTL-045
+      references:
+        - "AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing> [agent-retrieved 2026-11-27]"
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Depositor Indicators [unverified]"
+    - ref: IND-CPT-066
+      context: "Recorded depositor names, initials or phone numbers look invented or recur across deposits by different people."
+      controls:
+        - CTL-046
+        - CTL-049
+      references:
+        - "AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing> [agent-retrieved 2026-11-27]"
+    - ref: IND-TXN-016
+      context: "Value is settled by offsetting between jurisdictions, so no matching incoming international transfer is seen."
+      controls:
+        - CTL-061
+        - CTL-045
+      references:
+        - "AUSTRAC (Fintel Alliance), Financial crime guide: Detect and report cuckoo smurfing (2021-06) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/detect-and-report-cuckoo-smurfing> [agent-retrieved 2026-11-27]"
+    - ref: IND-TXN-216
+      context: An individual conducting cash deposits into multiple customer accounts.
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Depositor Indicators [unverified]"
+    - ref: IND-TXN-217
+      context: Multiple cash deposits at the same location conducted over a short period of time.
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Depositor Indicators [unverified]"
+    - ref: IND-TXN-218
+      context: Cash deposit activity occurring in a state or suburb that is remote to the account holder.
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Depositor Indicators [unverified]"
+    - ref: IND-TXN-219
+      context: Cash deposits made at both the branch (in branch) and associated ATMs.
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Depositor Indicators [unverified]"
+    - ref: IND-TXN-220
+      context: Cash deposits at ATMs with low levels of surveillance.
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Depositor Indicators [unverified]"
+    - ref: IND-TXN-221
+      context: "Indicators that multiple depositors may be using the same customer details, such as reusing names and phone numbers to conduct multiple or frequent deposits."
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Depositor Indicators [unverified]"
+    - ref: IND-TXN-222
+      context: Depositor details such as names or initials appear fictitious.
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Depositor Indicators [unverified]"
+    - ref: IND-TXN-223
+      context: "The account holder is listed as unemployed, retired or a student."
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Account Indicators [unverified]"
+    - ref: IND-TXN-224
+      context: The same account receiving deposits from multiple third parties.
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Account Indicators [unverified]"
+    - ref: IND-TXN-225
+      context: Cash deposits appearing inconsistent with expected transaction activity of the account holder.
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 9 – Account Indicators [unverified]"
+    - ref: IND-TXN-226
+      context: identify if there is no apparent relationship between the third party and the account holder
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 10 – Detecting Cuckoo Smurfing [unverified]"
+    - ref: IND-TXN-227
+      context: investigate if deposits received are related to remittance and if the account holder is aware of the overseas and/or Australian remittance business details
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 10 – Detecting Cuckoo Smurfing [unverified]"
+    - ref: IND-TXN-228
+      context: "where possible, engage with overseas counterparts to identify further information in relation to the source of overseas funds"
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 10 – Detecting Cuckoo Smurfing [unverified]"
+    - ref: IND-TXN-229
+      context: retain video footage or images of third party depositors to identify patterns and support law enforcement.
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 10 – Detecting Cuckoo Smurfing [unverified]"
+    - ref: IND-TXN-230
+      context: "H igh-quality, accurate and timely SMRs give us the best chance to detect, deter and disrupt cuckoo smurfing and other criminal activity. To find out more visit: austrac.gov.au/smr"
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / Fintel Alliance, Detect and report cuckoo smurfing – Financial Crime Guide (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_FCG_CuckooSmurfing_web.pdf>, p. 10 – Something Suspicious [unverified]"
+    - ref: IND-CUS-069
+      context: international students studying in Australia
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "AUSTRAC / AFP, Cuckoo smurfing: How to spot, avoid and protect yourself from this money laundering scheme (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/21-1074%20Cuckoo%20Smurfing%20Factsheet_d04.pdf>, p. 1 – Factsheet [unverified]"
+    - ref: IND-TXN-231
+      context: multiple cash deposits made on the same day or within a short period
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC / AFP, Cuckoo smurfing: How to spot, avoid and protect yourself from this money laundering scheme (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/21-1074%20Cuckoo%20Smurfing%20Factsheet_d04.pdf>, p. 1 – Factsheet [unverified]"

@@ -1,0 +1,1 @@
+{"id":"IND-CUS-428","n":"Known or suspected criminals","ds":"known or suspected criminals","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["kyc_review","investigator_judgement"],"cat":"customer"}

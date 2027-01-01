@@ -2,132 +2,367 @@ typology:
   id: HT-TRAFFICK
   name: Human Trafficking
   domain: human_trafficking_modern_slavery
-  description: Recruitment, transport or harbouring of people by force, fraud or coercion for exploitation,
-    including sexual exploitation, labour exploitation and domestic servitude. Financial footprints include
-    accounts controlled by third parties, payments for advertising, accommodation and travel, and cash
-    proceeds moved through money mules. Indicators are signals for victim-centred escalation, not proof.
+  description: "Recruitment, transport or harbouring of people by force, fraud or coercion for exploitation, including sexual exploitation, labour exploitation and domestic servitude. Financial footprints include accounts controlled by third parties, payments for advertising, accommodation and travel, and cash proceeds moved through money mules. Indicators are signals for victim-centred escalation, not proof."
   exposure:
     channels:
-    - branch
-    - online_banking
-    - mobile_app
+      - branch
+      - online_banking
+      - mobile_app
     payment_rails:
-    - cash
-    - card
-    - cross_border_remittance
-    - loan_disbursement
+      - cash
+      - card
+      - cross_border_remittance
+      - loan_disbursement
     customer_segments:
-    - retail
-    - new_to_bank
-    - student_youth
-    - sme
+      - retail
+      - new_to_bank
+      - student_youth
+      - sme
     products:
-    - transaction_account
-    - prepaid_stored_value
+      - transaction_account
+      - prepaid_stored_value
     basis: ai_inferred
-    rationale: Controlled accounts, cash deposits, adverts and short-stay bookings; front businesses (e.g.
-      massage, car-wash, restaurant) with poor payroll evidence.
+    rationale: "Controlled accounts, cash deposits, adverts and short-stay bookings; front businesses (e.g. massage, car-wash, restaurant) with poor payroll evidence."
     consumer:
       relevant: true
       products:
-      - transaction_account
-      - credit_card
-      - personal_loan
+        - transaction_account
+        - credit_card
+        - personal_loan
       channels:
-      - branch
-      - mobile_app
-      - online_banking
+        - branch
+        - mobile_app
+        - online_banking
       basis: ai_inferred
-      rationale: Third-party controlled accounts, cash deposits, adverts and travel/accommodation spend,
-        plus coerced credit.
+      rationale: "Third-party controlled accounts, cash deposits, adverts and travel/accommodation spend, plus coerced credit."
   sectors:
-  - banking
-  - payments
-  - mvts
-  - fintech
+    - banking
+    - payments
+    - mvts
+    - fintech
   sources:
-  - FATF and APG, Financial Flows from Human Trafficking (2018) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Human-trafficking.html>
-    [agent-reviewed]
-  - FATF, Money Laundering Risks Arising from Trafficking in Human Beings and Smuggling of Migrants (2011)
-    <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Trafficking-human-beings-smuggling-migrants.html>
-    [agent-reviewed]
-  - UNODC, Global Report on Trafficking in Persons (biennial; specify edition e.g. 2024) <https://www.unodc.org/unodc/en/data-and-analysis/glotip.html>
-    [corrected, agent-reviewed]
-  - 'UNODC, UNODC global human trafficking report: trafficking to run scam operations proliferates worldwide as technology transforms how traffickers recruit, control and exploit victims (2026-11-30) <https://www.unodc.org/unodc/en/press/releases/2026/November/unodc-global-human-trafficking-report_-trafficking-to-run-scam-operations-proliferates-worldwide-as-technology-transforms-how-traffickers-recruit--control-and-exploit-victims.html> [agent-retrieved 2026-12-07]'
+    - "FATF and APG, Financial Flows from Human Trafficking (2018) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Human-trafficking.html> [agent-reviewed]"
+    - "FATF, Money Laundering Risks Arising from Trafficking in Human Beings and Smuggling of Migrants (2011) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Trafficking-human-beings-smuggling-migrants.html> [agent-reviewed]"
+    - "UNODC, Global Report on Trafficking in Persons (biennial; specify edition e.g. 2024) <https://www.unodc.org/unodc/en/data-and-analysis/glotip.html> [corrected, agent-reviewed]"
+    - "UNODC, UNODC global human trafficking report: trafficking to run scam operations proliferates worldwide as technology transforms how traffickers recruit, control and exploit victims (2026-11-30) <https://www.unodc.org/unodc/en/press/releases/2026/November/unodc-global-human-trafficking-report_-trafficking-to-run-scam-operations-proliferates-worldwide-as-technology-transforms-how-traffickers-recruit--control-and-exploit-victims.html> [agent-retrieved 2026-12-07]"
+    - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 12 – Amounts [unverified]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk [unverified]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Foreign jurisdiction risk [unverified]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Foreign jurisdiction risk [unverified]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Foreign jurisdiction risk [unverified]"
+    - "AUSTRAC, Fighting financial crime together – SMRs during the COVID-19 pandemic (2020-04-01) <https://www.austrac.gov.au/news-and-media/article/fighting-financial-crime-together-smrs-during-covid-19-pandemic>, Article body – COVID-19 suspicious activity indicators [unverified]"
   indicators:
-  - ref: IND-BEH-005
-    legacy_id: HT-TRAFFICK-001
-    context: Someone other than the account holder appears to hold the card, PIN or online credentials,
-      accompanying the holder or accessing from a shared device.
-    name_in_typology: Account controlled by a third party
-    false_positive_context: Family members, carers and partners may legitimately help with banking.
-    controls:
-    - CTL-170
-    - CTL-090
-  - ref: IND-CUS-007
-    legacy_id: HT-TRAFFICK-002
-    context: Several new customers share contact details, often in accommodation used to house workers.
-    name_in_typology: Multiple unrelated accounts opened with the same address or phone
-    severity_in_typology: high
-    false_positive_context: Shared households, student housing and hostels create shared addresses.
-    controls:
-    - CTL-049
-    - CTL-100
-  - ref: IND-TXN-096
-    legacy_id: HT-TRAFFICK-003
-    context: Frequent purchases of escort or commercial sex adverts, bulk hotel bookings and short-term
-      rentals paid by the same card or account.
-    false_positive_context: Hospitality and legitimate escort or event businesses exist.
-    controls:
-    - CTL-052
-  - ref: IND-TXN-030
-    legacy_id: HT-TRAFFICK-004
-    context: Multiple low-value cash deposits by different people into one account, then rapid onward
-      transfer or ATM withdrawal.
-    name_in_typology: Cash deposits followed by quick transfers to a handler in another city
-    false_positive_context: Group business or family collections can resemble this.
-    controls:
-    - CTL-041
-  - ref: IND-TXN-097
-    legacy_id: HT-TRAFFICK-005
-    context: Salary, welfare or loan proceeds are withdrawn in full by someone not the account holder
-      or sent to a third party on receipt.
-    false_positive_context: Remittance to family is common after payday.
-    controls:
-    - CTL-040
-    - CTL-100
-  - ref: IND-BEH-004
-    legacy_id: HT-TRAFFICK-006
-    context: Customer accompanied by a person who speaks for them, avoids eye contact, lacks access to
-      documents or appears coached.
-    name_in_typology: Customer appears fearful, unable to speak freely, or lacks own ID
-    false_positive_context: Language barriers and shyness have other explanations.
-    controls:
-    - CTL-100
-    - CTL-170
-    - CTL-171
-  - ref: IND-CPT-033
-    legacy_id: HT-TRAFFICK-007
-    context: Bulk payments for flights, visas and recruitment fees to a labour recruiter, sometimes debt-financed.
-    false_positive_context: Genuine recruitment agencies charge fees in some corridors.
-    controls:
-    - CTL-122
-    - CTL-056
-  - ref: IND-CUS-012
-    legacy_id: HT-TRAFFICK-008
-    context: Massage, nail, car-wash, restaurant or agricultural entity with cash patterns and many resident
-      staff but poor payroll evidence.
-    name_in_typology: Business front for exploitation with revenue not matching staff
-    false_positive_context: Small businesses in these sectors are overwhelmingly legitimate.
-    controls:
-    - CTL-011
-    - CTL-056
-  - ref: IND-CPT-059
-    legacy_id: HT-TRAFFICK-009
-    context: Customer or counterparties named in credible reports or law enforcement requests relating
-      to trafficking.
-    name_in_typology: Adverse media or intelligence on trafficking network associations
-    false_positive_context: Reports may involve unrelated namesakes.
-    controls:
-    - CTL-032
-    - CTL-097
+    - ref: IND-BEH-005
+      legacy_id: HT-TRAFFICK-001
+      context: "Someone other than the account holder appears to hold the card, PIN or online credentials, accompanying the holder or accessing from a shared device."
+      name_in_typology: Account controlled by a third party
+      false_positive_context: "Family members, carers and partners may legitimately help with banking."
+      controls:
+        - CTL-170
+        - CTL-090
+    - ref: IND-CUS-007
+      legacy_id: HT-TRAFFICK-002
+      context: "Several new customers share contact details, often in accommodation used to house workers."
+      name_in_typology: Multiple unrelated accounts opened with the same address or phone
+      severity_in_typology: high
+      false_positive_context: "Shared households, student housing and hostels create shared addresses."
+      controls:
+        - CTL-049
+        - CTL-100
+    - ref: IND-TXN-096
+      legacy_id: HT-TRAFFICK-003
+      context: "Frequent purchases of escort or commercial sex adverts, bulk hotel bookings and short-term rentals paid by the same card or account."
+      false_positive_context: Hospitality and legitimate escort or event businesses exist.
+      controls:
+        - CTL-052
+    - ref: IND-TXN-030
+      legacy_id: HT-TRAFFICK-004
+      context: "Multiple low-value cash deposits by different people into one account, then rapid onward transfer or ATM withdrawal."
+      name_in_typology: Cash deposits followed by quick transfers to a handler in another city
+      false_positive_context: Group business or family collections can resemble this.
+      controls:
+        - CTL-041
+    - ref: IND-TXN-097
+      legacy_id: HT-TRAFFICK-005
+      context: "Salary, welfare or loan proceeds are withdrawn in full by someone not the account holder or sent to a third party on receipt."
+      false_positive_context: Remittance to family is common after payday.
+      controls:
+        - CTL-040
+        - CTL-100
+    - ref: IND-BEH-004
+      legacy_id: HT-TRAFFICK-006
+      context: "Customer accompanied by a person who speaks for them, avoids eye contact, lacks access to documents or appears coached."
+      name_in_typology: "Customer appears fearful, unable to speak freely, or lacks own ID"
+      false_positive_context: Language barriers and shyness have other explanations.
+      controls:
+        - CTL-100
+        - CTL-170
+        - CTL-171
+    - ref: IND-CPT-033
+      legacy_id: HT-TRAFFICK-007
+      context: "Bulk payments for flights, visas and recruitment fees to a labour recruiter, sometimes debt-financed."
+      false_positive_context: Genuine recruitment agencies charge fees in some corridors.
+      controls:
+        - CTL-122
+        - CTL-056
+    - ref: IND-CUS-012
+      legacy_id: HT-TRAFFICK-008
+      context: "Massage, nail, car-wash, restaurant or agricultural entity with cash patterns and many resident staff but poor payroll evidence."
+      name_in_typology: Business front for exploitation with revenue not matching staff
+      false_positive_context: Small businesses in these sectors are overwhelmingly legitimate.
+      controls:
+        - CTL-011
+        - CTL-056
+    - ref: IND-CPT-059
+      legacy_id: HT-TRAFFICK-009
+      context: Customer or counterparties named in credible reports or law enforcement requests relating to trafficking.
+      name_in_typology: Adverse media or intelligence on trafficking network associations
+      false_positive_context: Reports may involve unrelated namesakes.
+      controls:
+        - CTL-032
+        - CTL-097
+    - ref: IND-TYP-088
+      context: luxury spending habits and gambling activity
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 12 – Amounts [unverified]"
+    - ref: IND-CUS-072
+      context: "purchases that are inconsistent with the customer profile, such as clothing, make-up, beauty products and services, and lingerie"
+      controls:
+        - CTL-049
+        - CTL-100
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 12 – Financial indicators displayed by coordinators [unverified]"
+    - ref: IND-TXN-240
+      context: cash withdrawals from coordinators’ accounts to pay workers
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 12 – Financial indicators displayed by coordinators [unverified]"
+    - ref: IND-TXN-241
+      context: lack of business-related expenses and transactions present in coordinators’ accounts
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 12 – Financial indicators displayed by coordinators [unverified]"
+    - ref: IND-TXN-242
+      context: "payments to multiple online merchants or classified sites, which can be as high as $10,000 per month"
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 12 – Financial indicators displayed by coordinators [unverified]"
+    - ref: IND-TXN-243
+      context: "regular payments to hotels or short-term accommodation providers, that total over $2,000 per month"
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 12 – Financial indicators displayed by coordinators [unverified]"
+    - ref: IND-TXN-244
+      context: "receiving frequent third-party ATM cash deposits from multiple locations in Australia, usually amounts of between $200 and $800 per transaction"
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 12 – Financial indicators displayed by coordinators [unverified]"
+    - ref: IND-TXN-245
+      context: "receiving domestic transfers predominantly from third party males, as payment for sexual services. Payments may range between approximately $100 and $800 per transaction, with an average of $250."
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 12 – Financial indicators displayed by coordinators [unverified]"
+    - ref: IND-TXN-246
+      context: regular domestic transfers from the same third party
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 12 – Financial indicators displayed by coordinators [unverified]"
+    - ref: IND-TXN-247
+      context: "regular domestic transfers predominantly to third party females, likely to be workers potentially providing sexual services"
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 12 – Financial indicators displayed by coordinators [unverified]"
+    - ref: IND-TXN-248
+      context: high volumes of payments to rideshare companies (in excess of 15 transactions per month) to transport sex workers
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 12 – Financial indicators displayed by coordinators [unverified]"
+    - ref: IND-TXN-249
+      context: frequent payments for pre-paid mobile phone top-ups. These payments can range from daily payments to a few payments a week.
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 12 – Financial indicators displayed by coordinators [unverified]"
+    - ref: IND-TXN-250
+      context: regular and large food or takeaway transactions indicative of provisions for multiple people.
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 12 – Financial indicators displayed by coordinators [unverified]"
+    - ref: IND-TXN-251
+      context: sexual services or sexually suggestive commentary referenced in the payment details
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 13 – Payment references that indicate the provision [unverified]"
+    - ref: IND-TXN-252
+      context: "domestic, small-value transfers from multiple third party entities to a single coordinator"
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 13 – Payment references that indicate the provision [unverified]"
+    - ref: IND-TXN-253
+      context: "payment references for the transactions may include female or male names. PAYMENT METHODS Payment methods used by coordinators and customers include but are not limited to:"
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 13 – Payment references that indicate the provision [unverified]"
+    - ref: IND-TXN-254
+      context: face-to-face transactions at a bank branch.
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 13 – Payment references that indicate the provision [unverified]"
+    - ref: IND-TXN-255
+      context: "sexually explicit descriptors; for example master, sex slave, punishment."
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 14 – Payment references relating to forced sexual [unverified]"
+    - ref: IND-TXN-256
+      context: making cash deposits into personal and business accounts linked to brothels or sexual services
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 14 – Payment references relating to forced sexual [unverified]"
+    - ref: IND-TXN-257
+      context: receiving domestic transfers from the same third party with minimal or no payment references
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 14 – Payment references relating to forced sexual [unverified]"
+    - ref: IND-TXN-259
+      context: cash deposits or unusual account activity with links to employment advertisements targeting overseas students
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 14 – Payment references relating to forced sexual [unverified]"
+    - ref: IND-TXN-260
+      context: small domestic transfers to the coordinator; workers may reference their name in the payment details but may also leave it blank.
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 14 – Payment references relating to forced sexual [unverified]"
+    - ref: IND-TXN-261
+      context: "receiving multiple third party credits or cash deposits and then transferring the majority of these funds to a single individual or business (such as a massage parlour or sex on premises business). SPENDING HABITS Spending habits linked to victims may include:"
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 14 – Payment references relating to forced sexual [unverified]"
+    - ref: IND-TXN-262
+      context: frequent or large adult store purchases
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 14 – Payment references relating to forced sexual [unverified]"
+    - ref: IND-TXN-263
+      context: "a high volume of purchases from clothing, make-up, beauty and lingerie retailers."
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 14 – Payment references relating to forced sexual [unverified]"
+    - ref: IND-CUS-073
+      context: sending funds to common third parties
+      controls:
+        - CTL-049
+        - CTL-100
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 15 – Victims of forced sexual servitude may be linked to [unverified]"
+    - ref: IND-CUS-074
+      context: shared email addresses for multiple workers
+      controls:
+        - CTL-049
+        - CTL-100
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 15 – Victims of forced sexual servitude may be linked to [unverified]"
+    - ref: IND-CUS-075
+      context: multiple people linked to and recorded at the same address
+      controls:
+        - CTL-049
+        - CTL-100
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 15 – Victims of forced sexual servitude may be linked to [unverified]"
+    - ref: IND-CUS-076
+      context: "addresses listed in short term apartments, motels or accommodation"
+      controls:
+        - CTL-049
+        - CTL-100
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 15 – Victims of forced sexual servitude may be linked to [unverified]"
+    - ref: IND-CUS-077
+      context: "links (mobile number, address, and name) to escort agencies, sex cults, sexual services, online escort services and brothels"
+      controls:
+        - CTL-049
+        - CTL-100
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 15 – Victims of forced sexual servitude may be linked to [unverified]"
+    - ref: IND-CUS-078
+      context: "shared ethnicities, common regions include South East Asia or Eastern Europe, however this is not exhaustive"
+      controls:
+        - CTL-049
+        - CTL-100
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 15 – Victims of forced sexual servitude may be linked to [unverified]"
+    - ref: IND-CUS-079
+      context: "shared mobile phone numbers used by multiple workers, which may also be linked to advertisements for escort services."
+      controls:
+        - CTL-049
+        - CTL-100
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 15 – Victims of forced sexual servitude may be linked to [unverified]"
+    - ref: IND-PRD-091
+      context: other software. / FINANCIAL CRIME GUIDE - DETECTING AND STOPPING FORCED SEXUAL SERVITUDE IN AUSTRALIA
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 16 – Online Footprint [unverified]"
+    - ref: IND-TXN-264
+      context: Amounts paid for sexual services can vary between approximately $100 and $800
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 17 – Financial Indicators [unverified]"
+    - ref: IND-TXN-265
+      context: "Payments related to forced sexual servitude may reference female or male names, or include sexually suggestive comments or products."
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 17 – Financial Indicators [unverified]"
+    - ref: IND-TXN-266
+      context: "Victims may receive payments from multiple sources which are then transferred to a regular third party, which may or may not be a brothel or other sex-related business."
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 17 – Financial Indicators [unverified]"
+    - ref: IND-TXN-267
+      context: "Payments can be made in cash, via domestic transfer or using a debit and credit cards."
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC / Fintel Alliance, Detecting and stopping forced sexual servitude in Australia (2022-02) <https://www.austrac.gov.au/sites/default/files/2022-02/AUSTRAC_FCG_DetectingAndStoppingForcedSexualServitude_web.pdf>, p. 17 – Financial Indicators [unverified]"
+    - ref: IND-GEO-104
+      context: known for people trafficking.
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-TXN-706
+      context: Exploitation of workers or trafficking of vulnerable persons in the community.
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC, Fighting financial crime together – SMRs during the COVID-19 pandemic (2020-04-01) <https://www.austrac.gov.au/news-and-media/article/fighting-financial-crime-together-smrs-during-covid-19-pandemic>, Article body – COVID-19 suspicious activity indicators [unverified]"

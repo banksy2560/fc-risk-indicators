@@ -2,20 +2,18 @@ typology:
   id: ML-TBML
   name: Trade-Based Money Laundering
   domain: money_laundering
-  description: Disguising proceeds of crime and moving value through trade transactions by manipulating
-    invoicing, quantity, quality or description of goods and services. Techniques include over- and under-invoicing,
-    multiple invoicing, phantom shipments and use of unrelated third parties.
+  description: "Disguising proceeds of crime and moving value through trade transactions by manipulating invoicing, quantity, quality or description of goods and services. Techniques include over- and under-invoicing, multiple invoicing, phantom shipments and use of unrelated third parties."
   exposure:
     channels:
-    - branch
+      - branch
     payment_rails:
-    - trade_instruments
-    - wire_swift
+      - trade_instruments
+      - wire_swift
     customer_segments:
-    - corporate
-    - sme
+      - corporate
+      - sme
     products:
-    - trade_finance
+      - trade_finance
     basis: ai_inferred
     rationale: Invoice manipulation and LC/bill of lading discrepancies in trade finance.
     consumer:
@@ -23,100 +21,621 @@ typology:
       products: []
       channels: []
       basis: ai_inferred
-      rationale: Trade-based laundering depends on trade finance and invoicing, absent from consumer products.
+      rationale: "Trade-based laundering depends on trade finance and invoicing, absent from consumer products."
   stage:
-  - layering
-  - integration
+    - layering
+    - integration
   sectors:
-  - banking
-  - trade_finance
-  - corporate_services
+    - banking
+    - trade_finance
+    - corporate_services
   sources:
-  - FATF, Trade-Based Money Laundering (2006) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Trade-basedmoneylaundering.html>
-    [agent-reviewed]
-  - 'FATF and Egmont Group, Trade-Based Money Laundering: Trends and Developments (2020) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Trade-based-money-laundering-trends-and-developments.html>
-    [agent-reviewed]'
-  - FinCEN (US Treasury), FinCEN Alert on the A7 Network (FIN-2026-Alert007) (2026-10-01) <https://www.fincen.gov/system/files/2026-10/FinCEN-Alert-A7-Network.pdf>
-    [agent-retrieved 2026-11-27]
+    - "FATF, Trade-Based Money Laundering (2006) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Trade-basedmoneylaundering.html> [agent-reviewed]"
+    - "FATF and Egmont Group, Trade-Based Money Laundering: Trends and Developments (2020) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Trade-based-money-laundering-trends-and-developments.html> [agent-reviewed]"
+    - "FinCEN (US Treasury), FinCEN Alert on the A7 Network (FIN-2026-Alert007) (2026-10-01) <https://www.fincen.gov/system/files/2026-10/FinCEN-Alert-A7-Network.pdf> [agent-retrieved 2026-11-27]"
+    - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – And History [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - "AUSTRAC, Major banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Major%20Banks%20ML_TF_Risk%20Assessment%202021.pdf>, p. 25 – Common indicators of TBML include: [unverified]"
+    - "AUSTRAC, Foreign bank branches in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Foreign%20Bank%20Branches%20in%20Australia_Risk%20Assessment_2021.pdf>, p. 23 – Common indicators of TBML include: [unverified]"
+    - "AUSTRAC, Foreign subsidiary banks in Australia ML/TF risk assessment 2021 (2021-10) <https://www.austrac.gov.au/sites/default/files/2021-10/AUSTRAC_RiskAssessment2021_Foreign%20Subsidiary%20Banks_web_v2.pdf>, p. 25 – Common indicators of TBML include: [unverified]"
+    - "AUSTRAC, Money laundering in Australia: National risk assessment 2024 (2024-07) <https://www.austrac.gov.au/sites/default/files/2024-07/2024%20AUSTRAC%20Money%20Laundering%20NRA.pdf>, p. 38 – Common indicators of TBML [unverified]"
   indicators:
-  - ref: IND-TXN-020
-    legacy_id: ML-TBML-001
-    context: Unit prices are well above or below the normal market range for the goods without a commercial
-      rationale.
-    name_in_typology: Invoice price significantly differs from market value
-    false_positive_context: Discounts, grade differences, and volatile commodities can explain variance.
-    controls:
-    - CTL-124
-    - CTL-123
-    - CTL-086
-  - ref: IND-DOC-020
-    legacy_id: ML-TBML-002
-    context: Bill of lading, invoice and letter of credit describe quantity, goods or parties differently.
-    name_in_typology: Goods description vague or inconsistent across documents
-    false_positive_context: Clerical errors or HS-code variations occur.
-    controls:
-    - CTL-123
-    - CTL-086
-    - CTL-140
-  - ref: IND-DOC-038
-    legacy_id: ML-TBML-003
-    context: The same goods are invoiced or financed more than once, or payment references repeat.
-    name_in_typology: Multiple invoicing for the same shipment
-    false_positive_context: Partial shipments and amendments may seem like duplicates.
-    controls:
-    - CTL-087
-    - CTL-123
-    - CTL-140
-  - ref: IND-GEO-041
-    legacy_id: ML-TBML-004
-    context: Goods travel through jurisdictions with no commercial reason or known risk of trade abuse.
-    name_in_typology: Shipping route illogical or via high-risk transshipment
-    false_positive_context: Route changes follow port congestion or carrier network design.
-    controls:
-    - CTL-126
-    - CTL-127
-  - ref: IND-CPT-058
-    legacy_id: ML-TBML-005
-    context: Payments for goods come from parties not named in the contract or documentation.
-    name_in_typology: Payment from or to unrelated third parties
-    severity_in_typology: high
-    false_positive_context: Group treasury centres and factoring can legitimately pay.
-    controls:
-    - CTL-046
-    - CTL-086
-    - CTL-133
-  - ref: IND-CUS-041
-    legacy_id: ML-TBML-006
-    context: Quantities or values are out of proportion to the size, history or industry of trading parties.
-    false_positive_context: Start-ups may broker large deals.
-    controls:
-    - CTL-133
-  - ref: IND-PRD-050
-    legacy_id: ML-TBML-007
-    context: Trade in goods commonly abused for value transfer (used cars, electronics, gold, scrap) lacks
-      usual licences or logistics.
-    false_positive_context: Licence regimes vary.
-    controls:
-    - CTL-131
-    - CTL-134
-  - ref: IND-TYP-040
-    legacy_id: ML-TBML-008
-    context: 'No verifiable movement of goods: missing tracking, inspection or insurance evidence.'
-    false_positive_context: Smaller shipments may lack tracking.
-    controls:
-    - CTL-125
-    - CTL-086
-  - ref: IND-BEH-097
-    legacy_id: ML-TBML-009
-    context: Repeated changes to beneficiaries, payment terms or amounts shortly before payment.
-    false_positive_context: Negotiating changes are common.
-    controls:
-    - CTL-132
-  - ref: IND-DOC-070
-    context: Trade invoices or shipping documents that appear AI-generated or digitally altered.
-    controls:
-    - CTL-123
-    - CTL-086
-    references:
-    - FinCEN (US Treasury), FinCEN Alert on the A7 Network (FIN-2026-Alert007) (2026-10-01) <https://www.fincen.gov/system/files/2026-10/FinCEN-Alert-A7-Network.pdf>
-      [agent-retrieved 2026-11-27]
+    - ref: IND-TXN-020
+      legacy_id: ML-TBML-001
+      context: Unit prices are well above or below the normal market range for the goods without a commercial rationale.
+      name_in_typology: Invoice price significantly differs from market value
+      false_positive_context: "Discounts, grade differences, and volatile commodities can explain variance."
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+        - "AUSTRAC, Major banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Major%20Banks%20ML_TF_Risk%20Assessment%202021.pdf>, p. 25 – Common indicators of TBML include: [unverified]"
+        - "AUSTRAC, Foreign bank branches in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Foreign%20Bank%20Branches%20in%20Australia_Risk%20Assessment_2021.pdf>, p. 23 – Common indicators of TBML include: [unverified]"
+        - "AUSTRAC, Foreign subsidiary banks in Australia ML/TF risk assessment 2021 (2021-10) <https://www.austrac.gov.au/sites/default/files/2021-10/AUSTRAC_RiskAssessment2021_Foreign%20Subsidiary%20Banks_web_v2.pdf>, p. 25 – Common indicators of TBML include: [unverified]"
+        - "AUSTRAC, Money laundering in Australia: National risk assessment 2024 (2024-07) <https://www.austrac.gov.au/sites/default/files/2024-07/2024%20AUSTRAC%20Money%20Laundering%20NRA.pdf>, p. 38 – Common indicators of TBML [unverified]"
+    - ref: IND-DOC-020
+      legacy_id: ML-TBML-002
+      context: "Bill of lading, invoice and letter of credit describe quantity, goods or parties differently."
+      name_in_typology: Goods description vague or inconsistent across documents
+      false_positive_context: Clerical errors or HS-code variations occur.
+      controls:
+        - CTL-123
+        - CTL-086
+        - CTL-140
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-DOC-038
+      legacy_id: ML-TBML-003
+      context: "The same goods are invoiced or financed more than once, or payment references repeat."
+      name_in_typology: Multiple invoicing for the same shipment
+      false_positive_context: Partial shipments and amendments may seem like duplicates.
+      controls:
+        - CTL-087
+        - CTL-123
+        - CTL-140
+    - ref: IND-GEO-041
+      legacy_id: ML-TBML-004
+      context: Goods travel through jurisdictions with no commercial reason or known risk of trade abuse.
+      name_in_typology: Shipping route illogical or via high-risk transshipment
+      false_positive_context: Route changes follow port congestion or carrier network design.
+      controls:
+        - CTL-126
+        - CTL-127
+    - ref: IND-CPT-058
+      legacy_id: ML-TBML-005
+      context: Payments for goods come from parties not named in the contract or documentation.
+      name_in_typology: Payment from or to unrelated third parties
+      severity_in_typology: high
+      false_positive_context: Group treasury centres and factoring can legitimately pay.
+      controls:
+        - CTL-046
+        - CTL-086
+        - CTL-133
+    - ref: IND-CUS-041
+      legacy_id: ML-TBML-006
+      context: "Quantities or values are out of proportion to the size, history or industry of trading parties."
+      false_positive_context: Start-ups may broker large deals.
+      controls:
+        - CTL-133
+    - ref: IND-PRD-050
+      legacy_id: ML-TBML-007
+      context: "Trade in goods commonly abused for value transfer (used cars, electronics, gold, scrap) lacks usual licences or logistics."
+      false_positive_context: Licence regimes vary.
+      controls:
+        - CTL-131
+        - CTL-134
+    - ref: IND-TYP-040
+      legacy_id: ML-TBML-008
+      context: "No verifiable movement of goods: missing tracking, inspection or insurance evidence."
+      false_positive_context: Smaller shipments may lack tracking.
+      controls:
+        - CTL-125
+        - CTL-086
+    - ref: IND-BEH-097
+      legacy_id: ML-TBML-009
+      context: "Repeated changes to beneficiaries, payment terms or amounts shortly before payment."
+      false_positive_context: Negotiating changes are common.
+      controls:
+        - CTL-132
+    - ref: IND-DOC-070
+      context: Trade invoices or shipping documents that appear AI-generated or digitally altered.
+      controls:
+        - CTL-123
+        - CTL-086
+      references:
+        - "FinCEN (US Treasury), FinCEN Alert on the A7 Network (FIN-2026-Alert007) (2026-10-01) <https://www.fincen.gov/system/files/2026-10/FinCEN-Alert-A7-Network.pdf> [agent-retrieved 2026-11-27]"
+    - ref: IND-CUS-148
+      context: Customer has limited or no import/export knowledge or history.
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – And History [unverified]"
+    - ref: IND-CUS-149
+      context: "Customers are suddenly involved in the import/export of goods, having never been involved in this type of activity previously, including sole proprietor entities."
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – And History [unverified]"
+    - ref: IND-CUS-150
+      context: Customer is unfamiliar with the intended use of the product being purchased.
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – And History [unverified]"
+    - ref: IND-OWN-033
+      context: There is no open source footprint of the company or director/beneficial owner.
+      controls:
+        - CTL-005
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – And History [unverified]"
+    - ref: IND-CUS-003
+      context: Adverse media holdings exist on the company or director/beneficial owner.
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – And History [unverified]"
+    - ref: IND-TYP-089
+      context: Open sources relating to the company indicate a different industry compared to the goods being imported/exported.
+      controls:
+        - CTL-125
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – And History [unverified]"
+    - ref: IND-PRD-093
+      context: Customer appears to conduct business exclusively with a single counter party.
+      controls:
+        - CTL-131
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – Movement Of Funds [unverified]"
+    - ref: IND-CUS-151
+      context: Customer prefers to pay cash even if they qualify for open credit terms.
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – Movement Of Funds [unverified]"
+    - ref: IND-BEH-145
+      context: Customer utilises a payment method of unnecessary risk or via a third party.
+      controls:
+        - CTL-132
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – Movement Of Funds [unverified]"
+    - ref: IND-TXN-281
+      context: Debtors for the customer’s trade finance are associated with the customer.
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – Movement Of Funds [unverified]"
+    - ref: IND-TYP-090
+      context: Trade is undertaken between associated parties. DOCUMENTATION AND PRIVACY
+      controls:
+        - CTL-125
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – Movement Of Funds [unverified]"
+    - ref: IND-CUS-152
+      context: Customer requests an unusual degree of confidentiality or deviation from established ‘know your customer’ processes.
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – Movement Of Funds [unverified]"
+    - ref: IND-CUS-153
+      context: The products requested do not fit or align with the customer’s primary business activities.
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – Movement Of Funds [unverified]"
+    - ref: IND-BEH-146
+      context: "Customer provides evasive or incoherent responses to enquires on why pricing patterns, goods or jurisdictions have changed dramatically."
+      controls:
+        - CTL-132
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – Movement Of Funds [unverified]"
+    - ref: IND-OWN-034
+      context: Customer is a director/beneficial owner to companies operating in seemingly unrelated industries e.g. car export and grain import.
+      controls:
+        - CTL-005
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – Movement Of Funds [unverified]"
+    - ref: IND-TXN-282
+      context: Customer is unable to produce appropriate documentation to support a requested transaction e.g. invoices.
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – Movement Of Funds [unverified]"
+    - ref: IND-TXN-283
+      context: "Customer operates a complex corporate structure, which does not make any apparent business sense or the transaction involves the use of multiple shell companies."
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – Movement Of Funds [unverified]"
+    - ref: IND-PRD-094
+      context: "International payments involving multiple entities appear to have connected addresses, contact details and/or key personnel."
+      controls:
+        - CTL-131
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – Movement Of Funds [unverified]"
+    - ref: IND-TYP-091
+      context: Businesses or companies are controlled by the same group of people.
+      controls:
+        - CTL-125
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 14 – Movement Of Funds [unverified]"
+    - ref: IND-TXN-284
+      context: Transactions are in round dollar amounts.
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 15 – Payments and Transactions [unverified]"
+    - ref: IND-TXN-285
+      context: Unexplained changes in the volume and/or value of transactions.
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 15 – Payments and Transactions [unverified]"
+    - ref: IND-TXN-286
+      context: "Evidence of consistent and significant cash payments, including to previously unknown third-parties. Business"
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 15 – Payments and Transactions [unverified]"
+    - ref: IND-TXN-287
+      context: Unexplained rapid growth of a newly formed business in an existing market.
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 15 – Payments and Transactions [unverified]"
+    - ref: IND-TXN-288
+      context: Transaction amounts that are inconsistent with the scale of a business’s regular activities and/or customer profile.
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 15 – Payments and Transactions [unverified]"
+    - ref: IND-CUS-154
+      context: Customer receives a large volume of cash deposits via automatic tellers machines (ATMs) and bank branches in a broad geographical area.
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 16 – Customer [unverified]"
+    - ref: IND-DOC-078
+      context: Customer sends or receives consecutive payments domestically or internationally where payment reference details are the same e.g. the same invoice number. Movement of funds
+      controls:
+        - CTL-123
+        - CTL-086
+        - CTL-140
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 16 – Customer [unverified]"
+    - ref: IND-CUS-155
+      context: Transactions involve multiple parties and the transfer of ownership or the use of intermediaries to disguise the true nature of a transaction.
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 16 – Customer [unverified]"
+    - ref: IND-CUS-156
+      context: "Transactions are made between related parties e.g. entities with the same directors or directors who are known to each other, such as family members."
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 16 – Customer [unverified]"
+    - ref: IND-CUS-157
+      context: Funds are pooled in the account of a company based in Australia and then sent back offshore.
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 16 – Customer [unverified]"
+    - ref: IND-CUS-158
+      context: Funds are sent back and forth multiple times between the same entities e.g. the importer and exporter roles are reversed.
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 16 – Customer [unverified]"
+    - ref: IND-BEH-147
+      context: "The transaction involves payment by cash, wire transfer, postal money orders etc. from a third party with no obvious connection to the transaction."
+      controls:
+        - CTL-132
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 16 – Customer [unverified]"
+    - ref: IND-TXN-289
+      context: Value of goods on the invoice is inflated/ deflated compared to market value.
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 16 – Trade financing is used to reduce domestic or [unverified]"
+    - ref: IND-CUS-159
+      context: Significant price difference for the same or similar goods previously traded by the customer with no logical explanation for the price difference.
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 16 – Trade financing is used to reduce domestic or [unverified]"
+    - ref: IND-TYP-092
+      context: Additional charges are included on documentation e.g. a premium handling service fee.
+      controls:
+        - CTL-125
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 16 – Trade financing is used to reduce domestic or [unverified]"
+    - ref: IND-GEO-053
+      context: Advance payments to sellers in high risk jurisdictions used with no subsequent shipment taking place.
+      controls:
+        - CTL-126
+        - CTL-127
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 16 – Trade financing is used to reduce domestic or [unverified]"
+    - ref: IND-TYP-093
+      context: Transport documentation cannot be verified.
+      controls:
+        - CTL-125
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-TXN-290
+      context: Multiple or duplicate invoices and documents for the transportation of the same goods.
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-TXN-291
+      context: "Duplication of information across documentation, such as importer/exporter, goods, vessel details, seal numbers, container numbers or invoice numbers (which may be falsified)."
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-TXN-292
+      context: "Obvious alterations to documents, such as seals or stamps from other banks, letter heads and invoices that appear to have been superimposed on other letters or obvious alterations to documents."
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-GEO-054
+      context: "Letters of credit are for a new or recently registered overseas company which is purportedly a subsidiary of an established parent entity; however, there are no clear links between the two."
+      controls:
+        - CTL-126
+        - CTL-127
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-TYP-094
+      context: Letters of credit are amended frequently.
+      controls:
+        - CTL-125
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-TYP-095
+      context: The shipment does not make economic sense e.g. the use of a 40-foot container to transport a small amount of low-value merchandise.
+      controls:
+        - CTL-125
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-DOC-079
+      context: Bill of lading describes cargo in a container that contains sequential numbers or does not show container numbers.
+      controls:
+        - CTL-123
+        - CTL-086
+        - CTL-140
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-CUS-160
+      context: Inconsistent font/text used for inserted details recorded on the bill of lading. Customer
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-TXN-293
+      context: "Customer cannot produce appropriate supporting documentation e.g. invoices, bill of lading and copies of documents presented instead of originals to claim payment."
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-TYP-096
+      context: "Freight, exporter/importer or customs costs are unusually high, with no logical explanation."
+      controls:
+        - CTL-125
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-TYP-097
+      context: There are no freight exporter/importer or customs costs for purported previous trade.
+      controls:
+        - CTL-125
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-DOC-080
+      context: Bill of lading has the incorrect shipping registration details.
+      controls:
+        - CTL-123
+        - CTL-086
+        - CTL-140
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-TYP-098
+      context: Packing is inconsistent with the goods e.g. perishable goods not being shipped in refrigerated containers.
+      controls:
+        - CTL-125
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-TXN-294
+      context: Jurisdictions involved in the trade transaction are deemed higher risk for money laundering or terrorism financing activities. Movement of funds
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-TYP-099
+      context: Importer/exporter roles are reversed on different documents.
+      controls:
+        - CTL-125
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-GEO-055
+      context: "Goods are exported to countries without strict foreign exchange/import controls and have known weaknesses in their anti-money laundering, counter-terrorism financing and anti-bribery and corruption frameworks."
+      controls:
+        - CTL-126
+        - CTL-127
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-TYP-100
+      context: A freight forwarding firm or residential address is listed as the product’s final destination.
+      controls:
+        - CTL-125
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-PRD-095
+      context: "Multiple lines of credit are requested where the accompanying shipping manifests appear inaccurate e.g. different ports, seals or container numbers."
+      controls:
+        - CTL-131
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-GEO-056
+      context: "Rapid transactions sent offshore are linked to letters of credit with a new/recently registered overseas company which appears to have been set up as a shell company e.g. the offshore company has no office, website, phone number or business activity."
+      controls:
+        - CTL-126
+        - CTL-127
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-GEO-057
+      context: "The transport route is unusual or indirect, does not make geographic sense, appears to cross a sanctioned country or involves jurisdictions for no apparent economic reason."
+      controls:
+        - CTL-126
+        - CTL-127
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 17 – TBML indicators [unverified]"
+    - ref: IND-TXN-295
+      context: Domestic transfers or card purchases are to pharmacies and luxury stores.
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 18 – Illicit Cash Integration Indicators [unverified]"
+    - ref: IND-TXN-296
+      context: High cash activity on a customer’s account.
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 18 – Illicit Cash Integration Indicators [unverified]"
+    - ref: IND-TXN-297
+      context: Layering of funds between multiple companies.
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing trade-based money laundering in Australia (2022-11) <https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf>, p. 18 – Illicit Cash Integration Indicators [unverified]"
+    - ref: IND-GEO-018
+      context: "sends or receives funds to or from higher-risk jurisdictions for trade-based money laundering. This includes jurisdictions with free trade zones, special economic zones, foreign trade zones or export processing zones"
+      controls:
+        - CTL-029
+        - CTL-149
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+        - "AUSTRAC, Major banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Major%20Banks%20ML_TF_Risk%20Assessment%202021.pdf>, p. 25 – Money Laundering [unverified]"
+        - "AUSTRAC, Foreign bank branches in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Foreign%20Bank%20Branches%20in%20Australia_Risk%20Assessment_2021.pdf>, p. 23 – Common indicators of TBML include: [unverified]"
+        - "AUSTRAC, Foreign subsidiary banks in Australia ML/TF risk assessment 2021 (2021-10) <https://www.austrac.gov.au/sites/default/files/2021-10/AUSTRAC_RiskAssessment2021_Foreign%20Subsidiary%20Banks_web_v2.pdf>, p. 25 – Money Laundering [unverified]"
+        - "AUSTRAC, Money laundering in Australia: National risk assessment 2024 (2024-07) <https://www.austrac.gov.au/sites/default/files/2024-07/2024%20AUSTRAC%20Money%20Laundering%20NRA.pdf>, p. 38 – Common indicators of TBML [unverified]"
+    - ref: IND-TYP-128
+      context: trades goods to or from higher-risk sectors for trade-based money laundering
+      controls:
+        - CTL-125
+        - CTL-086
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - ref: IND-DOC-094
+      context: has apparent discrepancies between the goods shipped and the descriptions of the goods on the bill of lading or invoice that accompanies the transaction
+      controls:
+        - CTL-123
+        - CTL-086
+        - CTL-140
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - ref: IND-TYP-241
+      context: "companies trading in higher-risk sectors or goods where prices may be highly subjective, such as natural resources, electronics, luxury goods, vehicles, textiles and scrap or precious metals (including bullion)"
+      controls:
+        - CTL-125
+        - CTL-086
+      references:
+        - "AUSTRAC, Major banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Major%20Banks%20ML_TF_Risk%20Assessment%202021.pdf>, p. 25 – Money Laundering [unverified]"
+    - ref: IND-CUS-214
+      context: "trading activity inconsistent with a customer’s profile, inconsistent with global market trends, or via relationships that do not make economic sense"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Major banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Major%20Banks%20ML_TF_Risk%20Assessment%202021.pdf>, p. 25 – Money Laundering [unverified]"
+    - ref: IND-OWN-002
+      context: overly complex company or directorship structures
+      controls:
+        - CTL-008
+        - CTL-032
+      references:
+        - "AUSTRAC, Major banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Major%20Banks%20ML_TF_Risk%20Assessment%202021.pdf>, p. 25 – Money Laundering [unverified]"
+        - "AUSTRAC, Foreign bank branches in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Foreign%20Bank%20Branches%20in%20Australia_Risk%20Assessment_2021.pdf>, p. 23 – Common indicators of TBML include: [unverified]"
+        - "AUSTRAC, Foreign subsidiary banks in Australia ML/TF risk assessment 2021 (2021-10) <https://www.austrac.gov.au/sites/default/files/2021-10/AUSTRAC_RiskAssessment2021_Foreign%20Subsidiary%20Banks_web_v2.pdf>, p. 25 – Common indicators of TBML include: [unverified]"
+        - "AUSTRAC, Money laundering in Australia: National risk assessment 2024 (2024-07) <https://www.austrac.gov.au/sites/default/files/2024-07/2024%20AUSTRAC%20Money%20Laundering%20NRA.pdf>, p. 38 – Common indicators of TBML [unverified]"
+    - ref: IND-GEO-116
+      context: "upon receiving an incoming international transaction, funds are immediately: – split and transferred to multiple domestic company bank accounts; or – sent back overseas, often to the ordering company or country (u-turn activity or carouseling)"
+      controls:
+        - CTL-126
+        - CTL-127
+      references:
+        - "AUSTRAC, Major banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Major%20Banks%20ML_TF_Risk%20Assessment%202021.pdf>, p. 25 – Money Laundering [unverified]"
+    - ref: IND-TXN-713
+      context: significant domestic transfers or cash transactions that exceed expectations for that business
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC, Major banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Major%20Banks%20ML_TF_Risk%20Assessment%202021.pdf>, p. 25 – Money Laundering [unverified]"
+    - ref: IND-PRD-197
+      context: use of trade finance products that appears inconsistent with received funds or export history
+      controls:
+        - CTL-131
+        - CTL-134
+      references:
+        - "AUSTRAC, Major banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Major%20Banks%20ML_TF_Risk%20Assessment%202021.pdf>, p. 26 – Additional indicators of trade finance-based money [unverified]"
+    - ref: IND-PRD-198
+      context: "discrepancies in the documents supplied to support trade finance, such as: – variations in the quantity of shipping containers noted in different documents – unusual shipping routes – significant gaps between actual shipment dates and payment dates."
+      controls:
+        - CTL-131
+        - CTL-134
+      references:
+        - "AUSTRAC, Major banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Major%20Banks%20ML_TF_Risk%20Assessment%202021.pdf>, p. 26 – Additional indicators of trade finance-based money [unverified]"
+    - ref: IND-TXN-452
+      context: "upon receiving an incoming international transaction, funds are immediately:"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Foreign subsidiary banks in Australia ML/TF risk assessment 2021 (2021-10) <https://www.austrac.gov.au/sites/default/files/2021-10/AUSTRAC_RiskAssessment2021_Foreign%20Subsidiary%20Banks_web_v2.pdf>, p. 25 – Common indicators of TBML include: [unverified]"
+    - ref: IND-TXN-454
+      context: significant domestic transfers or cash transactions in excess of expectations for that business
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Foreign subsidiary banks in Australia ML/TF risk assessment 2021 (2021-10) <https://www.austrac.gov.au/sites/default/files/2021-10/AUSTRAC_RiskAssessment2021_Foreign%20Subsidiary%20Banks_web_v2.pdf>, p. 25 – Money Laundering [unverified]"

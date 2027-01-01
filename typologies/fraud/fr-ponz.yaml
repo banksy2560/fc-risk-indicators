@@ -1,144 +1,273 @@
 typology:
   id: FR-PONZ
-  name: Investment, Ponzi and Pyramid Schemes
+  name: "Investment, Ponzi and Pyramid Schemes"
   domain: fraud
-  description: Operators promise unusually high or guaranteed returns, paying earlier investors from new
-    deposits or recruitment fees rather than genuine profits. Collapse leaves many victims and often a
-    trail of commingled funds and layered transfers.
+  description: "Operators promise unusually high or guaranteed returns, paying earlier investors from new deposits or recruitment fees rather than genuine profits. Collapse leaves many victims and often a trail of commingled funds and layered transfers."
   exposure:
     channels:
-    - online_banking
-    - mobile_app
+      - online_banking
+      - mobile_app
     payment_rails:
-    - fast_payments
-    - crypto_onramp_offramp
-    - wire_swift
+      - fast_payments
+      - crypto_onramp_offramp
+      - wire_swift
     customer_segments:
-    - retail
-    - vulnerable_elderly
+      - retail
+      - vulnerable_elderly
     products:
-    - transaction_account
-    - investment_securities
+      - transaction_account
+      - investment_securities
     basis: ai_inferred
     rationale: Investor deposits to operators; crypto and securities variants.
     consumer:
       relevant: true
       products:
-      - transaction_account
-      - savings_account
-      - term_deposit
+        - transaction_account
+        - savings_account
+        - term_deposit
       channels:
-      - mobile_app
-      - online_banking
-      - branch
+        - mobile_app
+        - online_banking
+        - branch
       basis: ai_inferred
-      rationale: Victims send savings, including broken term deposits, to scheme operators; operators
-        and mules receive in everyday accounts.
+      rationale: "Victims send savings, including broken term deposits, to scheme operators; operators and mules receive in everyday accounts."
   sectors:
-  - banking
-  - securities
-  - payments
-  - crypto
+    - banking
+    - securities
+    - payments
+    - crypto
   sources:
-  - FATF, guidance on risk-based approach and proceeds of fraud (general) [too vague, unverified]
-  - IOSCO, investor alerts on unregistered investment offerings (general) [too vague, unverified]
-  - 'ACFE, Occupational Fraud 2024: A Report to the Nations (2024) <https://www.acfe.com/report-to-the-nations/2024>
-    [corrected, agent-reviewed]'
+    - "FATF, guidance on risk-based approach and proceeds of fraud (general) [too vague, unverified]"
+    - "IOSCO, investor alerts on unregistered investment offerings (general) [too vague, unverified]"
+    - "ACFE, Occupational Fraud 2024: A Report to the Nations (2024) <https://www.acfe.com/report-to-the-nations/2024> [corrected, agent-reviewed]"
+    - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 1 – Investment scam risk indicators [unverified]"
   indicators:
-  - ref: IND-TYP-028
-    legacy_id: FR-PONZ-001
-    context: Operator marketing guarantees consistently high returns, often with testimonials and urgency;
-      victims relay these claims when transferring.
-    false_positive_context: Genuine high-risk, high-return products clearly disclosed.
-    controls:
-    - CTL-032
-    - CTL-170
-    - CTL-082
-    references:
-    - FATF, guidance on risk-based approach and proceeds of fraud (general)
-  - ref: IND-TXN-004
-    legacy_id: FR-PONZ-002
-    context: 'Operator-side: numerous retail credits referencing the ''investment'' or a referral code,
-      inconsistent with the stated business.'
-    name_in_typology: Many small inflows from unrelated individuals into one account
-    false_positive_context: Crowdfunding, clubs or bonafide pooled schemes.
-    controls:
-    - CTL-037
-    - CTL-051
-    - CTL-014
-    references:
-    - FATF, guidance on risk-based approach and proceeds of fraud (general)
-  - ref: IND-TXN-076
-    legacy_id: FR-PONZ-003
-    context: 'Operator-side: credits are followed by payments to prior investors in neat sums, plus cash-outs
-      to insiders.'
-    false_positive_context: Legitimate coupon or dividend payments.
-    controls:
-    - CTL-037
-    - CTL-049
-    - CTL-014
-    references:
-    - FATF, guidance on risk-based approach and proceeds of fraud (general)
-  - ref: IND-PRD-037
-    legacy_id: FR-PONZ-004
-    context: Payments reward introducing new participants rather than selling goods or services.
-    false_positive_context: Standard multi-level marketing with genuine retail sales.
-    controls:
-    - CTL-032
-    - CTL-082
-    - CTL-014
-    references:
-    - FATF, guidance on risk-based approach and proceeds of fraud (general)
-  - ref: IND-CPT-026
-    legacy_id: FR-PONZ-005
-    context: Operator is absent from regulator registers or holds a licence unrelated to the activity
-      offered.
-    name_in_typology: Unregistered or unlicensed operator
-    false_positive_context: New firms awaiting authorisation.
-    controls:
-    - CTL-032
-    - CTL-014
-    - CTL-083
-    references:
-    - FATF, guidance on risk-based approach and proceeds of fraud (general)
-  - ref: IND-BEH-076
-    legacy_id: FR-PONZ-006
-    context: 'Victim-side: customers report blocked withdrawals or demands for charges and taxes; complaints
-      rise.'
-    false_positive_context: Genuine liquidity gates in funds.
-    controls:
-    - CTL-082
-    - CTL-094
-    - CTL-170
-    references:
-    - FATF, guidance on risk-based approach and proceeds of fraud (general)
-  - ref: IND-TXN-077
-    legacy_id: FR-PONZ-007
-    context: 'Operator-side: lifestyle spending, property or vehicle purchases funded from investor accounts.'
-    false_positive_context: High-net-worth operators with separate wealth.
-    controls:
-    - CTL-014
-    - CTL-037
-    - CTL-049
-    references:
-    - FATF, guidance on risk-based approach and proceeds of fraud (general)
-  - ref: IND-BEH-077
-    legacy_id: FR-PONZ-008
-    context: 'Victim-side: customer takes credit or rolls over supposed profits and refers friends.'
-    false_positive_context: Active investors.
-    controls:
-    - CTL-170
-    - CTL-068
-    - CTL-074
-    references:
-    - FATF, guidance on risk-based approach and proceeds of fraud (general)
-  - ref: IND-OWN-019
-    legacy_id: FR-PONZ-009
-    context: Accounts are repeatedly opened and closed under front companies to receive deposits.
-    false_positive_context: Group structures with real subsidiaries.
-    controls:
-    - CTL-049
-    - CTL-083
-    - CTL-014
-    references:
-    - FATF, guidance on risk-based approach and proceeds of fraud (general)
+    - ref: IND-TYP-028
+      legacy_id: FR-PONZ-001
+      context: "Operator marketing guarantees consistently high returns, often with testimonials and urgency; victims relay these claims when transferring."
+      false_positive_context: "Genuine high-risk, high-return products clearly disclosed."
+      controls:
+        - CTL-032
+        - CTL-170
+        - CTL-082
+      references:
+        - "FATF, guidance on risk-based approach and proceeds of fraud (general)"
+    - ref: IND-TXN-004
+      legacy_id: FR-PONZ-002
+      context: "Operator-side: numerous retail credits referencing the 'investment' or a referral code, inconsistent with the stated business."
+      name_in_typology: Many small inflows from unrelated individuals into one account
+      false_positive_context: "Crowdfunding, clubs or bonafide pooled schemes."
+      controls:
+        - CTL-037
+        - CTL-051
+        - CTL-014
+      references:
+        - "FATF, guidance on risk-based approach and proceeds of fraud (general)"
+    - ref: IND-TXN-076
+      legacy_id: FR-PONZ-003
+      context: "Operator-side: credits are followed by payments to prior investors in neat sums, plus cash-outs to insiders."
+      false_positive_context: Legitimate coupon or dividend payments.
+      controls:
+        - CTL-037
+        - CTL-049
+        - CTL-014
+      references:
+        - "FATF, guidance on risk-based approach and proceeds of fraud (general)"
+    - ref: IND-PRD-037
+      legacy_id: FR-PONZ-004
+      context: Payments reward introducing new participants rather than selling goods or services.
+      false_positive_context: Standard multi-level marketing with genuine retail sales.
+      controls:
+        - CTL-032
+        - CTL-082
+        - CTL-014
+      references:
+        - "FATF, guidance on risk-based approach and proceeds of fraud (general)"
+    - ref: IND-CPT-026
+      legacy_id: FR-PONZ-005
+      context: Operator is absent from regulator registers or holds a licence unrelated to the activity offered.
+      name_in_typology: Unregistered or unlicensed operator
+      false_positive_context: New firms awaiting authorisation.
+      controls:
+        - CTL-032
+        - CTL-014
+        - CTL-083
+      references:
+        - "FATF, guidance on risk-based approach and proceeds of fraud (general)"
+    - ref: IND-BEH-076
+      legacy_id: FR-PONZ-006
+      context: "Victim-side: customers report blocked withdrawals or demands for charges and taxes; complaints rise."
+      false_positive_context: Genuine liquidity gates in funds.
+      controls:
+        - CTL-082
+        - CTL-094
+        - CTL-170
+      references:
+        - "FATF, guidance on risk-based approach and proceeds of fraud (general)"
+    - ref: IND-TXN-077
+      legacy_id: FR-PONZ-007
+      context: "Operator-side: lifestyle spending, property or vehicle purchases funded from investor accounts."
+      false_positive_context: High-net-worth operators with separate wealth.
+      controls:
+        - CTL-014
+        - CTL-037
+        - CTL-049
+      references:
+        - "FATF, guidance on risk-based approach and proceeds of fraud (general)"
+    - ref: IND-BEH-077
+      legacy_id: FR-PONZ-008
+      context: "Victim-side: customer takes credit or rolls over supposed profits and refers friends."
+      false_positive_context: Active investors.
+      controls:
+        - CTL-170
+        - CTL-068
+        - CTL-074
+      references:
+        - "FATF, guidance on risk-based approach and proceeds of fraud (general)"
+    - ref: IND-OWN-019
+      legacy_id: FR-PONZ-009
+      context: Accounts are repeatedly opened and closed under front companies to receive deposits.
+      false_positive_context: Group structures with real subsidiaries.
+      controls:
+        - CTL-049
+        - CTL-083
+        - CTL-014
+      references:
+        - "FATF, guidance on risk-based approach and proceeds of fraud (general)"
+    - ref: IND-TXN-422
+      context: "Transactions that don’t match the customer’s known profile. This includes unusually large transfers from savings, superannuation or retirement funds."
+      controls:
+        - CTL-037
+        - CTL-051
+        - CTL-014
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 1 – Investment scam risk indicators [unverified]"
+    - ref: IND-TXN-423
+      context: Increasing transaction values or frequency in a short time. This includes repeated transfers after an initial small payment.
+      controls:
+        - CTL-037
+        - CTL-051
+        - CTL-014
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 1 – Investment scam risk indicators [unverified]"
+    - ref: IND-TXN-424
+      context: "Movement across different payment channels. For example, bank transfers, digital currency exchanges and cash. This could indicate attempts to avoid transaction controls."
+      controls:
+        - CTL-037
+        - CTL-051
+        - CTL-014
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 1 – Investment scam risk indicators [unverified]"
+    - ref: IND-TXN-425
+      context: Suspicious payments followed by third-party deposits. This could indicate the customer is being used as a money mule without their knowledge.
+      controls:
+        - CTL-037
+        - CTL-051
+        - CTL-014
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 1 – Investment scam risk indicators [unverified]"
+    - ref: IND-TXN-426
+      context: "Savings used up and new funds accessed. These funds could include loans, credit or superannuation withdrawals."
+      controls:
+        - CTL-037
+        - CTL-051
+        - CTL-014
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 1 – Investment scam risk indicators [unverified]"
+    - ref: IND-CUS-195
+      context: "Scam-related customer behaviour. This could include:"
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 1 – Investment scam risk indicators [unverified]"
+    - ref: IND-TYP-122
+      context: paying fees to access an investment
+      controls:
+        - CTL-032
+        - CTL-170
+        - CTL-082
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 1 – Investment scam risk indicators [unverified]"
+    - ref: IND-CPT-076
+      context: vague explanations or trouble explaining the beneficiary
+      controls:
+        - CTL-032
+        - CTL-014
+        - CTL-083
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 1 – Investment scam risk indicators [unverified]"
+    - ref: IND-TYP-123
+      context: concerns raised by another financial institution
+      controls:
+        - CTL-032
+        - CTL-170
+        - CTL-082
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 1 – Investment scam risk indicators [unverified]"
+    - ref: IND-TYP-124
+      context: new devices or locations
+      controls:
+        - CTL-032
+        - CTL-170
+        - CTL-082
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 1 – Investment scam risk indicators [unverified]"
+    - ref: IND-BEH-004
+      context: "appearing coached, pressured or unsure."
+      controls:
+        - CTL-170
+        - CTL-075
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 1 – Investment scam risk indicators [unverified]"
+    - ref: IND-CUS-196
+      context: Is this activity unusual for the customer?
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 2 – Investment scam risk indicators [unverified]"
+    - ref: IND-TXN-427
+      context: Has the value or frequency of transactions increased?
+      controls:
+        - CTL-037
+        - CTL-051
+        - CTL-014
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 2 – Investment scam risk indicators [unverified]"
+    - ref: IND-GEO-073
+      context: "Is the customer using new beneficiaries, overseas recipients or different payment methods?"
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 2 – Investment scam risk indicators [unverified]"
+    - ref: IND-CUS-197
+      context: Has the customer exhausted savings or accessed new funds?
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 2 – Investment scam risk indicators [unverified]"
+    - ref: IND-TXN-428
+      context: Is the customer receiving unexpected third-party deposits?
+      controls:
+        - CTL-037
+        - CTL-051
+        - CTL-014
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 2 – Investment scam risk indicators [unverified]"
+    - ref: IND-CUS-198
+      context: "Can the customer clearly explain the investment, beneficiary and source of advice?"
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 2 – Investment scam risk indicators [unverified]"
+    - ref: IND-CUS-199
+      context: "Do the indicators need further review, enhanced customer due diligence or a suspicious matter report (SMR)?"
+      controls:
+        - CTL-023
+        - CTL-014
+      references:
+        - "AUSTRAC, Investment scams risk indicators fact sheet (2026-11) <https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf>, p. 2 – Investment scam risk indicators [unverified]"

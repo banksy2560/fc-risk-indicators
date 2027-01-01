@@ -1,44 +1,129 @@
 indicators:
 - id: IND-OWN-001
   name: Nominee directors or shareholders
-  description: Registered directors or shareholders appear to act for undisclosed principals, serve many
-    entities or have no real decision-making role.
+  description: "Registered directors or shareholders appear to act for undisclosed principals, serve many entities or have no real decision-making role."
   category: ownership_structure
   severity: high
   detection_type:
-  - kyc_review
-  - document_review
-  - investigator_judgement
+    - kyc_review
+    - document_review
+    - investigator_judgement
   data_sources:
-  - corporate_registry
-  - kyc_file
-  - nominee_declarations
-  - company_registry
-  false_positive_notes: Professional and family nominees are lawful in some jurisdictions; the concern
-    is non-disclosure of the principal.
+    - corporate_registry
+    - kyc_file
+    - nominee_declarations
+    - company_registry
+  false_positive_notes: Professional and family nominees are lawful in some jurisdictions; the concern is non-disclosure of the principal.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
   confidence: unassessed
   taxonomy_nodes:
-  - money_laundering/ML-SHELL
-  - money_laundering/ML-TCSP
-  - sanctions/SANC-OWNERSHIP
-  - tax_evasion/TX-OFFSHORE
-  - cross_cutting/XC-OWNERSHIP
+    - money_laundering/ML-SHELL
+    - money_laundering/ML-TCSP
+    - sanctions/SANC-OWNERSHIP
+    - tax_evasion/TX-OFFSHORE
+    - cross_cutting/XC-OWNERSHIP
+    - money_laundering/ML-REALESTATE
+    - money_laundering/ML-INSSEC
+    - money_laundering/ML-GATEKEEPER
   evidence:
-  - source_id: SRC-EUROPOL
-    authority: Europol (IOCTA and threat assessments)
-    source_type: law_enforcement
-    publication: 'Beyond money laundering: Europol exposes the financial architecture of organised crime (EFECTA 2026)'
-    url: https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime
-    published: '2026-12-16'
-    retrieved: '2026-12-21'
-    snapshot:
-      sha256: 861c2e14307e7c6bb70c11f2b1fc681bace5a1d2a798473a1c3a3a305f53a246
-      of: extracted_text
-    excerpt: 'Criminal networks exploit differences between jurisdictions and ownership structures to retain control over wealth without appearing as its legal owners.'
-    extraction_confidence: high
+    - source_id: SRC-EUROPOL
+      authority: Europol (IOCTA and threat assessments)
+      source_type: law_enforcement
+      publication: "Beyond money laundering: Europol exposes the financial architecture of organised crime (EFECTA 2026)"
+      url: "https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime"
+      published: 2026-12-16
+      retrieved: 2026-12-21
+      snapshot:
+        sha256: 861c2e14307e7c6bb70c11f2b1fc681bace5a1d2a798473a1c3a3a305f53a246
+        of: extracted_text
+      excerpt: Criminal networks exploit differences between jurisdictions and ownership structures to retain control over wealth without appearing as its legal owners.
+      extraction_confidence: high
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators"
+      url: "https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: nominee directors or shareholders
+      extraction_confidence: unassessed
+      reference: p. 4 – Service / transaction risk
+      citation_status: unverified
+      afi_id: AFI-0564
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the financial planners sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector"
+      published: 2026-09
+      retrieved: 2027-01-01
+      excerpt: located off-shore has overly complex layers of corporate and/or nominee shareholders and directors
+      extraction_confidence: unassessed
+      reference: "Section: Tax, welfare and cyber-enabled fraud > Tax evasion indicators"
+      citation_status: unverified
+      afi_id: AFI-0922
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for accountants
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: "uses complex business ownership structures, including nominee shareholders or bearer shares"
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of clients > Indicators of suspicious clients"
+      citation_status: unverified
+      afi_id: AFI-1596
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for accountants
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: "wanting nominee shareholders, trustees or directors for legal persons or complicated arrangements – criminals will avoid association while retaining effective control of a business"
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services"
+      citation_status: unverified
+      afi_id: AFI-1621
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for legal professionals
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: "criminals may appoint a family member, associate, or professional as a nominee director or shareholder. They’ll hide ownership and control of a company, helping distance themselves from illicit activities while effectively remaining in control of the company."
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services"
+      citation_status: unverified
+      afi_id: AFI-1787
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for legal professionals
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: asks for nominee shareholder service with no obvious reason
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services > Indicators of suspicious client activities"
+      citation_status: unverified
+      afi_id: AFI-1799
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for the real estate sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: "criminals may appoint a family member, associate, or professional as a nominee director or shareholder. They’ll hide ownership and control of a company, helping distance themselves from illicit activities"
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of customers > Companies, trusts and other legal entities"
+      citation_status: unverified
+      afi_id: AFI-1852
   review:
     state: unreviewed
     workflow: maker_checker_pending
@@ -48,48 +133,283 @@ indicators:
   updated_in: 2026-12-21-scan
 - id: IND-OWN-002
   name: Complex layered structure without commercial rationale
-  description: Multiple tiers of entities, trusts or foundations, often across secrecy or low-transparency
-    jurisdictions, with no evident business or tax reason.
+  description: "Multiple tiers of entities, trusts or foundations, often across secrecy or low-transparency jurisdictions, with no evident business or tax reason."
   category: ownership_structure
   severity: high
   detection_type:
-  - kyc_review
-  - investigator_judgement
-  - document_review
+    - kyc_review
+    - investigator_judgement
+    - document_review
   data_sources:
-  - structure_charts
-  - ownership_charts
-  - corporate_registry
-  - trust_deeds
-  false_positive_notes: Legitimate groups, estate planning and fund structures can be complex; request
-    an explanation and structure chart.
+    - structure_charts
+    - ownership_charts
+    - corporate_registry
+    - trust_deeds
+  false_positive_notes: "Legitimate groups, estate planning and fund structures can be complex; request an explanation and structure chart."
   status: draft
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
   taxonomy_nodes:
-  - bribery_corruption/BC-KLEPTO
-  - cross_cutting/XC-CUSTOMER
-  - cross_cutting/XC-OWNERSHIP
-  - environmental_crime/EC-FISHING
-  - money_laundering/ML-GATEKEEPER
-  - money_laundering/ML-SHELL
-  - money_laundering/ML-TCSP
-  - sanctions/SANC-OWNERSHIP
-  - tax_evasion/TX-TRANSFERPRICE
+    - bribery_corruption/BC-KLEPTO
+    - cross_cutting/XC-CUSTOMER
+    - cross_cutting/XC-OWNERSHIP
+    - environmental_crime/EC-FISHING
+    - money_laundering/ML-GATEKEEPER
+    - money_laundering/ML-SHELL
+    - money_laundering/ML-TCSP
+    - sanctions/SANC-OWNERSHIP
+    - tax_evasion/TX-TRANSFERPRICE
+    - money_laundering/ML-REALESTATE
+    - cross_cutting/XC-TXN-BEHAVIOUR
+    - money_laundering/ML-HVG
+    - money_laundering/ML-INSSEC
+    - money_laundering/ML-LOANBACK
+    - terrorist_financing/TF-NPO
+    - cyber_enabled/CY-MVTS
+    - cyber_enabled/CY-UNHOSTED
+    - money_laundering/ML-TBML
   evidence:
-  - source_id: SRC-OFAC
-    authority: US Treasury OFAC
-    source_type: sanctions_authority
-    publication: 'Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion'
-    url: https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf
-    published: '2026-03-31'
-    retrieved: '2026-12-28'
-    snapshot:
-      sha256: eaf0f85992ad86b5e8707d8ee961e691f4e0be4cfbc2469ef25237bb04bd315e
-      of: pdf_bytes
-    excerpt: 'The presence of unnecessarily complex legal structures without a discernible legitimate purpose—such as certain multi-layered limited liability companies, partnerships, or trusts—may indicate an effort to conceal an ownership interest.'
-    extraction_confidence: high
+    - source_id: SRC-OFAC
+      authority: US Treasury OFAC
+      source_type: sanctions_authority
+      publication: "Sanctions Advisory: Guidance on Sham Transactions and Sanctions Evasion"
+      url: "https://ofac.treasury.gov/system/files/2026-03/20260331_sham_transactions_advisory.pdf"
+      published: 2026-03-31
+      retrieved: 2026-12-28
+      snapshot:
+        sha256: eaf0f85992ad86b5e8707d8ee961e691f4e0be4cfbc2469ef25237bb04bd315e
+        of: pdf_bytes
+      excerpt: "The presence of unnecessarily complex legal structures without a discernible legitimate purpose—such as certain multi-layered limited liability companies, partnerships, or trusts—may indicate an effort to conceal an ownership interest."
+      extraction_confidence: high
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators"
+      url: "https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: complex company/trust structures
+      extraction_confidence: unassessed
+      reference: "p. 3 – Customer risk increases when:"
+      citation_status: unverified
+      afi_id: AFI-0529
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the banking sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: uses complex company or trust structures and associated banking arrangements in an attempt to obscure the source and beneficial ownership of their funds
+      extraction_confidence: unassessed
+      reference: "Section: Money laundering > Money laundering indicators"
+      citation_status: unverified
+      afi_id: AFI-0656
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the banking sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: has overly complex company or directorship structures
+      extraction_confidence: unassessed
+      reference: "Section: Money laundering > Trade-based money laundering indicators"
+      citation_status: unverified
+      afi_id: AFI-0677
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the banking sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: uses complex company or trust structures and associated banking arrangements to obscure the source and beneficial ownership of funds
+      extraction_confidence: unassessed
+      reference: "Section: Proliferation financing indicators"
+      citation_status: unverified
+      afi_id: AFI-0785
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the bullion sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: uses complex company or trust structures to obscure the source and beneficial ownership of funds
+      extraction_confidence: unassessed
+      reference: "Section: Proliferation financing indicators"
+      citation_status: unverified
+      afi_id: AFI-0846
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the financial planners sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector"
+      published: 2026-09
+      retrieved: 2027-01-01
+      excerpt: requests advice on overly complex company or trust structures that go beyond their ­financial needs or have no economic rationale
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-0901
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the financial planners sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector"
+      published: 2026-09
+      retrieved: 2027-01-01
+      excerpt: requests advice on overly complex company or trust structures that go beyond their financial needs
+      extraction_confidence: unassessed
+      reference: "Section: Tax, welfare and cyber-enabled fraud > Tax evasion indicators"
+      citation_status: unverified
+      afi_id: AFI-0918
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for non-bank lenders and financiers
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: uses complex company or trust structures to obscure the source and beneficial ownership of funds
+      extraction_confidence: unassessed
+      reference: "Section: Proliferation financing indicators"
+      citation_status: unverified
+      afi_id: AFI-1082
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity relating to customers who are not-for-profit organisations
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: uses an unusually complex financial network for its operations
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-1224
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the remittance service providers sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: uses complex company or trust structures to obscure the source and beneficial ownership of funds
+      extraction_confidence: unassessed
+      reference: "Section: Proliferation financing indicators"
+      citation_status: unverified
+      afi_id: AFI-1343
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for virtual asset service providers
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: uses complex company or trust structures to obscure the source and beneficial ownership of their funds
+      extraction_confidence: unassessed
+      reference: "Section: Proliferation financing indicators"
+      citation_status: unverified
+      afi_id: AFI-1558
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products"
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: uses a complex company ownership structure for transactions.
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services > Indicators of suspicious customer activity"
+      citation_status: unverified
+      afi_id: AFI-1727
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for legal professionals
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: multiple layers of related companies
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services"
+      citation_status: unverified
+      afi_id: AFI-1789
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for the real estate sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: multiple layers of related companies
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of customers > Companies, trusts and other legal entities"
+      citation_status: unverified
+      afi_id: AFI-1845
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Major banks in Australia ML/TF risk assessment 2021
+      url: "https://www.austrac.gov.au/sites/default/files/2021-09/Major%20Banks%20ML_TF_Risk%20Assessment%202021.pdf"
+      published: 2021-09
+      retrieved: 2027-01-01
+      excerpt: overly complex company or directorship structures
+      extraction_confidence: unassessed
+      reference: p. 25 – Money Laundering
+      citation_status: unverified
+      afi_id: AFI-1950
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Foreign bank branches in Australia ML/TF risk assessment 2021
+      url: "https://www.austrac.gov.au/sites/default/files/2021-09/Foreign%20Bank%20Branches%20in%20Australia_Risk%20Assessment_2021.pdf"
+      published: 2021-09
+      retrieved: 2027-01-01
+      excerpt: overly complex company or directorship structures
+      extraction_confidence: unassessed
+      reference: "p. 23 – Common indicators of TBML include:"
+      citation_status: unverified
+      afi_id: AFI-1973
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Foreign subsidiary banks in Australia ML/TF risk assessment 2021
+      url: "https://www.austrac.gov.au/sites/default/files/2021-10/AUSTRAC_RiskAssessment2021_Foreign%20Subsidiary%20Banks_web_v2.pdf"
+      published: 2021-10
+      retrieved: 2027-01-01
+      excerpt: overly complex company or directorship structures
+      extraction_confidence: unassessed
+      reference: "p. 25 – Common indicators of TBML include:"
+      citation_status: unverified
+      afi_id: AFI-1989
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Money laundering in Australia: National risk assessment 2024"
+      url: "https://www.austrac.gov.au/sites/default/files/2024-07/2024%20AUSTRAC%20Money%20Laundering%20NRA.pdf"
+      published: 2024-07
+      retrieved: 2027-01-01
+      excerpt: overly complex company or directorship structures
+      extraction_confidence: unassessed
+      reference: p. 38 – Common indicators of TBML
+      citation_status: unverified
+      afi_id: AFI-2026
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Financial crime red flags: a guide for financial planners (poster)"
+      url: "https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf"
+      published: 2019-06
+      retrieved: 2027-01-01
+      excerpt: Customer requests advice on overly complex company/trust structures that go beyond their financial needs
+      extraction_confidence: unassessed
+      reference: p. 1 – 1 Client/planner relationship established
+      citation_status: unverified
+      afi_id: AFI-2148
   review:
     state: unreviewed
     workflow: maker_checker_pending
@@ -138,23 +458,144 @@ indicators:
   confidence: unassessed
 - id: IND-OWN-005
   name: Beneficial owner or controller cannot be identified
-  description: Ownership or governance is opaque and no natural person who owns or controls the entity
-    can be identified after reasonable effort.
+  description: Ownership or governance is opaque and no natural person who owns or controls the entity can be identified after reasonable effort.
   category: ownership_structure
   severity: high
   detection_type:
-  - kyc_review
-  - investigator_judgement
+    - kyc_review
+    - investigator_judgement
   data_sources:
-  - corporate_registry
-  - kyc_profile
-  - charity_register
-  - kyc_file
+    - corporate_registry
+    - kyc_profile
+    - charity_register
+    - kyc_file
   false_positive_notes: Complex but legitimate ownership may need extra time or documents to resolve.
   status: draft
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC / Fintel Alliance
+      source_type: fiu
+      publication: Preventing the criminal abuse of digital currencies
+      url: "https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf"
+      published: 2022-04
+      retrieved: 2027-01-01
+      excerpt: Company beneficial ownership is difficult to establish.
+      extraction_confidence: unassessed
+      reference: p. 13 – Behavioural Indicators
+      citation_status: unverified
+      afi_id: AFI-0161
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the life insurance sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: has complex ownership and control structures involving multiple layers that make it difficult to identify the beneficial owner of the policy or the beneficiary
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-0955
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity relating to customers who are not-for-profit organisations
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: "has opaque beneficial ownership, leadership or decision-making structures"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-1225
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for accountants
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: clients where their business structure makes it difficult to identify the true beneficial owner
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of clients"
+      citation_status: unverified
+      afi_id: AFI-1577
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products"
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: "companies, trusts and other legal entities where it’s difficult to identify beneficial ownership"
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of customers"
+      citation_status: unverified
+      afi_id: AFI-1697
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for legal professionals
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: clients whose business structure makes it difficult to identify the true beneficial owner
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of clients"
+      citation_status: unverified
+      afi_id: AFI-1752
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for legal professionals
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: they make it difficult to identify the true beneficial owners
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services"
+      citation_status: unverified
+      afi_id: AFI-1782
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for the real estate sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: customers where their business structure makes it difficult to identify the true beneficial owners.
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of customers"
+      citation_status: unverified
+      afi_id: AFI-1842
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for the real estate sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: they make it difficult to identify the true beneficial owners
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of customers > Companies, trusts and other legal entities"
+      citation_status: unverified
+      afi_id: AFI-1847
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  taxonomy_nodes:
+    - cyber_enabled/CY-UNHOSTED
+    - money_laundering/ML-INSSEC
+    - terrorist_financing/TF-NPO
+    - money_laundering/ML-GATEKEEPER
+    - money_laundering/ML-HVG
+    - money_laundering/ML-REALESTATE
 - id: IND-OWN-006
   name: Shell entity with no operating footprint
   description: Entity has no staff, premises, website or trading history consistent with its stated activity,
@@ -741,3 +1182,447 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-14-ingest
+- id: IND-OWN-033
+  name: There is no open source footprint of the company or director/beneficial owner.
+  description: There is no open source footprint of the company or director/beneficial owner.
+  category: ownership_structure
+  severity: medium
+  detection_type:
+    - kyc_review
+  data_sources:
+    - kyc_profile
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-TBML
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC / Fintel Alliance
+      source_type: fiu
+      publication: Preventing trade-based money laundering in Australia
+      url: "https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf"
+      published: 2022-11
+      retrieved: 2027-01-01
+      excerpt: There is no open source footprint of the company or director/beneficial owner.
+      extraction_confidence: unassessed
+      reference: p. 14 – And History
+      citation_status: unverified
+      afi_id: AFI-0266
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-OWN-034
+  name: Customer is a director/beneficial owner to companies operating in seemingly unrelated
+  description: Customer is a director/beneficial owner to companies operating in seemingly unrelated industries e.g. car export and grain import.
+  category: ownership_structure
+  severity: medium
+  detection_type:
+    - kyc_review
+  data_sources:
+    - kyc_profile
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-TBML
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC / Fintel Alliance
+      source_type: fiu
+      publication: Preventing trade-based money laundering in Australia
+      url: "https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf"
+      published: 2022-11
+      retrieved: 2027-01-01
+      excerpt: Customer is a director/beneficial owner to companies operating in seemingly unrelated industries e.g. car export and grain import.
+      extraction_confidence: unassessed
+      reference: p. 14 – Movement Of Funds
+      citation_status: unverified
+      afi_id: AFI-0277
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-OWN-035
+  name: Opens accounts using front or shell companies
+  description: opens accounts using front or shell companies
+  category: ownership_structure
+  severity: medium
+  detection_type:
+    - kyc_review
+  data_sources:
+    - kyc_profile
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-SHELL
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the banking sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: opens accounts using front or shell companies
+      extraction_confidence: unassessed
+      reference: "Section: Money laundering > Money laundering indicators"
+      citation_status: unverified
+      afi_id: AFI-0657
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-OWN-036
+  name: "Has multiple accounts (including personal accounts, joint accounts and trust accounts)"
+  description: "has multiple accounts (including personal accounts, joint accounts and trust accounts) without any economic rationale"
+  category: ownership_structure
+  severity: medium
+  detection_type:
+    - kyc_review
+  data_sources:
+    - kyc_profile
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-INSSEC
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the financial planners sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector"
+      published: 2026-09
+      retrieved: 2027-01-01
+      excerpt: "has multiple accounts (including personal accounts, joint accounts and trust accounts) without any economic rationale"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-0887
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-OWN-037
+  name: Uses company or trust structures with unclear beneficial owners
+  description: uses company or trust structures with unclear beneficial owners
+  category: ownership_structure
+  severity: medium
+  detection_type:
+    - kyc_review
+  data_sources:
+    - kyc_profile
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-INSSEC
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the financial planners sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector"
+      published: 2026-09
+      retrieved: 2027-01-01
+      excerpt: uses company or trust structures with unclear beneficial owners
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-0890
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Financial crime red flags: a guide for financial planners (poster)"
+      url: "https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf"
+      published: 2019-06
+      retrieved: 2027-01-01
+      excerpt: Customer uses company/trust structures with unclear beneficial owners
+      extraction_confidence: unassessed
+      reference: "p. 1 – 2 Client information is collected, analysed and evaluated"
+      citation_status: unverified
+      afi_id: AFI-2156
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-OWN-038
+  name: Uses a shell organisation as a funding conduit to jurisdictions with known terrorist
+  description: uses a shell organisation as a funding conduit to jurisdictions with known terrorist activity
+  category: ownership_structure
+  severity: medium
+  detection_type:
+    - kyc_review
+  data_sources:
+    - kyc_profile
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - terrorist_financing/TF-NPO
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity relating to customers who are not-for-profit organisations
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: uses a shell organisation as a funding conduit to jurisdictions with known terrorist activity
+      extraction_confidence: unassessed
+      reference: "Section: Terrorism financing > Terrorism financing indicators"
+      citation_status: unverified
+      afi_id: AFI-1262
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-OWN-039
+  name: Requests the creation of a trust where is it unlikely to be appropriate or necessary
+  description: requests the creation of a trust where is it unlikely to be appropriate or necessary
+  category: ownership_structure
+  severity: medium
+  detection_type:
+    - kyc_review
+  data_sources:
+    - kyc_profile
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-GATEKEEPER
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for accountants
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: requests the creation of a trust where is it unlikely to be appropriate or necessary
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services > Indicators of suspicious client activities"
+      citation_status: unverified
+      afi_id: AFI-1649
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for legal professionals
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: requests the creation of a trust where is it unlikely to be appropriate or necessary
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services > Indicators of suspicious client activities"
+      citation_status: unverified
+      afi_id: AFI-1802
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-OWN-040
+  name: Asks for a large volume of company or trust creations at one time (wholesale sales)
+  description: asks for a large volume of company or trust creations at one time (wholesale sales)
+  category: ownership_structure
+  severity: medium
+  detection_type:
+    - kyc_review
+  data_sources:
+    - kyc_profile
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-GATEKEEPER
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for accountants
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: asks for a large volume of company or trust creations at one time (wholesale sales)
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services > Indicators of suspicious client activities"
+      citation_status: unverified
+      afi_id: AFI-1662
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for legal professionals
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: asks for a large volume of company or trust creations at one time (wholesale sales)
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services > Indicators of suspicious client activities"
+      citation_status: unverified
+      afi_id: AFI-1812
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-OWN-041
+  name: "Wants to create or use shell or shelf companies, to distance themselves from funds."
+  description: "wants to create or use shell or shelf companies, to distance themselves from funds."
+  category: ownership_structure
+  severity: medium
+  detection_type:
+    - kyc_review
+  data_sources:
+    - kyc_profile
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-GATEKEEPER
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for accountants
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: "wants to create or use shell or shelf companies, to distance themselves from funds."
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services > Indicators of suspicious client activities"
+      citation_status: unverified
+      afi_id: AFI-1666
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for legal professionals
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: "wants to create or use shell or shelf companies, to distance themselves from funds."
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services > Indicators of suspicious client activities"
+      citation_status: unverified
+      afi_id: AFI-1813
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-OWN-042
+  name: "Use a corporate or legal entity with a complex structure or financing, such as a shell"
+  description: "use a corporate or legal entity with a complex structure or financing, such as a shell company or trust, especially when purchasing a residential property"
+  category: ownership_structure
+  severity: medium
+  detection_type:
+    - kyc_review
+  data_sources:
+    - kyc_profile
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-SHELL
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for the real estate sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: "use a corporate or legal entity with a complex structure or financing, such as a shell company or trust, especially when purchasing a residential property"
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of customers > Indicators of suspicious customers"
+      citation_status: unverified
+      afi_id: AFI-1870
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-OWN-043
+  name: "Buy a property inconsistent with their business profile. For example, they operate a"
+  description: "buy a property inconsistent with their business profile. For example, they operate a charitable trust and buy a luxury property"
+  category: ownership_structure
+  severity: medium
+  detection_type:
+    - kyc_review
+  data_sources:
+    - kyc_profile
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - terrorist_financing/TF-NPO
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for the real estate sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: "buy a property inconsistent with their business profile. For example, they operate a charitable trust and buy a luxury property"
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of customers > Indicators of suspicious customers"
+      citation_status: unverified
+      afi_id: AFI-1872
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac

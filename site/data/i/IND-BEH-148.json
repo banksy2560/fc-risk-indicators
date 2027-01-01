@@ -1,0 +1,1 @@
+{"id":"IND-BEH-148","n":"Secretive, evasive, or obstructive","ds":"secretive, evasive, or obstructive","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["customer_behaviour","investigator_judgement"],"cat":"behavioural"}

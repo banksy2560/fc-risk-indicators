@@ -1,0 +1,1 @@
+{"id":"IND-TXN-613","n":"Makes low-value transactions between $15 and $500","ds":"makes low-value transactions between $15 and $500","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

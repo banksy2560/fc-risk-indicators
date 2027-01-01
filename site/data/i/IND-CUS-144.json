@@ -1,0 +1,1 @@
+{"id":"IND-CUS-144","n":"IP address used at the time of the ransomware payment.","ds":"IP address used at the time of the ransomware payment.","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["kyc_review","investigator_judgement"],"cat":"customer"}

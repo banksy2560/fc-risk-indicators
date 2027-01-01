@@ -1,0 +1,1 @@
+{"id":"IND-CUS-281","n":"Requests that their transaction isn’t reported to AUSTRAC","ds":"requests that their transaction isn’t reported to AUSTRAC","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["kyc_review","investigator_judgement"],"cat":"customer"}

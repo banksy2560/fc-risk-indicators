@@ -1,92 +1,144 @@
 typology:
   id: OP-SCAMBLE
-  name: 'Scambling: unlawful online gambling apps and micro-laundering through mule accounts'
+  name: "Scambling: unlawful online gambling apps and micro-laundering through mule accounts"
   domain: other_predicate
-  description: Unlawful, mostly offshore online casino and poker-machine sites and apps, promoted through
-    social media and app stores, take players' money and personal data and launder proceeds through tiered
-    networks of mule accounts using high volumes of low-value payments. Players, often in vulnerable or
-    remote communities, may become mules by sharing account or payment-alias details for game credits.
+  description: "Unlawful, mostly offshore online casino and poker-machine sites and apps, promoted through social media and app stores, take players' money and personal data and launder proceeds through tiered networks of mule accounts using high volumes of low-value payments. Players, often in vulnerable or remote communities, may become mules by sharing account or payment-alias details for game credits."
   exposure:
     channels:
-    - online_platform
-    - mobile_app
+      - online_platform
+      - mobile_app
     payment_rails:
-    - fast_payments
-    - card
+      - fast_payments
+      - card
     customer_segments:
-    - retail
-    - vulnerable_elderly
-    - student_youth
+      - retail
+      - vulnerable_elderly
+      - student_youth
     products:
-    - transaction_account
+      - transaction_account
     basis: ai_inferred
-    rationale: Phone-number payment aliases and everyday accounts used for many small gambling-related
-      transfers.
+    rationale: Phone-number payment aliases and everyday accounts used for many small gambling-related transfers.
     consumer:
       relevant: true
       products:
-      - transaction_account
+        - transaction_account
       channels:
-      - mobile_app
-      - online_banking
+        - mobile_app
+        - online_banking
       basis: ai_inferred
       rationale: Players and recruited mules use everyday accounts and app payments.
   sectors:
-  - banking
-  - payments
-  - casino_gaming
+    - banking
+    - payments
+    - casino_gaming
   sources:
-  - 'AUSTRAC (Fintel Alliance), Scambling: the nexus between scams, money mules and micro-laundering (2025-11)
-    <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf>
-    [agent-retrieved 2026-11-27]'
+    - "AUSTRAC (Fintel Alliance), Scambling: the nexus between scams, money mules and micro-laundering (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf> [agent-retrieved 2026-11-27]"
+    - "Fintel Alliance, Fintel Alliance Scambling Fact Sheet (2025-08) <https://www.austrac.gov.au/sites/default/files/2025-08/Fintel%20Scambling%20Fact%20Sheet.pdf>, p. 3 – Facilitator Or Law Enforcement Fact Sheet [unverified]"
   indicators:
-  - ref: IND-TXN-171
-    context: Mule accounts receive many small inbound payments addressed to a phone-number payment alias
-      and pass them up a tiered network.
-    controls:
-    - CTL-051
-    - CTL-041
-    - CTL-040
-    references:
-    - 'AUSTRAC (Fintel Alliance), Scambling: the nexus between scams, money mules and micro-laundering
-      (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf>
-      [agent-retrieved 2026-11-27]'
-  - ref: IND-BEH-125
-    context: A player discloses giving account or alias details to a gambling app or contact in exchange
-      for game credits.
-    controls:
-    - CTL-170
-    - CTL-022
-    - CTL-074
-    references:
-    - 'AUSTRAC (Fintel Alliance), Scambling: the nexus between scams, money mules and micro-laundering
-      (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf>
-      [agent-retrieved 2026-11-27]'
-  - ref: IND-BEH-044
-    context: Social media groups and ads offer to 'buy' or 'rent' bank accounts for use by the network.
-    controls:
-    - CTL-051
-    - CTL-082
-    references:
-    - 'AUSTRAC (Fintel Alliance), Scambling: the nexus between scams, money mules and micro-laundering
-      (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf>
-      [agent-retrieved 2026-11-27]'
-  - ref: IND-CPT-026
-    context: Payments to unlawful offshore gambling sites or apps that are not licensed to offer services
-      in Australia.
-    controls:
-    - CTL-082
-    - CTL-053
-    references:
-    - 'AUSTRAC (Fintel Alliance), Scambling: the nexus between scams, money mules and micro-laundering
-      (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf>
-      [agent-retrieved 2026-11-27]'
-  - ref: IND-CUS-028
-    context: New or reactivated personal accounts suddenly receive many unrelated small payments.
-    controls:
-    - CTL-054
-    - CTL-051
-    references:
-    - 'AUSTRAC (Fintel Alliance), Scambling: the nexus between scams, money mules and micro-laundering
-      (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf>
-      [agent-retrieved 2026-11-27]'
+    - ref: IND-TXN-171
+      context: Mule accounts receive many small inbound payments addressed to a phone-number payment alias and pass them up a tiered network.
+      controls:
+        - CTL-051
+        - CTL-041
+        - CTL-040
+      references:
+        - "AUSTRAC (Fintel Alliance), Scambling: the nexus between scams, money mules and micro-laundering (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf> [agent-retrieved 2026-11-27]"
+    - ref: IND-BEH-125
+      context: A player discloses giving account or alias details to a gambling app or contact in exchange for game credits.
+      controls:
+        - CTL-170
+        - CTL-022
+        - CTL-074
+      references:
+        - "AUSTRAC (Fintel Alliance), Scambling: the nexus between scams, money mules and micro-laundering (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf> [agent-retrieved 2026-11-27]"
+    - ref: IND-BEH-044
+      context: "Social media groups and ads offer to 'buy' or 'rent' bank accounts for use by the network."
+      controls:
+        - CTL-051
+        - CTL-082
+      references:
+        - "AUSTRAC (Fintel Alliance), Scambling: the nexus between scams, money mules and micro-laundering (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf> [agent-retrieved 2026-11-27]"
+    - ref: IND-CPT-026
+      context: Payments to unlawful offshore gambling sites or apps that are not licensed to offer services in Australia.
+      controls:
+        - CTL-082
+        - CTL-053
+      references:
+        - "AUSTRAC (Fintel Alliance), Scambling: the nexus between scams, money mules and micro-laundering (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf> [agent-retrieved 2026-11-27]"
+    - ref: IND-CUS-028
+      context: New or reactivated personal accounts suddenly receive many unrelated small payments.
+      controls:
+        - CTL-054
+        - CTL-051
+      references:
+        - "AUSTRAC (Fintel Alliance), Scambling: the nexus between scams, money mules and micro-laundering (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf> [agent-retrieved 2026-11-27]"
+    - ref: IND-CUS-173
+      context: "A live transaction table, which lists deposits and withdrawals for different phone numbers."
+      controls:
+        - CTL-054
+        - CTL-051
+      references:
+        - "Fintel Alliance, Fintel Alliance Scambling Fact Sheet (2025-08) <https://www.austrac.gov.au/sites/default/files/2025-08/Fintel%20Scambling%20Fact%20Sheet.pdf>, p. 3 – Facilitator Or Law Enforcement Fact Sheet [unverified]"
+    - ref: IND-CUS-174
+      context: Language options offering English and Mandarin only.
+      controls:
+        - CTL-054
+        - CTL-051
+      references:
+        - "Fintel Alliance, Fintel Alliance Scambling Fact Sheet (2025-08) <https://www.austrac.gov.au/sites/default/files/2025-08/Fintel%20Scambling%20Fact%20Sheet.pdf>, p. 3 – Facilitator Or Law Enforcement Fact Sheet [unverified]"
+    - ref: IND-CUS-175
+      context: Lists of possible bonuses available to players.
+      controls:
+        - CTL-054
+        - CTL-051
+      references:
+        - "Fintel Alliance, Fintel Alliance Scambling Fact Sheet (2025-08) <https://www.austrac.gov.au/sites/default/files/2025-08/Fintel%20Scambling%20Fact%20Sheet.pdf>, p. 3 – Facilitator Or Law Enforcement Fact Sheet [unverified]"
+    - ref: IND-CUS-176
+      context: A large list of the different games on offer.
+      controls:
+        - CTL-054
+        - CTL-051
+      references:
+        - "Fintel Alliance, Fintel Alliance Scambling Fact Sheet (2025-08) <https://www.austrac.gov.au/sites/default/files/2025-08/Fintel%20Scambling%20Fact%20Sheet.pdf>, p. 3 – Facilitator Or Law Enforcement Fact Sheet [unverified]"
+    - ref: IND-CUS-177
+      context: "Animated characters and pop culture imagery. A toolbar with four to five options: home, history, promotions, live chat, and settings are most common."
+      controls:
+        - CTL-054
+        - CTL-051
+      references:
+        - "Fintel Alliance, Fintel Alliance Scambling Fact Sheet (2025-08) <https://www.austrac.gov.au/sites/default/files/2025-08/Fintel%20Scambling%20Fact%20Sheet.pdf>, p. 3 – Facilitator Or Law Enforcement Fact Sheet [unverified]"
+    - ref: IND-CUS-178
+      context: "through gaming platforms, social media, chat forums and advertisements. Online recruitment hides the criminal’s identity. This means should the money mule be caught they don’t know who their recruiter is"
+      controls:
+        - CTL-054
+        - CTL-051
+      references:
+        - "Fintel Alliance, Scambling: the nexus between scams, money mules and micro-laundering (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf>, p. 6 – Money mule recruitment indicators [unverified]"
+    - ref: IND-CUS-179
+      context: and paid to open accounts and register companies in their own name. These accounts are then used to launder money by criminal networks.
+      controls:
+        - CTL-054
+        - CTL-051
+      references:
+        - "Fintel Alliance, Scambling: the nexus between scams, money mules and micro-laundering (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf>, p. 6 – Money mule recruitment indicators [unverified]"
+    - ref: IND-CUS-180
+      context: unlawful gambling sites with no Know Your Customer checks and incentives to refer friends to earn extra gameplay social media groups that share latest links to online poker machines ‘influencer’ accounts advertising gambling apps private groups ‘buying and selling’ Australian bank accounts online ads and groups with direct links to app stores.
+      controls:
+        - CTL-054
+        - CTL-051
+      references:
+        - "Fintel Alliance, Scambling: the nexus between scams, money mules and micro-laundering (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf>, p. 6 – Money mule recruitment indicators [unverified]"
+    - ref: IND-CUS-181
+      context: "refuse to pay winnings provide gameplay credits as payouts won’t pay ‘winnings’ outside the online gambling site are blocked by authorities, meaning players can’t access accounts or any money transferred for online gambling."
+      controls:
+        - CTL-054
+        - CTL-051
+      references:
+        - "Fintel Alliance, Scambling: the nexus between scams, money mules and micro-laundering (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf>, p. 7 – Vulnerable community and PayID/mule indicators [unverified]"
+    - ref: IND-CUS-182
+      context: "launching a national ‘Have you been Scambled?’ awareness campaign. It included resources shared with law enforcement agencies, financial institutions, grassroots charity groups and community organisations, banking customer advocate and community support teams. The campaign also raised awareness in"
+      controls:
+        - CTL-054
+        - CTL-051
+      references:
+        - "Fintel Alliance, Scambling: the nexus between scams, money mules and micro-laundering (2025-11) <https://www.austrac.gov.au/sites/default/files/2025-12/Scambling%20-%20the%20nexus%20between%20scams%2C%20money%20mules%20and%20micro-laundering.pdf>, p. 7 – Vulnerable community and PayID/mule indicators [unverified]"

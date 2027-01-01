@@ -2,6 +2,14 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2027-01-01: AUSTRAC / Fintel Alliance indicator extract (draft)
+Machine-extracted, unverified. Mapped by `tools/merge_austrac.py` from 2,224 AFI rows. All new or updated entries stay `status: draft` and `review.state: unreviewed`. Citations are tagged `[unverified]`. No snapshot hashes: the extract did not include source bytes.
+
+- Added 1 draft typology: TX-PHOENIX (illegal phoenix activity).
+- Added 1,476 draft indicators. 277 AFI rows were merged into existing indicators as extra citations. 406 further rows were clustered onto a newly added indicator. 65 rows were skipped as not observable red flags.
+- Catalogue counts: 125 typologies, 2,239 indicators, 179 controls.
+- Remaining source gaps: poker venues item is video only; no standalone post-2019 elder financial abuse or tax evasion guide.
+
 ## 2026-12-31: weekly ingest review 2026-12-27 (PR #38)
 Scope: 123 publications in `ingest/new/2026-12-27.json` only. First drafted on 2026-12-28, then checked against each cited document and corrected on 2026-12-31 before merging. Every added or updated entry is AI-drafted, `status: draft` and `review.state: unreviewed`; the check was an AI check, not a human review.
 

@@ -1,0 +1,1 @@
+{"id":"IND-PRD-113","n":"Deposit then withdrawal/refund request","ds":"deposit then withdrawal/refund request","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["kyc_review","transaction_monitoring"],"cat":"product_channel"}

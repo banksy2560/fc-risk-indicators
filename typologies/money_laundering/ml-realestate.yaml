@@ -2,139 +2,1237 @@ typology:
   id: ML-REALESTATE
   name: Real Estate
   domain: money_laundering
-  description: Purchase, sale, development or financing of property to integrate illicit funds, taking
-    advantage of high values, price opacity and the involvement of intermediaries. Techniques include
-    buying with cash or via complex structures, rapid flipping, and mortgage fraud.
+  description: "Purchase, sale, development or financing of property to integrate illicit funds, taking advantage of high values, price opacity and the involvement of intermediaries. Techniques include buying with cash or via complex structures, rapid flipping, and mortgage fraud."
   exposure:
     channels:
-    - face_to_face_professional
-    - broker_intermediary
+      - face_to_face_professional
+      - broker_intermediary
     payment_rails:
-    - wire_swift
-    - cash
-    - loan_disbursement
-    - loan_early_payout
+      - wire_swift
+      - cash
+      - loan_disbursement
+      - loan_early_payout
     customer_segments:
-    - private_wealth
-    - non_resident
-    - regulated_nonbank_dnfbp
-    - third_party_funder
+      - private_wealth
+      - non_resident
+      - regulated_nonbank_dnfbp
+      - third_party_funder
     products:
-    - personal_loan
-    - home_loan_fixed
-    - home_loan_variable
-    - real_assets
+      - personal_loan
+      - home_loan_fixed
+      - home_loan_variable
+      - real_assets
     basis: ai_inferred
-    rationale: Property purchases through agents, conveyancers and offshore vehicles, with mortgage financing
-      and early repayment.
+    rationale: "Property purchases through agents, conveyancers and offshore vehicles, with mortgage financing and early repayment."
     consumer:
       relevant: true
       products:
-      - home_loan_fixed
-      - home_loan_variable
-      - transaction_account
-      - savings_account
-      - term_deposit
+        - home_loan_fixed
+        - home_loan_variable
+        - transaction_account
+        - savings_account
+        - term_deposit
       channels:
-      - branch
-      - online_banking
-      - call_centre
+        - branch
+        - online_banking
+        - call_centre
       basis: ai_inferred
-      rationale: Property purchase and mortgage fraud, source of deposit, valuation manipulation and early
-        or third-party payout; funds staged through deposit accounts.
+      rationale: "Property purchase and mortgage fraud, source of deposit, valuation manipulation and early or third-party payout; funds staged through deposit accounts."
   stage:
-  - layering
-  - integration
+    - layering
+    - integration
   sectors:
-  - real_estate
-  - banking
-  - dnfbp
+    - real_estate
+    - banking
+    - dnfbp
   sources:
-  - FATF, Money Laundering and Terrorist Financing Through the Real Estate Sector (2007) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Moneylaunderingandterroristfinancingthroughtherealestatesector.html>
-    [corrected, agent-reviewed]
-  - FATF and Egmont Group, Concealment of Beneficial Ownership (2018) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/FATF-Egmont-Concealment-beneficial-ownership.html>
-    [agent-reviewed]
-  - 'FATF, Guidance for a Risk-Based Approach: Real Estate Sector (2022) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-rba-real-estate-sector.html>
-    [agent-reviewed]'
-  - 'UK National Crime Agency, Luxury London properties forfeited following two further Unexplained Wealth Orders (2026-12-08) <https://www.nationalcrimeagency.gov.uk/news/luxury-london-properties-forfeited-following-two-further-unexplained-wealth-orders> [agent-retrieved 2026-12-14]'
+    - "FATF, Money Laundering and Terrorist Financing Through the Real Estate Sector (2007) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Moneylaunderingandterroristfinancingthroughtherealestatesector.html> [corrected, agent-reviewed]"
+    - "FATF and Egmont Group, Concealment of Beneficial Ownership (2018) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/FATF-Egmont-Concealment-beneficial-ownership.html> [agent-reviewed]"
+    - "FATF, Guidance for a Risk-Based Approach: Real Estate Sector (2022) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-rba-real-estate-sector.html> [agent-reviewed]"
+    - "UK National Crime Agency, Luxury London properties forfeited following two further Unexplained Wealth Orders (2026-12-08) <https://www.nationalcrimeagency.gov.uk/news/luxury-london-properties-forfeited-following-two-further-unexplained-wealth-orders> [agent-retrieved 2026-12-14]"
+    - "AUSTRAC, Suspicious Matter Reporting – Reference Guide (December 2025) (2025-12) <https://www.austrac.gov.au/sites/default/files/2025-12/AUSTRAC%20Suspicious%20Matter%20Reporting%20-%20Reference%20Guide%20December%202025.pdf>, p. 7 – (Red Flags) [unverified]"
+    - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers [unverified]"
+    - "AUSTRAC, Australia’s non-bank lending and financing sector ML/TF risk assessment 2021 (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_RiskAssessment2021_NonBankLenders.pdf>, p. 16 – Early Loan Payouts [unverified]"
+    - "AUSTRAC, ML/TF risk indicators for conveyancers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Conveyancers.pdf>, p. 1 – Have you noticed a transaction that is: [unverified]"
+    - "AUSTRAC, ML/TF risk indicators for real estate (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Real_estate.pdf>, p. 1 – Have you noticed a customer who is: [unverified]"
   indicators:
-  - ref: IND-CUS-001
-    legacy_id: ML-REALESTATE-001
-    context: Property acquired is far beyond the buyer's declared income or wealth, with no verifiable
-      source.
-    name_in_typology: Purchase price inconsistent with buyer's known means
-    false_positive_context: Inheritance, business sale or gifts may explain.
-    controls:
-    - CTL-013
-    - CTL-043
-  - ref: IND-OWN-003
-    legacy_id: ML-REALESTATE-002
-    context: Buyer is an offshore company, nominee or trust with hidden beneficial owners.
-    name_in_typology: Purchase through opaque company or trust
-    false_positive_context: Tax and estate planning vehicles are used.
-    controls:
-    - CTL-005
-    - CTL-008
-  - ref: IND-TXN-020
-    legacy_id: ML-REALESTATE-003
-    context: Declared price differs from valuation, followed by resale or loan at different value.
-    name_in_typology: Price materially above or below market
-    false_positive_context: Distressed sales and developer incentives.
-    controls:
-    - CTL-141
-    - CTL-124
-    - CTL-142
-  - ref: IND-BEH-014
-    legacy_id: ML-REALESTATE-004
-    context: Property bought and sold in a short time at changing prices or with no apparent reason.
-    name_in_typology: Rapid resale or flipping with no improvement
-    false_positive_context: Developers and investors flip legitimately.
-    controls:
-    - CTL-150
-    - CTL-022
-  - ref: IND-TXN-021
-    legacy_id: ML-REALESTATE-005
-    context: Part of purchase paid in cash, third-party transfers or unexplained funding routes.
-    name_in_typology: Large cash component or non-standard funding
-    false_positive_context: Some sellers accept cash legitimately.
-    controls:
-    - CTL-062
-    - CTL-046
-  - ref: IND-TXN-116
-    legacy_id: ML-REALESTATE-006
-    context: Loan quickly settled in lump sum or by third parties.
-    false_positive_context: Windfalls trigger early repayment.
-    controls:
-    - CTL-151
-    - CTL-012
-  - ref: IND-OWN-024
-    legacy_id: ML-REALESTATE-007
-    context: Portfolio built through different names or relatives.
-    false_positive_context: Landlords build portfolios.
-    controls:
-    - CTL-048
-    - CTL-023
-  - ref: IND-BEH-095
-    legacy_id: ML-REALESTATE-008
-    context: Parties avoid face-to-face contact, deal via representatives or insist on speed.
-    false_positive_context: Remote deals are common.
-    controls:
-    - CTL-021
-    - CTL-001
-  - ref: IND-GEO-018
-    legacy_id: ML-REALESTATE-009
-    context: Funds or buyers come from jurisdictions with weak controls or sanctions exposure.
-    name_in_typology: High-risk jurisdiction funds or buyer connections
-    false_positive_context: Overseas buyers are many.
-    controls:
-    - CTL-027
-    - CTL-025
-  - ref: IND-PRD-001
-    context: 'A non-resident buys high-value property outright with no mortgage, using funds from abroad whose source is not established.'
-    false_positive_context: 'Overseas buyers and cash buyers are common in prime property markets.'
-    controls:
-    - CTL-013
-    - CTL-027
-    - CTL-032
-    references:
-    - 'UK National Crime Agency, Luxury London properties forfeited following two further Unexplained Wealth Orders (2026-12-08) <https://www.nationalcrimeagency.gov.uk/news/luxury-london-properties-forfeited-following-two-further-unexplained-wealth-orders> [agent-retrieved 2026-12-14]'
+    - ref: IND-CUS-001
+      legacy_id: ML-REALESTATE-001
+      context: "Property acquired is far beyond the buyer's declared income or wealth, with no verifiable source."
+      name_in_typology: "Purchase price inconsistent with buyer's known means"
+      false_positive_context: "Inheritance, business sale or gifts may explain."
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-OWN-003
+      legacy_id: ML-REALESTATE-002
+      context: "Buyer is an offshore company, nominee or trust with hidden beneficial owners."
+      name_in_typology: Purchase through opaque company or trust
+      false_positive_context: Tax and estate planning vehicles are used.
+      controls:
+        - CTL-005
+        - CTL-008
+    - ref: IND-TXN-020
+      legacy_id: ML-REALESTATE-003
+      context: "Declared price differs from valuation, followed by resale or loan at different value."
+      name_in_typology: Price materially above or below market
+      false_positive_context: Distressed sales and developer incentives.
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+    - ref: IND-BEH-014
+      legacy_id: ML-REALESTATE-004
+      context: Property bought and sold in a short time at changing prices or with no apparent reason.
+      name_in_typology: Rapid resale or flipping with no improvement
+      false_positive_context: Developers and investors flip legitimately.
+      controls:
+        - CTL-150
+        - CTL-022
+    - ref: IND-TXN-021
+      legacy_id: ML-REALESTATE-005
+      context: "Part of purchase paid in cash, third-party transfers or unexplained funding routes."
+      name_in_typology: Large cash component or non-standard funding
+      false_positive_context: Some sellers accept cash legitimately.
+      controls:
+        - CTL-062
+        - CTL-046
+    - ref: IND-TXN-116
+      legacy_id: ML-REALESTATE-006
+      context: Loan quickly settled in lump sum or by third parties.
+      false_positive_context: Windfalls trigger early repayment.
+      controls:
+        - CTL-151
+        - CTL-012
+      references:
+        - "AUSTRAC, Australia’s non-bank lending and financing sector ML/TF risk assessment 2021 (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_RiskAssessment2021_NonBankLenders.pdf>, p. 16 – Early Loan Payouts [unverified]"
+    - ref: IND-OWN-024
+      legacy_id: ML-REALESTATE-007
+      context: Portfolio built through different names or relatives.
+      false_positive_context: Landlords build portfolios.
+      controls:
+        - CTL-048
+        - CTL-023
+    - ref: IND-BEH-095
+      legacy_id: ML-REALESTATE-008
+      context: "Parties avoid face-to-face contact, deal via representatives or insist on speed."
+      false_positive_context: Remote deals are common.
+      controls:
+        - CTL-021
+        - CTL-001
+    - ref: IND-GEO-018
+      legacy_id: ML-REALESTATE-009
+      context: Funds or buyers come from jurisdictions with weak controls or sanctions exposure.
+      name_in_typology: High-risk jurisdiction funds or buyer connections
+      false_positive_context: Overseas buyers are many.
+      controls:
+        - CTL-027
+        - CTL-025
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Foreign jurisdiction risk > Foreign jurisdiction suspicious indicators [unverified]"
+    - ref: IND-PRD-001
+      context: "A non-resident buys high-value property outright with no mortgage, using funds from abroad whose source is not established."
+      false_positive_context: Overseas buyers and cash buyers are common in prime property markets.
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "UK National Crime Agency, Luxury London properties forfeited following two further Unexplained Wealth Orders (2026-12-08) <https://www.nationalcrimeagency.gov.uk/news/luxury-london-properties-forfeited-following-two-further-unexplained-wealth-orders> [agent-retrieved 2026-12-14]"
+    - ref: IND-TXN-415
+      context: "Layering: the process of passing money through ‘layers’ of transactions to legitimise and hide ownership. Some examples include the movement of funds between multiple banks or financial institutions, the purchase and resale of high-value assets, including real estate, luxury goods or gold bullion, and investments in other legitimate business interests."
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Suspicious Matter Reporting – Reference Guide (December 2025) (2025-12) <https://www.austrac.gov.au/sites/default/files/2025-12/AUSTRAC%20Suspicious%20Matter%20Reporting%20-%20Reference%20Guide%20December%202025.pdf>, p. 7 – (Red Flags) [unverified]"
+    - ref: IND-CUS-183
+      context: you don’t clearly understand who they are
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-CUS-184
+      context: their story doesn’t match their profile
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-CUS-185
+      context: "they are trying to stay hidden or distant. In simple terms: does this person (or entity) make sense as a buyer/seller for this deal? High-risk customer types:"
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-CUS-013
+      context: cash-intensive businesses
+      controls:
+        - CTL-064
+        - CTL-015
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers [unverified]"
+    - ref: IND-CUS-186
+      context: buying/selling on behalf of others (hidden buyer)
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-CUS-016
+      context: foreign politically exposed persons (PEPs)
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-PRD-002
+      context: remote buyers (no inspection)
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 5 – Channel risk increases when: [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-OWN-002
+      context: complex company/trust structures
+      controls:
+        - CTL-008
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Companies, trusts and other legal entities [unverified]"
+    - ref: IND-CUS-187
+      context: customers linked to high-risk industries or jurisdictions.
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-BEH-148
+      context: "secretive, evasive, or obstructive"
+      controls:
+        - CTL-150
+        - CTL-022
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-CUS-188
+      context: pushes for shortcuts or rapid transactions
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-BEH-002
+      context: reluctant to provide ID or KYC info
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+        - "AUSTRAC, ML/TF risk indicators for real estate (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Real_estate.pdf>, p. 1 – Have you noticed a customer who is: [unverified]"
+    - ref: IND-CUS-189
+      context: ends relationship when questioned
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-BEH-004
+      context: appears to act on behalf of others
+      controls:
+        - CTL-170
+        - CTL-075
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-CUS-190
+      context: "requests sudden ownership changes near settlement. Profile red flags:"
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-BEH-003
+      context: cannot explain wealth or funds
+      controls:
+        - CTL-023
+        - CTL-093
+        - CTL-171
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-CUS-191
+      context: linked to negative media / criminal activity
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-CUS-011
+      context: business has little or no real activity
+      controls:
+        - CTL-010
+        - CTL-065
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-CUS-192
+      context: buying property inconsistent with profile
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-CUS-193
+      context: links to high-risk sectors or individuals.
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 3 – Customer risk increases when: [unverified]"
+    - ref: IND-PRD-098
+      context: money flow is unusual or unclear
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-099
+      context: deal is overly complex or rushed
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-100
+      context: "structure doesn’t have a clear commercial reason. In simple terms: does the deal itself add up? Source of funds or wealth red flags:"
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-101
+      context: unusual or illogical instructions
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-102
+      context: multiple or unusual funding sources
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-103
+      context: frequent or last-minute changes
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-104
+      context: third-party payments or private lenders
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-105
+      context: overpaying or underpaying for property
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-106
+      context: "offshore banks, crypto or complex financing"
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-107
+      context: back-to-back transactions with rising values
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-108
+      context: cash payments (full or partial)
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-CPT-058
+      context: sale proceeds directed to unrelated third parties
+      controls:
+        - CTL-053
+        - CTL-046
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-PRD-109
+      context: renovation + resale with no clear funding source
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-110
+      context: complex deal structures with no clear purpose.
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-111
+      context: cash deposits into trust accounts
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-112
+      context: large one-off cash payments
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-113
+      context: deposit then withdrawal/refund request
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-114
+      context: multiple companies or trusts
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-115
+      context: foreign currency use without clear reason.
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-OWN-001
+      context: nominee directors or shareholders
+      controls:
+        - CTL-007
+        - CTL-005
+        - CTL-006
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Companies, trusts and other legal entities [unverified]"
+    - ref: IND-PRD-116
+      context: family members used as owners
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-117
+      context: difficulty identifying beneficial owner.
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-118
+      context: unusual urgency or pressure to close
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-PRD-119
+      context: last-minute contract changes
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Service / transaction risk [unverified]"
+    - ref: IND-TXN-419
+      context: transactions outside normal business
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Key question: “who actually controls the funds/wealth [unverified]"
+    - ref: IND-TXN-420
+      context: unnecessarily complex arrangements.
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 4 – Key question: “who actually controls the funds/wealth [unverified]"
+    - ref: IND-PRD-120
+      context: they use intermediaries to distance themselves
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 5 – Channel risk increases when: [unverified]"
+    - ref: IND-PRD-121
+      context: "communication is limited or controlled. In simple terms: are they trying to avoid being seen or identified? Red flags:"
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 5 – Channel risk increases when: [unverified]"
+    - ref: IND-PRD-122
+      context: insists on remote transactions
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 5 – Channel risk increases when: [unverified]"
+    - ref: IND-PRD-123
+      context: avoids in-person verification
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 5 – Channel risk increases when: [unverified]"
+    - ref: IND-PRD-124
+      context: "uses intermediaries (lawyers, accountants, agents)"
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 5 – Channel risk increases when: [unverified]"
+    - ref: IND-PRD-125
+      context: "limited contact methods (apps, email only)"
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 5 – Channel risk increases when: [unverified]"
+    - ref: IND-PRD-126
+      context: different name on contract vs contact
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 5 – Channel risk increases when: [unverified]"
+    - ref: IND-PRD-127
+      context: "buyer hasn't inspected property."
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 5 – Channel risk increases when: [unverified]"
+    - ref: IND-GEO-065
+      context: money comes from high-risk or offshore jurisdictions
+      controls:
+        - CTL-027
+        - CTL-025
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 6 – Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-066
+      context: there are complex international transfers
+      controls:
+        - CTL-027
+        - CTL-025
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 6 – Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-067
+      context: "there is exposure to corruption or organised crime environments. In simple terms: does where the money comes from make this deal riskier? Red flags:"
+      controls:
+        - CTL-027
+        - CTL-025
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 6 – Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-068
+      context: funds from high-risk or sanctioned countries
+      controls:
+        - CTL-027
+        - CTL-025
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 6 – Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-069
+      context: offshore structures without clear purpose
+      controls:
+        - CTL-027
+        - CTL-025
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 6 – Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-070
+      context: links to tax havens or secrecy jurisdictions
+      controls:
+        - CTL-027
+        - CTL-025
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 6 – Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-071
+      context: complex cross-border fund flows
+      controls:
+        - CTL-027
+        - CTL-025
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 6 – Foreign jurisdiction risk [unverified]"
+    - ref: IND-CUS-442
+      context: people who buy or sell for others. This can hide the buyer’s identity
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers [unverified]"
+    - ref: IND-CUS-361
+      context: "customers connected to industries associated with higher ML/TF risks, including but not limited to those listed in Australia’s national risk assessments"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers [unverified]"
+    - ref: IND-OWN-005
+      context: customers where their business structure makes it difficult to identify the true beneficial owners.
+      controls:
+        - CTL-005
+        - CTL-006
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Companies, trusts and other legal entities [unverified]"
+    - ref: IND-GEO-114
+      context: there may be few or no face-to-face transactions
+      controls:
+        - CTL-027
+        - CTL-025
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Foreign buyers [unverified]"
+    - ref: IND-GEO-115
+      context: your customers may be from countries with high criminality and poor regulation.
+      controls:
+        - CTL-027
+        - CTL-025
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Foreign buyers [unverified]"
+    - ref: IND-TXN-681
+      context: trusts that have intricate structures.
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Companies, trusts and other legal entities [unverified]"
+    - ref: IND-PRD-185
+      context: "companies have larger and more frequent transactions, providing opportunities to hide suspicious transactions among legitimate transfers"
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Companies, trusts and other legal entities [unverified]"
+    - ref: IND-PRD-186
+      context: complex structures or entities with connections to foreign jurisdictions – including those with weak AML/CTF laws – make it difficult for authorities to track beneficial owners or suspicious transactions
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Companies, trusts and other legal entities [unverified]"
+    - ref: IND-PRD-187
+      context: "criminal groups can force, or pay, people on temporary visas to set up companies in Australia. These companies are then used to launder money"
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Companies, trusts and other legal entities [unverified]"
+    - ref: IND-PRD-188
+      context: it can be harder for authorities to confiscate assets and crime proceeds from criminals when they are held in a company name. Criminals will conceal ownership and control through layers of companies to distance themselves from illicit activities
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Companies, trusts and other legal entities [unverified]"
+    - ref: IND-TXN-672
+      context: criminals can use stolen identities to start a company they’ll launder money through.
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Companies, trusts and other legal entities [unverified]"
+    - ref: IND-BEH-161
+      context: is obstructive or secretive in their dealings with you
+      controls:
+        - CTL-098
+        - CTL-169
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-368
+      context: has an unusual level of knowledge of AML/CTF requirements
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-364
+      context: ends the relationship after you ask for more information
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-365
+      context: appears to be following instructions of third parties
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-443
+      context: seems to know both sides of a sale transaction
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-BEH-166
+      context: "buys a property in the name of a third party, relative or a minor with no legal or economic reason"
+      controls:
+        - CTL-150
+        - CTL-022
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-444
+      context: "offers to pay more for services, such as higher commissions or brokerage fees"
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-445
+      context: asks for shortcuts and rapid transactions to quickly close the deal
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-367
+      context: tries to avoid know your customer (KYC) processes
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-BEH-162
+      context: is reluctant to prove their identity or provides vague information during KYC processes
+      controls:
+        - CTL-098
+        - CTL-169
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-366
+      context: has documents in an unexpected format or seem forged or altered
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-446
+      context: "asks for a sudden change of ownership without a legitimate reason, especially close to settlement."
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-376
+      context: have a lifestyle or transactions inconsistent with what you know about their business and personal information
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-447
+      context: use large amounts of cash for the purchase and cannot explain its source
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-375
+      context: "have been subject to negative media reports or other adverse information from a reliable source, connecting them to profit-generating criminal activity"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-448
+      context: have a business with little or no trading
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-381
+      context: are on Australian or United Nations Security Council targeted financial sanctions lists or are close associates of entities on these lists
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-449
+      context: "have links to industries with ML/TF risks, including those identified in Australia’s national risk assessments."
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-382
+      context: "money laundering, including organised crime"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-384
+      context: proliferation of weapons of mass destruction
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-TXN-675
+      context: seems nervous or reluctant to undergo customer due diligence
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-CUS-398
+      context: "can’t explain their source of funds or wealth, or provides false, misleading or wrong information"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-682
+      context: uses complex loans or deposits from unusual sources
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-683
+      context: "uses third party transfers, private lenders, offshore banks or virtual assets"
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-684
+      context: "uses promissory notes, bills of exchange, titles of credit or exchange titles. They may also use securities or another negotiable instrument that can be paid for in cash"
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-685
+      context: makes a full or partial payment of the property purchase price in cash to the real estate agent
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-686
+      context: renovates and quickly sells a property with no obvious funding source.
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-687
+      context: "provides you with instructions, in relation to a property purchase or sale, that are unusual or have no obvious financial purpose"
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-CUS-394
+      context: changes instructions multiple times or in a short period of time without good reason
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-688
+      context: "asks to hold a deposit in trust for longer than needed, then asks for changes to the funds distribution"
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-689
+      context: is quickly buying or selling properties for no clear reason
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-690
+      context: offers to pays more than market value for a property
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-691
+      context: is happy to accept less than the market value for a property
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-CUS-400
+      context: "conducts back-to-back property transactions, with rapidly increasing values or purchase prices"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-692
+      context: uses indirect or direct property title transfers where no money changes hands when transferring equitable interest in properties
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-CUS-419
+      context: pays for services by a method not in line with their profile
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-BEH-015
+      context: offers to pay higher fees for services.
+      controls:
+        - CTL-170
+        - CTL-135
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-693
+      context: depositing cash directly into the agent’s trust to buy a property but pulls out from the transaction and requests a refund by cheque or funds transfer
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-694
+      context: paying the deposit in cash or making a large one-off cash payment
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-695
+      context: "paying in foreign currency at settlement without a legitimate reason. For example, they may have no personal or professional links to the country."
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-696
+      context: unreasonably urgent or they request last minute changes
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-697
+      context: "outside your normal business or expertise. For example, agricultural property instead of residential"
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-698
+      context: unnecessarily complex resulting in higher customer taxes or fees
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-699
+      context: paid by a third party.
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-700
+      context: "third parties are responsible for all transactions, costs and/or repayments associated with a property without a clear reason for being involved"
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-TXN-701
+      context: your customer asks for the property title to be transferred to a complex corporate structure instead of the individual buyer themselves.
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of services > Indicators of suspicious transactions and activity [unverified]"
+    - ref: IND-PRD-190
+      context: "wants to complete processes online, or insists in online verification when they would usually be done in person"
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Delivery channel risk > Delivery channel suspicious indicators [unverified]"
+    - ref: IND-PRD-191
+      context: "gives limited contact options. For example, through messaging apps, phone or email"
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Delivery channel risk > Delivery channel suspicious indicators [unverified]"
+    - ref: IND-PRD-192
+      context: uses third parties to distance themselves from the transaction or to hide beneficial ownership
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Delivery channel risk > Delivery channel suspicious indicators [unverified]"
+    - ref: IND-PRD-193
+      context: uses a different name on the contract to who you’ve been dealing with
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Delivery channel risk > Delivery channel suspicious indicators [unverified]"
+    - ref: IND-PRD-194
+      context: is buying a property they haven’t inspected.
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Delivery channel risk > Delivery channel suspicious indicators [unverified]"
+    - ref: IND-GEO-095
+      context: for illicit funds to move overseas that are the proceeds of crime committed in Australia
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-096
+      context: for the proceeds of foreign money laundering to be brought into Australia.
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-097
+      context: hide beneficial ownership and the true customer’s identity
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-098
+      context: increase the risk of tax evasion
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-099
+      context: make it harder for authorities to investigate or prosecute alleged criminal activity.
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-100
+      context: "with weak governance or AML/CTF regulations, or tax havens or secrecy jurisdiction"
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-101
+      context: "with high rates of corruption, tax evasion or other serious crime"
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-103
+      context: in a conflict zone
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-TXN-702
+      context: corporate customers who often use complex legal entity structures and financing to purchase property
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Other risk factors > Commercial real estate [unverified]"
+    - ref: IND-TYP-240
+      context: "high value commercial purchases which may require multiple types of finance, helping to hide funding sources."
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Other risk factors > Commercial real estate [unverified]"
+    - ref: IND-TXN-775
+      context: unusually fast or appears to be a quick flip?
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, ML/TF risk indicators for conveyancers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Conveyancers.pdf>, p. 1 – Have you noticed a transaction that is: [unverified]"
+    - ref: IND-TXN-776
+      context: involving funds coming from multiple accounts or third parties?
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, ML/TF risk indicators for conveyancers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Conveyancers.pdf>, p. 1 – Have you noticed a transaction that is: [unverified]"
+    - ref: IND-TXN-777
+      context: unfinanced or all cash?
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, ML/TF risk indicators for conveyancers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Conveyancers.pdf>, p. 1 – Have you noticed a transaction that is: [unverified]"
+    - ref: IND-CUS-475
+      context: involving last-minute changes to details without a clear reason?
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, ML/TF risk indicators for conveyancers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Conveyancers.pdf>, p. 1 – Have you noticed a transaction that is: [unverified]"
+    - ref: IND-PRD-209
+      context: settling through a non-bank or crypto channel?
+      controls:
+        - CTL-013
+        - CTL-027
+        - CTL-032
+      references:
+        - "AUSTRAC, ML/TF risk indicators for conveyancers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Conveyancers.pdf>, p. 1 – Have you noticed a transaction that is: [unverified]"
+    - ref: IND-CUS-476
+      context: involving a client avoiding face-to-face verification?
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, ML/TF risk indicators for conveyancers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Conveyancers.pdf>, p. 1 – Have you noticed a transaction that is: [unverified]"
+    - ref: IND-BEH-169
+      context: communicating through a third party?
+      controls:
+        - CTL-150
+        - CTL-022
+      references:
+        - "AUSTRAC, ML/TF risk indicators for real estate (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Real_estate.pdf>, p. 1 – Have you noticed a customer who is: [unverified]"
+    - ref: IND-CUS-483
+      context: trying to rush the transaction?
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, ML/TF risk indicators for real estate (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Real_estate.pdf>, p. 1 – Have you noticed a customer who is: [unverified]"
+    - ref: IND-TXN-785
+      context: buying a property priced significantly over or under market value?
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, ML/TF risk indicators for real estate (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Real_estate.pdf>, p. 1 – Have you noticed a customer who is: [unverified]"
+    - ref: IND-CUS-484
+      context: unable to clearly explain their source of funds?
+      controls:
+        - CTL-013
+        - CTL-043
+      references:
+        - "AUSTRAC, ML/TF risk indicators for real estate (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Real_estate.pdf>, p. 1 – Have you noticed a customer who is: [unverified]"
+    - ref: IND-TXN-786
+      context: using an unusual or complex payment structure?
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-142
+      references:
+        - "AUSTRAC, ML/TF risk indicators for real estate (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Real_estate.pdf>, p. 1 – Have you noticed a customer who is: [unverified]"

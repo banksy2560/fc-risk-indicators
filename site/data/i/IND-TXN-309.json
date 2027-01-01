@@ -1,0 +1,1 @@
+{"id":"IND-TXN-309","n":"Payments or international transfers made to mobile wallets","ds":"payments or international transfers made to mobile wallets","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

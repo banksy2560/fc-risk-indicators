@@ -2,21 +2,19 @@ typology:
   id: ML-INSSEC
   name: Insurance and Securities Layering
   domain: money_laundering
-  description: Use of insurance products and securities markets to place and layer funds, for example
-    single-premium policies cancelled early, or trading, wash trades and account transfers that obscure
-    source and ownership.
+  description: "Use of insurance products and securities markets to place and layer funds, for example single-premium policies cancelled early, or trading, wash trades and account transfers that obscure source and ownership."
   exposure:
     channels:
-    - broker_intermediary
+      - broker_intermediary
     payment_rails:
-    - insurance_premium_claim
-    - securities_settlement
+      - insurance_premium_claim
+      - securities_settlement
     customer_segments:
-    - private_wealth
-    - corporate
+      - private_wealth
+      - corporate
     products:
-    - insurance_pension
-    - investment_securities
+      - insurance_pension
+      - investment_securities
     basis: ai_inferred
     rationale: Single-premium policy cancellation and securities trading layering through brokers.
     consumer:
@@ -26,81 +24,1189 @@ typology:
       basis: ai_inferred
       rationale: Insurance and securities layering sits in products the consumer bank scope does not cover.
   stage:
-  - placement
-  - layering
+    - placement
+    - layering
   sectors:
-  - insurance
-  - securities
+    - insurance
+    - securities
   sources:
-  - 'FATF, Guidance for a Risk-Based Approach: Life Insurance Sector (2018) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Rba-life-insurance.html>
-    [agent-reviewed]'
-  - FATF, Money Laundering and Terrorist Financing in the Securities Sector (2009) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Moneylaunderingandterroristfinancinginthesecuritiessector.html>
-    [agent-reviewed]
-  - IAIS, Application Paper on Combating Money Laundering and Terrorist Financing (2013; revised 2021)
-    <https://www.iaisweb.org/> [corrected, agent-reviewed]
+    - "FATF, Guidance for a Risk-Based Approach: Life Insurance Sector (2018) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Rba-life-insurance.html> [agent-reviewed]"
+    - "FATF, Money Laundering and Terrorist Financing in the Securities Sector (2009) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Moneylaunderingandterroristfinancinginthesecuritiessector.html> [agent-reviewed]"
+    - "IAIS, Application Paper on Combating Money Laundering and Terrorist Financing (2013; revised 2021) <https://www.iaisweb.org/> [corrected, agent-reviewed]"
+    - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 1 Client/planner relationship established [unverified]"
   indicators:
-  - ref: IND-TXN-109
-    legacy_id: ML-INSSEC-001
-    context: Policy funded with lump sum and cancelled soon after, with refund to third party.
-    false_positive_context: Policyholder circumstances change.
-    controls:
-    - CTL-150
-    - CTL-089
-  - ref: IND-CPT-058
-    legacy_id: ML-INSSEC-002
-    context: Payers have no insurable interest or link.
-    name_in_typology: Premiums paid by unrelated third parties
-    false_positive_context: Employer or family payment.
-    controls:
-    - CTL-046
-  - ref: IND-BEH-092
-    legacy_id: ML-INSSEC-003
-    context: Rapid loans, assignments or beneficiary changes.
-    false_positive_context: Estate planning.
-    controls:
-    - CTL-150
-  - ref: IND-TXN-110
-    legacy_id: ML-INSSEC-004
-    context: Paid in excess of required premium then withdrawn.
-    false_positive_context: Misestimates happen.
-    controls:
-    - CTL-150
-    - CTL-089
-  - ref: IND-TYP-014
-    legacy_id: ML-INSSEC-005
-    context: Same securities traded between related accounts at unrealistic prices.
-    name_in_typology: Wash or matched trades between connected accounts
-    false_positive_context: Market making.
-    controls:
-    - CTL-150
-    - CTL-049
-  - ref: IND-TXN-111
-    legacy_id: ML-INSSEC-006
-    context: Shares deposited and moved with no market activity.
-    false_positive_context: Custody moves.
-    controls:
-    - CTL-150
-    - CTL-135
-  - ref: IND-PRD-047
-    legacy_id: ML-INSSEC-007
-    context: Illiquid instruments used to move value.
-    false_positive_context: Genuine investors.
-    controls:
-    - CTL-150
-    - CTL-141
-  - ref: IND-OWN-022
-    legacy_id: ML-INSSEC-008
-    context: Positions hidden via omnibus or nominee structure.
-    false_positive_context: Custodians.
-    controls:
-    - CTL-118
-    - CTL-005
-    - CTL-040
-  - ref: IND-BEH-015
-    legacy_id: ML-INSSEC-009
-    context: Accepts losses or penalties readily.
-    name_in_typology: Customer indifferent to investment performance or fees
-    false_positive_context: Wealthy customers.
-    controls:
-    - CTL-011
-    - CTL-169
+    - ref: IND-TXN-109
+      legacy_id: ML-INSSEC-001
+      context: "Policy funded with lump sum and cancelled soon after, with refund to third party."
+      false_positive_context: Policyholder circumstances change.
+      controls:
+        - CTL-150
+        - CTL-089
+    - ref: IND-CPT-058
+      legacy_id: ML-INSSEC-002
+      context: Payers have no insurable interest or link.
+      name_in_typology: Premiums paid by unrelated third parties
+      false_positive_context: Employer or family payment.
+      controls:
+        - CTL-046
+    - ref: IND-BEH-092
+      legacy_id: ML-INSSEC-003
+      context: "Rapid loans, assignments or beneficiary changes."
+      false_positive_context: Estate planning.
+      controls:
+        - CTL-150
+    - ref: IND-TXN-110
+      legacy_id: ML-INSSEC-004
+      context: Paid in excess of required premium then withdrawn.
+      false_positive_context: Misestimates happen.
+      controls:
+        - CTL-150
+        - CTL-089
+    - ref: IND-TYP-014
+      legacy_id: ML-INSSEC-005
+      context: Same securities traded between related accounts at unrealistic prices.
+      name_in_typology: Wash or matched trades between connected accounts
+      false_positive_context: Market making.
+      controls:
+        - CTL-150
+        - CTL-049
+    - ref: IND-TXN-111
+      legacy_id: ML-INSSEC-006
+      context: Shares deposited and moved with no market activity.
+      false_positive_context: Custody moves.
+      controls:
+        - CTL-150
+        - CTL-135
+    - ref: IND-PRD-047
+      legacy_id: ML-INSSEC-007
+      context: Illiquid instruments used to move value.
+      false_positive_context: Genuine investors.
+      controls:
+        - CTL-150
+        - CTL-141
+    - ref: IND-OWN-022
+      legacy_id: ML-INSSEC-008
+      context: Positions hidden via omnibus or nominee structure.
+      false_positive_context: Custodians.
+      controls:
+        - CTL-118
+        - CTL-005
+        - CTL-040
+    - ref: IND-BEH-015
+      legacy_id: ML-INSSEC-009
+      context: Accepts losses or penalties readily.
+      name_in_typology: Customer indifferent to investment performance or fees
+      false_positive_context: Wealthy customers.
+      controls:
+        - CTL-011
+        - CTL-169
+    - ref: IND-DOC-081
+      context: provides an identification document that cannot be authenticated
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-089
+      context: "provides identification information that is misleading, vague, or difficult to verify"
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-090
+      context: "provides identification documents are inconsistent with expected formats, appear altered or have inconsistencies"
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-003
+      context: is identified in adverse media
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-242
+      context: is linked through screening to a known criminal organisation
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-001
+      context: has sources of wealth or sources of funds that are unexplained and/or inconsistent with their profile
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-BEH-002
+      context: refuses or is reluctant to provide identification information or documents
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 1 Client/planner relationship established [unverified]"
+    - ref: IND-DOC-006
+      context: has inconsistencies in identification information across different identification documents
+      controls:
+        - CTL-002
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-007
+      context: provides a post office box for their residential address details
+      controls:
+        - CTL-003
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-OWN-036
+      context: "has multiple accounts (including personal accounts, joint accounts and trust accounts) without any economic rationale"
+      controls:
+        - CTL-118
+        - CTL-005
+        - CTL-040
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-243
+      context: has sources of income that are unclear or confusing
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-244
+      context: is a client of a bank that is intending to close their accounts (also known as ‘de-risking’ or ‘de-banking’)
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-OWN-037
+      context: uses company or trust structures with unclear beneficial owners
+      controls:
+        - CTL-118
+        - CTL-005
+        - CTL-040
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-246
+      context: changes bank details by email or online soon after changing their contact details
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-BEH-149
+      context: "appears nervous, overly defensive, or evasive when questioned"
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-202
+      context: and/or their activity is the subject of law enforcement enquiries
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-201
+      context: "makes an unusual enquiry to venue staff about whether they report to government authorities. For example, AUSTRAC, the Australian Taxation Office or law enforcement agencies"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-247
+      context: requests the financial planner to transfer funds to a conflict zone jurisdiction or a jurisdiction neighbouring a conflict zone
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-248
+      context: uses an agent to act on their behalf with no economic rationale
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-249
+      context: asks whether an exclusion period on an insurance policy can be reduced or whether a benefit can be paid to someone other than the stated beneficiary or policy owner
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-250
+      context: asks how long they need to pay premiums on an insurance policy before a claim can be made
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-251
+      context: enquires whether the financial planner accepts large cash deposits
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-OWN-002
+      context: requests advice on overly complex company or trust structures that go beyond their ­financial needs or have no economic rationale
+      controls:
+        - CTL-008
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Tax evasion indicators [unverified]"
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 1 Client/planner relationship established [unverified]"
+    - ref: IND-CUS-252
+      context: requests unusual investments or investments with no economic rationale
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-253
+      context: asks to establish a SMSF without being able to show source of funds or ownership for the initial transfer of funds
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-254
+      context: expresses unusual urgency in an email request for transactions to occur
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-255
+      context: requests changes to their financial investment strategy with no economic rationale
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-256
+      context: approaches a financial planner with cash total in excess of their annual income from running their own business
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-504
+      context: "asks a financial planner to transfer very large sums of money between numerous bank accounts held by the customer, in an attempt to obscure the source of the funds"
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-159
+      context: provides suspicious bank statements to authenticate change of bank detail requests
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-160
+      context: has suspicious property ownership arrangements
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-GEO-080
+      context: was investing their SMSFs into highly unusual derivatives products overseas
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-162
+      context: consolidates funds from several sources into their account
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-505
+      context: makes structured or large cash deposits into their bank account to facilitate investments
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-506
+      context: quickly withdraws funds soon after making an initial investment
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-257
+      context: "who is a foreign national uses a financial planner to invest a large sum of money that is inconsistent with the customer’s profile, and the source of the funds is unclear"
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-GEO-018
+      context: "aggregates funds from various sources into their account, including funds coming through a developing country or a higher-risk jurisdiction"
+      controls:
+        - CTL-029
+        - CTL-149
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Fraud and scams > Scams indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-507
+      context: requests advice on how to evade tax
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Tax evasion indicators [unverified]"
+    - ref: IND-TYP-163
+      context: has overly complex property ownership arrangements
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Tax evasion indicators [unverified]"
+    - ref: IND-GEO-081
+      context: "has money in, or controls corporate entities based in jurisdictions known for being tax havens or having tax secrecy laws"
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Tax evasion indicators [unverified]"
+    - ref: IND-CUS-258
+      context: "has undeclared cash and/or foreign income, evidence of excessive tax deductions, and/or suspicious property ownership arrangements"
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Tax evasion indicators [unverified]"
+    - ref: IND-OWN-001
+      context: located off-shore has overly complex layers of corporate and/or nominee shareholders and directors
+      controls:
+        - CTL-007
+        - CTL-005
+        - CTL-006
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Tax evasion indicators [unverified]"
+    - ref: IND-CUS-259
+      context: has not filed their income tax return for an extended period
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Tax evasion indicators [unverified]"
+    - ref: IND-CUS-260
+      context: sends an email that has different tone or language to customer’s usual communications
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Cyber-enabled fraud indicators [unverified]"
+    - ref: IND-TYP-164
+      context: "sends an email that has unusually poor grammar, spelling mistakes or uncommon terminology"
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Cyber-enabled fraud indicators [unverified]"
+    - ref: IND-TYP-165
+      context: contacts the financial planner by email when they usually contact them by telephone
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Cyber-enabled fraud indicators [unverified]"
+    - ref: IND-TYP-166
+      context: changes bank details soon after changing other details such as address or phone number
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Cyber-enabled fraud indicators [unverified]"
+    - ref: IND-TXN-508
+      context: sends emails that express unusual urgency to facilitate transactions
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Cyber-enabled fraud indicators [unverified]"
+    - ref: IND-PRD-131
+      context: "asks the financial planner to complete application forms on their behalf, and to then send forms back to the customer for signing"
+      controls:
+        - CTL-150
+        - CTL-141
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Cyber-enabled fraud indicators [unverified]"
+    - ref: IND-GEO-082
+      context: emails a request to send funds overseas with no economic rationale
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Cyber-enabled fraud indicators [unverified]"
+    - ref: IND-TXN-462
+      context: makes transactions that are inconsistent with the expected profile of a customer receiving government benefits
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Welfare fraud indicators [unverified]"
+    - ref: IND-TXN-463
+      context: receiving government benefits has additional transactions that may indicate an additional source of income
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Welfare fraud indicators [unverified]"
+    - ref: IND-CUS-261
+      context: does not declare additional income and any changes in circumstances to Centrelink
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Welfare fraud indicators [unverified]"
+    - ref: IND-TYP-167
+      context: continues to claim a benefit they may not be entitled to
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Welfare fraud indicators [unverified]"
+    - ref: IND-TYP-168
+      context: reveals they are misleading Centrelink for welfare benefits
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Welfare fraud indicators [unverified]"
+    - ref: IND-TXN-509
+      context: "has a funds transfer stopped by their originating bank (for example a transfer to the financial planner’s bank account, or a funds transfer they attempted to make)"
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-TYP-141
+      context: is matched through screening against an Australian or international sanctions list
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-CUS-233
+      context: "indicates that a customer displays extremist ideologies (for example, social, political or environmental)"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-DOC-005
+      context: "provides identification information that is false, misleading, vague, or cannot be verified"
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Fraud and scams > Identify fraud indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-262
+      context: "is suspected of purchasing insurance using a fake name, a figurehead, a fictitious business or entity"
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-263
+      context: "provides documents that are suspicious or unclear, or the customer refuses to provide other supporting documents, or the documents provided cannot be authenticated"
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-264
+      context: "is classified as higher-risk by the insurer/intermediary, or operates in a higher risk industry or profession."
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-265
+      context: uses intermediaries who are not subjected to the same AML/CTF obligations as the insurer
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-OWN-005
+      context: has complex ownership and control structures involving multiple layers that make it difficult to identify the beneficial owner of the policy or the beneficiary
+      controls:
+        - CTL-005
+        - CTL-006
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-266
+      context: makes similar types of claims at a noticeable frequency
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-267
+      context: "purchases a product that requires a large lump-sum premium payment, with no reasonable explanation provided"
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-268
+      context: "purchases a product without concern for the coverage or benefits, or the customer only cares about the procedures for policy loan, cancellation or changes to the policy"
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-269
+      context: "who usually pays premium through regular payments, suddenly requests to purchase a large-sum policy paying the premium in one payment"
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-270
+      context: asks if they can pay premium payments in cash
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-271
+      context: purchases an insurance product that makes no economic sense or would not be of any value to them given their circumstances
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-272
+      context: "or claimant refuses to provide necessary information or documentation, or to cooperate with the internal investigation for the claim inquiry"
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-273
+      context: "purchases products with high-value cash premiums over a short period of time, which do not appear to align with their status, income and/or are unrelated to the nature of their business"
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-274
+      context: "provides documents that have inconsistencies, or are inconsistent with information in the claim"
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-275
+      context: makes a claim shortly after taking out a policy
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-276
+      context: "frequently changes beneficiaries, to beneficiaries who have no apparent connection to them"
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-277
+      context: "or claimant has an undisclosed relationship with the service provider. For example, a relationship with the doctor, as part of a life insurance claim."
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-TXN-511
+      context: "makes multiple smaller payments in a short period, potentially structured to avoid detection"
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-PRD-132
+      context: "makes payments using unusual or uncommon methods. For example, using multiple credit cards or prepaid cards"
+      controls:
+        - CTL-150
+        - CTL-141
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-512
+      context: "specifically buys products designed for the accumulation of large funds and/or allows large transactions, when there may be other products more suited to their apparent circumstances"
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-PRD-133
+      context: "specifically buys products which allow for early surrender and have a significant surrender value, when there may be other products more suited to their apparent circumstances"
+      controls:
+        - CTL-150
+        - CTL-141
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-278
+      context: chooses a premium payment that does not appear to align with the customer’s status and income or is unrelated to the nature of the customer’s business
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-169
+      context: makes claims where the damage or injury is difficult to verify
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-279
+      context: has an unclear or suspicious source of wealth and/or source of funds that are involved in the business relationship
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-513
+      context: attempts to purchase an insurance product with cash
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-514
+      context: makes transactions involving third parties with no apparent relationship with them
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-515
+      context: "pays premiums in cash and in several payments marginally below the TTR reporting threshold, and cannot reasonably explain the sources of funds"
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-516
+      context: makes transactions that do not appear to be commensurate with their status and income and/or are unrelated to the nature of their business
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-517
+      context: "applies for a large loan or cancels a large loan policy in a short period of time after purchasing it, with no reasonable explanation provided"
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-518
+      context: "buys policies sold through intermediaries, accepting cash payments and/or payments in their own accounts"
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-519
+      context: "accepts losses with no economic rationale. For example, an early surrender for a large amount without understandable rationale, or transactional activity causing economic losses"
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-170
+      context: opens an account in the name of an off-shore company or an off-shore account held by a foreign legal person or individual
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-PRD-134
+      context: "specifically buys products that may allow cash payments, third party payments and/or has features that allow for pay-outs not limited to a pre-defined event, when there may be other products more suited to their apparent circumstances"
+      controls:
+        - CTL-150
+        - CTL-141
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-GEO-083
+      context: "specifically buys products or services that may inherently favour anonymity, can readily cross international borders, and/or are easily transferred, when there may be other products more suited to their apparent circumstances"
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-132
+      context: provides residential address details of a vacant or non-existent property
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Fraud and scams > Identify fraud indicators [unverified]"
+    - ref: IND-TYP-171
+      context: or claimant is willing to settle claims for an inexplicably low settlement amount in exchange for a quick resolution
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Fraud and scams > Identify fraud indicators [unverified]"
+    - ref: IND-TYP-172
+      context: or claimant provides inconsistent statements or information to relevant parties such as the insurer or police
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Fraud and scams > Identify fraud indicators [unverified]"
+    - ref: IND-TYP-173
+      context: or claimant makes several claims of similar nature within a relatively short period of time
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Fraud and scams > Identify fraud indicators [unverified]"
+    - ref: IND-DOC-085
+      context: "Multiple customers use the same identification details such as mobile numbers, email addresses or IP addresses"
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Fraud and scams > Identify fraud indicators [unverified]"
+    - ref: IND-TXN-467
+      context: "makes a claim following changes in their identification information, including email address or phone number"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Fraud and scams > Scams indicators [unverified]"
+    - ref: IND-TXN-470
+      context: "provides minimal, inconsistent information and/or avoids answering questions about the purpose of a transaction"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Fraud and scams > Scams indicators [unverified]"
+    - ref: IND-PRD-130
+      context: appears coached or rehearsed when answering personal and on-boarding questions.
+      controls:
+        - CTL-023
+        - CTL-164
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Fraud and scams > Scams indicators [unverified]"
+    - ref: IND-CUS-344
+      context: has sources of funds or sources of wealth that are unknown or difficult to verify
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-345
+      context: makes repeated changes to personal information
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-346
+      context: "uses an address that is not the customer’s permanent address (for example, customer provides a temporary accommodation address such as a hotel)"
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-TXN-620
+      context: "whose transaction activity is conducted in a short amount of time, including on the same day without apparent economic purpose"
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-621
+      context: makes deposits at different bank branches to fund their trading account
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-220
+      context: changes banks or financial intermediaries more frequently than reasonably expected
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-448
+      context: receives deposits from multiple third parties
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-622
+      context: structures deposits under the reporting threshold
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-623
+      context: "transaction activity is inconsistent with their profile, including their stated occupation. For example, high level of trading from a customer recorded as unemployed or working in a typically low paying job."
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-221
+      context: opens multiple trading accounts within a short time frame
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-624
+      context: transfers funds into a trading account and then makes corresponding withdrawals with little or no trading activity
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-222
+      context: "whose trading behaviour exhibits little economic rationale (for example, loss-making trading activity)"
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-625
+      context: requests for funds to be transferred to third parties
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-PRD-144
+      context: "deals only in cash rather than through banking channels (for example, making cash payments to purchase investment products)"
+      controls:
+        - CTL-150
+        - CTL-141
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-626
+      context: "conducts a number of transactions in small amounts for the same security with the same counter party, each purchased for cash. Customer then sells these in one transaction, with the proceeds being credited to an account different from the original account."
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-PRD-145
+      context: trades a security in a manner that does not appear to have any economic rationale
+      controls:
+        - CTL-150
+        - CTL-141
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-627
+      context: requests large or unusual settlements of securities in cash or bearer form
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-PRD-146
+      context: "purchases securities to be held by the institution in safe custody, where this does not appear appropriate given the customer’s apparent circumstances"
+      controls:
+        - CTL-150
+        - CTL-141
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-PRD-147
+      context: conducts matching buy and sell trades in the same security or futures contract which does not appear to have any economic rationale (’wash trading’)
+      controls:
+        - CTL-150
+        - CTL-141
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-223
+      context: uses a securities or futures brokerage firm to hold funds that are not being used to trade in securities
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-GEO-092
+      context: uses an offshore service provider to hide beneficial ownership of securities
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-628
+      context: makes large or structured cash deposits into their trading account
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-629
+      context: transfers funds into a trading account with minimal or no trading activity conducted
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-630
+      context: "whose funds are transferred from their trading account back to the original or another bank account, and then withdrawn in structured cash amounts"
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-631
+      context: "uses multi-layered trading chains, legal persons and arrangements with complex ownership structures to reduce visibility of transactions"
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-632
+      context: transfers an amount of funds into their trading account that far exceeds the level and value of trading activity
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-633
+      context: accrues significant monetary gain or loss avoidance through buying or selling a company’s shares prior to a price sensitive announcement in a manner that is inconsistent with their previous trading activity
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Insider trading indicators [unverified]"
+    - ref: IND-TXN-634
+      context: conducts significant trading just before a price sensitive market announcement
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Insider trading indicators [unverified]"
+    - ref: IND-TXN-635
+      context: "opens a trading account and leaves it dormant for an extended amount of time, then suddenly purchases securities and looks to sell a few days later"
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Insider trading indicators [unverified]"
+    - ref: IND-TXN-636
+      context: whose trading activity is inconsistent with the usual trading activity
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Insider trading indicators [unverified]"
+    - ref: IND-TXN-637
+      context: exhibits pre-arranged trading behaviour where sellers already have buyers lined up for their securities
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Insider trading indicators [unverified]"
+    - ref: IND-TXN-638
+      context: undertake trading activity using information about their customer’s impending trade orders for the benefit of their firm or themselves (this is known as ‘front running’)
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Insider trading indicators [unverified]"
+    - ref: IND-TXN-639
+      context: having access to price sensitive information and passing this on to their clients
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Insider trading indicators [unverified]"
+    - ref: IND-TYP-224
+      context: "places small dollar orders, generally in illiquid securities, which have a disproportionate impact on the share price relative to the volumes being traded. This can occur:"
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Market manipulation indicators [unverified]"
+    - ref: IND-TYP-225
+      context: "at the end of the day, month, financial or calendar year (this is known as ‘window dressing’)"
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Market manipulation indicators [unverified]"
+    - ref: IND-TYP-226
+      context: "by individuals (including close associates, friends or relatives) and/or entities which have a natural incentive to increase or decrease the share price of the relevant security. This includes, but is not limited to:"
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Market manipulation indicators [unverified]"
+    - ref: IND-PRD-148
+      context: buys and sells securities in an attempt to create an artificial perception of trading activity that does not appear to have any economic rationale (this is known as ‘wash trading’)
+      controls:
+        - CTL-150
+        - CTL-141
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Market manipulation indicators [unverified]"
+    - ref: IND-TYP-227
+      context: places a large number of buy or sell orders (often for very small amounts) then cancels them prior to trading (this is known as ‘spoofing’)
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Market manipulation indicators [unverified]"
+    - ref: IND-TYP-228
+      context: buys securities above the offer price to cause price increases
+      controls:
+        - CTL-150
+        - CTL-049
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Market manipulation indicators [unverified]"
+    - ref: IND-TXN-640
+      context: transfers securities from an Australia-based account to an account held in a jurisdiction known for it’s low-tax rate and/or tax secrecy
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Tax evasion indicators [unverified]"
+    - ref: IND-TXN-641
+      context: "sells securities and acquires them again at a lower price, to artificially create a capital loss in order to obtain a tax benefit (this is known as a ‘wash sale’)"
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Insider trading and other serious financial crime > Tax evasion indicators [unverified]"
+    - ref: IND-CUS-469
+      context: "Customer documents not in expected formats, appear altered or inconsistent (e.g. date of birth)"
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 2 Client information is collected, analysed and evaluated [unverified]"
+    - ref: IND-CUS-470
+      context: Customer has unexplained wealth inconsistent with economic situation
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 2 Client information is collected, analysed and evaluated [unverified]"
+    - ref: IND-TXN-768
+      context: Customer requests unusual/uneconomic investments
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 2 Client information is collected, analysed and evaluated [unverified]"
+    - ref: IND-CUS-471
+      context: "Customer's name appears on the Department of Foreign Affairs & Trade's list of sanctioned persons (\"Consolidated List\")"
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 2 Client information is collected, analysed and evaluated [unverified]"
+    - ref: IND-TXN-769
+      context: Customer asks how to make an insurance claim before an insurable event takes place
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 3 Financial planner provides advice [unverified]"
+    - ref: IND-CUS-472
+      context: Customer receives advice but chooses to implement the advice without the planner
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 3 Financial planner provides advice [unverified]"
+    - ref: IND-CUS-473
+      context: The members or trustees of an SMSF change several times over a short period of time
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 4 Financial planner arranges products [unverified]"
+    - ref: IND-TXN-770
+      context: "Funds from several sources are consolidated into customer's account"
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 4 Financial planner arranges products [unverified]"
+    - ref: IND-PRD-206
+      context: "Product issuer receives email instructions from a financial planner, however it appears financial planner's email has been compromised"
+      controls:
+        - CTL-150
+        - CTL-141
+      references:
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 5 Financial planner reviews or makes variations to portfolio [unverified]"
+    - ref: IND-TXN-771
+      context: Customer requests radical change to financial strategy
+      controls:
+        - CTL-150
+        - CTL-089
+      references:
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 5 Financial planner reviews or makes variations to portfolio [unverified]"
+    - ref: IND-GEO-121
+      context: "Customer requests funds transfer to a conflict zone, or country neighbouring a conflict zone"
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 6 Withdrawal/closure [unverified]"
+    - ref: IND-PRD-207
+      context: "Planner receives withdrawal request from customer by email, but customer usually makes contact via telephone"
+      controls:
+        - CTL-150
+        - CTL-141
+      references:
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 6 Withdrawal/closure [unverified]"
+    - ref: IND-GEO-122
+      context: Planner receives request for funds to be sent to a third party overseas
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Financial crime red flags: a guide for financial planners (poster) (2019-06) <https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf>, p. 1 – 6 Withdrawal/closure [unverified]"

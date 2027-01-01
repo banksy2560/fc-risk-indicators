@@ -2,109 +2,162 @@ typology:
   id: XC-ONBOARDING-DOC
   name: Onboarding Documentation and Identity Integrity
   domain: cross_cutting
-  description: Inherent-risk factors seen during onboarding and refresh that suggest false, altered or
-    reused identity information. Covers document fraud, inconsistent details, fictitious addresses and
-    identifiers shared across unrelated customers.
+  description: "Inherent-risk factors seen during onboarding and refresh that suggest false, altered or reused identity information. Covers document fraud, inconsistent details, fictitious addresses and identifiers shared across unrelated customers."
   exposure:
     channels:
-    - online_banking
-    - mobile_app
-    - branch
+      - online_banking
+      - mobile_app
+      - branch
     payment_rails: []
     customer_segments:
-    - new_to_bank
-    - retail
+      - new_to_bank
+      - retail
     products:
-    - transaction_account
+      - transaction_account
     basis: ai_inferred
-    rationale: Identity document fraud seen at onboarding, remote and in-person.
+    rationale: "Identity document fraud seen at onboarding, remote and in-person."
     consumer:
       relevant: true
       products: []
       channels: []
       basis: ai_inferred
-      rationale: Cross-cutting risk factor; applies across all consumer products and channels. Identity
-        document integrity at onboarding.
+      rationale: Cross-cutting risk factor; applies across all consumer products and channels. Identity document integrity at onboarding.
   sectors:
-  - all
+    - all
   sources:
-  - FATF, Guidance for a Risk-Based Approach (sector-specific guidance series, general principles) [too
-    vague, unverified]
-  - FATF Recommendations, Recommendation 1 and Interpretive Note (assessing risks and applying a risk-based
-    approach) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html>
-    [agent-reviewed]
+    - "FATF, Guidance for a Risk-Based Approach (sector-specific guidance series, general principles) [too vague, unverified]"
+    - "FATF Recommendations, Recommendation 1 and Interpretive Note (assessing risks and applying a risk-based approach) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html> [agent-reviewed]"
+    - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
   indicators:
-  - ref: IND-DOC-005
-    legacy_id: XC-ONBOARDING-DOC-001
-    context: Document shows signs of tampering, font or layout anomalies, or fails security-feature checks.
-    name_in_typology: Suspected forged or altered identity document
-    false_positive_context: Worn or poorly scanned genuine documents can fail checks.
-    controls:
-    - CTL-002
-    - CTL-001
-    - CTL-004
-  - ref: IND-DOC-006
-    legacy_id: XC-ONBOARDING-DOC-002
-    context: Names, dates of birth or addresses differ between documents or from the application.
-    name_in_typology: Inconsistent personal details across documents
-    severity_in_typology: medium
-    false_positive_context: Transliteration, marriage name changes and typos are common.
-    controls:
-    - CTL-002
-  - ref: IND-DOC-007
-    legacy_id: XC-ONBOARDING-DOC-003
-    context: Address does not exist, is a mail drop, or fails verification against authoritative data.
-    false_positive_context: New builds and rural addresses may not be in databases.
-    controls:
-    - CTL-003
-  - ref: IND-DOC-008
-    legacy_id: XC-ONBOARDING-DOC-004
-    context: Same phone, email, address, device or ID number appears across multiple unrelated customers.
-    false_positive_context: Families and shared households legitimately share details.
-    controls:
-    - CTL-049
-    - CTL-004
-  - ref: IND-DOC-009
-    legacy_id: XC-ONBOARDING-DOC-005
-    context: Thin or newly created credit and digital footprint, mixed attributes from different real
-      persons.
-    name_in_typology: Synthetic or fabricated identity indicators
-    false_positive_context: Young or recently arrived people have thin files.
-    controls:
-    - CTL-004
-    - CTL-083
-  - ref: IND-DOC-010
-    legacy_id: XC-ONBOARDING-DOC-006
-    context: Same image or document submitted for different applicants or after previous rejection.
-    name_in_typology: Documents reused across applications
-    false_positive_context: Resubmission after a poor-quality upload is legitimate.
-    controls:
-    - CTL-002
-    - CTL-004
-  - ref: IND-DOC-011
-    legacy_id: XC-ONBOARDING-DOC-007
-    context: Applicant offers documents of limited reliability or unusual types without explanation.
-    false_positive_context: Some populations lack standard documents.
-    controls:
-    - CTL-002
-  - ref: IND-DOC-012
-    legacy_id: XC-ONBOARDING-DOC-008
-    context: Application data matches known fraud, mule or exited-customer records.
-    false_positive_context: Common names cause false matches.
-    controls:
-    - CTL-029
-    - CTL-033
-  - ref: IND-BEH-018
-    legacy_id: XC-ONBOARDING-DOC-009
-    context: Customer or intermediary urges bypassing checks or relies on personal connections.
-    name_in_typology: Pressure to complete onboarding quickly
-    false_positive_context: Commercial deadlines are common.
-    controls:
-    - CTL-025
-    - CTL-170
-  - ref: IND-DOC-013
-    legacy_id: XC-ONBOARDING-DOC-010
-    context: Later instructions carry signatures or contact details that depart from onboarding records.
-    false_positive_context: Signatures naturally vary.
-    controls:
-    - CTL-070
+    - ref: IND-DOC-005
+      legacy_id: XC-ONBOARDING-DOC-001
+      context: "Document shows signs of tampering, font or layout anomalies, or fails security-feature checks."
+      name_in_typology: Suspected forged or altered identity document
+      false_positive_context: Worn or poorly scanned genuine documents can fail checks.
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-006
+      legacy_id: XC-ONBOARDING-DOC-002
+      context: "Names, dates of birth or addresses differ between documents or from the application."
+      name_in_typology: Inconsistent personal details across documents
+      severity_in_typology: medium
+      false_positive_context: "Transliteration, marriage name changes and typos are common."
+      controls:
+        - CTL-002
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-007
+      legacy_id: XC-ONBOARDING-DOC-003
+      context: "Address does not exist, is a mail drop, or fails verification against authoritative data."
+      false_positive_context: New builds and rural addresses may not be in databases.
+      controls:
+        - CTL-003
+    - ref: IND-DOC-008
+      legacy_id: XC-ONBOARDING-DOC-004
+      context: "Same phone, email, address, device or ID number appears across multiple unrelated customers."
+      false_positive_context: Families and shared households legitimately share details.
+      controls:
+        - CTL-049
+        - CTL-004
+    - ref: IND-DOC-009
+      legacy_id: XC-ONBOARDING-DOC-005
+      context: "Thin or newly created credit and digital footprint, mixed attributes from different real persons."
+      name_in_typology: Synthetic or fabricated identity indicators
+      false_positive_context: Young or recently arrived people have thin files.
+      controls:
+        - CTL-004
+        - CTL-083
+    - ref: IND-DOC-010
+      legacy_id: XC-ONBOARDING-DOC-006
+      context: Same image or document submitted for different applicants or after previous rejection.
+      name_in_typology: Documents reused across applications
+      false_positive_context: Resubmission after a poor-quality upload is legitimate.
+      controls:
+        - CTL-002
+        - CTL-004
+    - ref: IND-DOC-011
+      legacy_id: XC-ONBOARDING-DOC-007
+      context: Applicant offers documents of limited reliability or unusual types without explanation.
+      false_positive_context: Some populations lack standard documents.
+      controls:
+        - CTL-002
+    - ref: IND-DOC-012
+      legacy_id: XC-ONBOARDING-DOC-008
+      context: "Application data matches known fraud, mule or exited-customer records."
+      false_positive_context: Common names cause false matches.
+      controls:
+        - CTL-029
+        - CTL-033
+    - ref: IND-BEH-018
+      legacy_id: XC-ONBOARDING-DOC-009
+      context: Customer or intermediary urges bypassing checks or relies on personal connections.
+      name_in_typology: Pressure to complete onboarding quickly
+      false_positive_context: Commercial deadlines are common.
+      controls:
+        - CTL-025
+        - CTL-170
+    - ref: IND-DOC-013
+      legacy_id: XC-ONBOARDING-DOC-010
+      context: Later instructions carry signatures or contact details that depart from onboarding records.
+      false_positive_context: Signatures naturally vary.
+      controls:
+        - CTL-070
+    - ref: IND-DOC-081
+      context: provides an identification document that cannot be authenticated
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-BEH-002
+      context: refuses or is reluctant to provide identification information or documents
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-082
+      context: has common identifiers in their customer identification information with another customer that appears to be unrelated.
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-083
+      context: alters the transaction amount after being asked for identification information or documents
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-DOC-084
+      context: appears to be collaborating with third parties to deposit lower amounts of cash to avoid customer identification or reporting thresholds
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-DOC-085
+      context: "multiple customers using the same identification details such as mobile numbers, email addresses or IP addresses, to open accounts"
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Identify fraud indicators [unverified]"
+    - ref: IND-DOC-086
+      context: conduct further identification and verification processes in relation to customers who are corporations. This includes cross-checking for corporations sharing details with other entities.
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Proliferation financing indicators > Actions and controls [unverified]"

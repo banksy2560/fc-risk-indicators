@@ -2,121 +2,493 @@ typology:
   id: TF-NPO
   name: Abuse of Non-Profit Organisations and Charities for Terrorist Financing
   domain: terrorist_financing
-  description: Terrorist groups or their supporters may exploit charities and other non-profit organisations
-    by diverting funds, using them as cover for transfers to conflict areas, or infiltrating their governance.
-    Most non-profits are low risk, so controls must be proportionate and avoid de-risking legitimate humanitarian
-    work.
+  description: "Terrorist groups or their supporters may exploit charities and other non-profit organisations by diverting funds, using them as cover for transfers to conflict areas, or infiltrating their governance. Most non-profits are low risk, so controls must be proportionate and avoid de-risking legitimate humanitarian work."
   exposure:
     channels:
-    - branch
-    - online_banking
-    - agent_network
+      - branch
+      - online_banking
+      - agent_network
     payment_rails:
-    - cash
-    - cross_border_remittance
-    - wire_swift
-    - fast_payments
+      - cash
+      - cross_border_remittance
+      - wire_swift
+      - fast_payments
     customer_segments:
-    - nonprofit
-    - retail
+      - nonprofit
+      - retail
     products:
-    - transaction_account
-    - savings_account
-    - term_deposit
+      - transaction_account
+      - savings_account
+      - term_deposit
     basis: ai_inferred
     rationale: Charities collecting cash and sending funds to conflict areas.
     consumer:
       relevant: true
       products:
-      - transaction_account
-      - savings_account
+        - transaction_account
+        - savings_account
       channels:
-      - branch
-      - online_banking
-      - mobile_app
+        - branch
+        - online_banking
+        - mobile_app
       basis: ai_inferred
-      rationale: Charity or community group accounts at a consumer bank receiving collections and forwarding
-        funds offshore; mostly retail-held accounts.
+      rationale: Charity or community group accounts at a consumer bank receiving collections and forwarding funds offshore; mostly retail-held accounts.
   sectors:
-  - banking
-  - mvts
-  - payments
+    - banking
+    - mvts
+    - payments
   sources:
-  - FATF, Risk of Terrorist Abuse in Non-Profit Organisations (2014) [unverified]
-  - FATF, Best Practices on Combating the Abuse of Non-Profit Organisations (Recommendation 8) (2015;
-    revised Nov 2023) [corrected, unverified]
-  - FATF Recommendation 8 and its Interpretive Note [unverified]
+    - "FATF, Risk of Terrorist Abuse in Non-Profit Organisations (2014) [unverified]"
+    - "FATF, Best Practices on Combating the Abuse of Non-Profit Organisations (Recommendation 8) (2015; revised Nov 2023) [corrected, unverified]"
+    - "FATF Recommendation 8 and its Interpretive Note [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services [unverified]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
   indicators:
-  - ref: IND-TYP-058
-    legacy_id: TF-NPO-001
-    context: Organisation sends funds to areas with active terrorist presence but cannot evidence projects,
-      beneficiaries, partners or auditable delivery.
-    false_positive_context: Humanitarian actors in crisis zones often work through informal channels and
-      face real documentation barriers.
-    controls:
-    - CTL-024
-    - CTL-128
-    - CTL-165
-  - ref: IND-OWN-011
-    legacy_id: TF-NPO-002
-    context: Officers, trustees or major donors appear in adverse media, sanctions or terrorist designation
-      data, or share details with previously reported entities.
-    name_in_typology: Beneficial owners, trustees or signatories linked to concerning persons
-    false_positive_context: Common names and community roles produce coincidental matches.
-    controls:
-    - CTL-029
-    - CTL-005
-  - ref: IND-TXN-034
-    legacy_id: TF-NPO-003
-    context: Large volumes of cash collection boxes, bucket collections or anonymous donations deposited
-      with no collection records.
-    name_in_typology: Donations structured through cash or anonymous collections
-    false_positive_context: Street collections and community events are cash heavy and lawful.
-    controls:
-    - CTL-064
-    - CTL-055
-  - ref: IND-TXN-001
-    legacy_id: TF-NPO-004
-    context: Charity account receives donations and immediately forwards most funds to individuals, personal
-      accounts or businesses unrelated to stated objects.
-    name_in_typology: Funds pass through quickly to personal accounts or unrelated entities
-    false_positive_context: Some charities grant to individuals or use procurement agents.
-    controls:
-    - CTL-040
-    - CTL-022
-  - ref: IND-BEH-118
-    legacy_id: TF-NPO-005
-    context: Transactions, geographies or counterparties do not match the objects declared in the registration
-      or constitution.
-    false_positive_context: Charities evolve and respond to emergencies outside their normal remit.
-    controls:
-    - CTL-042
-    - CTL-142
-  - ref: IND-CUS-005
-    legacy_id: TF-NPO-006
-    context: Entity collects donations without evidence of registration, or continues after loss of status,
-      regulatory warning or inquiry.
-    name_in_typology: Unregistered or recently de-registered organisation soliciting funds
-    severity_in_typology: medium
-    false_positive_context: Small community groups may be exempt from registration thresholds.
-    controls:
-    - CTL-116
-    - CTL-032
-  - ref: IND-PRD-065
-    legacy_id: TF-NPO-007
-    context: Charity uses third-party agents, MVTS or cash couriers to reach recipients where regulated
-      banking is limited, with limited visibility of the final recipient.
-    name_in_typology: Funds routed through intermediaries or informal value transfer in conflict zones
-    severity_in_typology: medium
-    false_positive_context: Banking access is genuinely restricted in some crisis settings.
-    controls:
-    - CTL-112
-    - CTL-027
-  - ref: IND-BEH-119
-    legacy_id: TF-NPO-008
-    context: Public appeals describe one cause while expenditure patterns show little programme spending
-      or large payments to connected parties.
-    false_positive_context: Overhead ratios vary and appeals may legitimately change focus.
-    controls:
-    - CTL-065
-    - CTL-032
+    - ref: IND-TYP-058
+      legacy_id: TF-NPO-001
+      context: "Organisation sends funds to areas with active terrorist presence but cannot evidence projects, beneficiaries, partners or auditable delivery."
+      false_positive_context: Humanitarian actors in crisis zones often work through informal channels and face real documentation barriers.
+      controls:
+        - CTL-024
+        - CTL-128
+        - CTL-165
+    - ref: IND-OWN-011
+      legacy_id: TF-NPO-002
+      context: "Officers, trustees or major donors appear in adverse media, sanctions or terrorist designation data, or share details with previously reported entities."
+      name_in_typology: "Beneficial owners, trustees or signatories linked to concerning persons"
+      false_positive_context: Common names and community roles produce coincidental matches.
+      controls:
+        - CTL-029
+        - CTL-005
+    - ref: IND-TXN-034
+      legacy_id: TF-NPO-003
+      context: "Large volumes of cash collection boxes, bucket collections or anonymous donations deposited with no collection records."
+      name_in_typology: Donations structured through cash or anonymous collections
+      false_positive_context: Street collections and community events are cash heavy and lawful.
+      controls:
+        - CTL-064
+        - CTL-055
+    - ref: IND-TXN-001
+      legacy_id: TF-NPO-004
+      context: "Charity account receives donations and immediately forwards most funds to individuals, personal accounts or businesses unrelated to stated objects."
+      name_in_typology: Funds pass through quickly to personal accounts or unrelated entities
+      false_positive_context: Some charities grant to individuals or use procurement agents.
+      controls:
+        - CTL-040
+        - CTL-022
+    - ref: IND-BEH-118
+      legacy_id: TF-NPO-005
+      context: "Transactions, geographies or counterparties do not match the objects declared in the registration or constitution."
+      false_positive_context: Charities evolve and respond to emergencies outside their normal remit.
+      controls:
+        - CTL-042
+        - CTL-142
+    - ref: IND-CUS-005
+      legacy_id: TF-NPO-006
+      context: "Entity collects donations without evidence of registration, or continues after loss of status, regulatory warning or inquiry."
+      name_in_typology: Unregistered or recently de-registered organisation soliciting funds
+      severity_in_typology: medium
+      false_positive_context: Small community groups may be exempt from registration thresholds.
+      controls:
+        - CTL-116
+        - CTL-032
+    - ref: IND-PRD-065
+      legacy_id: TF-NPO-007
+      context: "Charity uses third-party agents, MVTS or cash couriers to reach recipients where regulated banking is limited, with limited visibility of the final recipient."
+      name_in_typology: Funds routed through intermediaries or informal value transfer in conflict zones
+      severity_in_typology: medium
+      false_positive_context: Banking access is genuinely restricted in some crisis settings.
+      controls:
+        - CTL-112
+        - CTL-027
+    - ref: IND-BEH-119
+      legacy_id: TF-NPO-008
+      context: Public appeals describe one cause while expenditure patterns show little programme spending or large payments to connected parties.
+      false_positive_context: Overhead ratios vary and appeals may legitimately change focus.
+      controls:
+        - CTL-065
+        - CTL-032
+    - ref: IND-TYP-176
+      context: makes donations to small charities linked to extremist ideologies.
+      controls:
+        - CTL-024
+        - CTL-128
+        - CTL-165
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-DOC-005
+      context: "provides identification information that is false, misleading, vague, or cannot be verified"
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-OWN-002
+      context: uses an unusually complex financial network for its operations
+      controls:
+        - CTL-008
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-OWN-005
+      context: "has opaque beneficial ownership, leadership or decision-making structures"
+      controls:
+        - CTL-005
+        - CTL-006
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-243
+      context: has sources of income that are unclear and/or confusing
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-318
+      context: opens an account on behalf of an NPO customer
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-319
+      context: uses an account belonging to an NPO customer
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-320
+      context: accepts anonymous donations
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-013
+      context: uses cash-intensive businesses in their activities
+      controls:
+        - CTL-064
+        - CTL-015
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-321
+      context: allows or has unusually large cash deposits
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-322
+      context: uses personal bank accounts to receive donations
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-323
+      context: stores funds outside mainstream financial channels
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-324
+      context: uses higher-risk channels to transfer funds
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-325
+      context: has an employee or agent who withdraws unusually large amounts of cash
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-016
+      context: has transactions to or from politically exposed persons’ personal bank accounts
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-326
+      context: transfers funds out of Australia and into known tax haven jurisdictions
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-327
+      context: "has unreported activities, programs, or partners"
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-328
+      context: requests to transfer funds with vague justification
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-329
+      context: structures transactions to avoid mandatory reporting requirements
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-330
+      context: makes payments that are inconsistent with their business programs and/or activities
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-331
+      context: "is unable to account for the final use of all business resources, and/or has inconsistencies in their accounting"
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-332
+      context: operates in jurisdictions where the cultural and political values or customs view bribery and corruption as routine
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-333
+      context: hires third parties who do not disclose their true activities or intentions to the reporting entity
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-334
+      context: uses key personnel’s personal banking accounts instead of the NPO’s business accounts
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-335
+      context: engages in activity inconsistent with the NPO’s activities
+      controls:
+        - CTL-116
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-244
+      context: has accounts that their bank is intending to close (also known as ‘de-risking’ or ‘de-banking’)
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-GEO-087
+      context: has fund flows to jurisdictions know as tax havens
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Tax and fraud > Tax evasion indicators [unverified]"
+    - ref: IND-TYP-207
+      context: and their key personnel use travel and credit cards excessively
+      controls:
+        - CTL-024
+        - CTL-128
+        - CTL-165
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Tax and fraud > Tax evasion indicators [unverified]"
+    - ref: IND-PRD-141
+      context: closes banking accounts only to set them up again in different jurisdictions with no apparent economic rationale
+      controls:
+        - CTL-112
+        - CTL-027
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Tax and fraud > Tax evasion indicators [unverified]"
+    - ref: IND-CUS-259
+      context: has not filed their income tax return for an extended period
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Tax and fraud > Tax evasion indicators [unverified]"
+    - ref: IND-TYP-208
+      context: has suspicious invoicing and billing provided by partners and sub-contractors
+      controls:
+        - CTL-024
+        - CTL-128
+        - CTL-165
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Tax and fraud > Fraud indicators [unverified]"
+    - ref: IND-TXN-590
+      context: uses multiple business structures with no apparent economic rationale
+      controls:
+        - CTL-064
+        - CTL-055
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Tax and fraud > Fraud indicators [unverified]"
+    - ref: IND-TYP-209
+      context: uses social media and online crowdfunding platforms to solicit donations and raise funds with no reasonable economic rationale
+      controls:
+        - CTL-024
+        - CTL-128
+        - CTL-165
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Tax and fraud > Cyber-enabled fraud indicators [unverified]"
+    - ref: IND-PRD-142
+      context: purchases unusually large amounts of stored value cards
+      controls:
+        - CTL-112
+        - CTL-027
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Tax and fraud > Cyber-enabled fraud indicators [unverified]"
+    - ref: IND-TXN-591
+      context: "accepts payments in digital currency, especially if the transfer is from:"
+      controls:
+        - CTL-064
+        - CTL-055
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Tax and fraud > Cyber-enabled fraud indicators [unverified]"
+    - ref: IND-TXN-592
+      context: an unregistered virtual asset service provider
+      controls:
+        - CTL-064
+        - CTL-055
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Tax and fraud > Cyber-enabled fraud indicators [unverified]"
+    - ref: IND-TYP-210
+      context: peer-to-peer network
+      controls:
+        - CTL-024
+        - CTL-128
+        - CTL-165
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Tax and fraud > Cyber-enabled fraud indicators [unverified]"
+    - ref: IND-PRD-056
+      context: cryptocurrency mixer/tumbler services or
+      controls:
+        - CTL-145
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Tax and fraud > Cyber-enabled fraud indicators [unverified]"
+    - ref: IND-TYP-211
+      context: higher-risk decentralised exchanges
+      controls:
+        - CTL-024
+        - CTL-128
+        - CTL-165
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Tax and fraud > Cyber-enabled fraud indicators [unverified]"
+    - ref: IND-GEO-018
+      context: "operates in higher-risk jurisdictions, or jurisdictions with known terrorist activity"
+      controls:
+        - CTL-029
+        - CTL-149
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-OWN-038
+      context: uses a shell organisation as a funding conduit to jurisdictions with known terrorist activity
+      controls:
+        - CTL-029
+        - CTL-005
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-TXN-593
+      context: attempts to make a funds transfer that is stopped by their bank
+      controls:
+        - CTL-064
+        - CTL-055
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-TXN-594
+      context: transfers funds to third parties who are noticeably different to or not associated with their declared programs or activities
+      controls:
+        - CTL-064
+        - CTL-055
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-TYP-212
+      context: procures or attempts to procure dual-use goods. Dual-use goods are goods that have both military utility and non-military or civilian utility
+      controls:
+        - CTL-024
+        - CTL-128
+        - CTL-165
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-TYP-213
+      context: "whose identification checks indicate key personnel or agents are engaged in terrorism financing, or support terrorist activity"
+      controls:
+        - CTL-024
+        - CTL-128
+        - CTL-165
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-GEO-088
+      context: is headquartered in a jurisdiction where terrorist entities are known to have a substantial presence
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-TYP-214
+      context: and their key personnel or representatives travel frequently into areas where terrorist entities are known to have a substantial presence
+      controls:
+        - CTL-024
+        - CTL-128
+        - CTL-165
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-TXN-595
+      context: "transfers funds to organisations or persons known to be associated with terrorism financing, terrorist activities or terrorist entities"
+      controls:
+        - CTL-064
+        - CTL-055
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-TYP-141
+      context: is matched through screening against an Australian or international sanctions list
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-TXN-489
+      context: identifies a customer has links to known terrorist organisations or terrorism activities
+      controls:
+        - CTL-037
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-CUS-233
+      context: "indicates that a customer displays extremist ideologies (social, political, environmental etc.)."
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity relating to customers who are not-for-profit organisations (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-relating-customers-who-are-not-profit-organisations>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-PRD-176
+      context: "creating corporations or complex legal arrangements to avoid detection. Criminals may wish to create companies, trusts and charities designed to distance themselves from criminal activity"
+      controls:
+        - CTL-112
+        - CTL-027
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services [unverified]"
+    - ref: IND-OWN-043
+      context: "buy a property inconsistent with their business profile. For example, they operate a charitable trust and buy a luxury property"
+      controls:
+        - CTL-029
+        - CTL-005
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"

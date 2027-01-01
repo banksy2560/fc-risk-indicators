@@ -2,134 +2,442 @@ typology:
   id: XC-CUSTOMER
   name: Customer Type and Behaviour Risk
   domain: cross_cutting
-  description: Inherent-risk factors relating to who the customer is and how they behave towards the institution.
-    Covers politically exposed persons, non-residents, cash-intensive businesses, complex structures,
-    reluctance to provide information and negative news. Used as the customer-risk dimension of an enterprise-wide
-    or customer risk assessment.
+  description: "Inherent-risk factors relating to who the customer is and how they behave towards the institution. Covers politically exposed persons, non-residents, cash-intensive businesses, complex structures, reluctance to provide information and negative news. Used as the customer-risk dimension of an enterprise-wide or customer risk assessment."
   exposure:
     channels: []
     payment_rails: []
     customer_segments:
-    - pep_related
-    - non_resident
-    - sme
-    - corporate
+      - pep_related
+      - non_resident
+      - sme
+      - corporate
     products: []
     basis: ai_inferred
-    rationale: 'Generic customer-type risk: PEPs, non-residents, cash-intensive and complex-structure
-      customers.'
+    rationale: "Generic customer-type risk: PEPs, non-residents, cash-intensive and complex-structure customers."
     consumer:
       relevant: true
       products: []
       channels: []
       basis: ai_inferred
-      rationale: Cross-cutting risk factor; applies across all consumer products and channels. Customer
-        type risk such as PEPs and non-residents.
+      rationale: Cross-cutting risk factor; applies across all consumer products and channels. Customer type risk such as PEPs and non-residents.
   sectors:
-  - all
+    - all
   sources:
-  - FATF, Guidance for a Risk-Based Approach (sector-specific guidance series, general principles) [too
-    vague, unverified]
-  - FATF Recommendations, Recommendation 1 and Interpretive Note (assessing risks and applying a risk-based
-    approach) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html>
-    [agent-reviewed]
+    - "FATF, Guidance for a Risk-Based Approach (sector-specific guidance series, general principles) [too vague, unverified]"
+    - "FATF Recommendations, Recommendation 1 and Interpretive Note (assessing risks and applying a risk-based approach) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html> [agent-reviewed]"
+    - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, Independent remittance dealers in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_IndependentRemittanceDealersInAustralia_Web.pdf>, p. 21 – Common indicators of suspected money laundering [unverified]"
+    - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 20 – Common indicators of suspected money laundering [unverified]"
   indicators:
-  - ref: IND-CUS-016
-    legacy_id: XC-CUSTOMER-001
-    context: The customer, a beneficial owner or a controller is a domestic or foreign PEP, or a family
-      member or close associate of one.
-    false_positive_context: Many PEPs, particularly domestic or low-level officials, are lawfully wealthy
-      and low risk once source of wealth is understood.
-    controls:
-    - CTL-028
-    - CTL-026
-  - ref: IND-CUS-017
-    legacy_id: XC-CUSTOMER-002
-    context: Customer resides outside the institution's market and cannot explain why they need an account
-      or service here.
-    false_positive_context: Expatriates, students, property investors and cross-border workers often have
-      legitimate need.
-    controls:
-    - CTL-011
-    - CTL-015
-  - ref: IND-CUS-013
-    legacy_id: XC-CUSTOMER-003
-    context: Customer's business model relies heavily on cash receipts (e.g. retail, restaurants, car
-      washes, vending), making revenue hard to verify.
-    false_positive_context: Cash-heavy trades are common and legitimate; indicator only grows with volume
-      out of line with peers.
-    controls:
-    - CTL-064
-    - CTL-015
-  - ref: IND-OWN-002
-    legacy_id: XC-CUSTOMER-004
-    context: Customer is part of a multi-layer or multi-jurisdiction structure without an evident commercial
-      purpose.
-    name_in_typology: Complex or unnecessarily layered structure
-    false_positive_context: Large groups, funds and tax-efficient structures can be complex for lawful
-      reasons.
-    controls:
-    - CTL-008
-    - CTL-005
-    - CTL-023
-  - ref: IND-BEH-002
-    legacy_id: XC-CUSTOMER-005
-    context: Customer delays, refuses or gives evasive answers to KYC or refresh requests, or withdraws
-      when questioned.
-    name_in_typology: Unwillingness or inability to provide information
-    false_positive_context: Customers may be privacy-conscious, unfamiliar with requirements or have genuinely
-      lost documents.
-    controls:
-    - CTL-016
-    - CTL-014
-  - ref: IND-CUS-003
-    legacy_id: XC-CUSTOMER-006
-    context: Credible negative news links the customer or associated parties to financial crime, corruption
-      or regulatory action.
-    severity_in_typology: medium
-    false_positive_context: Name matches, old or unproven allegations and unrelated namesakes are common.
-    controls:
-    - CTL-032
-    - CTL-033
-  - ref: IND-BEH-001
-    legacy_id: XC-CUSTOMER-007
-    context: Customer is vague about who ultimately benefits from the account or the intended use of funds.
-    name_in_typology: Customer reluctant to disclose beneficial owner or purpose
-    false_positive_context: Trustees, professionals and privacy-sensitive clients may need time to supply
-      details.
-    controls:
-    - CTL-006
-    - CTL-170
-  - ref: IND-CUS-004
-    legacy_id: XC-CUSTOMER-008
-    context: Customer or principal has previous convictions, enforcement action, or has been exited by
-      another institution.
-    name_in_typology: Customer with prior regulatory, criminal or sanctions history
-    false_positive_context: Spent or unrelated histories may not indicate current risk.
-    controls:
-    - CTL-004
-    - CTL-025
-  - ref: IND-BEH-028
-    legacy_id: XC-CUSTOMER-009
-    context: Declared occupation, age or business does not plausibly explain the scale of assets or funds.
-    false_positive_context: Inheritance, windfalls or undeclared secondary income can explain gaps.
-    controls:
-    - CTL-013
-    - CTL-042
-  - ref: IND-CUS-018
-    legacy_id: XC-CUSTOMER-010
-    context: Customer operates in a sector with elevated misuse risk, such as precious metals, gambling,
-      crypto, arms, or money transfer.
-    false_positive_context: Most firms in these sectors are regulated and compliant.
-    controls:
-    - CTL-015
-    - CTL-116
-  - ref: IND-BEH-016
-    legacy_id: XC-CUSTOMER-011
-    context: Customer repeatedly changes name, address, contact, signatories or ownership shortly after
-      onboarding.
-    name_in_typology: Customer frequently changes details
-    false_positive_context: Life events, relocations and restructures legitimately change details.
-    controls:
-    - CTL-088
-    - CTL-014
+    - ref: IND-CUS-016
+      legacy_id: XC-CUSTOMER-001
+      context: "The customer, a beneficial owner or a controller is a domestic or foreign PEP, or a family member or close associate of one."
+      false_positive_context: "Many PEPs, particularly domestic or low-level officials, are lawfully wealthy and low risk once source of wealth is understood."
+      controls:
+        - CTL-028
+        - CTL-026
+    - ref: IND-CUS-017
+      legacy_id: XC-CUSTOMER-002
+      context: "Customer resides outside the institution's market and cannot explain why they need an account or service here."
+      false_positive_context: "Expatriates, students, property investors and cross-border workers often have legitimate need."
+      controls:
+        - CTL-011
+        - CTL-015
+    - ref: IND-CUS-013
+      legacy_id: XC-CUSTOMER-003
+      context: "Customer's business model relies heavily on cash receipts (e.g. retail, restaurants, car washes, vending), making revenue hard to verify."
+      false_positive_context: Cash-heavy trades are common and legitimate; indicator only grows with volume out of line with peers.
+      controls:
+        - CTL-064
+        - CTL-015
+    - ref: IND-OWN-002
+      legacy_id: XC-CUSTOMER-004
+      context: Customer is part of a multi-layer or multi-jurisdiction structure without an evident commercial purpose.
+      name_in_typology: Complex or unnecessarily layered structure
+      false_positive_context: "Large groups, funds and tax-efficient structures can be complex for lawful reasons."
+      controls:
+        - CTL-008
+        - CTL-005
+        - CTL-023
+    - ref: IND-BEH-002
+      legacy_id: XC-CUSTOMER-005
+      context: "Customer delays, refuses or gives evasive answers to KYC or refresh requests, or withdraws when questioned."
+      name_in_typology: Unwillingness or inability to provide information
+      false_positive_context: "Customers may be privacy-conscious, unfamiliar with requirements or have genuinely lost documents."
+      controls:
+        - CTL-016
+        - CTL-014
+    - ref: IND-CUS-003
+      legacy_id: XC-CUSTOMER-006
+      context: "Credible negative news links the customer or associated parties to financial crime, corruption or regulatory action."
+      severity_in_typology: medium
+      false_positive_context: "Name matches, old or unproven allegations and unrelated namesakes are common."
+      controls:
+        - CTL-032
+        - CTL-033
+    - ref: IND-BEH-001
+      legacy_id: XC-CUSTOMER-007
+      context: Customer is vague about who ultimately benefits from the account or the intended use of funds.
+      name_in_typology: Customer reluctant to disclose beneficial owner or purpose
+      false_positive_context: "Trustees, professionals and privacy-sensitive clients may need time to supply details."
+      controls:
+        - CTL-006
+        - CTL-170
+    - ref: IND-CUS-004
+      legacy_id: XC-CUSTOMER-008
+      context: "Customer or principal has previous convictions, enforcement action, or has been exited by another institution."
+      name_in_typology: "Customer with prior regulatory, criminal or sanctions history"
+      false_positive_context: Spent or unrelated histories may not indicate current risk.
+      controls:
+        - CTL-004
+        - CTL-025
+    - ref: IND-BEH-028
+      legacy_id: XC-CUSTOMER-009
+      context: "Declared occupation, age or business does not plausibly explain the scale of assets or funds."
+      false_positive_context: "Inheritance, windfalls or undeclared secondary income can explain gaps."
+      controls:
+        - CTL-013
+        - CTL-042
+    - ref: IND-CUS-018
+      legacy_id: XC-CUSTOMER-010
+      context: "Customer operates in a sector with elevated misuse risk, such as precious metals, gambling, crypto, arms, or money transfer."
+      false_positive_context: Most firms in these sectors are regulated and compliant.
+      controls:
+        - CTL-015
+        - CTL-116
+    - ref: IND-BEH-016
+      legacy_id: XC-CUSTOMER-011
+      context: "Customer repeatedly changes name, address, contact, signatories or ownership shortly after onboarding."
+      name_in_typology: Customer frequently changes details
+      false_positive_context: "Life events, relocations and restructures legitimately change details."
+      controls:
+        - CTL-088
+        - CTL-014
+    - ref: IND-DOC-007
+      context: provides a post office box address for their residential address
+      controls:
+        - CTL-003
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-200
+      context: displays a pattern of name variations or uses aliases from one transaction to another
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-001
+      context: has sources of wealth or sources of funds that are unexplained or inconsistent with their profile
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-201
+      context: "makes an unusual enquiry to staff about whether they report to government authorities. For example, AUSTRAC, the Australian Taxation Office or law enforcement agencies"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-202
+      context: "is the subject of law enforcement enquiries, or their activity is"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-203
+      context: provides cash that has a distinct or unusual odour
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-149
+      context: "appears nervous, overly defensive or evasive when questioned"
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-004
+      context: "appears to be directed by a third party, or makes a transaction in a branch while accompanied, overseen or directed by a third party"
+      controls:
+        - CTL-170
+        - CTL-075
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-204
+      context: is a signatory to a relative’s account and makes large cash deposits into it
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-205
+      context: becomes defensive when questioned over their financial transactions
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-206
+      context: undertakes transactions that appear inconsistent with their profile or transaction history
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-207
+      context: knows few details about a transaction or its purpose
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-150
+      context: is reluctant to identify the source of funds for a transaction or their source of wealth
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-208
+      context: enquires about reporting thresholds or attempts to persuade the reporting entity not to file mandated reports
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-209
+      context: makes transactions at different branches or approaches different tellers within the same branch
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-210
+      context: frequently exchanges small cash denominations for larger cash denominations
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-211
+      context: makes numerous outgoing payments to apparently unrelated parties shortly after they receive incoming funds
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-151
+      context: "has a third party or relative conducting transactions on their account, who appears to be nervous."
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-212
+      context: purchases high-value assets that are inconsistent with their profile
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-213
+      context: "who controls and attempts to layer funds between multiple accounts, or small group of customers who do this."
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-214
+      context: "has trading activity that’s inconsistent with their profile or market trends, or via relationships with no economic rationale"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - ref: IND-CUS-215
+      context: has business transactions that involve foreign jurisdictions with no economic rationale
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-216
+      context: has a business that sends international transactions to or from tax secrecy jurisdictions
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-217
+      context: cannot provide a reasonable explanation about why they’re making transfers to professional facilitators in Australia and overseas
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-218
+      context: uses complex corporate or legal structures for no logical reason or economic rationale
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-219
+      context: has complex corporate or legal structures located in known tax secrecy jurisdictions
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-220
+      context: has transactions that appear to be linked to the shadow economy
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-221
+      context: uses personal accounts for business transactions
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-222
+      context: "receives international funds transfers described as ‘loan’, ‘loan draw down’ or ‘loan advance’"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-223
+      context: sends or receives funds internationally described as ‘consulting fees’ or ‘management fees’
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-224
+      context: makes complicated funds transfers with no apparent economic rationale
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-225
+      context: uses third-party company accounts
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-226
+      context: "transfers funds to international entities, followed soon after by incoming funds transfers of similar amounts from the same international entities"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-227
+      context: is both the ordering and beneficiary customer for multiple outgoing international funds transfers
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-228
+      context: makes cheque deposits into a business account followed immediately by cash withdrawals of an equivalent value on the same day
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-229
+      context: makes regular large cash withdrawals which may indicate wage payments for non-existent employees to lower their tax liability.
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-230
+      context: "transfers funds internationally to tax secrecy jurisdictions or business centres described as ‘set up fees’ or ‘annual registration fees’, often involving online service providers"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-231
+      context: "transfers funds domestically to a facilitator such as a lawyer or an accountant, who will then send the funds internationally to a tax secrecy jurisdiction on the customer’s behalf"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-233
+      context: "indicates a customer displays extremist ideologies. For example, social, political or environmental."
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > Open-source information [unverified]"
+    - ref: IND-CUS-450
+      context: unexplained source of funds
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Independent remittance dealers in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_IndependentRemittanceDealersInAustralia_Web.pdf>, p. 21 – Common indicators of suspected money laundering [unverified]"
+    - ref: IND-CUS-451
+      context: "several customers opening accounts within a short period of time, in a seemingly coordinated manner"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Independent remittance dealers in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_IndependentRemittanceDealersInAustralia_Web.pdf>, p. 21 – Common indicators of suspected money laundering [unverified]"
+    - ref: IND-CUS-452
+      context: purchases made through split transactions
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 25 – Reporting entity indicators [unverified]"
+    - ref: IND-CUS-453
+      context: "transfers described as ‘processing fees’, ‘shipping charges’ or similar"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 25 – Reporting entity indicators [unverified]"
+    - ref: IND-CUS-454
+      context: payments to supposedly Australian companies that are sent overseas
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 25 – Reporting entity indicators [unverified]"
+    - ref: IND-CUS-455
+      context: multiple transfers from various Australian locations to one overseas agent
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 25 – Reporting entity indicators [unverified]"
+    - ref: IND-BEH-167
+      context: customers who appear to be receiving instructions from a third party over the phone
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 25 – Reporting entity indicators [unverified]"
+    - ref: IND-CUS-457
+      context: "customers who cannot substantiate a relationship with the beneficiary, or do not appear to have ties to the jurisdiction."
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 25 – Reporting entity indicators [unverified]"

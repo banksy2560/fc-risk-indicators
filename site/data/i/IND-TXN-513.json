@@ -1,0 +1,1 @@
+{"id":"IND-TXN-513","n":"Attempts to purchase an insurance product with cash","ds":"attempts to purchase an insurance product with cash","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

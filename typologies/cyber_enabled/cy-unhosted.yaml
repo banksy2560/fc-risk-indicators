@@ -2,131 +2,1224 @@ typology:
   id: CY-UNHOSTED
   name: Unhosted Wallets and Peer-to-Peer Exchange Abuse
   domain: cyber_enabled
-  description: 'Value moves between self-custodied wallets and informal P2P sellers outside regulated
-    intermediaries, limiting identity information and supervision. Offenders use these channels to receive,
-    hold and exchange illicit funds. Regulated platforms see the risk at the edges: transfers to or from
-    unhosted wallets and P2P advertisers.'
+  description: "Value moves between self-custodied wallets and informal P2P sellers outside regulated intermediaries, limiting identity information and supervision. Offenders use these channels to receive, hold and exchange illicit funds. Regulated platforms see the risk at the edges: transfers to or from unhosted wallets and P2P advertisers."
   exposure:
     channels:
-    - online_banking
-    - mobile_app
+      - online_banking
+      - mobile_app
     payment_rails:
-    - crypto_onramp_offramp
-    - fast_payments
+      - crypto_onramp_offramp
+      - fast_payments
     customer_segments:
-    - retail
+      - retail
     products:
-    - crypto_custody
+      - crypto_custody
     basis: ai_inferred
     rationale: Transfers to unhosted wallets and P2P exchange at fiat on/off-ramps.
     consumer:
       relevant: true
       products:
-      - transaction_account
+        - transaction_account
       channels:
-      - mobile_app
-      - online_banking
+        - mobile_app
+        - online_banking
       basis: ai_inferred
-      rationale: Customers send fiat to exchanges and P2P sellers for unhosted wallets, often scam-driven;
-        seen through everyday account payments.
+      rationale: "Customers send fiat to exchanges and P2P sellers for unhosted wallets, often scam-driven; seen through everyday account payments."
   stage:
-  - placement
-  - layering
+    - placement
+    - layering
   sectors:
-  - crypto
-  - fintech
+    - crypto
+    - fintech
   sources:
-  - 'FATF, Virtual Assets: Red Flag Indicators of Money Laundering and Terrorist Financing (2020) <https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html>
-    [agent-reviewed]'
-  - FATF, Updated Guidance for a Risk-Based Approach to Virtual Assets and Virtual Asset Service Providers
-    (2021) [unverified]
-  - FATF, Targeted Update on Implementation of the FATF Standards on Virtual Assets and Virtual Asset
-    Service Providers (specify year, annual since 2020) [replacement suggested, unverified]
+    - "FATF, Virtual Assets: Red Flag Indicators of Money Laundering and Terrorist Financing (2020) <https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html> [agent-reviewed]"
+    - "FATF, Updated Guidance for a Risk-Based Approach to Virtual Assets and Virtual Asset Service Providers (2021) [unverified]"
+    - "FATF, Targeted Update on Implementation of the FATF Standards on Virtual Assets and Virtual Asset Service Providers (specify year, annual since 2020) [replacement suggested, unverified]"
+    - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, ML/TF risk indicators for virtual asset service providers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_VASPs.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
   indicators:
-  - ref: IND-TXN-056
-    legacy_id: CY-UNHOSTED-001
-    context: High-value transfers involve self-hosted addresses where the customer has not demonstrated
-      control.
-    false_positive_context: Customers who self-custody for security.
-    controls:
-    - CTL-146
-    - CTL-145
-    - CTL-023
-  - ref: IND-TYP-020
-    legacy_id: CY-UNHOSTED-002
-    context: Self-hosted address has prior exposure to illicit services, scams or sanctioned addresses.
-    false_positive_context: Inherited exposure from dusting.
-    controls:
-    - CTL-145
-    - CTL-029
-    - CTL-103
-  - ref: IND-TYP-001
-    legacy_id: CY-UNHOSTED-003
-    context: Same external address is whitelisted by several unrelated customers.
-    name_in_typology: Wallet shared across multiple customer accounts
-    false_positive_context: Shared family or corporate wallets.
-    controls:
-    - CTL-048
-    - CTL-004
-    - CTL-093
-  - ref: IND-CUS-024
-    legacy_id: CY-UNHOSTED-004
-    context: Seller trades large volume with numerous buyers across payment methods and accounts, resembling
-      unlicensed money transmission.
-    false_positive_context: Registered small traders.
-    controls:
-    - CTL-037
-    - CTL-048
-    - CTL-023
-  - ref: IND-TXN-057
-    legacy_id: CY-UNHOSTED-005
-    context: Buyers pay from accounts not in the buyer's name, or sellers receive from unknown payers.
-    false_positive_context: Family-funded purchases.
-    controls:
-    - CTL-069
-    - CTL-051
-    - CTL-093
-  - ref: IND-TXN-030
-    legacy_id: CY-UNHOSTED-006
-    context: Fiat deposits are converted and sent to external wallets within minutes, leaving no balance.
-    name_in_typology: Rapid cash-in then withdrawal to unhosted wallet
-    false_positive_context: Customers who dislike custodial risk.
-    controls:
-    - CTL-037
-    - CTL-072
-    - CTL-145
-  - ref: IND-BEH-053
-    legacy_id: CY-UNHOSTED-007
-    context: Refusal to sign a message, microtransaction or provide proof of control when requested.
-    false_positive_context: Technical difficulty.
-    controls:
-    - CTL-146
-    - CTL-023
-    - CTL-093
-  - ref: IND-GEO-018
-    legacy_id: CY-UNHOSTED-008
-    context: Trades routed through P2P markets in jurisdictions lacking VASP supervision.
-    name_in_typology: Use of non-compliant jurisdictions' P2P channels
-    false_positive_context: Residents in those places.
-    controls:
-    - CTL-092
-    - CTL-149
-    - CTL-023
-  - ref: IND-TXN-008
-    legacy_id: CY-UNHOSTED-009
-    context: Multiple transfers sized to remain beneath thresholds that trigger data collection or review.
-    name_in_typology: Transfers just under reporting or travel-rule thresholds
-    false_positive_context: Pricing tiers or budget limits.
-    controls:
-    - CTL-037
-    - CTL-146
-    - CTL-093
-  - ref: IND-BEH-054
-    legacy_id: CY-UNHOSTED-010
-    context: Customer explanations indicate trades arranged through messaging apps rather than regulated
-      venues, with irregular settlement.
-    false_positive_context: Common in some communities.
-    controls:
-    - CTL-023
-    - CTL-171
-    - CTL-093
+    - ref: IND-TXN-056
+      legacy_id: CY-UNHOSTED-001
+      context: High-value transfers involve self-hosted addresses where the customer has not demonstrated control.
+      false_positive_context: Customers who self-custody for security.
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+    - ref: IND-TYP-020
+      legacy_id: CY-UNHOSTED-002
+      context: "Self-hosted address has prior exposure to illicit services, scams or sanctioned addresses."
+      false_positive_context: Inherited exposure from dusting.
+      controls:
+        - CTL-145
+        - CTL-029
+        - CTL-103
+    - ref: IND-TYP-001
+      legacy_id: CY-UNHOSTED-003
+      context: Same external address is whitelisted by several unrelated customers.
+      name_in_typology: Wallet shared across multiple customer accounts
+      false_positive_context: Shared family or corporate wallets.
+      controls:
+        - CTL-048
+        - CTL-004
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Financial Indicators [unverified]"
+    - ref: IND-CUS-024
+      legacy_id: CY-UNHOSTED-004
+      context: "Seller trades large volume with numerous buyers across payment methods and accounts, resembling unlicensed money transmission."
+      false_positive_context: Registered small traders.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+    - ref: IND-TXN-057
+      legacy_id: CY-UNHOSTED-005
+      context: "Buyers pay from accounts not in the buyer's name, or sellers receive from unknown payers."
+      false_positive_context: Family-funded purchases.
+      controls:
+        - CTL-069
+        - CTL-051
+        - CTL-093
+    - ref: IND-TXN-030
+      legacy_id: CY-UNHOSTED-006
+      context: "Fiat deposits are converted and sent to external wallets within minutes, leaving no balance."
+      name_in_typology: Rapid cash-in then withdrawal to unhosted wallet
+      false_positive_context: Customers who dislike custodial risk.
+      controls:
+        - CTL-037
+        - CTL-072
+        - CTL-145
+    - ref: IND-BEH-053
+      legacy_id: CY-UNHOSTED-007
+      context: "Refusal to sign a message, microtransaction or provide proof of control when requested."
+      false_positive_context: Technical difficulty.
+      controls:
+        - CTL-146
+        - CTL-023
+        - CTL-093
+    - ref: IND-GEO-018
+      legacy_id: CY-UNHOSTED-008
+      context: Trades routed through P2P markets in jurisdictions lacking VASP supervision.
+      name_in_typology: "Use of non-compliant jurisdictions' P2P channels"
+      false_positive_context: Residents in those places.
+      controls:
+        - CTL-092
+        - CTL-149
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Serious financial and organised crime > Scams indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+        - "AUSTRAC, ML/TF risk indicators for virtual asset service providers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_VASPs.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-TXN-008
+      legacy_id: CY-UNHOSTED-009
+      context: Multiple transfers sized to remain beneath thresholds that trigger data collection or review.
+      name_in_typology: Transfers just under reporting or travel-rule thresholds
+      false_positive_context: Pricing tiers or budget limits.
+      controls:
+        - CTL-037
+        - CTL-146
+        - CTL-093
+    - ref: IND-BEH-054
+      legacy_id: CY-UNHOSTED-010
+      context: "Customer explanations indicate trades arranged through messaging apps rather than regulated venues, with irregular settlement."
+      false_positive_context: Common in some communities.
+      controls:
+        - CTL-023
+        - CTL-171
+        - CTL-093
+    - ref: IND-BEH-002
+      context: Customer is reluctant or declines to provide identification or personal information.
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-074
+      context: "Customer attempts to provide as little identity information as possible, including incomplete or insufficient identification information."
+      controls:
+        - CTL-002
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+    - ref: IND-DOC-005
+      context: "Customer provides stolen, forged or fake documentation."
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-075
+      context: Customer verification information is a photograph of data on a computer screen rather than the original document.
+      controls:
+        - CTL-002
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+    - ref: IND-OWN-005
+      context: Company beneficial ownership is difficult to establish.
+      controls:
+        - CTL-005
+        - CTL-006
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-080
+      context: Customer provides documentation with identifiable alterations or of a low quality during on-boarding or when conducting ECDD.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-081
+      context: Customer on-boarding documentation is unable to be verified or does not match the details of the account.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-082
+      context: Customer acts on behalf of someone else (without disclosing the fact) or impersonates someone else.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-083
+      context: Customer appears to be using a virtual private network (VPN) or encrypted email in an attempt to hide their identity.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-084
+      context: "Customer is known to law enforcement, via publicly available information."
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+    - ref: IND-DOC-076
+      context: "Customer frequently changes their identification information, including email addresses, internet protocol (IP) addresses, or financial information."
+      controls:
+        - CTL-002
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-085
+      context: "Customer is difficult to contact, responds only via email or web chat, and at unusual hours."
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-086
+      context: Customer uses a mail account provider known for high privacy features.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-087
+      context: Law enforcement or regulator interaction indicates that a customer is linked to illicit activity.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-003
+      context: Customer has adverse media or open source reports.
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 13 – Behavioural Indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-088
+      context: Customer has unexplained wealth or the source of their funds does not match their profile.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 14 – Financial Indicators [unverified]"
+    - ref: IND-CUS-089
+      context: Customer purchases large amounts of digital currency not substantiated by available wealth or consistent with their profile.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 14 – Financial Indicators [unverified]"
+    - ref: IND-CUS-090
+      context: Customer provides inconsistent explanations as to the source of funds or source of wealth that are used for the purchase of digital currencies.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 14 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-091
+      context: Customer provides documents that appear to have been altered or of low quality during on-boarding or when conducting ECDD processes.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 14 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-092
+      context: Customer requests higher limits inconsistent with their occupation or profile.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 14 – Behavioural Indicators [unverified]"
+    - ref: IND-BEH-141
+      context: Customer is reluctant or declines to provide source of funds or wealth.
+      controls:
+        - CTL-146
+        - CTL-023
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 14 – Behavioural Indicators [unverified]"
+    - ref: IND-TXN-269
+      context: "Publicly available information such as sanctions lists or analytical tools indicate a customer’s wallets, or wallets the customer is transacting with, are associated or linked to illicit activity."
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Financial Indicators [unverified]"
+    - ref: IND-TXN-270
+      context: Customers that regularly make significant profits or losses by transacting with the same subset of wallet addresses.
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Financial Indicators [unverified]"
+    - ref: IND-CUS-093
+      context: "Multiple customer accounts are opened with either the same email address, phone number, IP address, residential address, postal address or on-boarding documents."
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-094
+      context: Customer accesses their accounts from a high number of different electronic devices or IP addresses.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-095
+      context: "Customer lacks knowledge or provides inaccurate information about the transaction, the source of funds, or the wallet address where they want to send the digital currency."
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-096
+      context: Customer seems anxious or impatient with the time taken to make a large transaction.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Behavioural Indicators [unverified]"
+    - ref: IND-BEH-142
+      context: Customer is evasive as to the reason for the transfer.
+      controls:
+        - CTL-146
+        - CTL-023
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-097
+      context: Customer wants to increase transaction limits shortly after opening an account.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-098
+      context: Customer creates or attempts to create separate accounts under different names to circumvent restrictions on trading or withdrawal limits imposed.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-099
+      context: Customer attempts to coerce or persuade staff to ignore reporting obligations or break normal protocol to conduct a transaction.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-100
+      context: Customer consistently conducts transactions under actual or perceived reporting thresholds.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-101
+      context: Customer gambles with digital currency or has transactions to/from gambling websites.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-102
+      context: Customer uses privacy enhanced digital currencies which do not appear to be used for investment purposes.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-103
+      context: Customer IP addresses do not match the state or country the customer resides in.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Behavioural Indicators [unverified]"
+    - ref: IND-TXN-271
+      context: Customer’s wallet addresses show exposure to high-risk conversion services or darknet marketplaces.
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 16 – Financial Indicators [unverified]"
+    - ref: IND-TXN-272
+      context: "Use of, or donations to darknet explorers, including a platform enabling anonymised internet access indicating access to, and possible illicit purchases on the darknet marketplaces."
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 16 – Financial Indicators [unverified]"
+    - ref: IND-CUS-104
+      context: Social media (or online profiles/handles) indicate the customer holds ideologically or religiously motivated violent extremism ideologies or sympathies.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 16 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-105
+      context: "Transactions with sanctioned wallet addresses or people of interest listed on government websites, such as the Office of Foreign Assets Control (OFAC) or the Department of Foreign Affairs and Trade (DFAT)."
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 16 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-106
+      context: Transactions to crowdfunding or online fundraising campaigns linked to ideologically or religiously motivated violent extremism focused forums.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 16 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-107
+      context: "Transfers to/from international exchanges with less stringent ‘know your customer’ processes, including those owned or hosted in high risk jurisdictions2."
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 16 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-108
+      context: "Customer account receives multiple small deposits, which are immediately transferred to private wallets."
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 16 – Behavioural Indicators [unverified]"
+    - ref: IND-TXN-274
+      context: IP address is linked to a high risk scam location.
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 17 – Financial Indicators [unverified]"
+    - ref: IND-TXN-275
+      context: Customer receives government issued currency from bank accounts in a different name.
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 17 – Financial Indicators [unverified]"
+    - ref: IND-CUS-109
+      context: "Customer does not fit the usual profile of a digital currency trader/investor, for example, a vulnerable customer or someone with limited knowledge of digital currency."
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 17 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-110
+      context: An elderly or financially vulnerable customer engaging in high-volume digital currency transactions.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 17 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-111
+      context: Customer advises they are using their digital currency to participate in an investment opportunity.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 17 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-112
+      context: Customer shows little knowledge regarding digital currency during on-boarding but purchases digital currency quickly and sends the funds to another digital currency address.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 17 – Behavioural Indicators [unverified]"
+    - ref: IND-BEH-143
+      context: When engaging with a customer they sound coached when answering personal and on-boarding questions.
+      controls:
+        - CTL-146
+        - CTL-023
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 17 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-113
+      context: Customer advises they are employed to purchase digital currency on-behalf of another individual or company.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 17 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-114
+      context: Customer advises they are sending funds to a friend or family in a high risk jurisdiction.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 17 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-115
+      context: Customer makes enquires about avoiding tax reporting obligations.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 17 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-116
+      context: Customer asks if personal or transaction information will be shared with the Australian Taxation Office.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 17 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-117
+      context: Customer requests to hide or delete transaction activity held.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 17 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-118
+      context: Customer sends or receives government issued currency to a wide range of related personal or business accounts at different institutions.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 17 – Behavioural Indicators [unverified]"
+    - ref: IND-CUS-001
+      context: has sources of funds or sources of wealth that are inconsistent with their profile
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-351
+      context: "shares the same personal information with multiple other customers, such as address, email, phone number or wallet address."
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-201
+      context: "makes an unusual enquiry about whether they report to government authorities. For example, AUSTRAC, the Australian Taxation Office or law enforcement agencies"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-202
+      context: "is the subject of law enforcement enquiries, or their activity is"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-149
+      context: "seems nervous, overly defensive, confused or evasive when questioned"
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-352
+      context: doesn’t understand the product or transaction they’re asking for
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-353
+      context: cannot or doesn’t want to provide reasonable explanations for transactions that make no economic sense
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-354
+      context: makes large or frequent transactions through a product or service that has fees significantly higher than the industry average
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-PRD-150
+      context: appears to be confused or doesn’t understand the product or transaction
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-PRD-151
+      context: appears to be coached or is on the phone during the transaction taking instructions
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-PRD-153
+      context: makes multiple small-value payments within a day or on consecutive days (generally under $500 for each transaction)
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-PRD-154
+      context: uses cryptocurrency ATMs at unusual hours or prefers machines with no security cameras around
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-PRD-155
+      context: who is using the machine doesn’t look like their ID photo
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-PRD-156
+      context: uses multiple machines in separate locations
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-PRD-157
+      context: appears to use different machines at the same time (which is multiple people using the same account)
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-PRD-158
+      context: conducts transactions to multiple wallets
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-PRD-159
+      context: moves cryptocurrency to third party wallets not controlled by them
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-PRD-160
+      context: has a transaction pattern that doesn’t match their source of wealth
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-PRD-161
+      context: appears to be using funds from third parties
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-PRD-162
+      context: moves a large value of funds in quick succession
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-PRD-163
+      context: "says they’re sending money to a grandchild, friend, partner or another person but cannot clarify that person’s identity"
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-PRD-164
+      context: is paying a bill or fine that appears to be fake
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-PRD-165
+      context: makes large transactions at a frequency that doesn’t match their means.
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
+    - ref: IND-TXN-653
+      context: "makes rapid conversions or exchanges from one virtual asset to another, or a chain of rapid exchanges with no economic rationale"
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-231
+      context: makes rapid conversions between fiat currencies and stablecoins with no economic rationale
+      controls:
+        - CTL-145
+        - CTL-029
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-655
+      context: "makes deposits into their account that are significantly higher than normal, with an unknown or unexplained source of funds, followed by conversion to fiat currency"
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-656
+      context: "makes 'u-turn' transactions both domestically and internationally, where funds are transferred and then a portion of them returned"
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-657
+      context: "conducts ‘u-turn’ transactions, buying into virtual assets and then withdrawing in rapid succession"
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-659
+      context: makes virtual asset transactions that originate from or are destined to online gambling services
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-660
+      context: structures a deposit into their fiat currency account as multiple smaller payments rather than a single transaction
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-661
+      context: structures a virtual asset transaction as multiple smaller transactions rather than a single transaction
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-608
+      context: "makes multiple high value transactions in a short time period using an account that was recently created, or has been dormant for a significant period of time"
+      controls:
+        - CTL-048
+        - CTL-037
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-662
+      context: regularly conducts virtual asset-fiat currency exchange at a potential loss that has no economic rationale
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-663
+      context: "converts a large amount of fiat currency into virtual assets, or a large amount of one type of virtual asset into other types of virtual assets, with no economic rationale"
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-232
+      context: "has an account that’s accessed from several different IP addresses simultaneously, or in a short period of time"
+      controls:
+        - CTL-145
+        - CTL-029
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-356
+      context: "has funds originating from, or sent to, an exchange that isn’t registered in the jurisdiction where either the customer or the exchange is located"
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-664
+      context: funds their trading account by deposits from third parties.
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-277
+      context: increases any transaction limits on their account and then quickly sends funds to a third party
+      controls:
+        - CTL-037
+        - CTL-072
+        - CTL-068
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Ransomware indicators [unverified]"
+    - ref: IND-TXN-280
+      context: appears overly concerned with the speed of a transaction and or withdrawal approvals
+      controls:
+        - CTL-037
+        - CTL-072
+        - CTL-068
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Ransomware indicators [unverified]"
+    - ref: IND-CUS-126
+      context: "who is newly onboarded wants to make an immediate and large purchase of digital currency, followed by an immediate withdrawal to an external digital currency address"
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Ransomware indicators [unverified]"
+    - ref: IND-TXN-665
+      context: states that their transaction is in response to a cyber-attack
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Ransomware indicators [unverified]"
+    - ref: IND-BEH-144
+      context: is evasive when asked about the reason for a transaction
+      controls:
+        - CTL-037
+        - CTL-083
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Ransomware indicators [unverified]"
+    - ref: IND-CUS-121
+      context: mentions an ‘adviser’ or that they are being assisted to purchase cryptocurrency
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Ransomware indicators [unverified]"
+    - ref: IND-PRD-166
+      context: "makes payment to intermediary wallets, where the cryptocurrency is rapidly cleared out of that wallet."
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Ransomware indicators [unverified]"
+    - ref: IND-TYP-233
+      context: that you wouldn’t normally expect to transact in digital currency attempts to do so
+      controls:
+        - CTL-145
+        - CTL-029
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Ransomware indicators [unverified]"
+    - ref: IND-PRD-167
+      context: "has operations that appear to have changed significantly, inconsistent with their profile."
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Ransomware indicators [unverified]"
+    - ref: IND-PRD-168
+      context: "appears to operate multiple accounts by the exchange or service, as indicated by their IP addresses"
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Cybercrime indicators [unverified]"
+    - ref: IND-TXN-666
+      context: "uses language, grammar or syntax that doesn’t match their demographic"
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Cybercrime indicators [unverified]"
+    - ref: IND-PRD-169
+      context: presents ID or images with a file name that indicates it was generated from a social media platform
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Cybercrime indicators [unverified]"
+    - ref: IND-CUS-357
+      context: information indicates that the customer uses an email account from a high-privacy email service provider
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Cybercrime indicators [unverified]"
+    - ref: IND-TYP-234
+      context: has inconsistent identification details
+      controls:
+        - CTL-145
+        - CTL-029
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Cybercrime indicators [unverified]"
+    - ref: IND-TYP-235
+      context: attempts to create an account with fraudulent identification documents
+      controls:
+        - CTL-145
+        - CTL-029
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Cybercrime indicators [unverified]"
+    - ref: IND-DOC-096
+      context: "keeps images of their identification documents in a physical plastic wallet, which may indicate the identification document is altered or fraudulent"
+      controls:
+        - CTL-002
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Cybercrime indicators [unverified]"
+    - ref: IND-TYP-236
+      context: "provides an address that isn’t a residential address, such as an office, carpark or vacant lot"
+      controls:
+        - CTL-145
+        - CTL-029
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Cybercrime indicators [unverified]"
+    - ref: IND-PRD-170
+      context: appears to use a virtual private network
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Cybercrime indicators [unverified]"
+    - ref: IND-TXN-667
+      context: receives virtual assets from addresses identified with cybercrime activity.
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Cybercrime indicators [unverified]"
+    - ref: IND-TXN-471
+      context: "receives deposits from multiple bank accounts in different names, inconsistent with their profile"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Serious financial and organised crime > Scams indicators [unverified]"
+    - ref: IND-TXN-668
+      context: makes transactions that are inconsistent with their profile
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Serious financial and organised crime > Scams indicators [unverified]"
+    - ref: IND-TYP-237
+      context: "demonstrates limited digital currency knowledge during onboarding, but quickly purchases digital currency and sends it to another digital currency address"
+      controls:
+        - CTL-145
+        - CTL-029
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Serious financial and organised crime > Scams indicators [unverified]"
+    - ref: IND-PRD-130
+      context: appears coached or rehearsed when answering personal and onboarding questions
+      controls:
+        - CTL-023
+        - CTL-164
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Serious financial and organised crime > Scams indicators [unverified]"
+    - ref: IND-TYP-238
+      context: "reports fraud or scam activity against themselves, or their account"
+      controls:
+        - CTL-145
+        - CTL-029
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Serious financial and organised crime > Scams indicators [unverified]"
+    - ref: IND-TYP-239
+      context: uses services in a manner that has no commercial or economic rationale
+      controls:
+        - CTL-145
+        - CTL-029
+        - CTL-103
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Serious financial and organised crime > Tax evasion indicators [unverified]"
+    - ref: IND-TXN-669
+      context: requests to hide or delete transactions
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Serious financial and organised crime > Tax evasion indicators [unverified]"
+    - ref: IND-TXN-670
+      context: transfers virtual assets to other wallets that are directly or indirectly linked to child abuse materials
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Serious financial and organised crime > Child exploitation indicators [unverified]"
+    - ref: IND-PRD-171
+      context: uses wallet addresses that your blockchain analysis flags as being linked to child exploitation
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Serious financial and organised crime > Child exploitation indicators [unverified]"
+    - ref: IND-TXN-299
+      context: has multiple small value same-day or consecutive-day payments (generally under $500 per transaction)
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Serious financial and organised crime > Child exploitation indicators [unverified]"
+    - ref: IND-TYP-141
+      context: is matched through screening against an Australian or international sanctions list
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-PRD-172
+      context: "transacts with social media, communication applications, crowdfunding or online fundraising campaigns linked to extremist forums"
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-CUS-233
+      context: "indicates a customer displays extremist ideologies. For example, social, political or environmental."
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-GEO-085
+      context: transacts through jurisdictions of proliferation financing concern
+      controls:
+        - CTL-047
+        - CTL-151
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-GEO-076
+      context: "enquires about due diligence processes when transacting with individuals, networks, companies or countries of proliferation concern"
+      controls:
+        - CTL-027
+        - CTL-035
+        - CTL-045
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-OWN-002
+      context: uses complex company or trust structures to obscure the source and beneficial ownership of their funds
+      controls:
+        - CTL-008
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-GEO-093
+      context: "makes or receives payments through a digital currency exchange service that’s registered in a different jurisdiction to where the trade of goods or service occurs. For example, an Australian-registered company may ship goods from an overseas operational location, but use Australian-registered digital currency exchange to receive payment"
+      controls:
+        - CTL-092
+        - CTL-149
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-GEO-094
+      context: "transacts through a digital currency exchange service with no obvious link to their business or personal activities. For example, an overseas customer uses an Australian-registered digital currency exchange without any connection to Australia"
+      controls:
+        - CTL-092
+        - CTL-149
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-CUS-358
+      context: "has trade or shipment activity that doesn’t align with the customer’s profile or stated purpose, based on enhanced customer due diligence information"
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-144
+      context: trades in dual use goods without a clear end use or end user
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TXN-491
+      context: "share directors and management, addresses, emails, phone numbers or financial infrastructure with other entities in their network"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-145
+      context: "obscure their identities and activities by:"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-146
+      context: using aliases and using alternate spellings or versions of company names
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-157
+      context: using subsidiaries or branches
+      controls:
+        - CTL-134
+        - CTL-024
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TXN-492
+      context: using third-country nationals in ownership structures
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-148
+      context: registering in jurisdictions with opaque corporate registers where information on ultimate beneficial ownership is not easily accessible
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-CUS-359
+      context: whose activity doesn’t match its business profile.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TXN-788
+      context: moves assets rapidly without clear rationale?
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, ML/TF risk indicators for virtual asset service providers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_VASPs.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-TXN-789
+      context: "conducts unusually large, frequent or fragmented transactions?"
+      controls:
+        - CTL-146
+        - CTL-145
+        - CTL-023
+      references:
+        - "AUSTRAC, ML/TF risk indicators for virtual asset service providers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_VASPs.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-BEH-171
+      context: is evasive about the purpose of their activity?
+      controls:
+        - CTL-146
+        - CTL-023
+        - CTL-093
+      references:
+        - "AUSTRAC, ML/TF risk indicators for virtual asset service providers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_VASPs.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-CUS-492
+      context: has account behaviour that has changed suddenly?
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC, ML/TF risk indicators for virtual asset service providers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_VASPs.pdf>, p. 1 – Have you noticed a customer who: [unverified]"

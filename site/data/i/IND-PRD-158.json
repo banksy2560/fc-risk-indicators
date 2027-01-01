@@ -1,0 +1,1 @@
+{"id":"IND-PRD-158","n":"Conducts transactions to multiple wallets","ds":"conducts transactions to multiple wallets","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["kyc_review","transaction_monitoring"],"cat":"product_channel"}

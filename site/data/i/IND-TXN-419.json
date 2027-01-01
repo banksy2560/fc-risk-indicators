@@ -1,0 +1,1 @@
+{"id":"IND-TXN-419","n":"Transactions outside normal business","ds":"transactions outside normal business","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

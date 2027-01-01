@@ -1,125 +1,773 @@
 typology:
   id: ML-HVG
-  name: High-Value Goods (Art, Jewellery, Precious Metals, Luxury Vehicles)
+  name: "High-Value Goods (Art, Jewellery, Precious Metals, Luxury Vehicles)"
   domain: money_laundering
-  description: Purchase, trade and storage of portable, high-value assets, often with cash, to convert
-    and store proceeds. Price subjectivity and confidentiality make valuation and origin hard to verify.
+  description: "Purchase, trade and storage of portable, high-value assets, often with cash, to convert and store proceeds. Price subjectivity and confidentiality make valuation and origin hard to verify."
   exposure:
     channels:
-    - face_to_face_professional
+      - face_to_face_professional
     payment_rails:
-    - cash
-    - wire_swift
-    - card
-    - loan_disbursement
+      - cash
+      - wire_swift
+      - card
+      - loan_disbursement
     customer_segments:
-    - regulated_nonbank_dnfbp
-    - private_wealth
-    - pep_related
+      - regulated_nonbank_dnfbp
+      - private_wealth
+      - pep_related
     products:
-    - real_assets
-    - transaction_account
+      - real_assets
+      - transaction_account
     basis: ai_inferred
-    rationale: Dealers in art, jewellery, metals and luxury vehicles (DNFBPs) receive cash or wires from
-      wealthy buyers; the goods are real assets held outside the bank.
+    rationale: "Dealers in art, jewellery, metals and luxury vehicles (DNFBPs) receive cash or wires from wealthy buyers; the goods are real assets held outside the bank."
     consumer:
       relevant: true
       products:
-      - transaction_account
-      - credit_card
-      - personal_loan
+        - transaction_account
+        - credit_card
+        - personal_loan
       channels:
-      - branch
-      - mobile_app
-      - online_banking
+        - branch
+        - mobile_app
+        - online_banking
       basis: ai_inferred
-      rationale: Luxury goods purchases funded by transfers, card spend or loan proceeds; unrelated-party
-        payments and cash handled at branch.
+      rationale: "Luxury goods purchases funded by transfers, card spend or loan proceeds; unrelated-party payments and cash handled at branch."
   stage:
-  - placement
-  - layering
-  - integration
+    - placement
+    - layering
+    - integration
   sectors:
-  - dnfbp
-  - art_luxury
+    - dnfbp
+    - art_luxury
   sources:
-  - FATF, Money Laundering and Terrorist Financing in the Art and Antiquities Market (2023) [unverified]
-  - FATF, Money Laundering and Terrorist Financing Risks and Vulnerabilities Associated with Gold (2015)
-    <https://www.fatf-gafi.org/en/publications/Methodsandtrends/ml-tf-risks-vulnerabilities-gold.html>
-    [agent-reviewed]
-  - FATF, Guidance on the Risk-Based Approach for Dealers in Precious Metals and Stones (2008) <https://www.fatf-gafi.org/>
-    [agent-reviewed]
+    - "FATF, Money Laundering and Terrorist Financing in the Art and Antiquities Market (2023) [unverified]"
+    - "FATF, Money Laundering and Terrorist Financing Risks and Vulnerabilities Associated with Gold (2015) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/ml-tf-risks-vulnerabilities-gold.html> [agent-reviewed]"
+    - "FATF, Guidance on the Risk-Based Approach for Dealers in Precious Metals and Stones (2008) <https://www.fatf-gafi.org/> [agent-reviewed]"
+    - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers [unverified]"
+    - "AUSTRAC, Fighting financial crime together – SMRs during the COVID-19 pandemic (2020-04-01) <https://www.austrac.gov.au/news-and-media/article/fighting-financial-crime-together-smrs-during-covid-19-pandemic>, Article body – COVID-19 suspicious activity indicators [unverified]"
+    - "AUSTRAC, ML/TF risk indicators for dealers in precious metals and stones (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_precious_metals_stones.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
   indicators:
-  - ref: IND-TXN-021
-    legacy_id: ML-HVG-001
-    context: Payments in cash, or from unrelated parties.
-    name_in_typology: Cash or third-party payments for high-value items
-    false_positive_context: Cash sales are legal in some places.
-    controls:
-    - CTL-062
-    - CTL-046
-  - ref: IND-TXN-020
-    legacy_id: ML-HVG-002
-    context: Price above or below a credible valuation.
-    name_in_typology: Price disproportionate to value
-    false_positive_context: Subjective art value.
-    controls:
-    - CTL-141
-    - CTL-124
-    - CTL-123
-  - ref: IND-BEH-015
-    legacy_id: ML-HVG-003
-    context: Little interest in provenance or negotiation.
-    name_in_typology: Buyer indifferent to quality, authenticity or price
-    false_positive_context: Collectors vary.
-    controls:
-    - CTL-170
-    - CTL-135
-  - ref: IND-BEH-014
-    legacy_id: ML-HVG-004
-    context: Item bought then resold or returned for different payment form.
-    name_in_typology: Rapid resale or return for refund by cheque
-    false_positive_context: Genuine returns.
-    controls:
-    - CTL-150
-    - CTL-089
-  - ref: IND-OWN-003
-    legacy_id: ML-HVG-005
-    context: Items held through opaque vehicles or storage.
-    name_in_typology: Use of freeports or offshore storage and shell owners
-    false_positive_context: Tax-neutral storage used by collectors.
-    controls:
-    - CTL-005
-    - CTL-127
-  - ref: IND-DOC-021
-    legacy_id: ML-HVG-006
-    context: Gold or stones from unverified origin or recycled scrap.
-    name_in_typology: Unclear provenance or sourcing of metals and stones
-    false_positive_context: Informal supply chains.
-    controls:
-    - CTL-135
-    - CTL-136
-    - CTL-131
-  - ref: IND-TYP-035
-    legacy_id: ML-HVG-007
-    context: Luxury cars bought and shipped abroad soon after.
-    false_positive_context: Exporters operate.
-    controls:
-    - CTL-134
-    - CTL-024
-  - ref: IND-CUS-001
-    legacy_id: ML-HVG-008
-    context: Spend exceeds known means.
-    name_in_typology: Purchases inconsistent with customer profile
-    severity_in_typology: medium
-    false_positive_context: Wealth events.
-    controls:
-    - CTL-012
-    - CTL-043
-  - ref: IND-CPT-036
-    legacy_id: ML-HVG-009
-    context: Agents or anonymous bidding.
-    false_positive_context: Privacy requests.
-    controls:
-    - CTL-021
-    - CTL-024
+    - ref: IND-TXN-021
+      legacy_id: ML-HVG-001
+      context: "Payments in cash, or from unrelated parties."
+      name_in_typology: Cash or third-party payments for high-value items
+      false_positive_context: Cash sales are legal in some places.
+      controls:
+        - CTL-062
+        - CTL-046
+    - ref: IND-TXN-020
+      legacy_id: ML-HVG-002
+      context: Price above or below a credible valuation.
+      name_in_typology: Price disproportionate to value
+      false_positive_context: Subjective art value.
+      controls:
+        - CTL-141
+        - CTL-124
+        - CTL-123
+    - ref: IND-BEH-015
+      legacy_id: ML-HVG-003
+      context: Little interest in provenance or negotiation.
+      name_in_typology: "Buyer indifferent to quality, authenticity or price"
+      false_positive_context: Collectors vary.
+      controls:
+        - CTL-170
+        - CTL-135
+    - ref: IND-BEH-014
+      legacy_id: ML-HVG-004
+      context: Item bought then resold or returned for different payment form.
+      name_in_typology: Rapid resale or return for refund by cheque
+      false_positive_context: Genuine returns.
+      controls:
+        - CTL-150
+        - CTL-089
+    - ref: IND-OWN-003
+      legacy_id: ML-HVG-005
+      context: Items held through opaque vehicles or storage.
+      name_in_typology: Use of freeports or offshore storage and shell owners
+      false_positive_context: Tax-neutral storage used by collectors.
+      controls:
+        - CTL-005
+        - CTL-127
+    - ref: IND-DOC-021
+      legacy_id: ML-HVG-006
+      context: Gold or stones from unverified origin or recycled scrap.
+      name_in_typology: Unclear provenance or sourcing of metals and stones
+      false_positive_context: Informal supply chains.
+      controls:
+        - CTL-135
+        - CTL-136
+        - CTL-131
+    - ref: IND-TYP-035
+      legacy_id: ML-HVG-007
+      context: Luxury cars bought and shipped abroad soon after.
+      false_positive_context: Exporters operate.
+      controls:
+        - CTL-134
+        - CTL-024
+    - ref: IND-CUS-001
+      legacy_id: ML-HVG-008
+      context: Spend exceeds known means.
+      name_in_typology: Purchases inconsistent with customer profile
+      severity_in_typology: medium
+      false_positive_context: Wealth events.
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CPT-036
+      legacy_id: ML-HVG-009
+      context: Agents or anonymous bidding.
+      false_positive_context: Privacy requests.
+      controls:
+        - CTL-021
+        - CTL-024
+    - ref: IND-DOC-005
+      context: "provides identification information that’s false, misleading, vague or cannot be verified"
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-BEH-002
+      context: refuses or is reluctant to provide identification information or documents
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Delivery channel risk > Delivery channel suspicious indicators [unverified]"
+    - ref: IND-CUS-003
+      context: is identified in adverse media
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-234
+      context: provides a billing or delivery address which is in a different region or country from their residential address
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-007
+      context: "uses a post office box or private service provider’s address, instead of providing a residential address."
+      controls:
+        - CTL-003
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-201
+      context: "makes an unusual enquiry to staff about whether they report to government authorities. For example, AUSTRAC, the Australian Taxation Office or law enforcement agencies"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-235
+      context: enquires about transaction limits or requests their transaction not be reported
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-202
+      context: "is the subject of law enforcement enquiries, or their activity is"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-149
+      context: "appears nervous, overly defensive or evasive when questioned"
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-PRD-006
+      context: requests to be anonymous
+      controls:
+        - CTL-090
+        - CTL-073
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-236
+      context: refuses to provide details about why they are buying bullion
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-DOC-087
+      context: asks questions about reporting and identification thresholds or requests advice on how to avoid them
+      controls:
+        - CTL-135
+        - CTL-136
+        - CTL-131
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-004
+      context: "appears to be directed by a third party. For example, the customer refers to information by or is accompanied by another person, or appears coached or rehearsed when answering questions"
+      controls:
+        - CTL-170
+        - CTL-075
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-237
+      context: "is uninterested in the details of the purchase, such as the price, transaction fees, delivery cost or storage fees"
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-DOC-088
+      context: refuses to provide identification documents
+      controls:
+        - CTL-135
+        - CTL-136
+        - CTL-131
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-152
+      context: has a third party collect the bullion on their behalf.
+      controls:
+        - CTL-170
+        - CTL-135
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-TYP-150
+      context: buys and sells bullion frequently at a loss
+      controls:
+        - CTL-134
+        - CTL-024
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-493
+      context: purchases high value bullion or pays invoices using large sums of cash
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-494
+      context: "breaks down transactions into smaller amounts to avoid the $5,000 customer identification threshold or the $10,000 transaction reporting threshold. For example, smaller payments over consecutive days or across multiple branches"
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-151
+      context: "attempts to over- or under-value the purity or weight of the bullion, misclassify the metal, misrepresent the price, quantity or quality of the bullion or disguises its origin"
+      controls:
+        - CTL-134
+        - CTL-024
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-495
+      context: chooses a payment method (such as a credit card) that incurs fees rather than an alternative method that doesn’t incur fees
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-496
+      context: "divides payments for bullion into electronic transfers, cheques, smaller cash transactions or cash deposits"
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-497
+      context: "makes frequent payment deposits via methods where it’s difficult to determine the source of funds. For example, e-wallets, cryptocurrencies, EFTPOS gift cards etc."
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-498
+      context: splits bullion purchases with another person to reduce the visibility of the transaction
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-152
+      context: purchases multi-kilo amounts of bullion over an unusually short period
+      controls:
+        - CTL-134
+        - CTL-024
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-153
+      context: makes multiple bullion purchases over a short timeframe
+      controls:
+        - CTL-134
+        - CTL-024
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-BEH-153
+      context: has an account which is paid by a third party
+      controls:
+        - CTL-170
+        - CTL-135
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-154
+      context: requests bullion to be shipped to jurisdictions designated as ‘high risk’ for money laundering or terrorism financing activities
+      controls:
+        - CTL-134
+        - CTL-024
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-499
+      context: makes multiple transactions over a short timeframe involving foreign nationals
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-GEO-078
+      context: states the bullion is to be taken overseas after it’s purchased
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-155
+      context: who is not within the bullion or jewellery industry and has a number of companies registered to them or recurrently uses business accounts to pay for bullion
+      controls:
+        - CTL-134
+        - CTL-024
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-GEO-079
+      context: who is a non-permanent resident of Australia purchases bullion in amounts they can conveniently and discreetly transport overseas.
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-156
+      context: individual bullion dealers are linked to known or suspected criminals or criminal groups
+      controls:
+        - CTL-134
+        - CTL-024
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-500
+      context: a jewellery business purchases bullion in quantities exceeding what you consider normal for a business of their size and may pay invoices using cash
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-501
+      context: a jewellery business frequently sells jewellery to your business and then uses the profits to purchase bullion.
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-141
+      context: a customer is matched through screening against an Australian or international sanctions list
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Terrorism financing [unverified]"
+    - ref: IND-CUS-233
+      context: "open-source information indicates a customer displays extremist ideologies. For example, social, political or environmental."
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Terrorism financing [unverified]"
+    - ref: IND-GEO-076
+      context: "enquires about due diligence processes when transacting with individuals, networks, companies or countries of proliferation concern"
+      controls:
+        - CTL-027
+        - CTL-035
+        - CTL-045
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-OWN-002
+      context: uses complex company or trust structures to obscure the source and beneficial ownership of funds
+      controls:
+        - CTL-008
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Proliferation financing indicators [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of services > Indicators of suspicious customer activity [unverified]"
+    - ref: IND-TXN-491
+      context: "share directors and management, addresses, emails, phone numbers or financial infrastructure with other entities in their networks"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-145
+      context: "obscure their identities and activities by:"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-146
+      context: using aliases and using alternate spellings or versions of company names
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-157
+      context: using subsidiaries or branches
+      controls:
+        - CTL-134
+        - CTL-024
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TXN-492
+      context: including third-country nationals in corporate structures
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-148
+      context: "registering in jurisdictions with opaque corporate registers, where information on ultimate beneficial ownership isn’t easily accessible."
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-CUS-428
+      context: known or suspected criminals
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers [unverified]"
+    - ref: IND-OWN-005
+      context: "companies, trusts and other legal entities where it’s difficult to identify beneficial ownership"
+      controls:
+        - CTL-005
+        - CTL-006
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers [unverified]"
+    - ref: IND-CUS-429
+      context: "scrap metal dealers, as it’s difficult to trace the jewellery’s origin."
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers [unverified]"
+    - ref: IND-TXN-671
+      context: criminals may use a family member or ‘cleanskin’ associate as a director or shareholder to distance themselves from the company
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Legal structures can also be a risk [unverified]"
+    - ref: IND-TXN-672
+      context: criminals can use stolen identities to start a company and launder money
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Legal structures can also be a risk [unverified]"
+    - ref: IND-TXN-673
+      context: "foreign nationals can register Australian companies. Transnational, serious and organised crime groups force or pay individuals on temporary visas to set up companies they then use to launder money."
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Legal structures can also be a risk [unverified]"
+    - ref: IND-GEO-110
+      context: are easily transported across domestic and international borders
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Jewellers have a higher risk [unverified]"
+    - ref: IND-TXN-674
+      context: can be bought using cash.
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Jewellers have a higher risk [unverified]"
+    - ref: IND-CUS-367
+      context: tries to avoid know your customer (KYC) processes
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-430
+      context: seeks anonymity to a high or unusual degree
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-431
+      context: "uses cash to buy precious stones, metals or other precious products"
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-BEH-164
+      context: uses or includes a third party in transactions
+      controls:
+        - CTL-170
+        - CTL-135
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-432
+      context: quickly sells products or re-sells to the dealer.
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-375
+      context: "or a third party they’re buying for, have been subject to negative media reports or other adverse information from a reliable source, connecting them to profit-generating criminal activity"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-016
+      context: are a politically exposed person (PEP) or closely linked to one. You must always treat foreign PEPs as high-risk customers
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-433
+      context: "have a long-term relationship with your business and often changes their bank details, addresses, business names, contact details and/or intermediaries between transactions"
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-TXN-263
+      context: make high-volume purchases
+      controls:
+        - CTL-052
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-434
+      context: "don’t appear to understand, or have experience with, the precious metals and stones industry. They aren’t interested in the product and may be buying it to store value"
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-435
+      context: have a business that doesn’t usually deal in precious metals or stones. Or their business doesn’t seem active
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-BEH-165
+      context: appears to be working for a third party.
+      controls:
+        - CTL-170
+        - CTL-135
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-382
+      context: "money laundering, including organised crime"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-CUS-384
+      context: proliferation of weapons of mass destruction
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - ref: IND-TXN-675
+      context: seems nervous or reluctant during the customer due diligence process
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of services > Indicators of suspicious customer activity [unverified]"
+    - ref: IND-TXN-676
+      context: "has an unknown source of wealth, or is unable to explain their source of funds or source of wealth"
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of services > Indicators of suspicious customer activity [unverified]"
+    - ref: IND-CUS-368
+      context: has an unusual level of knowledge about AML/CTF requirements
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of services > Indicators of suspicious customer activity [unverified]"
+    - ref: IND-TXN-677
+      context: makes large cash payments.
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of services > Indicators of suspicious customer activity [unverified]"
+    - ref: IND-TXN-678
+      context: pays below transaction reporting thresholds or obligations
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of services > Indicators of suspicious customer activity [unverified]"
+    - ref: IND-TXN-679
+      context: has unusual transaction methods
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of services > Indicators of suspicious customer activity [unverified]"
+    - ref: IND-TXN-680
+      context: conducts a transaction which doesn’t match their customer profile
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of services > Indicators of suspicious customer activity [unverified]"
+    - ref: IND-PRD-002
+      context: avoids face-to-face meetings
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Delivery channel risk > Delivery channel suspicious indicators [unverified]"
+    - ref: IND-PRD-184
+      context: insists on online identity verification
+      controls:
+        - CTL-090
+        - CTL-073
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Delivery channel risk > Delivery channel suspicious indicators [unverified]"
+    - ref: IND-PRD-183
+      context: engages you through a third party with no reason.
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Delivery channel risk > Delivery channel suspicious indicators [unverified]"
+    - ref: IND-GEO-095
+      context: for illicit funds to move overseas that are proceeds of crimes committed in Australia
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-096
+      context: for the proceeds of foreign money laundering to be brought into Australia.
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-097
+      context: hide beneficial ownership and the true customer’s identity
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-098
+      context: increase the risk of tax evasion
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-099
+      context: make it harder for authorities to investigate or prosecute alleged criminal activity.
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-100
+      context: "with weak governance or AML/CTF regulations, or that is a tax haven or secrecy jurisdiction"
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-101
+      context: "with high rates of corruption, tax evasion, or other serious crime"
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-103
+      context: in a conflict zone
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-111
+      context: "is from, or has citizenship or residence status in, a tax haven or secrecy jurisdiction"
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Foreign jurisdiction risk > Foreign jurisdiction suspicious indicators [unverified]"
+    - ref: IND-GEO-112
+      context: lives or works significantly far from the precious stones or metals dealer.
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Foreign jurisdiction risk > Foreign jurisdiction suspicious indicators [unverified]"
+    - ref: IND-TXN-705
+      context: Out of character purchases of precious metals and gold bullion
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Fighting financial crime together – SMRs during the COVID-19 pandemic (2020-04-01) <https://www.austrac.gov.au/news-and-media/article/fighting-financial-crime-together-smrs-during-covid-19-pandemic>, Article body – COVID-19 suspicious activity indicators [unverified]"
+    - ref: IND-TXN-778
+      context: makes high-volume purchases that don’t make sense commercially?
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, ML/TF risk indicators for dealers in precious metals and stones (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_precious_metals_stones.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-TXN-779
+      context: rapidly resells products at little or no profit?
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, ML/TF risk indicators for dealers in precious metals and stones (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_precious_metals_stones.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-CUS-477
+      context: seems unfamiliar with the product?
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, ML/TF risk indicators for dealers in precious metals and stones (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_precious_metals_stones.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-CUS-478
+      context: "frequently changes contact, bank or business details?"
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, ML/TF risk indicators for dealers in precious metals and stones (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_precious_metals_stones.pdf>, p. 1 – Have you noticed a customer who: [unverified]"

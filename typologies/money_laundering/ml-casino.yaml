@@ -2,144 +2,1185 @@ typology:
   id: ML-CASINO
   name: Casinos and Gaming
   domain: money_laundering
-  description: Use of casinos, online gaming and betting to convert illicit cash into seemingly legitimate
-    winnings or cheques, to move value between parties, or to obscure its origin through chips, accounts
-    and junkets. Minimal play with high buy-ins is a classic sign.
+  description: "Use of casinos, online gaming and betting to convert illicit cash into seemingly legitimate winnings or cheques, to move value between parties, or to obscure its origin through chips, accounts and junkets. Minimal play with high buy-ins is a classic sign."
   exposure:
     channels:
-    - face_to_face_professional
+      - face_to_face_professional
     payment_rails:
-    - cash
-    - cheque
-    - wire_swift
-    - fast_payments
-    - bnpl_cash_like
+      - cash
+      - cheque
+      - wire_swift
+      - fast_payments
+      - bnpl_cash_like
     customer_segments:
-    - retail
-    - private_wealth
-    - non_resident
+      - retail
+      - private_wealth
+      - non_resident
     products:
-    - transaction_account
+      - transaction_account
     basis: ai_inferred
-    rationale: Casino chip purchase/cash-out, deposit accounts, junkets; funded by cash and bank sources.
+    rationale: "Casino chip purchase/cash-out, deposit accounts, junkets; funded by cash and bank sources."
     consumer:
       relevant: true
       products:
-      - transaction_account
-      - credit_card
+        - transaction_account
+        - credit_card
       channels:
-      - mobile_app
-      - online_banking
+        - mobile_app
+        - online_banking
       basis: ai_inferred
-      rationale: Consumers fund gambling and cash out winnings via Everyday account payments and card
-        spend; casino-floor chips and junkets are out of scope.
+      rationale: Consumers fund gambling and cash out winnings via Everyday account payments and card spend; casino-floor chips and junkets are out of scope.
   stage:
-  - placement
-  - layering
+    - placement
+    - layering
   sectors:
-  - casino_gaming
-  - dnfbp
+    - casino_gaming
+    - dnfbp
   sources:
-  - FATF, Vulnerabilities of Casinos and Gaming Sector (2009) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Vulnerabilitiesofcasinosandgamingsector.html>
-    [agent-reviewed]
-  - FATF, Guidance on the Risk-Based Approach for Casinos (2008) <https://www.fatf-gafi.org/> [agent-reviewed]
-  - FATF, Risks of Gaming and Gambling (Red Flag Risk Indicators) (2026-09-09) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/risks-of-gaming-and-gambling.html>
-    [agent-retrieved 2026-11-27]
-  - 'AUSTRAC, Entain ordered to pay $185 million penalty for wide-ranging money laundering failures (2026-12-10) <https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures> [agent-retrieved 2026-12-14]'
+    - "FATF, Vulnerabilities of Casinos and Gaming Sector (2009) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Vulnerabilitiesofcasinosandgamingsector.html> [agent-reviewed]"
+    - "FATF, Guidance on the Risk-Based Approach for Casinos (2008) <https://www.fatf-gafi.org/> [agent-reviewed]"
+    - "FATF, Risks of Gaming and Gambling (Red Flag Risk Indicators) (2026-09-09) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/risks-of-gaming-and-gambling.html> [agent-retrieved 2026-11-27]"
+    - "AUSTRAC, Entain ordered to pay $185 million penalty for wide-ranging money laundering failures (2026-12-10) <https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures> [agent-retrieved 2026-12-14]"
+    - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, ML/TF risk indicators for pubs and clubs (poster) (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Pubs_and_clubs.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
   indicators:
-  - ref: IND-TXN-027
-    legacy_id: ML-CASINO-001
-    context: Customer buys chips with cash, plays little, and cashes out.
-    name_in_typology: Large cash buy-in with minimal gambling
-    false_positive_context: Recreational customers may stop early.
-    controls:
-    - CTL-153
-    - CTL-152
-  - ref: IND-BEH-089
-    legacy_id: ML-CASINO-002
-    context: Chips transferred between customers or cashed by third parties.
-    false_positive_context: Social play occurs.
-    controls:
-    - CTL-153
-    - CTL-152
-  - ref: IND-PRD-043
-    legacy_id: ML-CASINO-003
-    context: Casino deposit accounts used like bank accounts.
-    false_positive_context: Players keep balances.
-    controls:
-    - CTL-153
-    - CTL-012
-  - ref: IND-CUS-008
-    legacy_id: ML-CASINO-004
-    context: Same person plays under different names or accounts.
-    name_in_typology: Use of multiple identities or accounts
-    false_positive_context: Players own several accounts.
-    controls:
-    - CTL-153
-    - CTL-039
-  - ref: IND-CPT-058
-    legacy_id: ML-CASINO-005
-    context: Funds from third parties or unusual bank sources pay for play.
-    name_in_typology: Third-party funding of play
-    false_positive_context: Gifted funds.
-    controls:
-    - CTL-046
-  - ref: IND-TYP-031
-    legacy_id: ML-CASINO-006
-    context: Junket arrangements shift large funds without clear play.
-    false_positive_context: Genuine VIP markets.
-    controls:
-    - CTL-112
-    - CTL-153
-  - ref: IND-PRD-044
-    legacy_id: ML-CASINO-007
-    context: Multiple payment instruments for an account with low play.
-    false_positive_context: Shared cards.
-    controls:
-    - CTL-153
-  - ref: IND-DOC-040
-    legacy_id: ML-CASINO-008
-    context: Requests for win certificates or cheques not matching records.
-    false_positive_context: Documentation requests are genuine.
-    controls:
-    - CTL-152
-  - ref: IND-TYP-032
-    legacy_id: ML-CASINO-009
-    context: Players lose deliberately to a counterpart.
-    false_positive_context: Rare coincidence.
-    controls:
-    - CTL-153
-  - ref: IND-CUS-056
-    context: Online betting or casino account details differ from the owner of the funding or withdrawal
-      payment method.
-    controls:
-    - CTL-152
-    - CTL-153
-    references:
-    - FATF, Risks of Gaming and Gambling (Red Flag Risk Indicators) (2026-09-09) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/risks-of-gaming-and-gambling.html>
-      [agent-retrieved 2026-11-27]
-  - ref: IND-BEH-126
-    context: Players conceal identity or location using VPNs, multiple devices or mismatched residence.
-    controls:
-    - CTL-092
-    - CTL-090
-    references:
-    - FATF, Risks of Gaming and Gambling (Red Flag Risk Indicators) (2026-09-09) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/risks-of-gaming-and-gambling.html>
-      [agent-retrieved 2026-11-27]
-  - ref: IND-BEH-129
-    context: 'An online betting operator signs up a customer it already rates as high risk, with unverified source of funds, as an affiliate paid commission for referrals; the affiliate also accesses or tries to access referred customers’ accounts.'
-    false_positive_context: 'Affiliate programmes are a normal marketing channel for betting operators.'
-    controls:
-    - CTL-060
-    - CTL-019
-    - CTL-177
-    references:
-    - 'AUSTRAC, Entain ordered to pay $185 million penalty for wide-ranging money laundering failures (2026-12-10) <https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures> [agent-retrieved 2026-12-14]'
-  - ref: IND-PRD-072
-    context: 'Betting accounts are topped up with cash at newsagents or other retail outlets by QR code, with no record of who paid the cash in.'
-    controls:
-    - CTL-046
-    - CTL-072
-    - CTL-153
-    references:
-    - 'AUSTRAC, Entain ordered to pay $185 million penalty for wide-ranging money laundering failures (2026-12-10) <https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures> [agent-retrieved 2026-12-14]'
+    - ref: IND-TXN-027
+      legacy_id: ML-CASINO-001
+      context: "Customer buys chips with cash, plays little, and cashes out."
+      name_in_typology: Large cash buy-in with minimal gambling
+      false_positive_context: Recreational customers may stop early.
+      controls:
+        - CTL-153
+        - CTL-152
+    - ref: IND-BEH-089
+      legacy_id: ML-CASINO-002
+      context: Chips transferred between customers or cashed by third parties.
+      false_positive_context: Social play occurs.
+      controls:
+        - CTL-153
+        - CTL-152
+    - ref: IND-PRD-043
+      legacy_id: ML-CASINO-003
+      context: Casino deposit accounts used like bank accounts.
+      false_positive_context: Players keep balances.
+      controls:
+        - CTL-153
+        - CTL-012
+    - ref: IND-CUS-008
+      legacy_id: ML-CASINO-004
+      context: Same person plays under different names or accounts.
+      name_in_typology: Use of multiple identities or accounts
+      false_positive_context: Players own several accounts.
+      controls:
+        - CTL-153
+        - CTL-039
+    - ref: IND-CPT-058
+      legacy_id: ML-CASINO-005
+      context: Funds from third parties or unusual bank sources pay for play.
+      name_in_typology: Third-party funding of play
+      false_positive_context: Gifted funds.
+      controls:
+        - CTL-046
+    - ref: IND-TYP-031
+      legacy_id: ML-CASINO-006
+      context: Junket arrangements shift large funds without clear play.
+      false_positive_context: Genuine VIP markets.
+      controls:
+        - CTL-112
+        - CTL-153
+    - ref: IND-PRD-044
+      legacy_id: ML-CASINO-007
+      context: Multiple payment instruments for an account with low play.
+      false_positive_context: Shared cards.
+      controls:
+        - CTL-153
+    - ref: IND-DOC-040
+      legacy_id: ML-CASINO-008
+      context: Requests for win certificates or cheques not matching records.
+      false_positive_context: Documentation requests are genuine.
+      controls:
+        - CTL-152
+    - ref: IND-TYP-032
+      legacy_id: ML-CASINO-009
+      context: Players lose deliberately to a counterpart.
+      false_positive_context: Rare coincidence.
+      controls:
+        - CTL-153
+    - ref: IND-CUS-056
+      context: Online betting or casino account details differ from the owner of the funding or withdrawal payment method.
+      controls:
+        - CTL-152
+        - CTL-153
+      references:
+        - "FATF, Risks of Gaming and Gambling (Red Flag Risk Indicators) (2026-09-09) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/risks-of-gaming-and-gambling.html> [agent-retrieved 2026-11-27]"
+    - ref: IND-BEH-126
+      context: "Players conceal identity or location using VPNs, multiple devices or mismatched residence."
+      controls:
+        - CTL-092
+        - CTL-090
+      references:
+        - "FATF, Risks of Gaming and Gambling (Red Flag Risk Indicators) (2026-09-09) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/risks-of-gaming-and-gambling.html> [agent-retrieved 2026-11-27]"
+    - ref: IND-BEH-129
+      context: "An online betting operator signs up a customer it already rates as high risk, with unverified source of funds, as an affiliate paid commission for referrals; the affiliate also accesses or tries to access referred customers’ accounts."
+      false_positive_context: Affiliate programmes are a normal marketing channel for betting operators.
+      controls:
+        - CTL-060
+        - CTL-019
+        - CTL-177
+      references:
+        - "AUSTRAC, Entain ordered to pay $185 million penalty for wide-ranging money laundering failures (2026-12-10) <https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures> [agent-retrieved 2026-12-14]"
+    - ref: IND-PRD-072
+      context: "Betting accounts are topped up with cash at newsagents or other retail outlets by QR code, with no record of who paid the cash in."
+      controls:
+        - CTL-046
+        - CTL-072
+        - CTL-153
+      references:
+        - "AUSTRAC, Entain ordered to pay $185 million penalty for wide-ranging money laundering failures (2026-12-10) <https://www.austrac.gov.au/news-and-media/media-release/entain-ordered-pay-185-million-penalty-wide-ranging-money-laundering-failures> [agent-retrieved 2026-12-14]"
+    - ref: IND-DOC-005
+      context: "provides identification information that is false, misleading, vague, or cannot be verified"
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-BEH-002
+      context: refuses and/or is reluctant to provide identification information or documents
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-003
+      context: is identified in adverse media
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-001
+      context: has sources of wealth or sources of funds that are unexplained and/or inconsistent with their profile
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-238
+      context: with no known or apparent relationship shares funds with another customer
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-201
+      context: "makes an unusual enquiry to staff about whether they report to government authorities. For example, AUSTRAC, the Australian Taxation Office or law enforcement agencies"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-235
+      context: enquires about transaction limits or requests their transaction not be reported
+      controls:
+        - CTL-012
+        - CTL-043
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-202
+      context: and/or their gaming activity is the subject of law enforcement enquiries
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-149
+      context: "appears nervous, overly defensive, or evasive when questioned"
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-PRD-130
+      context: appears coached or rehearsed when answering questions
+      controls:
+        - CTL-023
+        - CTL-164
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-239
+      context: uses arbitrage betting strategies to minimise losses
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-004
+      context: appears to be directed by a third party
+      controls:
+        - CTL-170
+        - CTL-075
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-240
+      context: purchases winning betting slips from other customers and presents them as their own
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-BEH-154
+      context: "uses third party individuals (agents) to place bets on their behalf, in an attempt to anonymise their betting"
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-241
+      context: refuses or is hesitant to provide evidence as to the source of funds or wealth for their betting
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-158
+      context: sends or receives funds from third parties
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-503
+      context: makes multiple cash deposits followed by a cheque withdrawal/s
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-141
+      context: A customer is matched through screening against an Australian or international sanctions list.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-CUS-233
+      context: "Open-source research indicates a customer displays extremist ideologies (social, political, environmental etc.)."
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-DOC-091
+      context: is unwilling or refuses to provide identification documents or proof of source of funds or wealth when requested
+      controls:
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-007
+      context: provides or attempts to provide a post office box or business address instead of a residential address
+      controls:
+        - CTL-003
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-293
+      context: "frequently changes account details e.g. address, phone numbers, etc."
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-294
+      context: "provides mismatched information. For example, email domain, telephone or postcode details that do not correspond to the country"
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-295
+      context: has online betting account details that do not match the account details of the payment method for deposits and withdrawals
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-296
+      context: "is linked to criminal activity, including match fixing, through information from government or law enforcement agencies or open source information"
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-297
+      context: has links to previously investigated and/or monitored accounts
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-298
+      context: seeks to open multiple accounts under the same name
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-299
+      context: seeks to open account/sunder a fake name
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-300
+      context: "seeks to open an account after closing a previous account, or asks to have their account closed"
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-301
+      context: "attempts to open multiple accounts using variations of their personal details, including name, date of birth, address and emails"
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-302
+      context: Several accounts under different names are opened using the same IP address and/or device
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-303
+      context: Multiple accounts sharing the same physical address or contact details
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-304
+      context: enquires or attempts to withdraw funds using an e-wallet or prepaid card
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-305
+      context: enquires about withdrawing funds internationally or in foreign currency or cryptocurrency
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-306
+      context: asks for funds to be transferred to an account different from the account the funds came from
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-307
+      context: "appears to be placing bets automatically, or robotically"
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-308
+      context: shows unusual interest in your internal controls and processes
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-TXN-552
+      context: makes large deposits into a newly-opened account
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-553
+      context: makes multiple deposits into an account within a short period of time
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-554
+      context: uses multiple debit or credit cards to deposit funds into a gambling account
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-555
+      context: frequently changes deposit methods
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-556
+      context: has an increase in the number and/or value of deposits to their account
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-557
+      context: attempts to deposit foreign currency into an account
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-558
+      context: uses their employer’s or own business’s point of sale devices to deposit funds into their gambling account
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-559
+      context: "frequently deposits money via methods where it is difficult to determine the source of funds. For example:"
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-PRD-138
+      context: prepaid vouchers or cards
+      controls:
+        - CTL-153
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-PRD-139
+      context: approved third party bill payment systems
+      controls:
+        - CTL-153
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-560
+      context: cash in/cash top-up
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-561
+      context: cash deposits into an online gambling company’s bank account
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-562
+      context: "makes cash top-ups or buys vouchers across multiple retailers (for example, newsagents, petrol stations, etc.) in a short period of time, particularly if there is large distance between retailers"
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-563
+      context: makes cash deposits that appear to be structured to avoid meeting the cash threshold transaction reporting limit
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-564
+      context: makes deposits from a business account
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-565
+      context: attempts to deposit funds from international bank accounts
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-GEO-086
+      context: logs in from IP addresses outside Australia and/or in multiple countries
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-178
+      context: "has changes in their IP address, to different locations in Australia on each log-in"
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-179
+      context: has an IP address used by a virtual private network
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-180
+      context: has their account accessed simultaneously or in quick succession from different IP addresses
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-181
+      context: "has a change in betting activity, including the frequency, amount, type of bet or betting market"
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-182
+      context: has betting activity that is not consistent with their usual activity
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-183
+      context: places large or unusual bets
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-184
+      context: "places a bet related to a sport in which they are either related to or identified as a:"
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-185
+      context: "game or match officials, including referee/umpire;"
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-186
+      context: "support personnel, staff member, official, executive, board member or owner of either an organisation/club involved in the sport or body that oversees the sport,"
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-187
+      context: "has account activity involved in ‘betting plunges’ (a massive and sudden support for a particular competitor, for example team or horse) in a particular market"
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-188
+      context: "places a bet on the outcome of an event where the integrity of the event is called into question by a gambling company, a sporting body’s integrity unit, law enforcement agency, or integrity software provider"
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-189
+      context: places a bet on an outcome that is later determined to have occurred due to match fixing
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-190
+      context: makes the same or very similar bets as other accounts flagged for suspicious activity
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-191
+      context: "places multiple, large or maximum bets on obscure markets"
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-566
+      context: uses the total funds deposited to place a large or maximum bet
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-567
+      context: attempts to layer transactions by creating an accumulator bet with short odd selections to disguise the total amount of bet
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-568
+      context: attempts to make large withdrawals from a new account
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-569
+      context: makes frequent withdrawals within a short period of depositing funds
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-570
+      context: attempts to withdraw funds without conducting any gambling activity
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-192
+      context: is storing funds in an account with no activity
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-571
+      context: withdraws funds into third party account
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-572
+      context: uses own point of sale devices to withdraw funds
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-573
+      context: continually places bets on short-odd favourites and then requests an immediate withdrawal when the payout is received
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-574
+      context: attempts to withdraw funds to an international bank account
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-193
+      context: Funds are stored in a betting account with no or little play (known as dormant accounts)
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-575
+      context: A cardholder challenges a credit or debit card payment to a gambling account
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TYP-194
+      context: Different players are linked to a common or particular bank account
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-TXN-576
+      context: "A third party attempts to make deposits into a customer’s account, or deposits are funded from a different account to those where winnings are paid"
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Money laundering [unverified]"
+    - ref: IND-CUS-310
+      context: "advises they have no ID and requests winnings be paid in cash to the threshold amount, but never returns to collect the balance"
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-311
+      context: "has sources of wealth and sources of funds which indicate they are linked to a business in an industry known for being cash-intensive. Therefore, electronic gaming machine (EGM) play or cashing out for a cheque or electronic funds transfer (EFT) payment may indicate they are putting the business’ gross takings through EGMs to avoid paying tax, or to lower their tax liability"
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-312
+      context: "attempts to influence staff members to ignore their activity, including offering tips and/or other incentives"
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-313
+      context: frequently deals with only one staff member and avoids other staff
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-314
+      context: plays EGMs at a venue far from the home address listed on their ID or their known place of business
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-315
+      context: who regularly uses a loyalty card suddenly doesn’t use it and appears to have significant winnings
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-316
+      context: "mentions they have been banned from playing EGMs at another venue, where the reason does not appear to be related to problem gambling"
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-TYP-195
+      context: "tries to circumvent note insertion limits by playing multiple EGMs at once, sometimes non-adjacent EGMs"
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-577
+      context: abandons an EGM and fails to request a payout once credits are to a value greater than the cheque or EFT payment threshold amount
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-PRD-140
+      context: approaches another customer at an EGM and offers to purchase their ticket in ticket out (TITO) ticket or the credit on their EGM
+      controls:
+        - CTL-153
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-196
+      context: photographs their TITO ticket so they can later rely on it to justify receipt of funds
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-578
+      context: plays an EGM then saves cash redemption terminal (CRT) receipts so they can later rely on them to justify receipt of funds
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-197
+      context: requests any redeemed TITO tickets or CRT receipts from venue staff
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-198
+      context: "retains winning TITO tickets or payout vouchers without redemption for an unusually long period ( for example weeks, months or years)"
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-579
+      context: feeds cash into an EGM and requests a cheque or EFT payment after minimal or no play
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-580
+      context: "presents a combination of TITO tickets and cash, asking to exchange them for a cheque"
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-199
+      context: presents multiple TITO tickets to exchange for a cheque
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-581
+      context: asks for multiple TITO tickets under the cheque threshold to be paid as a cheque
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-582
+      context: "has large sums of cash, with indications they have recently been involved in a serious crime (for example, wearing an electronic tracking device)"
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-BEH-157
+      context: attempts to have funds directed to a third party
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-583
+      context: "supplies a third-party’s BSB and account number, along with their own account name, to effect a payment to a third-party without detection"
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-584
+      context: states they don’t have a bank account and insists on receiving cash
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-585
+      context: offers venue staff a small gift or bribe to not record any details of a cheque or EFT payment
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-586
+      context: advises venue staff they have a ‘cash business’ and asks to exchange cash for cheques
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-587
+      context: "retains winning cheque/s without redemption or depositing for an extended period (e.g. weeks, months or years)"
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-588
+      context: and/or third-parties closely watch patrons with high winning tickets and offer to exchange their winning tickets with cash and extra incentives
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-200
+      context: presents high volume cheque payouts
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-589
+      context: Individual EGM hoppers have large sums of cash inserted but records indicate minimal or no play
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-201
+      context: sells a cheque issued by a venue to a broker and then returns to the venue advising they have lost the cheque and require a replacement
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Fraud and counterfeit notes > Fraud indicators [unverified]"
+    - ref: IND-TYP-202
+      context: alters the name of the payee of a cheque or changes the dollar amount to a higher value
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Fraud and counterfeit notes > Fraud indicators [unverified]"
+    - ref: IND-TYP-203
+      context: attempts to use counterfeit notes to credit an EGM
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Fraud and counterfeit notes > Counterfeit note indicators [unverified]"
+    - ref: IND-TYP-204
+      context: presents a banknote that is rejected by an EGM or CRT as the note is identified as being counterfeit
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Fraud and counterfeit notes > Counterfeit note indicators [unverified]"
+    - ref: IND-TYP-205
+      context: asks the cashier to change banknote denominations instead of using a CRT with a counterfeit note scanner
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Fraud and counterfeit notes > Counterfeit note indicators [unverified]"
+    - ref: IND-TYP-206
+      context: "asks to change banknote denominations for odd reasons (for example, because they are a collector seeking a specific note serial number or series)"
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Fraud and counterfeit notes > Counterfeit note indicators [unverified]"
+    - ref: IND-CUS-465
+      context: with no known or apparent relationship share funds
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-TXN-754
+      context: "collude in gaming activities, including gambling on both likely outcomes of certain games (for example one betting on red and the other betting on black in roulette)"
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-TXN-755
+      context: uses third parties to place cash funds into cash redemption terminals (CRTs)
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-756
+      context: "collates multiple ticket-in ticket-out (TITO) tickets and redeems them all at once, or there are significant delays in the customer redeeming TITO vouchers"
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-757
+      context: "places funds into casinos through multiple purchases of chips or gaming credits with cash amounts under $10,000 (known as structuring), followed by cashing out with minimal or no play"
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-758
+      context: makes multiple chip cash-outs on the same day
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-PRD-204
+      context: uses third parties to gamble proceeds through casinos
+      controls:
+        - CTL-153
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-PRD-205
+      context: uses third parties to purchase gaming chips
+      controls:
+        - CTL-153
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-466
+      context: "whose known or /declared occupation is in a cash-intensive industry, gambles with large amounts of cash"
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-759
+      context: exchanges small denomination notes for large denomination notes at the casino’s cage
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-760
+      context: makes frequent transfers in and out of the casino using the casino’s financial services
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-761
+      context: attempts to disguise illicit funds through falsely claiming winnings or purchasing winning tickets or jackpots in cash from other customers
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-467
+      context: has large amounts of cash from unexplained sources and/or inconsistent with their profile
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-242
+      context: frequently plays games with low returns but higher chances of winning
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-016
+      context: "who is identified as a politically exposed person (PEP), or as being linked to one: conducts large cash transactions;"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-762
+      context: repeatedly collects winnings just below the customer identification threshold
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-243
+      context: uses other customer’s loyalty or membership card
+      controls:
+        - CTL-112
+        - CTL-153
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-763
+      context: "Multiple individuals or customers aggregate or pool deposits in a casino’s bank account, followed by a single transfer to a single customer’s casino account"
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Other indicators [unverified]"
+    - ref: IND-DOC-098
+      context: "is a student and non-permanent resident, or is a student and has an international passport and/or proof of age card"
+      controls:
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money mule indicators [unverified]"
+    - ref: IND-CUS-468
+      context: is a director or secretary of a recently incorporated company
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money mule indicators [unverified]"
+    - ref: IND-CUS-172
+      context: has access to more cash or wealth than would be expected for their profile
+      controls:
+        - CTL-042
+        - CTL-165
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money mule indicators [unverified]"
+    - ref: IND-TXN-764
+      context: conducts exchanges of cash and physical chips among other patrons
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money mule indicators [unverified]"
+    - ref: IND-TXN-765
+      context: exchanges small denomination notes for larger denominations
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money mule indicators [unverified]"
+    - ref: IND-TXN-766
+      context: exchanges foreign currency to and/or from Australian currency with no gaming play
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money mule indicators [unverified]"
+    - ref: IND-TXN-767
+      context: requests cheque payment for or non-winnings
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money mule indicators [unverified]"
+    - ref: IND-CUS-481
+      context: doesn’t want to provide their ID?
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, ML/TF risk indicators for pubs and clubs (poster) (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Pubs_and_clubs.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-TXN-781
+      context: asks for a payout after barely playing a gaming machine?
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, ML/TF risk indicators for pubs and clubs (poster) (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Pubs_and_clubs.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-PRD-211
+      context: offers to buy someone’s TITO ticket or machine credits?
+      controls:
+        - CTL-153
+        - CTL-012
+      references:
+        - "AUSTRAC, ML/TF risk indicators for pubs and clubs (poster) (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Pubs_and_clubs.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-TXN-782
+      context: keeps collecting winnings just below the amount for ID collection?
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, ML/TF risk indicators for pubs and clubs (poster) (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Pubs_and_clubs.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-TXN-783
+      context: shares money with a patron they don’t have a relationship with?
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, ML/TF risk indicators for pubs and clubs (poster) (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Pubs_and_clubs.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-TXN-784
+      context: comes in with large amounts of cash?
+      controls:
+        - CTL-153
+        - CTL-152
+      references:
+        - "AUSTRAC, ML/TF risk indicators for pubs and clubs (poster) (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Pubs_and_clubs.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-CUS-482
+      context: can’t or won’t explain where their wealth or funds come from?
+      controls:
+        - CTL-153
+        - CTL-039
+      references:
+        - "AUSTRAC, ML/TF risk indicators for pubs and clubs (poster) (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Pubs_and_clubs.pdf>, p. 1 – Have you noticed a customer who: [unverified]"

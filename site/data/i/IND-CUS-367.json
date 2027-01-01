@@ -1,0 +1,1 @@
+{"id":"IND-CUS-367","n":"Tries to avoid know your customer (KYC) processes","ds":"tries to avoid know your customer (KYC) processes","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["kyc_review","investigator_judgement"],"cat":"customer"}

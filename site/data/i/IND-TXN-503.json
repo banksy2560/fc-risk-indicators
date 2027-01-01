@@ -1,0 +1,1 @@
+{"id":"IND-TXN-503","n":"Makes multiple cash deposits followed by a cheque withdrawal/s","ds":"makes multiple cash deposits followed by a cheque withdrawal/s","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

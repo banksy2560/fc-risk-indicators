@@ -1,24 +1,21 @@
 typology:
   id: ML-PENSION
-  name: Pension, superannuation and retirement-account misuse
+  name: "Pension, superannuation and retirement-account misuse"
   domain: money_laundering
-  description: Illicit funds are paid into pension, superannuation or retirement accounts, or into self-managed
-    schemes, to give them a long-term savings label. They may later be withdrawn early, transferred overseas
-    or invested in related assets. Sham employers and fraudulent pension-transfer or early-access schemes
-    can also be used to launder funds or to steal retirement savings from victims.
+  description: "Illicit funds are paid into pension, superannuation or retirement accounts, or into self-managed schemes, to give them a long-term savings label. They may later be withdrawn early, transferred overseas or invested in related assets. Sham employers and fraudulent pension-transfer or early-access schemes can also be used to launder funds or to steal retirement savings from victims."
   exposure:
     channels:
-    - broker_intermediary
+      - broker_intermediary
     payment_rails:
-    - insurance_premium_claim
+      - insurance_premium_claim
     customer_segments:
-    - retail
-    - private_wealth
-    - non_resident
+      - retail
+      - private_wealth
+      - non_resident
     products:
-    - insurance_pension
+      - insurance_pension
     basis: ai_inferred
-    rationale: Lump-sum contributions, transfers and early withdrawals in pension/super accounts.
+    rationale: "Lump-sum contributions, transfers and early withdrawals in pension/super accounts."
     consumer:
       relevant: false
       products: []
@@ -26,85 +23,318 @@ typology:
       basis: ai_inferred
       rationale: Pension and superannuation accounts are not among the seven consumer products.
   sectors:
-  - insurance
-  - securities
+    - insurance
+    - securities
   sources:
-  - FATF, Money Laundering and Terrorist Financing Vulnerabilities of Legal Professionals, 2013 (general
-    reference on layering through long-term products) [unverified]
-  - OECD, Pension Markets in Focus, various years [unverified]
-  - OECD, Guidelines on Pension Fund Asset Management, 2017 [unverified]
-  - IOPS (International Organisation of Pension Supervisors), Toolkit for Risk-Based Pensions Supervision,
-    2010 [unverified]
-  - 'ASIC, 26-297MR ASIC warns Australians about AI bots calling to talk about superannuation (2026-12-01) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation> [agent-retrieved 2026-12-07]'
-  - 'ASIC, 26-299MR ASIC warns consumers about AI-generated cold calls from Super Support Australia and National Super Support (2026-12-02) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-299mr-asic-warns-consumers-about-ai-generated-cold-calls-from-super-support-australia-and-national-super-support> [agent-retrieved 2026-12-07]'
-  - 'ASIC, 26-308MR ASIC bans former Venture Egg adviser Clint Groenmeyer for seven years (2026-12-04) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-308mr-asic-bans-former-venture-egg-adviser-clint-groenmeyer-for-seven-years> [agent-retrieved 2026-12-07]'
+    - "FATF, Money Laundering and Terrorist Financing Vulnerabilities of Legal Professionals, 2013 (general reference on layering through long-term products) [unverified]"
+    - "OECD, Pension Markets in Focus, various years [unverified]"
+    - "OECD, Guidelines on Pension Fund Asset Management, 2017 [unverified]"
+    - "IOPS (International Organisation of Pension Supervisors), Toolkit for Risk-Based Pensions Supervision, 2010 [unverified]"
+    - "ASIC, 26-297MR ASIC warns Australians about AI bots calling to talk about superannuation (2026-12-01) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation> [agent-retrieved 2026-12-07]"
+    - "ASIC, 26-299MR ASIC warns consumers about AI-generated cold calls from Super Support Australia and National Super Support (2026-12-02) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-299mr-asic-warns-consumers-about-ai-generated-cold-calls-from-super-support-australia-and-national-super-support> [agent-retrieved 2026-12-07]"
+    - "ASIC, 26-308MR ASIC bans former Venture Egg adviser Clint Groenmeyer for seven years (2026-12-04) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-308mr-asic-bans-former-venture-egg-adviser-clint-groenmeyer-for-seven-years> [agent-retrieved 2026-12-07]"
+    - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
   indicators:
-  - ref: IND-CUS-001
-    context: Large lump-sum contributions that exceed what the member's declared income and savings could
-      fund.
-    controls:
-    - CTL-013
-    - CTL-042
-  - ref: IND-TXN-074
-    context: Contributions or rollovers into the account come from a third party with no relationship
-      to the member or employer.
-    controls:
-    - CTL-046
-    - CTL-012
-  - ref: IND-TXN-109
-    context: Large contribution or transfer-in followed soon by withdrawal, surrender or transfer out,
-      despite penalties or tax cost.
-    controls:
-    - CTL-012
-    - CTL-150
-  - ref: IND-GEO-015
-    context: Benefits are moved to an overseas scheme or account soon after contributions are received.
-    controls:
-    - CTL-045
-    - CTL-040
-  - ref: IND-CUS-011
-    context: Employer making contributions has no evidence of real operations, staff or revenue to support
-      the payments.
-    controls:
-    - CTL-010
-    - CTL-065
-  - ref: IND-PRD-047
-    context: A self-managed or small scheme invests in thinly traded or unlisted assets with unrelated
-      or related parties at unclear valuations.
-    controls:
-    - CTL-150
-    - CTL-052
-  - ref: IND-BEH-084
-    context: Member is persuaded by a cold caller or adviser to move retirement savings into an unregulated
-      product or overseas scheme.
-    controls:
-    - CTL-074
-    - CTL-075
-  - ref: IND-CPT-016
-    context: Adviser or promoter with no track record markets early access or high-return transfers of
-      retirement balances.
-    controls:
-    - CTL-112
-    - CTL-116
-  - ref: IND-TXN-157
-    context: Several transfers in or out of a scheme within weeks, ending in a scheme or trustee that
-      is newly set up or overseas.
-    controls:
-    - CTL-040
-    - CTL-150
-  - ref: IND-DOC-068
-    context: Early release claim based on medical or residency grounds with documents that cannot be verified,
-      then paid to a third-party account.
-    controls:
-    - CTL-086
-    - CTL-085
-  - ref: IND-PRD-003
-    context: 'Advice to switch super comes through lead generators or third-party referral partners who do the fact-finding, with the licensed adviser brought in only shortly before the advice is given.'
-    false_positive_context: 'Licensees can lawfully use referral partners and paraplanners when they oversee them properly.'
-    controls:
-    - CTL-019
-    - CTL-112
-    - CTL-116
-    references:
-    - 'ASIC, 26-297MR ASIC warns Australians about AI bots calling to talk about superannuation (2026-12-01) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation> [agent-retrieved 2026-12-07]'
-    - 'ASIC, 26-308MR ASIC bans former Venture Egg adviser Clint Groenmeyer for seven years (2026-12-04) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-308mr-asic-bans-former-venture-egg-adviser-clint-groenmeyer-for-seven-years> [agent-retrieved 2026-12-07]'
+    - ref: IND-CUS-001
+      context: "Large lump-sum contributions that exceed what the member's declared income and savings could fund."
+      controls:
+        - CTL-013
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-TXN-074
+      context: Contributions or rollovers into the account come from a third party with no relationship to the member or employer.
+      controls:
+        - CTL-046
+        - CTL-012
+    - ref: IND-TXN-109
+      context: "Large contribution or transfer-in followed soon by withdrawal, surrender or transfer out, despite penalties or tax cost."
+      controls:
+        - CTL-012
+        - CTL-150
+    - ref: IND-GEO-015
+      context: Benefits are moved to an overseas scheme or account soon after contributions are received.
+      controls:
+        - CTL-045
+        - CTL-040
+    - ref: IND-CUS-011
+      context: "Employer making contributions has no evidence of real operations, staff or revenue to support the payments."
+      controls:
+        - CTL-010
+        - CTL-065
+    - ref: IND-PRD-047
+      context: A self-managed or small scheme invests in thinly traded or unlisted assets with unrelated or related parties at unclear valuations.
+      controls:
+        - CTL-150
+        - CTL-052
+    - ref: IND-BEH-084
+      context: Member is persuaded by a cold caller or adviser to move retirement savings into an unregulated product or overseas scheme.
+      controls:
+        - CTL-074
+        - CTL-075
+    - ref: IND-CPT-016
+      context: Adviser or promoter with no track record markets early access or high-return transfers of retirement balances.
+      controls:
+        - CTL-112
+        - CTL-116
+    - ref: IND-TXN-157
+      context: "Several transfers in or out of a scheme within weeks, ending in a scheme or trustee that is newly set up or overseas."
+      controls:
+        - CTL-040
+        - CTL-150
+    - ref: IND-DOC-068
+      context: "Early release claim based on medical or residency grounds with documents that cannot be verified, then paid to a third-party account."
+      controls:
+        - CTL-086
+        - CTL-085
+    - ref: IND-PRD-003
+      context: "Advice to switch super comes through lead generators or third-party referral partners who do the fact-finding, with the licensed adviser brought in only shortly before the advice is given."
+      false_positive_context: Licensees can lawfully use referral partners and paraplanners when they oversee them properly.
+      controls:
+        - CTL-019
+        - CTL-112
+        - CTL-116
+      references:
+        - "ASIC, 26-297MR ASIC warns Australians about AI bots calling to talk about superannuation (2026-12-01) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation> [agent-retrieved 2026-12-07]"
+        - "ASIC, 26-308MR ASIC bans former Venture Egg adviser Clint Groenmeyer for seven years (2026-12-04) <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-308mr-asic-bans-former-venture-egg-adviser-clint-groenmeyer-for-seven-years> [agent-retrieved 2026-12-07]"
+    - ref: IND-CUS-232
+      context: "has a transaction history that lacks evidence of compulsory regulatory payment transactions. For example, pay-as you-go instalment payments, employee superannuation payments, etc."
+      controls:
+        - CTL-013
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (business) indicators [unverified]"
+    - ref: IND-CUS-245
+      context: that is a self-managed superannuation fund (SMSF) has several changes in members or trustees over a short period of time
+      controls:
+        - CTL-013
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-TYP-161
+      context: "receives a rollover to their SMSF, but does not lodge its first ever annual return"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-DOC-005
+      context: "provides identification information that is false, misleading, vague, or cannot be verified"
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-006
+      context: has identification information that differs from the identification information listed for a payment
+      controls:
+        - CTL-002
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-004
+      context: is identified as linked to a known crime organisation
+      controls:
+        - CTL-004
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-BEH-003
+      context: is unable to provide a reasonable explanation for their source of wealth or funds
+      controls:
+        - CTL-023
+        - CTL-093
+        - CTL-171
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-007
+      context: attempts to provide a post office box for their residential address details
+      controls:
+        - CTL-003
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-201
+      context: "makes an unusual enquiry to staff about whether they report to government authorities. For example, AUSTRAC, the Australian Taxation Office or law enforcement agencies"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-202
+      context: and/or their activity is the subject of law enforcement enquiries
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-149
+      context: "appears nervous, overly defensive, or evasive when questioned"
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-PRD-130
+      context: appears coached or rehearsed when answering questions
+      controls:
+        - CTL-023
+        - CTL-164
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-TXN-642
+      context: makes unusually large and/or regular large contributions into a superannuation fund followed by rollovers of funds into a separate superannuation fund or self-managed superannuation fund (SMSF)
+      controls:
+        - CTL-046
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-347
+      context: makes unusually large and/or regular contributions that do not match their financial profile
+      controls:
+        - CTL-013
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-643
+      context: "establishes a superannuation account and consolidates balances from multiple funds, and then immediately transfers or withdraws the full amount"
+      controls:
+        - CTL-046
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-003
+      context: is linked to adverse media
+      controls:
+        - CTL-032
+        - CTL-033
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-644
+      context: "accesses their superannuation early, withdraws the maximum amount allowed and then rolls over the remaining balance into a new superannuation fund"
+      controls:
+        - CTL-046
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Fraud indicators [unverified]"
+    - ref: IND-TYP-229
+      context: whose account has unusual account activity or unauthorised requests by the member’s close relatives
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Fraud indicators [unverified]"
+    - ref: IND-PRD-149
+      context: provides documents from Commonwealth agencies in support of financial hardship claims that appear to be fraudulent or tampered with
+      controls:
+        - CTL-150
+        - CTL-052
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Fraud indicators [unverified]"
+    - ref: IND-TXN-645
+      context: provides fraudulent or altered identification documents in an attempt to gain early access to superannuation
+      controls:
+        - CTL-046
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Fraud indicators [unverified]"
+    - ref: IND-TXN-646
+      context: makes fraudulent attempts to nominate someone as a beneficiary of a death benefit to illegally gain access to superannuation
+      controls:
+        - CTL-046
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Fraud indicators [unverified]"
+    - ref: IND-TXN-647
+      context: provides fraudulent or altered medical certificates in an attempt to gain access to an insurance benefit under a superannuation fund
+      controls:
+        - CTL-046
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Fraud indicators [unverified]"
+    - ref: IND-TXN-648
+      context: submits numerous fraudulent financial hardship claims for early withdrawal of their superannuation funds
+      controls:
+        - CTL-046
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Fraud indicators [unverified]"
+    - ref: IND-TXN-649
+      context: Third parties access a customer’s superannuation accounts to change contact and payment details
+      controls:
+        - CTL-046
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Fraud indicators [unverified]"
+    - ref: IND-BEH-160
+      context: A customer or third party creates a SMSF account to be used for the purpose of receiving fraudulently accessed benefits
+      controls:
+        - CTL-074
+        - CTL-075
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Fraud indicators [unverified]"
+    - ref: IND-TXN-650
+      context: A third party impersonates a legitimate employer to access a customer’s superannuation details
+      controls:
+        - CTL-046
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Fraud indicators [unverified]"
+    - ref: IND-DOC-095
+      context: "Multiple customers use the same document certifier to certify fake documents for different customers, suggesting their involvement in a scheme"
+      controls:
+        - CTL-086
+        - CTL-085
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Fraud indicators [unverified]"
+    - ref: IND-CUS-348
+      context: "accesses members' superannuation accounts without authorisation to change contact and payment details"
+      controls:
+        - CTL-013
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Employee fraud indicators [unverified]"
+    - ref: IND-CUS-349
+      context: makes unauthorised withdrawals from members’ superannuation accounts who have reached post preservation age
+      controls:
+        - CTL-013
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Employee fraud indicators [unverified]"
+    - ref: IND-CUS-350
+      context: "Customer’s account has unusual activity, such as a member making large contributions over a short period of time inconsistent with their profile"
+      controls:
+        - CTL-013
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Tax evasion indicators [unverified]"
+    - ref: IND-TXN-651
+      context: "Employer registers fake employees in an attempt to funnel pre-tax monies into employee accounts, to lower the employer’s tax liability"
+      controls:
+        - CTL-046
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Fraud and tax crimes > Tax evasion indicators [unverified]"
+    - ref: IND-TYP-230
+      context: "attempts to access benefits under financial hardship, followed by an attempt to roll over funds into a SMSF if the request is denied, with member expressing little to no knowledge of what a SMSF is"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-TYP-141
+      context: is matched through screening against an Australian or international sanctions list
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-CUS-233
+      context: "indicates a customer displays extremist ideologies (social, political, environmental etc.)."
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"

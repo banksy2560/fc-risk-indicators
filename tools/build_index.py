@@ -4,6 +4,11 @@ Usage: build_index.py [root]
 Outputs: typology_indicator_control.csv, control_usage.csv, indicator_usage.csv, typology_control_matrix.csv, REVERSE_INDEX.md"""
 import sys, csv, pathlib, collections, yaml
 
+_script = pathlib.Path(__file__).resolve().parent
+if str(_script) not in sys.path:
+    sys.path.insert(0, str(_script))
+from catalogue_ids import sorted_catalogue_ids
+
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 out = root / "build"; out.mkdir(exist_ok=True)
 ld = lambda pat, key: [x for f in sorted(root.glob(pat)) for x in yaml.safe_load(f.read_text())[key]]
@@ -27,7 +32,7 @@ w("control_usage.csv", ["control","name","family","type","indicators","typologie
   [[c, ctls[c]["name"], ctls[c]["family"], ctls[c]["type"], len(c_ind[c]), len(c_typ[c]), ";".join(sorted(c_typ[c]))] for c in ctls])
 w("indicator_usage.csv", ["indicator","name","category","severity","typologies","typology_ids"],
   [[i, inds[i]["name"], inds[i]["category"], inds[i]["severity"], len(i_typ[i]), ";".join(sorted(i_typ[i]))] for i in inds])
-allc = sorted(ctls)
+allc = sorted_catalogue_ids(ctls)
 w("typology_control_matrix.csv", ["typology"] + allc, [[t["id"]] + [1 if c in matrix[t["id"]] else "" for c in allc] for t in typs])
 
 top_c = sorted(ctls, key=lambda c: -len(c_typ[c]))[:25]

@@ -386,6 +386,11 @@ class Checks:
 
         page.open("/about")
         self.settled("about", "about")
+        page.open("/fines")
+        self.expect("fines", "lists 15 ranked cases", page.until("document.querySelectorAll('.fn-card').length === 15"))
+        self.expect("fines", "shows the draft notice on the page", page.js("/Draft and unverified/.test(document.querySelector('.fn-page')?.innerText || '')"))
+        self.expect("fines", "states the exchange-rate method", page.js("/Reserve Bank of Australia/.test(document.querySelector('#method')?.innerText || '')"))
+        self.settled("fines", "fines")
         for path, name in (("/login", "sign in"), ("/signup", "sign up"), ("/verify", "email code"), ("/reset", "password reset")):
             page.open(path)
             self.settled(name, path[1:])
@@ -400,7 +405,7 @@ class Checks:
         page.open("/")
         self.expect("theme", "is dark until another is chosen", page.until(drawn) and page.js(tone % "< 80"))
         page.js("localStorage.setItem('fc-theme', 'light')")
-        for path, name in (("/", "home"), ("/browse#" + first["t"]["id"], "typology"), ("/product", "product"), ("/about", "about")):
+        for path, name in (("/", "home"), ("/browse#" + first["t"]["id"], "typology"), ("/product", "product"), ("/about", "about"), ("/fines", "fines")):
             page.open(path)
             page.until("document.querySelector('#stage') ? %s : true" % drawn)
             self.expect(f"light {name}", "is applied", page.js(tone % "> 200"))
@@ -418,7 +423,7 @@ def check_widths(page):
     for width in WIDTHS:
         page.send("Emulation.setDeviceMetricsOverride", width=width, height=900, deviceScaleFactor=1, mobile=False)
         for path, ready in (("/", "window.FC_READY"), ("/browse#d=fraud", "window.FC_READY"), ("/browse#ML-MULE", "window.FC_READY"), ("/browse#q=cash%20deposits", "window.FC_READY"),
-                            ("/product", "!!document.querySelector('#steps input')"), ("/about", "true"), ("/login", "true"), ("/signup", "true"), ("/account", "true"), ("/no-such-page", "true")):
+                            ("/product", "!!document.querySelector('#steps input')"), ("/about", "true"), ("/fines", "document.querySelectorAll('.fn-card').length === 15"), ("/login", "true"), ("/signup", "true"), ("/account", "true"), ("/no-such-page", "true")):
             page.open(path)
             if not page.until(ready):
                 failed.append(f"{width}px {path}: did not finish loading")

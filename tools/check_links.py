@@ -4,10 +4,11 @@
 Usage:
   python3 tools/check_links.py [root]
 
-Collects every <https://...> URL in typologies/**/*.yaml sources and requests
-each one. HTTP 404 and 410 fail the run. Timeouts, connection errors, HTTP 403,
-429 and 5xx are reported as warnings so a regulator bot-wall or a brief outage
-does not make CI flake. Other 4xx statuses fail.
+Collects every <https://...> URL in typologies/**/*.yaml sources, and every
+https URL in fines/largest.yaml, and requests each one. HTTP 404 and 410 fail
+the run. Timeouts, connection errors, HTTP 403, 429 and 5xx are reported as
+warnings so a regulator bot-wall or a brief outage does not make CI flake.
+Other 4xx statuses fail.
 
 Needs only the Python standard library.
 """
@@ -37,6 +38,10 @@ def collect(root):
         text = path.read_text(encoding="utf-8")
         for url in URL_RE.findall(text):
             found.setdefault(url, []).append(str(path.relative_to(root)))
+    fines = pathlib.Path(root) / "fines" / "largest.yaml"
+    if fines.exists():
+        for url in re.findall(r"https://[^\s\"']+", fines.read_text(encoding="utf-8")):
+            found.setdefault(url.rstrip(".,)"), []).append("fines/largest.yaml")
     return found
 
 
@@ -100,7 +105,7 @@ def main(argv):
             continue
         ok += 1
 
-    print(f"checked {len(sources)} typology source URLs: {ok} ok, {len(warnings)} warnings, {len(failures)} dead")
+    print(f"checked {len(sources)} source URLs: {ok} ok, {len(warnings)} warnings, {len(failures)} dead")
     for line in warnings:
         print(line)
     for line in failures:

@@ -1,0 +1,446 @@
+# Draft, unverified. Largest financial-crime resolutions, ranked by AUD.
+# Figures come from the cited primary releases. See methodology on /fines.
+status: draft
+provenance: ai_drafted
+methodology:
+  scope: >
+    AML/CTF failures, sanctions breaches, bribery and corruption, and fraud or
+    market-misconduct penalties against financial institutions or firms for
+    financial crime. Pure consumer-protection, antitrust, tax-settlement-only
+    and mortgage or RMBS civil settlements are out of scope.
+  amount_rule: >
+    One case is one coordinated resolution. The ranking amount is the net total
+    after credits between agencies, not the sum of headline penalties that
+    satisfy one another. Where a release says "more than" or "approximately",
+    the ranking uses that stated figure and the qualifier is shown.
+  fx_rule: >
+    AUD equals the original-currency ranking amount divided by the RBA daily
+    rate "A$1 = foreign currency" on the announcement date. If that date is not
+    an RBA business day, the previous RBA business day is used. USD rates are
+    WM/Reuters via the RBA. Rank by the AUD figure, unrounded.
+  fx_source: Reserve Bank of Australia
+  fx_source_url: https://www.rba.gov.au/statistics/historical-data.html
+  fx_tables:
+    - https://www.rba.gov.au/statistics/tables/xls-hist/2010-2013.xls
+    - https://www.rba.gov.au/statistics/tables/xls-hist/2014-2017.xls
+    - https://www.rba.gov.au/statistics/tables/xls-hist/2018-2022.xls
+    - https://www.rba.gov.au/statistics/tables/csv/f11.1-data.csv
+  retrieved: "2027-01-01"
+cases:
+  - rank: 1
+    id: bnp-paribas-2014
+    entity: BNP Paribas
+    country: France
+    regulators: [US DOJ, OFAC, Federal Reserve, NYDFS, Manhattan DA]
+    year: 2014
+    announced: "2014-06-30"
+    crime_type: Sanctions
+    ranking_amount: 8973600000
+    ranking_currency: USD
+    ranking_qualifier: exact
+    original_display: US$8.9736 billion
+    amount_aud: 9526114649.68
+    fx_rate: 0.9420
+    fx_pair: A$1=USD
+    fx_date: "2014-06-30"
+    components:
+      - DOJ plea agreement total financial penalties of $8.9736 billion, including forfeiture of $8.8336 billion and a fine of $140 million.
+      - Federal Reserve civil monetary penalty of $508 million, credited against the criminal forfeiture.
+      - NYDFS monetary penalty of $2.2434 billion, credited against the criminal forfeiture.
+      - OFAC fine of $963 million, satisfied by payments to the Department of Justice.
+    summary: BNP Paribas processed more than $8.8 billion through the US financial system for Sudanese, Iranian and Cuban sanctioned entities, including by stripping payment messages.
+    typology: SANC-STRIPPING
+    sources:
+      - title: US DOJ, BNP Paribas agrees to plead guilty and to pay $8.9 billion
+        url: https://www.justice.gov/archives/opa/pr/bnp-paribas-agrees-plead-guilty-and-pay-89-billion-illegally-processing-financial
+  - rank: 2
+    id: binance-2023
+    entity: Binance
+    country: Cayman Islands
+    regulators: [US DOJ, FinCEN, OFAC, CFTC]
+    year: 2023
+    announced: "2023-11-21"
+    crime_type: AML and sanctions
+    ranking_amount: 4316126163
+    ranking_currency: USD
+    ranking_qualifier: exact
+    original_display: US$4,316,126,163
+    amount_aud: 6562454254.22
+    fx_rate: 0.6577
+    fx_pair: A$1=USD
+    fx_date: "2023-11-21"
+    components:
+      - DOJ forfeiture of $2,510,650,588 and criminal fine of $1,805,475,575, total $4,316,126,163. DOJ credited about $1.8 billion toward the CFTC, FinCEN and OFAC resolutions.
+      - FinCEN civil money penalty of $3.4 billion, of which $2.47 billion was credited for payments to DOJ and the CFTC, $150 million was suspended, and $780 million was payable to Treasury.
+      - OFAC settlement of $968,618,825, of which $898,618,825 was satisfied by the DOJ payment.
+      - FinCEN consent order states Binance agreed to pay approximately $4.316 billion to resolve the DOJ, FinCEN, OFAC and CFTC investigations, including the FinCEN penalty.
+    summary: Binance pleaded guilty to anti-money-laundering, unlicensed money-transmitting and sanctions violations after serving US users without an effective AML program and matching trades with users in sanctioned jurisdictions.
+    typology: SANC-CRYPTO
+    sources:
+      - title: US DOJ, Binance and CEO plead guilty in $4B resolution
+        url: https://www.justice.gov/archives/opa/pr/binance-and-ceo-plead-guilty-federal-charges-4b-resolution
+      - title: FinCEN consent order 2023-04, Binance
+        url: https://www.fincen.gov/system/files/enforcement_action/2023-11-21/FinCEN_Consent_Order_2023-04_FINAL508.pdf
+      - title: US Treasury, Binance AML and sanctions settlements
+        url: https://home.treasury.gov/news/press-releases/jy1925
+  - rank: 3
+    id: airbus-2020
+    entity: Airbus SE
+    country: France
+    regulators: [US DOJ, US Department of State, French PNF, UK SFO]
+    year: 2020
+    announced: "2020-01-31"
+    crime_type: Bribery
+    ranking_amount: 3900000000
+    ranking_currency: USD
+    ranking_qualifier: more_than
+    original_display: more than US$3.9 billion
+    amount_aud: 5800118976.80
+    fx_rate: 0.6724
+    fx_pair: A$1=USD
+    fx_date: "2020-01-31"
+    components:
+      - DOJ stated combined penalties of more than $3.9 billion with authorities in the United States, France and the United Kingdom.
+      - US payment of $527 million for FCPA and ITAR violations, plus €50 million civil forfeiture, with a credit for part of the French payment.
+      - US Department of State penalty of $10 million, of which DOJ credited $5 million.
+      - French PNF payment of more than €2 billion, and UK SFO payment of approximately €990 million equivalent, as stated by DOJ.
+    summary: Airbus used third-party business partners to bribe government officials and airline executives to win aircraft business, and violated US arms-export rules.
+    typology: BC-FBRIBE
+    sources:
+      - title: US DOJ, Airbus agrees to pay over $3.9 billion in global penalties
+        url: https://www.justice.gov/archives/opa/pr/airbus-agrees-pay-over-39-billion-global-penalties-resolve-foreign-bribery-and-itar-case
+  - rank: 4
+    id: td-bank-2024
+    entity: TD Bank
+    country: Canada
+    regulators: [US DOJ, FinCEN, OCC, Federal Reserve]
+    year: 2024
+    announced: "2024-10-10"
+    crime_type: AML
+    ranking_amount: 3093945780.40
+    ranking_currency: USD
+    ranking_qualifier: exact
+    original_display: US$3,093,945,780.40
+    amount_aud: 4591105179.40
+    fx_rate: 0.6739
+    fx_pair: A$1=USD
+    fx_date: "2024-10-10"
+    components:
+      - DOJ forfeiture of $452,432,302.00 and criminal fine of $1,434,513,478.40, total $1,886,945,780.40. DOJ credited $123.5 million of the forfeiture toward the Federal Reserve resolution.
+      - FinCEN civil money penalty of $1.3 billion, credited $543 million for payments to DOJ and the OCC, with $757 million payable to Treasury.
+      - OCC civil money penalty of $450 million.
+      - Federal Reserve civil money penalty of $123.5 million, credited by DOJ. The Federal Reserve stated the agencies' penalties total approximately $3.09 billion.
+    summary: TD Bank pleaded guilty to Bank Secrecy Act and money-laundering conspiracy charges after failing for years to monitor transactions that moved hundreds of millions of dollars for criminal networks.
+    typology: XC-INSTITUTIONAL
+    sources:
+      - title: US DOJ, TD Bank pleads guilty in $1.8B resolution
+        url: https://www.justice.gov/archives/opa/pr/td-bank-pleads-guilty-bank-secrecy-act-and-money-laundering-conspiracy-violations-18b
+      - title: FinCEN consent order 2024-02, TD Bank
+        url: https://www.fincen.gov/system/files/enforcement_action/2024-10-10/FinCEN-TD-Bank-Consent-Order-508FINAL.pdf
+      - title: OCC news release 2024-116, TD Bank
+        url: https://www.occ.gov/news-issuances/news-releases/2024/nr-occ-2024-116.html
+      - title: Federal Reserve, TD Bank AML fine
+        url: https://www.federalreserve.gov/newsevents/pressreleases/enforcement20241010a.htm
+  - rank: 5
+    id: goldman-sachs-2020
+    entity: Goldman Sachs
+    country: United States
+    regulators: [US DOJ, SEC, Federal Reserve, NYDFS, UK FCA, UK PRA, Singapore authorities]
+    year: 2020
+    announced: "2020-10-22"
+    crime_type: Bribery
+    ranking_amount: 2900000000
+    ranking_currency: USD
+    ranking_qualifier: more_than
+    original_display: more than US$2.9 billion
+    amount_aud: 4088537995.21
+    fx_rate: 0.7093
+    fx_pair: A$1=USD
+    fx_date: "2020-10-22"
+    components:
+      - DOJ stated Goldman Sachs would pay more than $2.9 billion in a coordinated resolution, and would credit over $1.6 billion in payments to other authorities.
+      - SEC disgorgement of $606.3 million, satisfied by amounts paid to Malaysia and 1MDB, and a $400 million civil penalty.
+      - Federal Reserve fine of $154 million. The Federal Reserve stated penalties and disgorgement announced by all agencies total approximately $2.9 billion.
+    summary: Goldman Sachs admitted conspiring to violate the FCPA by paying bribes to Malaysian and Abu Dhabi officials to win 1MDB bond business.
+    typology: BC-FBRIBE
+    sources:
+      - title: US DOJ, Goldman Sachs charged in foreign bribery case
+        url: https://www.justice.gov/archives/opa/pr/goldman-sachs-charged-foreign-bribery-case-and-agrees-pay-over-29-billion
+      - title: SEC, Goldman Sachs FCPA charges
+        url: https://www.sec.gov/newsroom/press-releases/2020-265
+      - title: Federal Reserve, Goldman Sachs 1MDB fine
+        url: https://www.federalreserve.gov/newsevents/pressreleases/enforcement20201022a.htm
+  - rank: 6
+    id: deutsche-bank-libor-2015
+    entity: Deutsche Bank
+    country: Germany
+    regulators: [US DOJ, CFTC, NYDFS, UK FCA]
+    year: 2015
+    announced: "2015-04-23"
+    crime_type: Market misconduct
+    ranking_amount: 2519000000
+    ranking_currency: USD
+    ranking_qualifier: approximately
+    original_display: approximately US$2.519 billion
+    amount_aud: 3251161590.09
+    fx_rate: 0.7748
+    fx_pair: A$1=USD
+    fx_date: "2015-04-23"
+    components:
+      - DOJ criminal penalties of $775 million, including a $150 million fine and a $625 million penalty.
+      - CFTC $800 million, NYDFS $600 million and UK FCA $344 million, which DOJ described as approximately $1.744 billion.
+      - DOJ stated the total penalties were approximately $2.519 billion.
+    summary: Deutsche Bank and a London subsidiary admitted manipulating LIBOR and related benchmark rates to benefit trading positions and to mislead counterparties.
+    typology: OP-MKTABUSE
+    sources:
+      - title: US DOJ, Deutsche Bank LIBOR resolution
+        url: https://www.justice.gov/archives/opa/pr/deutsche-banks-london-subsidiary-agrees-plead-guilty-connection-long-running-manipulation
+  - rank: 7
+    id: danske-bank-2022
+    entity: Danske Bank
+    country: Denmark
+    regulators: [US DOJ, SEC, Danish authorities]
+    year: 2022
+    announced: "2022-12-13"
+    crime_type: Fraud and AML
+    ranking_amount: 2059979050
+    ranking_currency: USD
+    ranking_qualifier: exact
+    original_display: US$2,059,979,050
+    amount_aud: 3049561880.09
+    fx_rate: 0.6755
+    fx_pair: A$1=USD
+    fx_date: "2022-12-13"
+    components:
+      - DOJ criminal forfeiture of $2.059 billion. The plea agreement states the money judgment as $2,059,979,050.
+      - DOJ credited payments to the SEC and Danish authorities against that forfeiture, including an SEC civil penalty of $178.6 million and a Danish credit of $672,316,404 stated in the plea agreement.
+    summary: Danske Bank pleaded guilty to defrauding US banks about the anti-money-laundering controls and customers of its Estonian branch, including non-resident customers in Russia.
+    typology: ML-CORRBANK
+    sources:
+      - title: US DOJ, Danske Bank pleads guilty to fraud on US banks
+        url: https://www.justice.gov/archives/opa/pr/danske-bank-pleads-guilty-fraud-us-banks-multi-billion-dollar-scheme-access-us-financial
+      - title: Danske Bank plea agreement
+        url: https://www.justice.gov/d9/press-releases/attachments/2022/12/13/danske_plea_508_compliant_0.pdf
+  - rank: 8
+    id: jpmorgan-madoff-2014
+    entity: JPMorgan Chase
+    country: United States
+    regulators: [US DOJ SDNY, OCC, FinCEN]
+    year: 2014
+    announced: "2014-01-07"
+    crime_type: AML and fraud
+    ranking_amount: 2050000000
+    ranking_currency: USD
+    ranking_qualifier: exact
+    original_display: US$2.05 billion
+    amount_aud: 2298206278.03
+    fx_rate: 0.8920
+    fx_pair: A$1=USD
+    fx_date: "2014-01-07"
+    components:
+      - SDNY civil forfeiture of $1.7 billion, intended for Madoff victims.
+      - OCC civil money penalty of $350 million.
+      - FinCEN civil money penalty of $461 million, deemed satisfied by the forfeiture to SDNY.
+      - FinCEN stated the combined collection amount was $2.05 billion.
+    summary: JPMorgan failed to maintain an adequate anti-money-laundering program and did not file US suspicious-activity reports on Bernard Madoff's accounts despite warning signs of fraud.
+    typology: FR-PONZ
+    sources:
+      - title: FinCEN, JPMorgan Madoff BSA penalty
+        url: https://www.fincen.gov/news/news-releases/jpmorgan-admits-violation-bank-secrecy-act-failed-madoff-oversight-fined-461
+      - title: OCC news release 2014-1, JPMorgan BSA penalty
+        url: https://www.occ.gov/news-issuances/news-releases/2014/nr-occ-2014-1.html
+  - rank: 9
+    id: glencore-2022
+    entity: Glencore
+    country: Switzerland
+    regulators: [US DOJ, CFTC, UK SFO, Brazilian authorities]
+    year: 2022
+    announced: "2022-05-24"
+    crime_type: Bribery and market misconduct
+    ranking_amount: 1519893890
+    ranking_currency: USD
+    ranking_qualifier: exact
+    original_display: US$1,519,893,890
+    amount_aud: 2145833530.99
+    fx_rate: 0.7083
+    fx_pair: A$1=USD
+    fx_date: "2022-05-24"
+    components:
+      - DOJ FCPA plea of Glencore International AG, criminal fine of $428,521,173 and forfeiture and disgorgement of $272,185,792, with credit of nearly $256 million for parallel payments.
+      - DOJ market-manipulation plea of Glencore Ltd, criminal fine of $341,221,682 and forfeiture of $144,417,203, with credit of over $242 million for CFTC payments.
+      - CFTC monetary sanction of $1,186,345,850, offset by up to $852,797,810 for payments under the criminal resolutions, leaving $333,548,040 not covered by that offset.
+      - Ranking amount is the DOJ criminal totals plus the CFTC amount remaining after the maximum stated offset. UK and Brazilian payments that DOJ credited are not added again.
+    summary: Glencore entities pleaded guilty to foreign bribery and to manipulating fuel-oil price benchmarks, and the CFTC imposed a coordinated penalty for manipulation and corruption in oil markets.
+    typology: BC-FBRIBE
+    sources:
+      - title: US DOJ, Glencore guilty pleas for bribery and market manipulation
+        url: https://www.justice.gov/archives/opa/pr/glencore-entered-guilty-pleas-foreign-bribery-and-market-manipulation-schemes
+      - title: CFTC, Glencore $1.186 billion order
+        url: https://www.cftc.gov/PressRoom/PressReleases/8534-22
+      - title: CFTC Glencore order
+        url: https://www.cftc.gov/media/7291/enfglencoreorder052422/download
+  - rank: 10
+    id: commerzbank-2015
+    entity: Commerzbank
+    country: Germany
+    regulators: [US DOJ, OFAC, Federal Reserve, NYDFS, Manhattan DA]
+    year: 2015
+    announced: "2015-03-12"
+    crime_type: Sanctions and AML
+    ranking_amount: 1450000000
+    ranking_currency: USD
+    ranking_qualifier: exact
+    original_display: US$1.45 billion
+    amount_aud: 1906891109.94
+    fx_rate: 0.7604
+    fx_pair: A$1=USD
+    fx_date: "2015-03-12"
+    components:
+      - DOJ forfeiture of $563 million and fine of $79 million.
+      - Federal Reserve civil monetary penalty of $200 million.
+      - NYDFS monetary penalty of $610 million.
+      - OFAC fine of $258.6 million, satisfied by payments to the Department of Justice.
+      - DOJ stated that, in total, Commerzbank would pay $1.45 billion in penalties.
+    summary: Commerzbank moved $263 million through the US financial system for Iranian and Sudanese sanctioned entities and failed Bank Secrecy Act duties at its New York branch.
+    typology: SANC-STRIPPING
+    sources:
+      - title: US DOJ, Commerzbank sanctions and Bank Secrecy Act resolution
+        url: https://www.justice.gov/archives/opa/pr/commerzbank-ag-admits-sanctions-and-bank-secrecy-violations-agrees-forfeit-563-million-and
+  - rank: 11
+    id: societe-generale-cuba-2018
+    entity: Société Générale
+    country: France
+    regulators: [US DOJ SDNY, OFAC, Federal Reserve, NYDFS, Manhattan DA]
+    year: 2018
+    announced: "2018-11-19"
+    crime_type: Sanctions
+    ranking_amount: 1340165000
+    ranking_currency: USD
+    ranking_qualifier: exact
+    original_display: US$1,340,165,000
+    amount_aud: 1833832785.99
+    fx_rate: 0.7308
+    fx_pair: A$1=USD
+    fx_date: "2018-11-19"
+    components:
+      - SDNY stated total penalties of $1,340,165,000 to federal and state prosecutors and regulators.
+      - Civil forfeiture of $717,200,000 to the United States.
+      - Additional penalties of $622,965,000, comprising $162,800,000 to the Manhattan DA, $53,900,000 to OFAC, $81,265,000 to the Federal Reserve and $325,000,000 to NYDFS.
+    summary: Société Générale processed billions of dollars of Cuba-related payments through the US financial system and concealed the Cuban connection in payment messages.
+    typology: SANC-STRIPPING
+    sources:
+      - title: US DOJ SDNY, Société Générale Cuba sanctions resolution
+        url: https://www.justice.gov/usao-sdny/pr/manhattan-us-attorney-announces-criminal-charges-against-soci-t-g-n-rale-sa-violations
+  - rank: 12
+    id: hsbc-2012
+    entity: HSBC
+    country: United Kingdom
+    regulators: [US DOJ, OCC, Federal Reserve, FinCEN, OFAC, Manhattan DA]
+    year: 2012
+    announced: "2012-12-11"
+    crime_type: AML and sanctions
+    ranking_amount: 1921000000
+    ranking_currency: USD
+    ranking_qualifier: exact
+    original_display: US$1.921 billion
+    amount_aud: 1832665521.85
+    fx_rate: 1.0482
+    fx_pair: A$1=USD
+    fx_date: "2012-12-11"
+    components:
+      - DOJ forfeiture of $1.256 billion.
+      - Civil penalties of $665 million, comprising $500 million to the OCC and $165 million to the Federal Reserve.
+      - FinCEN civil penalty of $500 million, satisfied by the OCC penalty.
+      - OFAC settlement of $375 million, satisfied by the forfeiture to the Department of Justice.
+    summary: HSBC failed to monitor correspondent activity from Mexico through which at least $881 million in drug proceeds moved, and processed sanctioned-country payments with identifying details removed.
+    typology: ML-CORRBANK
+    sources:
+      - title: US DOJ, HSBC AML and sanctions deferred prosecution agreement
+        url: https://www.justice.gov/archives/opa/pr/hsbc-holdings-plc-and-hsbc-bank-usa-na-admit-anti-money-laundering-and-sanctions-violations
+  - rank: 13
+    id: unicredit-2019
+    entity: UniCredit
+    country: Italy
+    regulators: [US DOJ, OFAC, Federal Reserve, NYDFS, Manhattan DA]
+    year: 2019
+    announced: "2019-04-15"
+    crime_type: Sanctions
+    ranking_amount: 1300000000
+    ranking_currency: USD
+    ranking_qualifier: approximately
+    original_display: approximately US$1.3 billion
+    amount_aud: 1813616071.43
+    fx_rate: 0.7168
+    fx_pair: A$1=USD
+    fx_date: "2019-04-15"
+    components:
+      - UniCredit Bank AG forfeiture of $316,545,816 and fine of $468,350,000.
+      - UniCredit Bank Austria forfeiture of $20 million.
+      - Manhattan DA payment of $316,545,816 by UniCredit Bank AG.
+      - OFAC $611,023,421, satisfied in part by payments to DOJ and the Federal Reserve; Federal Reserve $157,770,000; NYDFS $405 million. DOJ described these additional penalties as approximately $660 million.
+      - DOJ stated UniCredit Group banks would pay total financial penalties of approximately $1.3 billion.
+    summary: UniCredit Bank AG processed payments for sanctioned Iranian entities, including a weapons-proliferation designee, using cover payments and other methods that hid the sanctioned parties.
+    typology: SANC-STRIPPING
+    sources:
+      - title: US DOJ, UniCredit Bank AG guilty plea for Iranian sanctions violations
+        url: https://www.justice.gov/archives/opa/pr/unicredit-bank-ag-agrees-plead-guilty-illegally-processing-transactions-violation-iranian
+  - rank: 14
+    id: societe-generale-libya-libor-2018
+    entity: Société Générale
+    country: France
+    regulators: [US DOJ, CFTC, French PNF]
+    year: 2018
+    announced: "2018-06-04"
+    crime_type: Bribery and market misconduct
+    ranking_amount: 1335000000
+    ranking_currency: USD
+    ranking_qualifier: more_than
+    original_display: more than US$1.335 billion
+    amount_aud: 1753118844.39
+    fx_rate: 0.7615
+    fx_pair: A$1=USD
+    fx_date: "2018-06-04"
+    components:
+      - DOJ stated a combined criminal penalty of more than $860 million with US and French authorities, including $585 million for the Libya bribery scheme and $275 million for LIBOR.
+      - DOJ credited $292,776,444 payable to the French PNF.
+      - CFTC civil monetary penalty of $475 million for LIBOR and Euribor misconduct. DOJ stated that, together with the CFTC amount, total penalties exceeded $1 billion.
+      - Ranking uses more than $860 million plus the $475 million CFTC penalty, stated as more than $1.335 billion.
+    summary: Société Générale paid bribes through a Libyan intermediary to win investments from Libyan state institutions, and submitted false LIBOR and Euribor rates.
+    typology: BC-FBRIBE
+    sources:
+      - title: US DOJ, Société Générale Libya bribery and LIBOR resolution
+        url: https://www.justice.gov/archives/opa/pr/soci-t-g-n-rale-sa-agrees-pay-860-million-criminal-penalties-bribing-gaddafi-era-libyan
+      - title: CFTC, Société Générale $475 million LIBOR order
+        url: https://www.cftc.gov/PressRoom/PressReleases/7736-18
+  - rank: 15
+    id: bank-of-america-2026
+    entity: Bank of America
+    country: United States
+    regulators: [FinCEN, OCC, OFAC]
+    year: 2026
+    announced: "2026-10-13"
+    crime_type: AML and sanctions
+    ranking_amount: 1210000000
+    ranking_currency: USD
+    ranking_qualifier: more_than
+    original_display: more than US$1.21 billion
+    amount_aud: 1738255997.70
+    fx_rate: 0.6961
+    fx_pair: A$1=USD
+    fx_date: "2026-10-13"
+    components:
+      - FinCEN civil penalty of $1.2 billion. The OCC stated that FinCEN's $1.2 billion fine credits the OCC's $750 million penalty.
+      - OCC civil money penalty of $750 million.
+      - OFAC settlement of $11.6 million.
+      - US Treasury stated the actions imposed more than $1.21 billion in penalties.
+    summary: Bank of America failed to maintain an effective AML program and did not timely report more than $5 billion in suspicious transactions, including activity tied to Chinese money-laundering networks and the southwest border.
+    typology: ML-CORRBANK
+    sources:
+      - title: US Treasury, Bank of America AML and sanctions enforcement
+        url: https://home.treasury.gov/news/press-releases/sb0657
+      - title: FinCEN, $1.2 billion penalty against Bank of America
+        url: https://www.fincen.gov/news/news-releases/fincen-assesses-12-billion-penalty-against-bank-america/
+      - title: OCC news release 2026-89, Bank of America
+        url: https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-89.html
+      - title: OFAC enforcement release, Bank of America
+        url: https://ofac.treasury.gov/system/files/2026-10/20261013_bank_of_america.pdf

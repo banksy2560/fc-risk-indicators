@@ -216,6 +216,66 @@ def build_questionnaire(vocab, problems):
             'questions': questions, 'profiles': profiles}
 
 
+def money(n, currency):
+    n = float(n)
+    if currency == 'AUD':
+        return 'A$' + format(n, ',.2f')
+    if currency == 'USD':
+        return 'US$' + format(n, ',.2f')
+    return currency + ' ' + format(n, ',.2f')
+
+
+def render_fines(typ, problems):
+    path = os.path.join(ROOT, 'fines', 'largest.yaml')
+    if not os.path.exists(path):
+        problems.append('fines/largest.yaml not found')
+        return ''
+    doc = yaml.safe_load(open(path, encoding='utf-8')) or {}
+    method = doc.get('methodology') or {}
+    cases = doc.get('cases') or []
+    top = max((float(c.get('amount_aud') or 0) for c in cases), default=1) or 1
+    esc = lambda t: html.escape(str(t), quote=True)
+    rows = []
+    for c in cases:
+        aud = float(c['amount_aud'])
+        pct = max(4, round(100 * aud / top))
+        tid = c.get('typology')
+        typ_link = ''
+        if tid:
+            if tid not in typ:
+                problems.append('fines %s links unknown typology %s' % (c.get('id'), tid))
+            else:
+                typ_link = '<p class="fn-typ"><a href="/browse#%s">Related typology: %s</a></p>' % (esc(tid), esc(norm(typ[tid]['name'])))
+        comps = ''.join('<li>%s</li>' % esc(x) for x in c.get('components') or [])
+        srcs = ''.join('<li><a href="%s">%s</a></li>' % (esc(s['url']), esc(s['title'])) for s in c.get('sources') or [])
+        rows.append(
+            '<article class="fn-card" id="%s">'
+            '<header class="fn-top"><p class="fn-rank">%s</p><div><h2>%s</h2>'
+            '<p class="fn-meta">%s · %s · %s</p></div>'
+            '<p class="fn-aud">%s</p></header>'
+            '<div class="fn-bar" role="img" aria-label="Relative size, %s of the largest AUD amount">'
+            '<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="%s" height="8" rx="1"/></svg></div>'
+            '<p class="fn-orig">%s · announced %s · rate %s on %s</p>'
+            '<p>%s</p>%s'
+            '<details><summary>Components and sources</summary><ul>%s</ul><ul class="fn-src">%s</ul></details>'
+            '</article>' % (
+                esc(c['id']), esc(c['rank']), esc(c['entity']),
+                esc(c['country']), esc(', '.join(c.get('regulators') or [])), esc(c['crime_type']),
+                esc(money(aud, 'AUD')), pct, pct,
+                esc(c['original_display']), esc(c['announced']), esc(c['fx_rate']), esc(c['fx_date']),
+                esc(c['summary']), typ_link, comps, srcs))
+    tables = ', '.join('<a href="%s">%s</a>' % (esc(u), esc(u.rsplit('/', 1)[-1])) for u in method.get('fx_tables') or [])
+    return (
+        '<div class="notice"><p><strong>Draft and unverified.</strong> These figures were compiled from the linked primary releases and have not been reviewed by a person. Check each source before relying on an amount.</p></div>'
+        '<section class="fn-method" id="method" aria-labelledby="method-h"><h2 id="method-h">How the ranking was made</h2>'
+        '<p>%s</p><p>%s</p><p>%s</p>'
+        '<p>Exchange rates: %s, <a href="%s">historical exchange rates</a>, retrieved %s. Daily files used: %s.</p></section>'
+        '<div class="fn-list">%s</div>' % (
+            esc(method.get('scope', '')), esc(method.get('amount_rule', '')), esc(method.get('fx_rule', '')),
+            esc(method.get('fx_source', '')), esc(method.get('fx_source_url', '')), esc(method.get('retrieved', '')),
+            tables, ''.join(rows)))
+
+
 def main():
     ctl = load('controls/*.yaml', 'controls')
     ind = load('indicators/*.yaml', 'indicators')
@@ -376,6 +436,8 @@ def main():
         open(os.path.join(SITE, 'assets', hashed_name(name)), 'wb').write(raw)
         amap[name] = '/assets/' + hashed_name(name)
 
+    fines_html = render_fines(typ, problems)
+
     # ---- pages
     layout = open(os.path.join(SRC, 'layout.html'), encoding='utf-8').read()
     # Every figure on a page is counted here, so the pages cannot fall behind the catalogue.
@@ -410,7 +472,7 @@ def main():
                 '{{HEAD}}': tags('head', '<script src="{{ASSET:%s}}"></script>\n'),
                 '{{STYLES}}': tags('styles', '\n<link rel="stylesheet" href="{{ASSET:%s}}">'),
                 '{{SCRIPTS}}': tags('scripts', '<script defer src="{{ASSET:%s}}"></script>\n'),
-                '{{DVER}}': dver, '{{BODY}}': raw[m.end():], '{{FLOW_APP}}': partial('flow-app.html'), '{{TYP_LIST}}': partial('typology-list.html'), '{{GATE}}': partial('gate.html'), '{{H1}}': meta.get('h1', ''), **figures}
+                '{{DVER}}': dver, '{{BODY}}': raw[m.end():], '{{FLOW_APP}}': partial('flow-app.html'), '{{TYP_LIST}}': partial('typology-list.html'), '{{GATE}}': partial('gate.html'), '{{FINES}}': fines_html, '{{H1}}': meta.get('h1', ''), **figures}
         for _ in range(2):
             for k, v in vals.items():
                 page = page.replace(k, v)
@@ -428,6 +490,7 @@ def main():
         '  <url><loc>%s/browse</loc></url>' % BASE_URL,
         '  <url><loc>%s/product</loc></url>' % BASE_URL,
         '  <url><loc>%s/about</loc></url>' % BASE_URL,
+        '  <url><loc>%s/fines</loc></url>' % BASE_URL,
         '</urlset>',
         '',
     ]

@@ -1,0 +1,1 @@
+{"id":"IND-DOC-081","n":"Provides an identification document that cannot be authenticated","ds":"provides an identification document that cannot be authenticated","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["document_review"],"cat":"document"}

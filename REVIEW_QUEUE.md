@@ -84,6 +84,15 @@ Maker/checker pending for the new typology OP-FUELSMUG, 7 new indicators (IND-BE
 - AIC T&I 718 was not retrieved. Do not add its value bands until the paper is read.
 - IND-BEH-138 uses a student-departure pattern from the AUSTRAC 2024 guide. Confirm it is not already covered by IND-BEH-020.
 
+## Added 2027-01-01: AUSTRAC / Fintel Alliance extract (AI-drafted, unverified)
+Maker/checker pending for TX-PHOENIX and 1,476 new draft indicators. Mapping decisions are in `ingest/austrac-fintel-map.json`. See [CHANGELOG.md](CHANGELOG.md).
+- New indicators use `severity: medium` because the source lists do not rate signal strength.
+- Controls on new links are existing catalogue controls chosen by indicator category, or reused from an earlier link of the same indicator. Confirm or replace.
+- Phrase and cluster merges are AI judgements. Split any merge that joined distinct patterns.
+- 65 AFI rows were skipped (demographics, definitions, fragments, SMR grounds, control advice). Restore any that a reviewer treats as a red flag.
+- TX-PHOENIX overlaps TX-PAYROLL on labour-hire and successor-company patterns. Confirm it should stay separate.
+- Conveyancer poster rows were mapped to ML-REALESTATE. TCSP poster rows were mapped to ML-TCSP.
+
 ## Data quality
 - Singleton indicators kept original wording and some generic default `detection_type` / `data_sources` / `false_positive_notes`.
 - All citations are unverified (see README).

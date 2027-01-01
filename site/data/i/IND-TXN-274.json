@@ -1,0 +1,1 @@
+{"id":"IND-TXN-274","n":"IP address is linked to a high risk scam location.","ds":"IP address is linked to a high risk scam location.","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

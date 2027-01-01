@@ -1,0 +1,1 @@
+{"id":"IND-TXN-220","n":"Cash deposits at ATMs with low levels of surveillance.","ds":"Cash deposits at ATMs with low levels of surveillance.","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

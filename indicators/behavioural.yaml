@@ -45,63 +45,372 @@ indicators:
   updated_in: 2026-12-27-ingest
 - id: IND-BEH-002
   name: Refusal or delay in answering due diligence requests
-  description: Customer or counterparty delays, refuses or gives incomplete or evasive responses to KYC,
-    refresh or request-for-information enquiries.
+  description: "Customer or counterparty delays, refuses or gives incomplete or evasive responses to KYC, refresh or request-for-information enquiries."
   category: behavioural
   severity: high
   detection_type:
-  - kyc_review
-  - customer_behaviour
-  - investigator_judgement
+    - kyc_review
+    - customer_behaviour
+    - investigator_judgement
   data_sources:
-  - kyc_file
-  - rfi_logs
-  - case_notes
-  false_positive_notes: Genuine administrative delay or language barriers can look similar; check for
-    repeat patterns.
+    - kyc_file
+    - rfi_logs
+    - case_notes
+  false_positive_notes: Genuine administrative delay or language barriers can look similar; check for repeat patterns.
   status: draft
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC / Fintel Alliance
+      source_type: fiu
+      publication: Preventing the criminal abuse of digital currencies
+      url: "https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf"
+      published: 2022-04
+      retrieved: 2027-01-01
+      excerpt: Customer is reluctant or declines to provide identification or personal information.
+      extraction_confidence: unassessed
+      reference: p. 13 – Behavioural Indicators
+      citation_status: unverified
+      afi_id: AFI-0157
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators"
+      url: "https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: reluctant to provide ID or KYC info
+      extraction_confidence: unassessed
+      reference: "p. 3 – Customer risk increases when:"
+      citation_status: unverified
+      afi_id: AFI-0534
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the banking sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: refuses or is reluctant to provide identification information or documents
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-0619
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the bullion sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: refuses or is reluctant to provide identification information or documents
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-0806
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the on-course bookmaker sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: refuses and/or is reluctant to provide identification information or documents
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-0857
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the financial planners sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector"
+      published: 2026-09
+      retrieved: 2027-01-01
+      excerpt: refuses or is reluctant to provide identification information or documents
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-0884
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for non-bank lenders and financiers
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: refuses or is reluctant to provide identification information or documents
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-1009
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the pubs and clubs sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector"
+      published: 2026-09
+      retrieved: 2027-01-01
+      excerpt: "is reluctant to provide ID, and asks staff to refer to information or ID previously provided/on-file"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-1174
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the securities and derivatives sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: refuses and/or is reluctant to provide identification information or documents
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-1357
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for virtual asset service providers
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: refuses or is reluctant to provide identification information or documents
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-1448
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products"
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: is reluctant to provide identity information or details about their money
+      extraction_confidence: unassessed
+      reference: "Section: Delivery channel risk > Delivery channel suspicious indicators"
+      citation_status: unverified
+      afi_id: AFI-1730
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the casino sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: "is reluctant to provide identification information or documents, or asks staff to refer to information or ID previously provided or on-file"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-2074
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Financial crime red flags: a guide for financial planners (poster)"
+      url: "https://www.austrac.gov.au/sites/default/files/2019-06/financial-planners-guide-poster-WEB-f_0.pdf"
+      published: 2019-06
+      retrieved: 2027-01-01
+      excerpt: Customer is reluctant to provide identification or behaves nervously
+      extraction_confidence: unassessed
+      reference: p. 1 – 1 Client/planner relationship established
+      citation_status: unverified
+      afi_id: AFI-2147
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: ML/TF risk indicators for real estate (poster)
+      url: "https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Real_estate.pdf"
+      published: 2026-06
+      retrieved: 2027-01-01
+      excerpt: reluctant to provide identification or ownership details?
+      extraction_confidence: unassessed
+      reference: "p. 1 – Have you noticed a customer who is:"
+      citation_status: unverified
+      afi_id: AFI-2205
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  taxonomy_nodes:
+    - cyber_enabled/CY-UNHOSTED
+    - money_laundering/ML-REALESTATE
+    - cross_cutting/XC-ONBOARDING-DOC
+    - money_laundering/ML-HVG
+    - money_laundering/ML-CASINO
+    - money_laundering/ML-INSSEC
+    - money_laundering/ML-LOANBACK
 - id: IND-BEH-003
   name: Unable or unwilling to explain transaction purpose or origin
-  description: When asked about a transaction, the customer gives vague, rehearsed, inconsistent or shifting
-    explanations of its purpose, source or counterparties.
+  description: "When asked about a transaction, the customer gives vague, rehearsed, inconsistent or shifting explanations of its purpose, source or counterparties."
   category: behavioural
   severity: high
   detection_type:
-  - kyc_review
-  - customer_behaviour
-  - investigator_judgement
+    - kyc_review
+    - customer_behaviour
+    - investigator_judgement
   data_sources:
-  - case_notes
-  - transaction_data
-  - kyc_file
-  false_positive_notes: Unsophisticated customers may explain poorly; compare explanation with documents
-    and profile.
+    - case_notes
+    - transaction_data
+    - kyc_file
+  false_positive_notes: Unsophisticated customers may explain poorly; compare explanation with documents and profile.
   status: draft
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators"
+      url: "https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: cannot explain wealth or funds
+      extraction_confidence: unassessed
+      reference: "p. 3 – Customer risk increases when:"
+      citation_status: unverified
+      afi_id: AFI-0539
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators"
+      url: "https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: "can't explain source of funds"
+      extraction_confidence: unassessed
+      reference: p. 4 – Service / transaction risk
+      citation_status: unverified
+      afi_id: AFI-0547
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the superannuation sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: is unable to provide a reasonable explanation for their source of wealth or funds
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-1415
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  taxonomy_nodes:
+    - money_laundering/ML-REALESTATE
+    - money_laundering/ML-PENSION
 - id: IND-BEH-004
-  name: Customer accompanied, directed or coached by a third party
-  description: Another person speaks for, accompanies or dictates instructions to the customer, who may
-    appear fearful, scripted or unable to explain the activity.
+  name: "Customer accompanied, directed or coached by a third party"
+  description: "Another person speaks for, accompanies or dictates instructions to the customer, who may appear fearful, scripted or unable to explain the activity."
   category: behavioural
   severity: high
   detection_type:
-  - customer_behaviour
-  - investigator_judgement
+    - customer_behaviour
+    - investigator_judgement
   data_sources:
-  - branch_observations
-  - contact_centre_notes
-  - cctv_footage
-  false_positive_notes: Carers, relatives or interpreters may legitimately assist; assess the customer's
-    autonomy.
+    - branch_observations
+    - contact_centre_notes
+    - cctv_footage
+  false_positive_notes: "Carers, relatives or interpreters may legitimately assist; assess the customer's autonomy."
   status: draft
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators"
+      url: "https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: appears to act on behalf of others
+      extraction_confidence: unassessed
+      reference: "p. 3 – Customer risk increases when:"
+      citation_status: unverified
+      afi_id: AFI-0536
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Investment scams risk indicators fact sheet
+      url: "https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf"
+      published: 2026-11
+      retrieved: 2027-01-01
+      excerpt: "appearing coached, pressured or unsure."
+      extraction_confidence: unassessed
+      reference: p. 1 – Investment scam risk indicators
+      citation_status: unverified
+      afi_id: AFI-0610
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the banking sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: "appears to be directed by a third party, or makes a transaction in a branch while accompanied, overseen or directed by a third party"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-0630
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the bullion sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: "appears to be directed by a third party. For example, the customer refers to information by or is accompanied by another person, or appears coached or rehearsed when answering questions"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-0818
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the on-course bookmaker sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: appears to be directed by a third party
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-0867
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for non-bank lenders and financiers
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: "appears to be directed by a third party, or makes a transaction in a branch while accompanied, overseen or directed by a third party."
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-1019
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  taxonomy_nodes:
+    - money_laundering/ML-REALESTATE
+    - fraud/FR-PONZ
+    - cross_cutting/XC-CUSTOMER
+    - money_laundering/ML-HVG
+    - money_laundering/ML-CASINO
+    - money_laundering/ML-LOANBACK
 - id: IND-BEH-005
   name: Account controlled or used by someone other than the holder
   description: Signs that a third party holds the card, PIN, credentials or device, or that funds and
@@ -311,22 +620,67 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-BEH-015
-  name: Customer indifferent to cost, return or value
-  description: Customer readily accepts poor terms, fees, losses, penalties or prices, showing little
-    interest in performance, provenance or negotiation.
+  name: "Customer indifferent to cost, return or value"
+  description: "Customer readily accepts poor terms, fees, losses, penalties or prices, showing little interest in performance, provenance or negotiation."
   category: behavioural
   severity: medium
   detection_type:
-  - customer_behaviour
-  - investigator_judgement
+    - customer_behaviour
+    - investigator_judgement
   data_sources:
-  - case_notes
-  - transaction_data
+    - case_notes
+    - transaction_data
   false_positive_notes: Wealthy or inexperienced customers may be less price sensitive.
   status: draft
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for accountants
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: offers to pay higher fees for services
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services > Indicators of suspicious client activities"
+      citation_status: unverified
+      afi_id: AFI-1657
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for legal professionals
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: offers to pay higher fees for services
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services > Indicators of suspicious client activities"
+      citation_status: unverified
+      afi_id: AFI-1806
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for the real estate sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: offers to pay higher fees for services.
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services > Indicators of suspicious transactions and activity"
+      citation_status: unverified
+      afi_id: AFI-1896
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  taxonomy_nodes:
+    - money_laundering/ML-GATEKEEPER
+    - money_laundering/ML-REALESTATE
 - id: IND-BEH-016
   name: Frequent changes of customer or entity details
   description: Customer or entity repeatedly changes name, address, contact details, directors, signatories
@@ -2893,36 +3247,48 @@ indicators:
   added_in: 2026-12-18-briefing
 - id: IND-BEH-137
   name: "Payments sent from a family member's or friend's account"
-  description: 'The customer uses an account belonging to a family member or friend, which they can access, to send payments.'
+  description: "The customer uses an account belonging to a family member or friend, which they can access, to send payments."
   category: behavioural
   severity: medium
   detection_type:
-  - transaction_monitoring
-  - investigator_judgement
+    - transaction_monitoring
+    - investigator_judgement
   data_sources:
-  - account_mandates
-  - kyc_file
-  - payment_data
+    - account_mandates
+    - kyc_file
+    - payment_data
   false_positive_notes: "Family members commonly operate shared accounts. The concern is use of another person's account together with other indicators."
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
   confidence: unassessed
   taxonomy_nodes:
-  - human_trafficking_modern_slavery/HT-OCSE
+    - human_trafficking_modern_slavery/HT-OCSE
   evidence:
-  - source_id: SRC-AUSTRAC
-    authority: AUSTRAC
-    source_type: fiu
-    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
-    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: '2022-12'
-    retrieved: '2026-12-24'
-    snapshot:
-      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
-      of: pdf_bytes
-    excerpt: 'may use the account of a family member or friend that they have access to in order to send payments.'
-    extraction_confidence: high
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Combating the sexual exploitation of children for financial gain: financial crime guide"
+      url: "https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf"
+      published: 2022-12
+      retrieved: 2026-12-24
+      snapshot:
+        sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+        of: pdf_bytes
+      excerpt: may use the account of a family member or friend that they have access to in order to send payments.
+      extraction_confidence: high
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC / Fintel Alliance
+      source_type: fiu
+      publication: Combating the sexual exploitation of children for financial gain – Financial Crime Guide
+      url: "https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf"
+      published: 2022
+      retrieved: 2027-01-01
+      excerpt: may use the account of a family member or friend that they have access to in order to send payments.
+      extraction_confidence: unassessed
+      reference: p. 19 – Payment patterns
+      citation_status: unverified
+      afi_id: AFI-0344
   review:
     state: unreviewed
     workflow: maker_checker_pending
@@ -2970,46 +3336,58 @@ indicators:
     decided: null
   added_in: 2026-12-24-briefing
 - id: IND-BEH-139
-  name: 'Spyware or surveillance applications purchased'
-  description: 'The customer pays for spyware or surveillance applications.'
+  name: Spyware or surveillance applications purchased
+  description: The customer pays for spyware or surveillance applications.
   category: behavioural
   severity: medium
   detection_type:
-  - transaction_monitoring
-  - investigator_judgement
+    - transaction_monitoring
+    - investigator_judgement
   data_sources:
-  - card_transactions
-  - merchant_data
-  false_positive_notes: 'Parental-control and device-management apps are lawful. Read with other indicators and the customer profile.'
+    - card_transactions
+    - merchant_data
+  false_positive_notes: Parental-control and device-management apps are lawful. Read with other indicators and the customer profile.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
   confidence: unassessed
   taxonomy_nodes:
-  - human_trafficking_modern_slavery/HT-OCSE
-  - human_trafficking_modern_slavery/HT-SEXTORT
+    - human_trafficking_modern_slavery/HT-OCSE
+    - human_trafficking_modern_slavery/HT-SEXTORT
   evidence:
-  - source_id: SRC-AUSTRAC
-    authority: AUSTRAC
-    source_type: fiu
-    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
-    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
-    published: '2022-12'
-    retrieved: '2026-12-24'
-    snapshot:
-      sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
-      of: pdf_bytes
-    excerpt: 'purchase of spyware applications'
-    extraction_confidence: high
-  - source_id: SRC-FATF
-    authority: Financial Action Task Force (FATF)
-    source_type: standard_setter
-    publication: 'Detecting, Disrupting and Investigating Online Child Sexual Exploitation'
-    url: https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf
-    published: '2025'
-    retrieved: '2026-12-24'
-    excerpt: 'Acquisition of spyware or surveillance applications.'
-    extraction_confidence: high
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Combating the sexual exploitation of children for financial gain: financial crime guide"
+      url: "https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf"
+      published: 2022-12
+      retrieved: 2026-12-24
+      snapshot:
+        sha256: 8613d4a7e87532a18ec50584f1c79c0ee412bb5cc93a75ee56d6437d8e36e73b
+        of: pdf_bytes
+      excerpt: purchase of spyware applications
+      extraction_confidence: high
+    - source_id: SRC-FATF
+      authority: Financial Action Task Force (FATF)
+      source_type: standard_setter
+      publication: "Detecting, Disrupting and Investigating Online Child Sexual Exploitation"
+      url: "https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf"
+      published: 2025
+      retrieved: 2026-12-24
+      excerpt: Acquisition of spyware or surveillance applications.
+      extraction_confidence: high
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC / Fintel Alliance
+      source_type: fiu
+      publication: Combating the sexual exploitation of children for financial gain – Financial Crime Guide
+      url: "https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf"
+      published: 2022
+      retrieved: 2027-01-01
+      excerpt: purchase of spyware applications.
+      extraction_confidence: unassessed
+      reference: p. 24 – Payment patterns
+      citation_status: unverified
+      afi_id: AFI-0383
   review:
     state: unreviewed
     workflow: maker_checker_pending
@@ -3057,3 +3435,1432 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-27-ingest
+- id: IND-BEH-141
+  name: Customer is reluctant or declines to provide source of funds or wealth.
+  description: Customer is reluctant or declines to provide source of funds or wealth.
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - cyber_enabled/CY-UNHOSTED
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC / Fintel Alliance
+      source_type: fiu
+      publication: Preventing the criminal abuse of digital currencies
+      url: "https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf"
+      published: 2022-04
+      retrieved: 2027-01-01
+      excerpt: Customer is reluctant or declines to provide source of funds or wealth.
+      extraction_confidence: unassessed
+      reference: p. 14 – Behavioural Indicators
+      citation_status: unverified
+      afi_id: AFI-0178
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-142
+  name: Customer is evasive as to the reason for the transfer.
+  description: Customer is evasive as to the reason for the transfer.
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - cyber_enabled/CY-UNHOSTED
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC / Fintel Alliance
+      source_type: fiu
+      publication: Preventing the criminal abuse of digital currencies
+      url: "https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf"
+      published: 2022-04
+      retrieved: 2027-01-01
+      excerpt: Customer is evasive as to the reason for the transfer.
+      extraction_confidence: unassessed
+      reference: p. 15 – Behavioural Indicators
+      citation_status: unverified
+      afi_id: AFI-0188
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-143
+  name: When engaging with a customer they sound coached when answering personal and on-boarding
+  description: When engaging with a customer they sound coached when answering personal and on-boarding questions.
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - cyber_enabled/CY-UNHOSTED
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC / Fintel Alliance
+      source_type: fiu
+      publication: Preventing the criminal abuse of digital currencies
+      url: "https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf"
+      published: 2022-04
+      retrieved: 2027-01-01
+      excerpt: When engaging with a customer they sound coached when answering personal and on-boarding questions.
+      extraction_confidence: unassessed
+      reference: p. 17 – Behavioural Indicators
+      citation_status: unverified
+      afi_id: AFI-0211
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-144
+  name: A customer is evasive when asked about the reason for their transaction.
+  description: A customer is evasive when asked about the reason for their transaction.
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - cyber_enabled/CY-RANSOM
+    - cyber_enabled/CY-UNHOSTED
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Detecting and stopping ransomware payments
+      url: "https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf"
+      published: 2022-04
+      retrieved: 2027-01-01
+      excerpt: A customer is evasive when asked about the reason for their transaction.
+      extraction_confidence: unassessed
+      reference: p. 12 – Behavioural And On-Boarding
+      citation_status: unverified
+      afi_id: AFI-0225
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for virtual asset service providers
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: is evasive when asked about the reason for a transaction
+      extraction_confidence: unassessed
+      reference: "Section: Cyber and digital > Ransomware indicators"
+      citation_status: unverified
+      afi_id: AFI-1506
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-145
+  name: Customer utilises a payment method of unnecessary risk or via a third party.
+  description: Customer utilises a payment method of unnecessary risk or via a third party.
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-TBML
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC / Fintel Alliance
+      source_type: fiu
+      publication: Preventing trade-based money laundering in Australia
+      url: "https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf"
+      published: 2022-11
+      retrieved: 2027-01-01
+      excerpt: Customer utilises a payment method of unnecessary risk or via a third party.
+      extraction_confidence: unassessed
+      reference: p. 14 – Movement Of Funds
+      citation_status: unverified
+      afi_id: AFI-0271
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-146
+  name: Customer provides evasive or incoherent responses to enquires on why pricing patterns
+  description: "Customer provides evasive or incoherent responses to enquires on why pricing patterns, goods or jurisdictions have changed dramatically."
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-TBML
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC / Fintel Alliance
+      source_type: fiu
+      publication: Preventing trade-based money laundering in Australia
+      url: "https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf"
+      published: 2022-11
+      retrieved: 2027-01-01
+      excerpt: "Customer provides evasive or incoherent responses to enquires on why pricing patterns, goods or jurisdictions have changed dramatically."
+      extraction_confidence: unassessed
+      reference: p. 14 – Movement Of Funds
+      citation_status: unverified
+      afi_id: AFI-0276
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-147
+  name: "The transaction involves payment by cash, wire transfer, postal money orders etc. from a"
+  description: "The transaction involves payment by cash, wire transfer, postal money orders etc. from a third party with no obvious connection to the transaction."
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-TBML
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC / Fintel Alliance
+      source_type: fiu
+      publication: Preventing trade-based money laundering in Australia
+      url: "https://www.austrac.gov.au/sites/default/files/2022-11/2022_AUSTRAC_FCG_Preventing_Trade_Based_Money_Laundering_web.pdf"
+      published: 2022-11
+      retrieved: 2027-01-01
+      excerpt: "The transaction involves payment by cash, wire transfer, postal money orders etc. from a third party with no obvious connection to the transaction."
+      extraction_confidence: unassessed
+      reference: p. 16 – Customer
+      citation_status: unverified
+      afi_id: AFI-0293
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-148
+  name: "Secretive, evasive, or obstructive"
+  description: "secretive, evasive, or obstructive"
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-REALESTATE
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators"
+      url: "https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: "secretive, evasive, or obstructive"
+      extraction_confidence: unassessed
+      reference: "p. 3 – Customer risk increases when:"
+      citation_status: unverified
+      afi_id: AFI-0532
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-149
+  name: "Appears nervous, overly defensive or evasive when questioned"
+  description: "appears nervous, overly defensive or evasive when questioned"
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - cross_cutting/XC-CUSTOMER
+    - money_laundering/ML-HVG
+    - money_laundering/ML-CASINO
+    - money_laundering/ML-INSSEC
+    - money_laundering/ML-LOANBACK
+    - cyber_enabled/CY-MVTS
+    - money_laundering/ML-PENSION
+    - cyber_enabled/CY-UNHOSTED
+    - money_laundering/ML-GATEKEEPER
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the banking sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: "appears nervous, overly defensive or evasive when questioned"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-0629
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the bullion sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: "appears nervous, overly defensive or evasive when questioned"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-0814
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the on-course bookmaker sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: "appears nervous, overly defensive, or evasive when questioned"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-0864
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the financial planners sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector"
+      published: 2026-09
+      retrieved: 2027-01-01
+      excerpt: "appears nervous, overly defensive, or evasive when questioned"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-0893
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the life insurance sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: "appears nervous, overly defensive, or evasive when questioned"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-0972
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for non-bank lenders and financiers
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: "appears nervous, overly defensive or evasive when questioned"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-1018
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the online betting agencies sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: "appears nervous, overly defensive, or evasive when questioned"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-1118
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the pubs and clubs sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector"
+      published: 2026-09
+      retrieved: 2027-01-01
+      excerpt: "appears nervous, overly defensive, or evasive when questioned"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-1188
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the remittance service providers sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: "appears nervous, overly defensive or evasive when questioned"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-1288
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the securities and derivatives sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: "appears nervous, overly defensive, or evasive when questioned"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-1364
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the superannuation sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: "appears nervous, overly defensive, or evasive when questioned"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-1419
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for virtual asset service providers
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: "seems nervous, overly defensive, confused or evasive when questioned"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-1453
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for accountants
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: appears nervous or defensive when questioned
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of clients > Indicators of suspicious clients"
+      citation_status: unverified
+      afi_id: AFI-1582
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for legal professionals
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: appears nervous or defensive when questioned
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of clients > Indicators of suspicious clients"
+      citation_status: unverified
+      afi_id: AFI-1757
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the casino sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: "appears nervous, overly defensive, or evasive when questioned"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-2085
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-150
+  name: Is reluctant to identify the source of funds for a transaction or their source of wealth
+  description: is reluctant to identify the source of funds for a transaction or their source of wealth
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - cross_cutting/XC-CUSTOMER
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the banking sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: is reluctant to identify the source of funds for a transaction or their source of wealth
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-0635
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-151
+  name: "Has a third party or relative conducting transactions on their account, who appears to be"
+  description: "has a third party or relative conducting transactions on their account, who appears to be nervous."
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - cross_cutting/XC-CUSTOMER
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the banking sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: "has a third party or relative conducting transactions on their account, who appears to be nervous."
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-0642
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-152
+  name: Has a third party collect the bullion on their behalf.
+  description: has a third party collect the bullion on their behalf.
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-HVG
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the bullion sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: has a third party collect the bullion on their behalf.
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-0821
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-153
+  name: Has an account which is paid by a third party
+  description: has an account which is paid by a third party
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-HVG
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the bullion sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: has an account which is paid by a third party
+      extraction_confidence: unassessed
+      reference: "Section: Money laundering > Money laundering indicators"
+      citation_status: unverified
+      afi_id: AFI-0832
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-154
+  name: "Uses third party individuals (agents) to place bets on their behalf, in an attempt to"
+  description: "uses third party individuals (agents) to place bets on their behalf, in an attempt to anonymise their betting"
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-CASINO
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the on-course bookmaker sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: "uses third party individuals (agents) to place bets on their behalf, in an attempt to anonymise their betting"
+      extraction_confidence: unassessed
+      reference: "Section: Money laundering > Money laundering indicators"
+      citation_status: unverified
+      afi_id: AFI-0870
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-155
+  name: Is overly secretive about their source of wealth or funds or has difficulty providing
+  description: is overly secretive about their source of wealth or funds or has difficulty providing evidence of their source of wealth or funds
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-LOANBACK
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for non-bank lenders and financiers
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: is overly secretive about their source of wealth or funds or has difficulty providing evidence of their source of wealth or funds
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-1012
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-156
+  name: "Appears nervous, overly defensive when asked questions, evasive or leaves without the"
+  description: "appears nervous, overly defensive when asked questions, evasive or leaves without the service being provided. For example, they don’t want to proceed if they have to provide ID"
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-LOANBACK
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for non-bank lenders and financiers
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: "appears nervous, overly defensive when asked questions, evasive or leaves without the service being provided. For example, they don’t want to proceed if they have to provide ID"
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-1016
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-157
+  name: Attempts to have funds directed to a third party
+  description: attempts to have funds directed to a third party
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-CASINO
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the pubs and clubs sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector"
+      published: 2026-09
+      retrieved: 2027-01-01
+      excerpt: attempts to have funds directed to a third party
+      extraction_confidence: unassessed
+      reference: "Section: Money laundering > Money laundering indicators"
+      citation_status: unverified
+      afi_id: AFI-1205
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the casino sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector"
+      published: 2026-12
+      retrieved: 2027-01-01
+      excerpt: attempts to have funds directed to a third party
+      extraction_confidence: unassessed
+      reference: "Section: Money laundering > Money laundering indicators"
+      citation_status: unverified
+      afi_id: AFI-2121
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-158
+  name: Refuses or is reluctant to provide information about beneficial ownership
+  description: refuses or is reluctant to provide information about beneficial ownership
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - cyber_enabled/CY-MVTS
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the remittance service providers sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: refuses or is reluctant to provide information about beneficial ownership
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer identification indicators"
+      citation_status: unverified
+      afi_id: AFI-1281
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-159
+  name: Appears to be acting under the direction of a third party
+  description: appears to be acting under the direction of a third party
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - cyber_enabled/CY-MVTS
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the remittance service providers sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: appears to be acting under the direction of a third party
+      extraction_confidence: unassessed
+      reference: "Section: Customer identification and behaviour > Customer behaviour indicators"
+      citation_status: unverified
+      afi_id: AFI-1283
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-160
+  name: A customer or third party creates a SMSF account to be used for the purpose of receiving
+  description: A customer or third party creates a SMSF account to be used for the purpose of receiving fraudulently accessed benefits
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-PENSION
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Indicators of suspicious activity for the superannuation sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector"
+      published: 2026-03
+      retrieved: 2027-01-01
+      excerpt: A customer or third party creates a SMSF account to be used for the purpose of receiving fraudulently accessed benefits
+      extraction_confidence: unassessed
+      reference: "Section: Fraud and tax crimes > Fraud indicators"
+      citation_status: unverified
+      afi_id: AFI-1434
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-161
+  name: Is obstructive or secretive in their dealings with you
+  description: is obstructive or secretive in their dealings with you
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-GATEKEEPER
+    - money_laundering/ML-REALESTATE
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for accountants
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: is obstructive or secretive in their dealings with you
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of clients > Indicators of suspicious clients"
+      citation_status: unverified
+      afi_id: AFI-1581
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for legal professionals
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: is obstructive or secretive in their dealings with you
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of clients > Indicators of suspicious clients"
+      citation_status: unverified
+      afi_id: AFI-1756
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for the real estate sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: is obstructive or secretive in their dealings with you
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of customers > Indicators of suspicious customers"
+      citation_status: unverified
+      afi_id: AFI-1855
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-162
+  name: Is reluctant to prove their identity or provides vague information during KYC processes
+  description: is reluctant to prove their identity or provides vague information during KYC processes
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-GATEKEEPER
+    - money_laundering/ML-REALESTATE
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for accountants
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: is reluctant to prove their identity or provides vague information during KYC processes
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of clients > Indicators of suspicious clients"
+      citation_status: unverified
+      afi_id: AFI-1586
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for legal professionals
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: is reluctant to prove their identity or provides vague information during KYC processes
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of clients > Indicators of suspicious clients"
+      citation_status: unverified
+      afi_id: AFI-1762
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for the real estate sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: is reluctant to prove their identity or provides vague information during KYC processes
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of customers > Indicators of suspicious customers"
+      citation_status: unverified
+      afi_id: AFI-1864
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-163
+  name: "Stops activities or transactions after receiving funds, asks for a refund, or wants to send"
+  description: "stops activities or transactions after receiving funds, asks for a refund, or wants to send refunded money to a third party"
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-GATEKEEPER
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for accountants
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: "stops activities or transactions after receiving funds, asks for a refund, or wants to send refunded money to a third party"
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services > Indicators of suspicious client activities"
+      citation_status: unverified
+      afi_id: AFI-1641
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-164
+  name: Uses or includes a third party in transactions
+  description: uses or includes a third party in transactions
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-HVG
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products"
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: uses or includes a third party in transactions
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of customers > Indicators of suspicious customers"
+      citation_status: unverified
+      afi_id: AFI-1708
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-165
+  name: Appears to be working for a third party.
+  description: appears to be working for a third party.
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-HVG
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products"
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: appears to be working for a third party.
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of customers > Indicators of suspicious customers"
+      citation_status: unverified
+      afi_id: AFI-1716
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-166
+  name: "Buys a property in the name of a third party, relative or a minor with no legal or economic"
+  description: "buys a property in the name of a third party, relative or a minor with no legal or economic reason"
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-REALESTATE
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for the real estate sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: "buys a property in the name of a third party, relative or a minor with no legal or economic reason"
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of customers > Indicators of suspicious customers"
+      citation_status: unverified
+      afi_id: AFI-1860
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-167
+  name: Customers who appear to be receiving instructions from a third party over the phone
+  description: customers who appear to be receiving instructions from a third party over the phone
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - cross_cutting/XC-CUSTOMER
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022
+      url: "https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf"
+      published: 2022-09
+      retrieved: 2027-01-01
+      excerpt: customers who appear to be receiving instructions from a third party over the phone
+      extraction_confidence: unassessed
+      reference: p. 25 – Reporting entity indicators
+      citation_status: unverified
+      afi_id: AFI-2020
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-168
+  name: Is reluctant to provide background information or meet directly?
+  description: is reluctant to provide background information or meet directly?
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-GATEKEEPER
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: ML/TF risk indicators for legal professionals (poster)
+      url: "https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Legal_professionals.pdf"
+      published: 2026-06
+      retrieved: 2027-01-01
+      excerpt: is reluctant to provide background information or meet directly?
+      extraction_confidence: unassessed
+      reference: "p. 1 – Have you noticed a client who:"
+      citation_status: unverified
+      afi_id: AFI-2190
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-169
+  name: Communicating through a third party?
+  description: communicating through a third party?
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-REALESTATE
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: ML/TF risk indicators for real estate (poster)
+      url: "https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Real_estate.pdf"
+      published: 2026-06
+      retrieved: 2027-01-01
+      excerpt: communicating through a third party?
+      extraction_confidence: unassessed
+      reference: "p. 1 – Have you noticed a customer who is:"
+      citation_status: unverified
+      afi_id: AFI-2201
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-170
+  name: Is applying pressure to set up structures quickly?
+  description: is applying pressure to set up structures quickly?
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - money_laundering/ML-TCSP
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: ML/TF risk indicators for trust and company service providers (poster)
+      url: "https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Trust_company_service_providers.pdf"
+      published: 2026-06
+      retrieved: 2027-01-01
+      excerpt: is applying pressure to set up structures quickly?
+      extraction_confidence: unassessed
+      reference: "p. 1 – Have you noticed a client who:"
+      citation_status: unverified
+      afi_id: AFI-2214
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac
+- id: IND-BEH-171
+  name: Is evasive about the purpose of their activity?
+  description: is evasive about the purpose of their activity?
+  category: behavioural
+  severity: medium
+  detection_type:
+    - customer_behaviour
+    - investigator_judgement
+  data_sources:
+    - kyc_profile
+    - account_transactions
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - cyber_enabled/CY-UNHOSTED
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: ML/TF risk indicators for virtual asset service providers (poster)
+      url: "https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_VASPs.pdf"
+      published: 2026-06
+      retrieved: 2027-01-01
+      excerpt: is evasive about the purpose of their activity?
+      extraction_confidence: unassessed
+      reference: "p. 1 – Have you noticed a customer who:"
+      citation_status: unverified
+      afi_id: AFI-2221
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac

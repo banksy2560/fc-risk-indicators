@@ -2,116 +2,174 @@ typology:
   id: ML-STRUCT
   name: Structuring / Smurfing
   domain: money_laundering
-  description: Breaking up cash or other value into amounts kept below reporting, identification or internal
-    review thresholds, often using many deposits, branches, accounts or individuals. It is mainly a placement
-    technique and is commonly paired with rapid onward movement of funds.
+  description: "Breaking up cash or other value into amounts kept below reporting, identification or internal review thresholds, often using many deposits, branches, accounts or individuals. It is mainly a placement technique and is commonly paired with rapid onward movement of funds."
   exposure:
     channels:
-    - branch
-    - atm
-    - agent_network
+      - branch
+      - atm
+      - agent_network
     payment_rails:
-    - cash
+      - cash
     customer_segments:
-    - retail
-    - sme
-    - sole_trader
+      - retail
+      - sme
+      - sole_trader
     products:
-    - transaction_account
+      - transaction_account
     basis: ai_inferred
-    rationale: Sub-threshold cash deposits across branches, ATMs and agents.
+    rationale: "Sub-threshold cash deposits across branches, ATMs and agents."
     consumer:
       relevant: true
       products:
-      - transaction_account
-      - savings_account
-      - term_deposit
+        - transaction_account
+        - savings_account
+        - term_deposit
       channels:
-      - branch
-      - mobile_app
-      - online_banking
+        - branch
+        - mobile_app
+        - online_banking
       basis: ai_inferred
-      rationale: Sub-threshold cash deposits at branch and ATM-linked flows into accounts, term deposit
-        placement, with rapid digital onward movement.
+      rationale: "Sub-threshold cash deposits at branch and ATM-linked flows into accounts, term deposit placement, with rapid digital onward movement."
   stage:
-  - placement
+    - placement
   sectors:
-  - banking
-  - payments
-  - mvts
-  - casino_gaming
+    - banking
+    - payments
+    - mvts
+    - casino_gaming
   sources:
-  - FATF, Money Laundering Typologies and Methods (general placement guidance) [too vague, unverified]
-  - FinCEN, Guidance on structuring and Suspicious Activity Report (SAR) reporting (general) [too vague,
-    unverified]
-  - AUSTRAC, Guidance on structuring and threshold transaction reports (general) [too vague, unverified]
+    - "FATF, Money Laundering Typologies and Methods (general placement guidance) [too vague, unverified]"
+    - "FinCEN, Guidance on structuring and Suspicious Activity Report (SAR) reporting (general) [too vague, unverified]"
+    - "AUSTRAC, Guidance on structuring and threshold transaction reports (general) [too vague, unverified]"
+    - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 14 – Financial Indicators [unverified]"
+    - "AUSTRAC, Suspicious Matter Reporting – Reference Guide (December 2025) (2025-12) <https://www.austrac.gov.au/sites/default/files/2025-12/AUSTRAC%20Suspicious%20Matter%20Reporting%20-%20Reference%20Guide%20December%202025.pdf>, p. 7 – (Red Flags) [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 20 – Common indicators of suspected money laundering [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - "AUSTRAC, ML/TF risk indicators for dealers in precious metals and stones (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_precious_metals_stones.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - "AUSTRAC, ML/TF risk indicators for remittance service providers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Remittance_service_providers.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
   indicators:
-  - ref: IND-TXN-006
-    legacy_id: ML-STRUCT-001
-    context: Multiple cash deposits or exchanges sized just under a regulatory reporting or internal review
-      threshold over a short period.
-    name_in_typology: Repeated cash deposits just below reporting threshold
-    false_positive_context: Customers with stable habits (e.g. fixed daily takings or standard float sizes)
-      can legitimately generate similar amounts.
-    controls:
-    - CTL-038
-    - CTL-039
-  - ref: IND-TXN-007
-    legacy_id: ML-STRUCT-002
-    context: Cash is paid in at several branches, ATMs or agents within hours, with total value well above
-      the amount at any one location.
-    name_in_typology: Same-day deposits across multiple branches or ATMs
-    false_positive_context: Travelling workers or customers with several workplaces may use many locations.
-    controls:
-    - CTL-039
-    - CTL-045
-  - ref: IND-CPT-035
-    legacy_id: ML-STRUCT-003
-    context: Several unrelated individuals make cash deposits into the same account, often in similar
-      amounts and at similar times.
-    name_in_typology: Multiple depositors paying into one account
-    false_positive_context: Collections for clubs, rent, fundraising or family contributions may fit.
-    controls:
-    - CTL-041
-    - CTL-046
-  - ref: IND-TXN-030
-    legacy_id: ML-STRUCT-004
-    context: Funds credited in cash are quickly transferred out, withdrawn elsewhere or used for purchases
-      leaving a low balance.
-    false_positive_context: Customers paying bills or suppliers on receipt of cash may do the same.
-    controls:
-    - CTL-040
-    - CTL-093
-  - ref: IND-BEH-096
-    legacy_id: ML-STRUCT-005
-    context: Customer reduces a transaction, splits it, or leaves when asked for ID, source of funds or
-      told a report may be filed.
-    false_positive_context: Privacy concerns or lack of documents with the customer may explain some cases.
-    controls:
-    - CTL-170
-    - CTL-098
-  - ref: IND-CUS-002
-    legacy_id: ML-STRUCT-006
-    context: Cash volumes far exceed expected activity for the customer's declared occupation, income
-      or business.
-    name_in_typology: Deposit volumes inconsistent with customer profile
-    false_positive_context: Windfalls, asset sales or seasonal income may be genuine.
-    controls:
-    - CTL-042
-    - CTL-012
-  - ref: IND-PRD-049
-    legacy_id: ML-STRUCT-007
-    context: Multiple money orders, drafts, prepaid cards or cheques purchased with cash in sub-threshold
-      amounts.
-    false_positive_context: Some customers lack bank accounts and use instruments for rent or bills.
-    controls:
-    - CTL-039
-    - CTL-038
-  - ref: IND-TYP-039
-    legacy_id: ML-STRUCT-008
-    context: Cash arrives in unusual bundles, rubber-banded small notes, or mixed denominations inconsistent
-      with the stated source.
-    false_positive_context: Retail cash is often in small notes; condition varies by source.
-    controls:
-    - CTL-098
-    - CTL-170
+    - ref: IND-TXN-006
+      legacy_id: ML-STRUCT-001
+      context: Multiple cash deposits or exchanges sized just under a regulatory reporting or internal review threshold over a short period.
+      name_in_typology: Repeated cash deposits just below reporting threshold
+      false_positive_context: Customers with stable habits (e.g. fixed daily takings or standard float sizes) can legitimately generate similar amounts.
+      controls:
+        - CTL-038
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+        - "AUSTRAC, ML/TF risk indicators for dealers in precious metals and stones (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_precious_metals_stones.pdf>, p. 1 – Have you noticed a customer who: [unverified]"
+    - ref: IND-TXN-007
+      legacy_id: ML-STRUCT-002
+      context: "Cash is paid in at several branches, ATMs or agents within hours, with total value well above the amount at any one location."
+      name_in_typology: Same-day deposits across multiple branches or ATMs
+      false_positive_context: Travelling workers or customers with several workplaces may use many locations.
+      controls:
+        - CTL-039
+        - CTL-045
+    - ref: IND-CPT-035
+      legacy_id: ML-STRUCT-003
+      context: "Several unrelated individuals make cash deposits into the same account, often in similar amounts and at similar times."
+      name_in_typology: Multiple depositors paying into one account
+      false_positive_context: "Collections for clubs, rent, fundraising or family contributions may fit."
+      controls:
+        - CTL-041
+        - CTL-046
+    - ref: IND-TXN-030
+      legacy_id: ML-STRUCT-004
+      context: "Funds credited in cash are quickly transferred out, withdrawn elsewhere or used for purchases leaving a low balance."
+      false_positive_context: Customers paying bills or suppliers on receipt of cash may do the same.
+      controls:
+        - CTL-040
+        - CTL-093
+    - ref: IND-BEH-096
+      legacy_id: ML-STRUCT-005
+      context: "Customer reduces a transaction, splits it, or leaves when asked for ID, source of funds or told a report may be filed."
+      false_positive_context: Privacy concerns or lack of documents with the customer may explain some cases.
+      controls:
+        - CTL-170
+        - CTL-098
+    - ref: IND-CUS-002
+      legacy_id: ML-STRUCT-006
+      context: "Cash volumes far exceed expected activity for the customer's declared occupation, income or business."
+      name_in_typology: Deposit volumes inconsistent with customer profile
+      false_positive_context: "Windfalls, asset sales or seasonal income may be genuine."
+      controls:
+        - CTL-042
+        - CTL-012
+    - ref: IND-PRD-049
+      legacy_id: ML-STRUCT-007
+      context: "Multiple money orders, drafts, prepaid cards or cheques purchased with cash in sub-threshold amounts."
+      false_positive_context: Some customers lack bank accounts and use instruments for rent or bills.
+      controls:
+        - CTL-039
+        - CTL-038
+    - ref: IND-TYP-039
+      legacy_id: ML-STRUCT-008
+      context: "Cash arrives in unusual bundles, rubber-banded small notes, or mixed denominations inconsistent with the stated source."
+      false_positive_context: Retail cash is often in small notes; condition varies by source.
+      controls:
+        - CTL-098
+        - CTL-170
+    - ref: IND-TXN-268
+      context: Structuring (or perceived structuring) of government issued currency deposits or digital currency withdrawals via cryptocurrency ATMs or retail locations.
+      controls:
+        - CTL-038
+        - CTL-039
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 14 – Financial Indicators [unverified]"
+    - ref: IND-TXN-414
+      context: "Structuring: the deliberate division of large amounts of cash into smaller deposits to avoid threshold reporting requirements."
+      controls:
+        - CTL-038
+        - CTL-039
+      references:
+        - "AUSTRAC, Suspicious Matter Reporting – Reference Guide (December 2025) (2025-12) <https://www.austrac.gov.au/sites/default/files/2025-12/AUSTRAC%20Suspicious%20Matter%20Reporting%20-%20Reference%20Guide%20December%202025.pdf>, p. 7 – (Red Flags) [unverified]"
+    - ref: IND-TXN-440
+      context: "splits large cash deposits into multiple smaller deposits below the $10,000 reporting threshold (known as structuring)"
+      controls:
+        - CTL-038
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-458
+      context: "makes cash deposits and withdrawals at branches below the $10,000 reporting threshold (known as structuring)"
+      controls:
+        - CTL-038
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (personal) indicators [unverified]"
+    - ref: IND-TXN-502
+      context: "structures cash bets to fall below the $10,000 reporting threshold (this is known as structuring)"
+      controls:
+        - CTL-038
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-596
+      context: "makes frequent transactions just below the $10,000 reporting threshold to avoid being reported (known as structuring)"
+      controls:
+        - CTL-038
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-735
+      context: structuring cash payments to avoid reporting thresholds
+      controls:
+        - CTL-038
+        - CTL-039
+      references:
+        - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 20 – Common indicators of suspected money laundering [unverified]"
+    - ref: IND-TXN-787
+      context: "keeps their transactions just below $10,000?"
+      controls:
+        - CTL-038
+        - CTL-039
+      references:
+        - "AUSTRAC, ML/TF risk indicators for remittance service providers (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Remittance_service_providers.pdf>, p. 1 – Have you noticed a customer who: [unverified]"

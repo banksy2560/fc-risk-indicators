@@ -1,0 +1,1 @@
+{"id":"IND-CUS-319","n":"Uses an account belonging to an NPO customer","ds":"uses an account belonging to an NPO customer","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["kyc_review","investigator_judgement"],"cat":"customer"}

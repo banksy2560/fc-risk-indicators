@@ -2,109 +2,338 @@ typology:
   id: EC-WILDLIFE
   name: Illegal Wildlife Trade
   domain: environmental_crime
-  description: Poaching and trafficking of protected animals and plants and their products, such as ivory,
-    rhino horn, pangolin scales, timber species and live animals. Financial signs include front companies
-    mixing legal and illegal trade, payments across source, transit and demand countries, and use of trade
-    documents falsified to pass inspection.
+  description: "Poaching and trafficking of protected animals and plants and their products, such as ivory, rhino horn, pangolin scales, timber species and live animals. Financial signs include front companies mixing legal and illegal trade, payments across source, transit and demand countries, and use of trade documents falsified to pass inspection."
   exposure:
     channels:
-    - online_platform
+      - online_platform
     payment_rails:
-    - wire_swift
-    - cross_border_remittance
-    - trade_instruments
-    - cash
+      - wire_swift
+      - cross_border_remittance
+      - trade_instruments
+      - cash
     customer_segments:
-    - sme
-    - corporate
+      - sme
+      - corporate
     products:
-    - transaction_account
-    - trade_finance
+      - transaction_account
+      - trade_finance
     basis: ai_inferred
-    rationale: Front import-export businesses, payments to officials and ground-level cash; sales advertised
-      on social media and marketplaces with app/crypto payments.
+    rationale: "Front import-export businesses, payments to officials and ground-level cash; sales advertised on social media and marketplaces with app/crypto payments."
     consumer:
       relevant: false
       products: []
       channels: []
       basis: ai_inferred
-      rationale: Driven by front import-export firms and trade documents; individual consumer purchases
-        are incidental and not the indicator set.
+      rationale: Driven by front import-export firms and trade documents; individual consumer purchases are incidental and not the indicator set.
   sectors:
-  - banking
-  - payments
-  - mvts
-  - corporate_services
+    - banking
+    - payments
+    - mvts
+    - corporate_services
   sources:
-  - FATF, Money Laundering and the Illegal Wildlife Trade (2020) [unverified]
-  - FATF, Money Laundering from Environmental Crime (2021) <https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Environmentalcrime/Money-laundering-from-environmental-crime.html>
-    [agent-reviewed]
-  - 'UNODC, World Wildlife Crime Report: Trafficking in Protected Species (2016, 2020 and 2024 editions)
-    [replacement suggested, unverified]'
-  - CITES, Convention on International Trade in Endangered Species of Wild Fauna and Flora <https://cites.org>
-    [agent-reviewed]
+    - "FATF, Money Laundering and the Illegal Wildlife Trade (2020) [unverified]"
+    - "FATF, Money Laundering from Environmental Crime (2021) <https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Environmentalcrime/Money-laundering-from-environmental-crime.html> [agent-reviewed]"
+    - "UNODC, World Wildlife Crime Report: Trafficking in Protected Species (2016, 2020 and 2024 editions) [replacement suggested, unverified]"
+    - "CITES, Convention on International Trade in Endangered Species of Wild Fauna and Flora <https://cites.org> [agent-reviewed]"
+    - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 9 – Communication [unverified]"
   indicators:
-  - ref: IND-DOC-023
-    legacy_id: EC-WILDLIFE-001
-    context: Customer exports or imports listed species with permits that do not verify, repeat or conflict
-      with quantities.
-    false_positive_context: Licensed breeders and traders deal in listed species.
-    controls:
-    - CTL-134
-    - CTL-131
-  - ref: IND-GEO-008
-    legacy_id: EC-WILDLIFE-002
-    context: Flows between countries known as supply, transit and demand points linked to a small business.
-    false_positive_context: Legitimate trade also uses these corridors.
-    controls:
-    - CTL-045
-    - CTL-011
-  - ref: IND-CUS-026
-    legacy_id: EC-WILDLIFE-003
-    context: Import-export firm in furniture, traditional medicine or seafood with unusually high-value
-      shipments or inconsistent product descriptions.
-    false_positive_context: Product descriptions may be imprecise.
-    controls:
-    - CTL-010
-    - CTL-124
-  - ref: IND-CPT-018
-    legacy_id: EC-WILDLIFE-004
-    context: Payments to officials or low-income individuals around reserves and ports.
-    name_in_typology: Payments to wildlife rangers, border officials or couriers
-    severity_in_typology: medium
-    false_positive_context: Payroll and local payments are normal.
-    controls:
-    - CTL-028
-    - CTL-094
-  - ref: IND-PRD-027
-    legacy_id: EC-WILDLIFE-005
-    context: Sales of rare animals or carved items with payments through apps and unlabelled products.
-    name_in_typology: Use of online marketplaces and social media payments for exotic animals or ivory
-    severity_in_typology: medium
-    false_positive_context: Antique and pet markets exist lawfully.
-    controls:
-    - CTL-032
-    - CTL-097
-  - ref: IND-TXN-022
-    legacy_id: EC-WILDLIFE-006
-    context: Large cash buys from breeders, farms or auctions, then export.
-    name_in_typology: Cash intensive purchases by wholesalers at auctions or farms
-    false_positive_context: Farms are cash-heavy in some regions.
-    controls:
-    - CTL-055
-    - CTL-134
-  - ref: IND-DOC-024
-    legacy_id: EC-WILDLIFE-007
-    context: Reconsignment or splits in transit with different declared contents.
-    false_positive_context: Transhipment is routine for logistics.
-    controls:
-    - CTL-123
-    - CTL-112
-  - ref: IND-CUS-003
-    legacy_id: EC-WILDLIFE-008
-    context: Customer or associates named in prosecutions, seizures or NGO investigations.
-    name_in_typology: Adverse media or enforcement links to wildlife trafficking
-    false_positive_context: Allegations may involve different parties.
-    controls:
-    - CTL-032
-    - CTL-097
+    - ref: IND-DOC-023
+      legacy_id: EC-WILDLIFE-001
+      context: "Customer exports or imports listed species with permits that do not verify, repeat or conflict with quantities."
+      false_positive_context: Licensed breeders and traders deal in listed species.
+      controls:
+        - CTL-134
+        - CTL-131
+    - ref: IND-GEO-008
+      legacy_id: EC-WILDLIFE-002
+      context: "Flows between countries known as supply, transit and demand points linked to a small business."
+      false_positive_context: Legitimate trade also uses these corridors.
+      controls:
+        - CTL-045
+        - CTL-011
+    - ref: IND-CUS-026
+      legacy_id: EC-WILDLIFE-003
+      context: "Import-export firm in furniture, traditional medicine or seafood with unusually high-value shipments or inconsistent product descriptions."
+      false_positive_context: Product descriptions may be imprecise.
+      controls:
+        - CTL-010
+        - CTL-124
+    - ref: IND-CPT-018
+      legacy_id: EC-WILDLIFE-004
+      context: Payments to officials or low-income individuals around reserves and ports.
+      name_in_typology: "Payments to wildlife rangers, border officials or couriers"
+      severity_in_typology: medium
+      false_positive_context: Payroll and local payments are normal.
+      controls:
+        - CTL-028
+        - CTL-094
+    - ref: IND-PRD-027
+      legacy_id: EC-WILDLIFE-005
+      context: Sales of rare animals or carved items with payments through apps and unlabelled products.
+      name_in_typology: Use of online marketplaces and social media payments for exotic animals or ivory
+      severity_in_typology: medium
+      false_positive_context: Antique and pet markets exist lawfully.
+      controls:
+        - CTL-032
+        - CTL-097
+    - ref: IND-TXN-022
+      legacy_id: EC-WILDLIFE-006
+      context: "Large cash buys from breeders, farms or auctions, then export."
+      name_in_typology: Cash intensive purchases by wholesalers at auctions or farms
+      false_positive_context: Farms are cash-heavy in some regions.
+      controls:
+        - CTL-055
+        - CTL-134
+    - ref: IND-DOC-024
+      legacy_id: EC-WILDLIFE-007
+      context: Reconsignment or splits in transit with different declared contents.
+      false_positive_context: Transhipment is routine for logistics.
+      controls:
+        - CTL-123
+        - CTL-112
+    - ref: IND-CUS-003
+      legacy_id: EC-WILDLIFE-008
+      context: "Customer or associates named in prosecutions, seizures or NGO investigations."
+      name_in_typology: Adverse media or enforcement links to wildlife trafficking
+      false_positive_context: Allegations may involve different parties.
+      controls:
+        - CTL-032
+        - CTL-097
+    - ref: IND-PRD-199
+      context: "Individuals and organised crime networks use online applications to communicate, and use social media platforms to advertise animals for sale."
+      controls:
+        - CTL-032
+        - CTL-097
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 9 – Communication [unverified]"
+    - ref: IND-TXN-737
+      context: "Funds are sent by the overseas trader, either directly to a coordinator, poacher and breeder, or via a money mule."
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 10 – An organised crime [unverified]"
+    - ref: IND-PRD-200
+      context: Overseas coordinators have been identified advertising exotic pet businesses trading in Australian native animals online.
+      controls:
+        - CTL-032
+        - CTL-097
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 11 – Coordinator [unverified]"
+    - ref: IND-TXN-738
+      context: "Overseas coordinators may send funds directly to domestic traders and breeders, drivers and domestic coordinators."
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 11 – Coordinator [unverified]"
+    - ref: IND-CUS-458
+      context: "Domestic coordinators are skilled at remaining anonymous, using false or misleading information to avoid detection."
+      controls:
+        - CTL-010
+        - CTL-124
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 11 – Coordinator [unverified]"
+    - ref: IND-TXN-739
+      context: "payments made directly to other network members occur, demonstrating the payment of funds by the coordinator is central to the offending."
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 11 – Coordinator [unverified]"
+    - ref: IND-CUS-459
+      context: A courier is often recruited from the community. They may not maintain an interest in animals and have limited knowledge of wildlife trade laws.
+      controls:
+        - CTL-010
+        - CTL-124
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 11 – Courier [unverified]"
+    - ref: IND-TXN-740
+      context: "Students or short term visa holders are used commonly in this role, therefore payments made for visa applications or changes may be an indicator of involvement in offending."
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 11 – Courier [unverified]"
+    - ref: IND-TXN-741
+      context: "Parcels sent by couriers are usually paid for with cash at post offices to avoid identification; however, this is not always the case and credit/debit cards are occasionally used."
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 11 – Courier [unverified]"
+    - ref: IND-PRD-201
+      context: Domestic traders are often found selling reptiles online or via social media platforms.
+      controls:
+        - CTL-032
+        - CTL-097
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 11 – Domestic trader [unverified]"
+    - ref: IND-TXN-742
+      context: "Animals can also be transported for legitimate trade via specialised animal freight businesses, with some coordinated via animal transport logistics businesses. Payments to these types of businesses may indicate the transport of animals to domestic coordinators."
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 12 – Driver/transport [unverified]"
+    - ref: IND-CUS-460
+      context: A money mule is a person who receives funds on behalf of a coordinator. They may have limited knowledge of illegal trafficking activity and be paid a fee to receive funds.
+      controls:
+        - CTL-010
+        - CTL-124
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 12 – Money mule [unverified]"
+    - ref: IND-TXN-743
+      context: "A money mule can also be a family member of a domestic trader, poacher or coordinator, attempting to disguise the origin or destination of the funds."
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 12 – Money mule [unverified]"
+    - ref: IND-PRD-202
+      context: Overseas traders use social media platforms and websites to advertise animals available for purchase.
+      controls:
+        - CTL-032
+        - CTL-097
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 12 – Overseas trader [unverified]"
+    - ref: IND-GEO-117
+      context: Poachers may be identified through payments made for hotel/motel accommodation located in remote locations ideal for poaching animals from their natural environment.
+      controls:
+        - CTL-045
+        - CTL-011
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 12 – Poacher [unverified]"
+    - ref: IND-CUS-461
+      context: "A poacher may travel long distances to take animals from their natural habitat, displaying behaviour that is unusual or nomadic and otherwise difficult to explain."
+      controls:
+        - CTL-010
+        - CTL-124
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 12 – Poacher [unverified]"
+    - ref: IND-GEO-118
+      context: "A foreign poacher is someone who travels from overseas to Australia to poach animals, potentially on behalf of an overseas coordinator."
+      controls:
+        - CTL-045
+        - CTL-011
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 12 – Poacher [unverified]"
+    - ref: IND-CUS-462
+      context: "People in certain industries or services can lend themselves to certain parts of the trafficking process. These can include pet store owners or employees, transport/freight companies or trusted insiders."
+      controls:
+        - CTL-010
+        - CTL-124
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 12 – Other facilitators [unverified]"
+    - ref: IND-TXN-744
+      context: "The amount paid for Australian animals can vary on domestic and international markets, with trafficked animals commanding a larger price tag. Trafficked Australian lizards for example, can range from approximately $1,000 with some breeds costing around $20,000."
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 13 – Financial indicators (Amounts) [unverified]"
+    - ref: IND-TXN-745
+      context: "Legal, domestic wildlife payments will typically be of a lower value than payments for illegal reptile trades, and will usually be valued at approximately $100 - $400."
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 13 – Financial indicators (Amounts) [unverified]"
+    - ref: IND-GEO-119
+      context: "investigations have identified international buyers are more likely to come from Asia with high demand for trafficked animals in China, Hong Kong and Taiwan."
+      controls:
+        - CTL-045
+        - CTL-011
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 13 – Financial indicators (Country or region) [unverified]"
+    - ref: IND-TXN-746
+      context: animal freight or transport of animals by drivers – it generally costs hundreds of dollars paid to legitimate animal freight companies or to individual drivers
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 13 – Financial indicators (Related costs) [unverified]"
+    - ref: IND-GEO-120
+      context: accommodation – use of short-term accommodation such as hotels/motels when poaching animals in remote locations
+      controls:
+        - CTL-045
+        - CTL-011
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 13 – Financial indicators (Related costs) [unverified]"
+    - ref: IND-TXN-747
+      context: "animal storage and maintenance – payments for animal enclosures, food and equipment to store animals before they are trafficked overseas."
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 13 – Financial indicators (Related costs) [unverified]"
+    - ref: IND-TXN-748
+      context: References to animal species in domestic and international payment details may indicate the movement of animals to be trafficked overseas.
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 14 – Financial indicators (Payment details) [unverified]"
+    - ref: IND-TXN-749
+      context: Domestic traders have been identified through animal breeds referenced in domestic internet transfers. These keywords can reference names or slang terms used for certain breeds and can be used to generate profiles and monitor financial activity.
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 14 – Financial indicators (Payment details) [unverified]"
+    - ref: IND-TXN-750
+      context: "Payment details provided for transfers, both internationally and domestically, can identify the role of the beneficiary within the network. For example, a driver or supplier may receive instructions in the details of payment."
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 14 – Financial indicators (Payment details) [unverified]"
+    - ref: IND-TXN-007
+      context: ATM cash deposits – sometimes identified across multiple states with the market for interstate trade
+      controls:
+        - CTL-038
+        - CTL-064
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 15 – Financial indicators (Payment methods) [unverified]"
+    - ref: IND-CUS-463
+      context: "People involved with wildlife trafficking often commit other crimes, such as identity and financial fraud."
+      controls:
+        - CTL-010
+        - CTL-124
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 15 – Financial indicators (Links to other offending) [unverified]"
+    - ref: IND-TXN-751
+      context: Payments for the illegal trafficking of Australian wildlife can be made to both personal accounts and business accounts.
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 15 – Financial indicators (Payments for the illegal trafficking of wildlife) [unverified]"
+    - ref: IND-TXN-752
+      context: Businesses receiving suspicious payments are generally in the pet trade or related fields such as animal catchers or animal rescue organisations. These business accounts may be used to disguise payments for trafficked animals.
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 15 – Financial indicators (Payments for the illegal trafficking of wildlife) [unverified]"
+    - ref: IND-CUS-464
+      context: "When making a payment for the purchase of illegally trafficked Australian wildlife, the customer may provide details that are false or misleading."
+      controls:
+        - CTL-010
+        - CTL-124
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 15 – Financial indicators (Payments for the illegal trafficking of wildlife) [unverified]"
+    - ref: IND-TXN-753
+      context: Offenders may use the accounts of family members or associates to receive funds in an attempt to disguise the origin and purpose of funds transferred.
+      controls:
+        - CTL-055
+        - CTL-134
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 15 – Financial indicators (Payments for the illegal trafficking of wildlife) [unverified]"
+    - ref: IND-PRD-203
+      context: IP addresses and network port numbers can assist with identifying the location of offenders.
+      controls:
+        - CTL-032
+        - CTL-097
+      references:
+        - "AUSTRAC / Fintel Alliance, Illegal wildlife trafficking financial crime guide (2020-10) <https://www.austrac.gov.au/sites/default/files/2020-10/AUSTRAC_IWT%20Guide_October%202020.pdf>, p. 16 – Summary (Financial indicators) [unverified]"

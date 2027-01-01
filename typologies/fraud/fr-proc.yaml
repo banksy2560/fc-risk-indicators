@@ -2,133 +2,426 @@ typology:
   id: FR-PROC
   name: Procurement and Government Benefit Fraud
   domain: fraud
-  description: Fraud against public bodies and large buyers includes bid rigging, inflated invoices, fictitious
-    suppliers and false benefit claims. Collusion between suppliers and officials is a recurring pattern.
+  description: "Fraud against public bodies and large buyers includes bid rigging, inflated invoices, fictitious suppliers and false benefit claims. Collusion between suppliers and officials is a recurring pattern."
   exposure:
     channels:
-    - online_banking
+      - online_banking
     payment_rails:
-    - wire_swift
-    - payroll_expense
+      - wire_swift
+      - payroll_expense
     customer_segments:
-    - public_sector
-    - corporate
-    - sme
-    - pep_related
+      - public_sector
+      - corporate
+      - sme
+      - pep_related
     products:
-    - transaction_account
+      - transaction_account
     basis: ai_inferred
-    rationale: Fraud against public bodies and large buyers via bid rigging, fictitious suppliers and
-      false benefit claims; officials collude with suppliers; payments flow through procurement/purchasing.
+    rationale: "Fraud against public bodies and large buyers via bid rigging, fictitious suppliers and false benefit claims; officials collude with suppliers; payments flow through procurement/purchasing."
     consumer:
       relevant: false
       products: []
       channels: []
       basis: ai_inferred
-      rationale: Bid rigging, fictitious suppliers and public procurement are corporate or public-sector;
-        benefit fraud is covered under tax and identity typologies.
+      rationale: "Bid rigging, fictitious suppliers and public procurement are corporate or public-sector; benefit fraud is covered under tax and identity typologies."
   sectors:
-  - all
+    - all
   sources:
-  - OECD, Guidelines for Fighting Bid Rigging in Public Procurement (2009, rev. 2025) <https://www.oecd.org/en/topics/sub-issues/fighting-bid-rigging-in-public-procurement.html>
-    [corrected, agent-reviewed]
-  - UK Government Counter Fraud Function, Public Sector Fraud Authority publications [replacement suggested,
-    unverified]
-  - 'ACFE, Occupational Fraud 2024: A Report to the Nations (2024) <https://www.acfe.com/report-to-the-nations/2024>
-    [corrected, agent-reviewed]'
+    - "OECD, Guidelines for Fighting Bid Rigging in Public Procurement (2009, rev. 2025) <https://www.oecd.org/en/topics/sub-issues/fighting-bid-rigging-in-public-procurement.html> [corrected, agent-reviewed]"
+    - "UK Government Counter Fraud Function, Public Sector Fraud Authority publications [replacement suggested, unverified]"
+    - "ACFE, Occupational Fraud 2024: A Report to the Nations (2024) <https://www.acfe.com/report-to-the-nations/2024> [corrected, agent-reviewed]"
+    - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 8 – Of Ndis Funds [unverified]"
+    - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Fund Utilisation Or Movement [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Welfare fraud indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Tax, welfare and cyber-enabled fraud > Welfare fraud indicators [unverified]"
   indicators:
-  - ref: IND-DOC-035
-    legacy_id: FR-PROC-001
-    context: Bids contain shared errors, formatting or pricing relationships.
-    false_positive_context: Industry standard templates.
-    controls:
-    - CTL-059
-    - CTL-175
-    - CTL-085
-    references:
-    - OECD, guidelines for fighting bid rigging in public procurement (general)
-  - ref: IND-CPT-027
-    legacy_id: FR-PROC-002
-    context: Contracts win in turn across a small group.
-    false_positive_context: Small specialist market.
-    controls:
-    - CTL-059
-    - CTL-175
-    - CTL-083
-    references:
-    - OECD, guidelines for fighting bid rigging in public procurement (general)
-  - ref: IND-TXN-009
-    legacy_id: FR-PROC-003
-    context: Series of awards just below tender limits.
-    name_in_typology: Contract splitting to avoid thresholds
-    false_positive_context: Genuine phased work.
-    controls:
-    - CTL-059
-    - CTL-037
-    - CTL-175
-    references:
-    - OECD, guidelines for fighting bid rigging in public procurement (general)
-  - ref: IND-OWN-006
-    legacy_id: FR-PROC-004
-    context: Registered address and staff do not match the supply.
-    name_in_typology: Supplier is shell company with no footprint
-    false_positive_context: New suppliers.
-    controls:
-    - CTL-032
-    - CTL-078
-    - CTL-175
-    references:
-    - OECD, guidelines for fighting bid rigging in public procurement (general)
-  - ref: IND-DOC-036
-    legacy_id: FR-PROC-005
-    context: Payment is approved without delivery evidence.
-    false_positive_context: Timing delays.
-    controls:
-    - CTL-086
-    - CTL-175
-    - CTL-077
-    references:
-    - OECD, guidelines for fighting bid rigging in public procurement (general)
-  - ref: IND-CPT-028
-    legacy_id: FR-PROC-006
-    context: Conflict of interest appears from registry or declarations.
-    false_positive_context: Common surnames.
-    controls:
-    - CTL-163
-    - CTL-175
-    - CTL-059
-    references:
-    - OECD, guidelines for fighting bid rigging in public procurement (general)
-  - ref: IND-CUS-007
-    legacy_id: FR-PROC-007
-    context: Many claims route to same accounts or addresses.
-    name_in_typology: Benefit claimants share bank accounts or addresses
-    severity_in_typology: high
-    false_positive_context: Households.
-    controls:
-    - CTL-049
-    - CTL-083
-    - CTL-089
-    references:
-    - OECD, guidelines for fighting bid rigging in public procurement (general)
-  - ref: IND-DOC-037
-    legacy_id: FR-PROC-008
-    context: Declared circumstances conflict with data.
-    name_in_typology: Claim details contradict income or residency evidence
-    false_positive_context: Late updates.
-    controls:
-    - CTL-084
-    - CTL-083
-    references:
-    - OECD, guidelines for fighting bid rigging in public procurement (general)
-  - ref: IND-PRD-005
-    legacy_id: FR-PROC-009
-    context: Unusual volume tied to intermediary.
-    name_in_typology: Spike in claims via one agent or channel
-    false_positive_context: Outreach campaigns.
-    controls:
-    - CTL-085
-    - CTL-175
-    - CTL-094
-    references:
-    - OECD, guidelines for fighting bid rigging in public procurement (general)
+    - ref: IND-DOC-035
+      legacy_id: FR-PROC-001
+      context: "Bids contain shared errors, formatting or pricing relationships."
+      false_positive_context: Industry standard templates.
+      controls:
+        - CTL-059
+        - CTL-175
+        - CTL-085
+      references:
+        - "OECD, guidelines for fighting bid rigging in public procurement (general)"
+    - ref: IND-CPT-027
+      legacy_id: FR-PROC-002
+      context: Contracts win in turn across a small group.
+      false_positive_context: Small specialist market.
+      controls:
+        - CTL-059
+        - CTL-175
+        - CTL-083
+      references:
+        - "OECD, guidelines for fighting bid rigging in public procurement (general)"
+    - ref: IND-TXN-009
+      legacy_id: FR-PROC-003
+      context: Series of awards just below tender limits.
+      name_in_typology: Contract splitting to avoid thresholds
+      false_positive_context: Genuine phased work.
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "OECD, guidelines for fighting bid rigging in public procurement (general)"
+    - ref: IND-OWN-006
+      legacy_id: FR-PROC-004
+      context: Registered address and staff do not match the supply.
+      name_in_typology: Supplier is shell company with no footprint
+      false_positive_context: New suppliers.
+      controls:
+        - CTL-032
+        - CTL-078
+        - CTL-175
+      references:
+        - "OECD, guidelines for fighting bid rigging in public procurement (general)"
+    - ref: IND-DOC-036
+      legacy_id: FR-PROC-005
+      context: Payment is approved without delivery evidence.
+      false_positive_context: Timing delays.
+      controls:
+        - CTL-086
+        - CTL-175
+        - CTL-077
+      references:
+        - "OECD, guidelines for fighting bid rigging in public procurement (general)"
+    - ref: IND-CPT-028
+      legacy_id: FR-PROC-006
+      context: Conflict of interest appears from registry or declarations.
+      false_positive_context: Common surnames.
+      controls:
+        - CTL-163
+        - CTL-175
+        - CTL-059
+      references:
+        - "OECD, guidelines for fighting bid rigging in public procurement (general)"
+    - ref: IND-CUS-007
+      legacy_id: FR-PROC-007
+      context: Many claims route to same accounts or addresses.
+      name_in_typology: Benefit claimants share bank accounts or addresses
+      severity_in_typology: high
+      false_positive_context: Households.
+      controls:
+        - CTL-049
+        - CTL-083
+        - CTL-089
+      references:
+        - "OECD, guidelines for fighting bid rigging in public procurement (general)"
+    - ref: IND-DOC-037
+      legacy_id: FR-PROC-008
+      context: Declared circumstances conflict with data.
+      name_in_typology: Claim details contradict income or residency evidence
+      false_positive_context: Late updates.
+      controls:
+        - CTL-084
+        - CTL-083
+      references:
+        - "OECD, guidelines for fighting bid rigging in public procurement (general)"
+    - ref: IND-PRD-005
+      legacy_id: FR-PROC-009
+      context: Unusual volume tied to intermediary.
+      name_in_typology: Spike in claims via one agent or channel
+      false_positive_context: Outreach campaigns.
+      controls:
+        - CTL-085
+        - CTL-175
+        - CTL-094
+      references:
+        - "OECD, guidelines for fighting bid rigging in public procurement (general)"
+    - ref: IND-TXN-208
+      context: Bank accounts receiving funds with obvious reference to the NDIS from the government e.g. “NDIS payment 1234567891234”.
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 8 – Of Ndis Funds [unverified]"
+    - ref: IND-TXN-209
+      context: "Use of NDIS sourced funds for cash withdrawals, transactions at gambling or gaming venues, or use in other suspicious transactions."
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 8 – Indicators [unverified]"
+    - ref: IND-TXN-210
+      context: Majority of NDIS sourced funds paid into loan accounts.
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 8 – Indicators [unverified]"
+    - ref: IND-TXN-211
+      context: "Accumulation or pooling of NDIS sourced funds over a period of time, followed by large withdrawals or expenditure on goods or services not related to disability support."
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 8 – Indicators [unverified]"
+    - ref: IND-TYP-074
+      context: Large amounts of NDIS sourced funds sent outside of Australia.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 8 – Indicators [unverified]"
+    - ref: IND-TYP-075
+      context: "Purchases or spending which does not correlate with running a NDIS provider business, or to providing disability support services. For example:"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 8 – Indicators [unverified]"
+    - ref: IND-TXN-212
+      context: multiple withdrawals in gambling venues
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 8 – Indicators [unverified]"
+    - ref: IND-TYP-076
+      context: holiday related expenses including accommodation and flights
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 8 – Indicators [unverified]"
+    - ref: IND-TYP-077
+      context: "for businesses, purchase of goods or services that would be seen as personal expenditure"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 8 – Indicators [unverified]"
+    - ref: IND-TYP-078
+      context: purchase of luxury goods such as designer clothes and bags
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 8 – Indicators [unverified]"
+    - ref: IND-TXN-213
+      context: purchase of luxury assets such as cars or property
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 8 – Indicators [unverified]"
+    - ref: IND-PRD-081
+      context: share or cryptocurrency trading
+      controls:
+        - CTL-085
+        - CTL-175
+        - CTL-094
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 8 – Indicators [unverified]"
+    - ref: IND-TXN-214
+      context: cash withdrawals of all NDIS funds.
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 8 – Indicators [unverified]"
+    - ref: IND-TYP-079
+      context: A provider without an active Australian Business Number.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 9 – Indicators [unverified]"
+    - ref: IND-TYP-080
+      context: Provider resides outside Australia.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 9 – Indicators [unverified]"
+    - ref: IND-PRD-082
+      context: "Use of NDIS sourced funds for purchase of shares or cryptocurrency, or trading in commodities."
+      controls:
+        - CTL-085
+        - CTL-175
+        - CTL-094
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 9 – Indicators [unverified]"
+    - ref: IND-TYP-081
+      context: Receipt of funds from NDIS without associated expenses.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 9 – Indicators [unverified]"
+    - ref: IND-TYP-082
+      context: Absence of normal business expenses in a business account.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 9 – Indicators [unverified]"
+    - ref: IND-TYP-083
+      context: Sudden receipt of funds from NDIS without prior indications of providing disability support services.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 9 – Indicators [unverified]"
+    - ref: IND-TYP-084
+      context: Opening of a new business or sole trader account where the account signatory or name does not match public records.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 9 – Indicators [unverified]"
+    - ref: IND-CUS-011
+      context: Provider has no online presence or online reference to providing disability support services.
+      controls:
+        - CTL-010
+        - CTL-065
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 9 – Indicators [unverified]"
+    - ref: IND-TXN-215
+      context: "Use of NDIS sourced funds which does not correlate with providing or receiving support services such as cash withdrawals, transactions at gambling or gaming venues or purchase of goods or services related to personal expenditure."
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, NDIS Fraud Prevention Financial Crime Guide (2020-12) <https://www.austrac.gov.au/sites/default/files/2020-12/NDIS%20Fraud%20Prevention%20Financial%20Crime%20Guide.pdf>, p. 9 – Indicators [unverified]"
+    - ref: IND-TXN-233
+      context: Cash withdrawal of all received funds.
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Fund Utilisation Or Movement [unverified]"
+    - ref: IND-PRD-089
+      context: Frequent use of payment applications to move funds between accounts.
+      controls:
+        - CTL-085
+        - CTL-175
+        - CTL-094
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Fund Utilisation Or Movement [unverified]"
+    - ref: IND-GEO-052
+      context: Emergency or disaster payments transferred to overseas accounts.
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Fund Utilisation Or Movement [unverified]"
+    - ref: IND-TXN-234
+      context: Payment to digital currency dealers or platforms (often small amounts less than $100).
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Fund Utilisation Or Movement [unverified]"
+    - ref: IND-TXN-235
+      context: Structured movement of money post emergency or disaster payments into suspicious accounts.
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Fund Utilisation Or Movement [unverified]"
+    - ref: IND-TXN-236
+      context: Payments to gambling services (online or in person) or withdrawals in gambling venues.
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Fund Utilisation Or Movement [unverified]"
+    - ref: IND-PRD-090
+      context: "Shares, cryptocurrency or commodity trading related payments using the support payments."
+      controls:
+        - CTL-085
+        - CTL-175
+        - CTL-094
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Fund Utilisation Or Movement [unverified]"
+    - ref: IND-TYP-085
+      context: No or minimal payments made for repair work/maintenance or temporary accommodation.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Fund Utilisation Or Movement [unverified]"
+    - ref: IND-TYP-086
+      context: Movement of funds immediately post receipt of emergency or disaster payments into suspicious accounts.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Fund Utilisation Or Movement [unverified]"
+    - ref: IND-TXN-237
+      context: "Payment descriptors for emergency or disaster payments indicate they are for a downturn in work; however, no decrease to regular salary is observed."
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Indicators [unverified]"
+    - ref: IND-CUS-071
+      context: Emergency or disaster payment references relate to an emergency or disaster that does not coincide with the customer’s address (e.g. customer residing in Western Australia receives payments for the New South Wales floods).
+      controls:
+        - CTL-049
+        - CTL-083
+        - CTL-089
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Indicators [unverified]"
+    - ref: IND-TXN-238
+      context: Rapid withdrawal of the value of emergency or disaster payments either in cash or to another account.
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Fraud Indicators [unverified]"
+    - ref: IND-TXN-239
+      context: "Smaller transfers out from the claimant’s accounts either shortly before or after the emergency payment is deposited. This may be a rounded percentage of the total emergency payments, or rounded whole amounts serving as fees to the facilitator."
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Fraud Indicators [unverified]"
+    - ref: IND-TYP-087
+      context: Numerous payments to hotels and/or accommodation providers (indicating offenders’ are moving often or transient).
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the exploitation of emergency and disaster support payments (2021-12) <https://www.austrac.gov.au/sites/default/files/2021-12/AUSTRAC_PreventingExploitationEmergencyDisasterSupportPayments_20211208.pdf>, p. 12 – Fraud Indicators [unverified]"
+    - ref: IND-TYP-133
+      context: sends large amounts of NDIS-sourced funds internationally
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Welfare fraud indicators [unverified]"
+    - ref: IND-TXN-465
+      context: uses NDIS-sourced funds for transactions inconsistent with their profile
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Welfare fraud indicators [unverified]"
+    - ref: IND-TXN-466
+      context: known to be running a NDIS provider business or providing disability support services has transactions that don’t appear to correlate with this.
+      controls:
+        - CTL-059
+        - CTL-037
+        - CTL-175
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Welfare fraud indicators [unverified]"

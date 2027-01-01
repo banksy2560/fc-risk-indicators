@@ -1,0 +1,1 @@
+{"id":"IND-TXN-561","n":"Cash deposits into an online gambling company’s bank account","ds":"cash deposits into an online gambling company’s bank account","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

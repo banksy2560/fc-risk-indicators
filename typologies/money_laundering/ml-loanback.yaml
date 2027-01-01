@@ -2,111 +2,679 @@ typology:
   id: ML-LOANBACK
   name: Loan-Back and Round-Tripping
   domain: money_laundering
-  description: Schemes in which criminals lend their own illicit funds to themselves or their entities
-    through apparently legitimate loans, or send funds abroad and return them as investment, loans or
-    trade receipts. Documentation creates a credible-looking origin for the money.
+  description: "Schemes in which criminals lend their own illicit funds to themselves or their entities through apparently legitimate loans, or send funds abroad and return them as investment, loans or trade receipts. Documentation creates a credible-looking origin for the money."
   exposure:
     channels:
-    - branch
+      - branch
     payment_rails:
-    - wire_swift
-    - loan_disbursement
-    - loan_early_payout
+      - wire_swift
+      - loan_disbursement
+      - loan_early_payout
     customer_segments:
-    - private_wealth
-    - sme
-    - sole_trader
-    - third_party_funder
+      - private_wealth
+      - sme
+      - sole_trader
+      - third_party_funder
     products:
-    - personal_loan
-    - home_loan_fixed
-    - home_loan_variable
-    - savings_account
-    - term_deposit
-    basis: ai_inferred
-    rationale: Self-funded loans, cash-collateralised lending and offshore round-tripping.
-    consumer:
-      relevant: true
-      products:
       - personal_loan
       - home_loan_fixed
       - home_loan_variable
+      - savings_account
       - term_deposit
+    basis: ai_inferred
+    rationale: "Self-funded loans, cash-collateralised lending and offshore round-tripping."
+    consumer:
+      relevant: true
+      products:
+        - personal_loan
+        - home_loan_fixed
+        - home_loan_variable
+        - term_deposit
       channels:
-      - branch
-      - online_banking
-      - call_centre
+        - branch
+        - online_banking
+        - call_centre
       basis: ai_inferred
-      rationale: Self-lending and rapid or third-party loan repayment, or term deposit collateral, to
-        give funds a lawful-looking origin.
+      rationale: "Self-lending and rapid or third-party loan repayment, or term deposit collateral, to give funds a lawful-looking origin."
   stage:
-  - layering
-  - integration
+    - layering
+    - integration
   sectors:
-  - banking
-  - corporate_services
+    - banking
+    - corporate_services
   sources:
-  - 'FATF, Money Laundering Typologies: loan-back schemes (general) [too vague, unverified]'
-  - FATF and Egmont Group, Concealment of Beneficial Ownership (2018) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/FATF-Egmont-Concealment-beneficial-ownership.html>
-    [corrected, agent-reviewed]
-  - JMLSG Guidance, lending and sector guidance (general) [too vague, unverified]
+    - "FATF, Money Laundering Typologies: loan-back schemes (general) [too vague, unverified]"
+    - "FATF and Egmont Group, Concealment of Beneficial Ownership (2018) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/FATF-Egmont-Concealment-beneficial-ownership.html> [corrected, agent-reviewed]"
+    - "JMLSG Guidance, lending and sector guidance (general) [too vague, unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, Australia’s non-bank lending and financing sector ML/TF risk assessment 2021 (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_RiskAssessment2021_NonBankLenders.pdf>, p. 16 – Early Loan Payouts [unverified]"
   indicators:
-  - ref: IND-TXN-112
-    legacy_id: ML-LOANBACK-001
-    context: Borrower receives loan from an entity linked to themselves and repays rapidly.
-    false_positive_context: Group financing.
-    controls:
-    - CTL-151
-    - CTL-084
-    - CTL-047
-  - ref: IND-TXN-113
-    legacy_id: ML-LOANBACK-002
-    context: Collateral is cash deposit or asset funded by unknown source.
-    false_positive_context: Cash-secured lending is common.
-    controls:
-    - CTL-012
-    - CTL-072
-  - ref: IND-GEO-017
-    legacy_id: ML-LOANBACK-003
-    context: Money sent abroad reappears as shareholder investment or loan.
-    false_positive_context: Real diaspora investment.
-    controls:
-    - CTL-047
-    - CTL-151
-  - ref: IND-DOC-042
-    legacy_id: ML-LOANBACK-004
-    context: Interest-free, no repayments, or terms inconsistent with market.
-    false_positive_context: Family loans.
-    controls:
-    - CTL-151
-  - ref: IND-DOC-043
-    legacy_id: ML-LOANBACK-005
-    context: Dates, signatures or amounts inconsistent.
-    false_positive_context: Errors happen.
-    controls:
-    - CTL-002
-    - CTL-142
-  - ref: IND-CPT-058
-    legacy_id: ML-LOANBACK-006
-    context: Repayments from unexpected accounts.
-    name_in_typology: Borrower repays from unrelated third-party sources
-    false_positive_context: Guarantors.
-    controls:
-    - CTL-046
-    - CTL-134
-  - ref: IND-BEH-015
-    legacy_id: ML-LOANBACK-007
-    context: Accepts poor terms or fees.
-    name_in_typology: Customer indifferent to cost of credit
-    false_positive_context: Convenience.
-    controls:
-    - CTL-011
-    - CTL-169
-  - ref: IND-TYP-036
-    legacy_id: ML-LOANBACK-008
-    context: Invoices cycled among related firms, returning funds to origin.
-    false_positive_context: Group trading.
-    controls:
-    - CTL-047
-    - CTL-048
-    - CTL-140
+    - ref: IND-TXN-112
+      legacy_id: ML-LOANBACK-001
+      context: Borrower receives loan from an entity linked to themselves and repays rapidly.
+      false_positive_context: Group financing.
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+    - ref: IND-TXN-113
+      legacy_id: ML-LOANBACK-002
+      context: Collateral is cash deposit or asset funded by unknown source.
+      false_positive_context: Cash-secured lending is common.
+      controls:
+        - CTL-012
+        - CTL-072
+    - ref: IND-GEO-017
+      legacy_id: ML-LOANBACK-003
+      context: Money sent abroad reappears as shareholder investment or loan.
+      false_positive_context: Real diaspora investment.
+      controls:
+        - CTL-047
+        - CTL-151
+    - ref: IND-DOC-042
+      legacy_id: ML-LOANBACK-004
+      context: "Interest-free, no repayments, or terms inconsistent with market."
+      false_positive_context: Family loans.
+      controls:
+        - CTL-151
+    - ref: IND-DOC-043
+      legacy_id: ML-LOANBACK-005
+      context: "Dates, signatures or amounts inconsistent."
+      false_positive_context: Errors happen.
+      controls:
+        - CTL-002
+        - CTL-142
+    - ref: IND-CPT-058
+      legacy_id: ML-LOANBACK-006
+      context: Repayments from unexpected accounts.
+      name_in_typology: Borrower repays from unrelated third-party sources
+      false_positive_context: Guarantors.
+      controls:
+        - CTL-046
+        - CTL-134
+    - ref: IND-BEH-015
+      legacy_id: ML-LOANBACK-007
+      context: Accepts poor terms or fees.
+      name_in_typology: Customer indifferent to cost of credit
+      false_positive_context: Convenience.
+      controls:
+        - CTL-011
+        - CTL-169
+    - ref: IND-TYP-036
+      legacy_id: ML-LOANBACK-008
+      context: "Invoices cycled among related firms, returning funds to origin."
+      false_positive_context: Group trading.
+      controls:
+        - CTL-047
+        - CTL-048
+        - CTL-140
+    - ref: IND-DOC-081
+      context: whose identification document cannot be authenticated
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-005
+      context: "provides identification information that’s false, misleading, vague or cannot be verified"
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-BEH-002
+      context: refuses or is reluctant to provide identification information or documents
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-DOC-006
+      context: has inconsistencies in information across different identification documents
+      controls:
+        - CTL-002
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-001
+      context: has sources of wealth or sources of funds that are unexplained or inconsistent with their profile
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-BEH-155
+      context: is overly secretive about their source of wealth or funds or has difficulty providing evidence of their source of wealth or funds
+      controls:
+        - CTL-011
+        - CTL-169
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-280
+      context: "appears to be known to law enforcement or associates with criminals, based on open-source information."
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-201
+      context: "makes an unusual enquiry to staff about whether they report to government authorities. For example, AUSTRAC, the Australian Taxation Office or law enforcement agencies"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-281
+      context: requests that their transaction isn’t reported to AUSTRAC
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-156
+      context: "appears nervous, overly defensive when asked questions, evasive or leaves without the service being provided. For example, they don’t want to proceed if they have to provide ID"
+      controls:
+        - CTL-011
+        - CTL-169
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-CUS-202
+      context: "is the subject of law enforcement enquiries, or their activity is"
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-149
+      context: "appears nervous, overly defensive or evasive when questioned"
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-BEH-004
+      context: "appears to be directed by a third party, or makes a transaction in a branch while accompanied, overseen or directed by a third party."
+      controls:
+        - CTL-170
+        - CTL-075
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Customer identification and behaviour > Customer behaviour indicators [unverified]"
+    - ref: IND-TXN-521
+      context: "has unusual transaction patterns or frequency of transactions. For example, multiple payers make loan repayments, or payments are sent to or received from foreign jurisdictions to which the customer doesn’t have an obvious link (for example, no known family, friends or business relationships)"
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-116
+      context: "applies for loans, or makes early loan payouts or large value loan repayments, that are inconsistent with their profile, or with no reason provided"
+      controls:
+        - CTL-151
+        - CTL-012
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+        - "AUSTRAC, Australia’s non-bank lending and financing sector ML/TF risk assessment 2021 (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_RiskAssessment2021_NonBankLenders.pdf>, p. 16 – Early Loan Payouts [unverified]"
+    - ref: IND-TXN-522
+      context: makes rapid transactions in and out of offset or loan accounts
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-523
+      context: transfers goods or funds internationally without a clear reason
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-282
+      context: has incoming payments that are inconsistent with their profile
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-524
+      context: makes large value deposits into their account over a short period
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-283
+      context: "uses cash repayment options excessively or unexpectedly, inconsistent with their profile. For example, an individual customer changes from direct debit to frequent small cash repayments, or a small business customer changes from electronic payments to large cash repayments"
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-525
+      context: makes regular or frequent structured cash payments
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-526
+      context: makes or receives rapid transfers to or from third parties
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-527
+      context: "receives deposits from unknown parties, foreign jurisdictions, different domestic locations or via cheques in the name of unrelated parties."
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-528
+      context: implement transaction monitoring rules which identify changes in customer transaction patterns or activities that may be inconsistent with a customer’s risk profile
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-284
+      context: review the customer’s know your customer (KYC) information and conduct screening on a regular and ongoing basis
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-285
+      context: establish and verify customer business relationships and source of funds or wealth
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-286
+      context: conduct enhanced customer due diligence on high-risk customers and to query unusual activity
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-PRD-135
+      context: consider refusing to continue providing designated services where the risk is deemed in excess of your business’ established risk appetite
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-529
+      context: restrict the extent of cash deposits to repay loans.
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-PRD-136
+      context: is unable to provide sufficient documentation to verify information provided in their applications
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Tax evasion indicators [unverified]"
+    - ref: IND-CUS-287
+      context: whose business appears to be running at a loss but is potentially concealing cash income
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Tax evasion indicators [unverified]"
+    - ref: IND-PRD-137
+      context: "provides information on their application that indicates they work full time for cash payments, but they also receive government benefits"
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Tax evasion indicators [unverified]"
+    - ref: IND-TXN-530
+      context: claims to have no or very limited expenditure for living expenses and works cash-in-hand jobs.
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Tax evasion indicators [unverified]"
+    - ref: IND-TXN-531
+      context: apply transaction monitoring rules to customer accounts and transactions that trigger further reviews of unusual activity
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Tax evasion indicators [unverified]"
+    - ref: IND-TXN-532
+      context: undertake credit checks and review loan and financial history
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Tax evasion indicators [unverified]"
+    - ref: IND-CUS-288
+      context: "collect customer occupation and payslips at onboarding, then undertake open-source checks to understand their occupation’s typical financial profile"
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Tax evasion indicators [unverified]"
+    - ref: IND-TXN-533
+      context: "provides identification or loan supporting documents that appear to be falsified. For example, the company or employer listed doesn’t exist, or there is unusual or missing letterhead, inconsistent use of fonts etc."
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Identity and loan fraud indicators [unverified]"
+    - ref: IND-TXN-534
+      context: "applies for multiple loans, credit cards, or finance products within a short period of time"
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Identity and loan fraud indicators [unverified]"
+    - ref: IND-TXN-535
+      context: whose first payment defaults
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Identity and loan fraud indicators [unverified]"
+    - ref: IND-TXN-536
+      context: "has inconsistent or invalid personal details. For example, disconnected mobile numbers or multiple IP addresses"
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Identity and loan fraud indicators [unverified]"
+    - ref: IND-TXN-537
+      context: "immediately transfers funds from a newly-opened account to cryptocurrency exchanges, particularly to peer-to-peer cryptocurrency networks."
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Identity and loan fraud indicators [unverified]"
+    - ref: IND-TXN-538
+      context: "multiple customers use common details across numerous applications. For example, ID numbers, address, phone number, other contact details, IP address, customer photograph, etc."
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Identity and loan fraud indicators [unverified]"
+    - ref: IND-TXN-539
+      context: brokers or third-party providers have a significant increase in the number of customer applications.
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Identity and loan fraud indicators [unverified]"
+    - ref: IND-TXN-540
+      context: monitor or prevent the creation of customer profiles with existing customer details. A new customer attempting to do this should be required to visit a branch or third-party broker to conduct identity verification. This prevents fraudsters from creating multiple profiles with a single set of identity details.
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Identity and loan fraud indicators [unverified]"
+    - ref: IND-TXN-541
+      context: "implement processes to verify customer information. For example, by contacting the customer’s employer or using open-source information to verify the legitimacy of the employer. Consider implementing procedures such as:"
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Identity and loan fraud indicators [unverified]"
+    - ref: IND-TXN-542
+      context: electronic verification of identity documents
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Identity and loan fraud indicators [unverified]"
+    - ref: IND-TXN-543
+      context: video call authentication of the customer.
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Identity and loan fraud indicators [unverified]"
+    - ref: IND-TXN-544
+      context: conduct inhouse customer identification and verification processes where customers have been referred via a third party or broker
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Identity and loan fraud indicators [unverified]"
+    - ref: IND-TXN-545
+      context: implement appropriate procedures to conduct additional due diligence where unusual broker activity has been identified
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Identity and loan fraud indicators [unverified]"
+    - ref: IND-TXN-546
+      context: "has transactions that are inconsistent with the typical profile of someone receiving government benefits. For example, higher volume or higher amount of transactions"
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Welfare fraud indicators [unverified]"
+    - ref: IND-CUS-289
+      context: "provides information on the loan application that’s inconsistent with the corresponding government benefit income statement. For example, income, marital status, home ownership, rental payments, employment status, number of dependants, etc."
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Welfare fraud indicators [unverified]"
+    - ref: IND-TXN-547
+      context: "receives government benefits without withdrawing the funds, possibly indicating they may have access to other undeclared sources of income"
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Welfare fraud indicators [unverified]"
+    - ref: IND-TYP-174
+      context: is subject to enquiries from Australian Government departments responsible for social welfare and human services activities.
+      controls:
+        - CTL-047
+        - CTL-048
+        - CTL-140
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Welfare fraud indicators [unverified]"
+    - ref: IND-CUS-290
+      context: request government benefit income statements to support loan applications
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Welfare fraud indicators [unverified]"
+    - ref: IND-TXN-548
+      context: "conduct transaction monitoring to identify changes in customer transaction patterns. For example, activities that may indicate possible undeclared income or unusual activity"
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Welfare fraud indicators [unverified]"
+    - ref: IND-TXN-549
+      context: "changes their details immediately following loan, credit card or financing approval. For example, change of residential address, frequent changes to customer phone number"
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Scam indicators [unverified]"
+    - ref: IND-TXN-550
+      context: "has online activity that’s inconsistent with their history or profile. For example, rapid change in customer’s geographic location, registration of new devices, deregistration of previous device, deposits or withdrawals in different jurisdictions"
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Scam indicators [unverified]"
+    - ref: IND-CUS-291
+      context: "reports that they’re a victim of a scam, or there’s a notification of scam activity on the customer’s account, such as from another financial institution."
+      controls:
+        - CTL-013
+        - CTL-025
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Scam indicators [unverified]"
+    - ref: IND-TYP-175
+      context: suspend the business relationship or close accounts related to reported scams
+      controls:
+        - CTL-047
+        - CTL-048
+        - CTL-140
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Tax crimes, fraud and scams > Scam indicators [unverified]"
+    - ref: IND-TXN-551
+      context: uses loan drawdown facilities for small amounts citing the reason for withdrawal as ‘support payments’
+      controls:
+        - CTL-151
+        - CTL-084
+        - CTL-047
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-CUS-233
+      context: "displays extremist ideologies. For example, social, political, environmental etc."
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-TYP-141
+      context: is matched through screening against an Australian or international sanctions list
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-GEO-085
+      context: transacts through countries of proliferation financing concern
+      controls:
+        - CTL-047
+        - CTL-151
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-GEO-076
+      context: "enquires about due diligence processes when transacting with individuals, networks, companies or countries of proliferation concern"
+      controls:
+        - CTL-027
+        - CTL-035
+        - CTL-045
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-OWN-002
+      context: uses complex company or trust structures to obscure the source and beneficial ownership of funds
+      controls:
+        - CTL-008
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-142
+      context: "trades in goods which are labelled with incorrect Australian Harmonized Export Commodity Classification (AHECC) code, exports classifications or description"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-143
+      context: undertakes trade using unusual routes or transhipment points
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-144
+      context: trades in dual use goods without a clear end use or end user
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TXN-491
+      context: "share directors and management, addresses, emails, phone numbers and financial infrastructure with other entities in their networks"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-145
+      context: "obscure their identities and activities by:"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-146
+      context: using aliases and using alternate spellings or versions of company names
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-157
+      context: using subsidiaries or branches
+      controls:
+        - CTL-134
+        - CTL-024
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TXN-492
+      context: using third-country nationals in corporate ownership structures
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-148
+      context: registering in jurisdictions with opaque corporate registers where information on ultimate beneficial ownership isn’t easily accessible.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-149
+      context: train staff on proliferation financing indicators and how to escalate matters
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-DOC-086
+      context: "conduct further identification and verification processes in relation to customers who are corporations, including cross-checking for corporations sharing details with other entities."
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Proliferation financing indicators [unverified]"

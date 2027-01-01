@@ -2,112 +2,1067 @@ typology:
   id: ML-GATEKEEPER
   name: Legal-Sector and Accountant Gatekeeper Misuse
   domain: money_laundering
-  description: Misuse of lawyers, notaries, accountants and similar professionals, witting or unwitting,
-    to create structures, hold or move client funds, buy assets or lend credibility to transactions. Client
-    accounts and professional privilege are used to distance funds from their source.
+  description: "Misuse of lawyers, notaries, accountants and similar professionals, witting or unwitting, to create structures, hold or move client funds, buy assets or lend credibility to transactions. Client accounts and professional privilege are used to distance funds from their source."
   exposure:
     channels:
-    - face_to_face_professional
+      - face_to_face_professional
     payment_rails:
-    - wire_swift
-    - cash
+      - wire_swift
+      - cash
     customer_segments:
-    - regulated_nonbank_dnfbp
-    - professional_intermediary
-    - corporate
-    - private_wealth
+      - regulated_nonbank_dnfbp
+      - professional_intermediary
+      - corporate
+      - private_wealth
     products:
-    - transaction_account
-    - company_formation_services
+      - transaction_account
+      - company_formation_services
     basis: ai_inferred
-    rationale: Lawyers, notaries and accountants run client accounts, form structures and buy assets for
-      clients; fees or deposits sometimes in cash.
+    rationale: "Lawyers, notaries and accountants run client accounts, form structures and buy assets for clients; fees or deposits sometimes in cash."
     consumer:
       relevant: false
       products: []
       channels: []
       basis: ai_inferred
-      rationale: Misuse of lawyers and accountants centres on professional client accounts and entity
-        creation, not consumer products.
+      rationale: "Misuse of lawyers and accountants centres on professional client accounts and entity creation, not consumer products."
   stage:
-  - layering
-  - integration
+    - layering
+    - integration
   sectors:
-  - dnfbp
-  - banking
+    - dnfbp
+    - banking
   sources:
-  - FATF, Money Laundering and Terrorist Financing Vulnerabilities of Legal Professionals (2013) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/ML-and-TF-vulnerabilities-legal-professionals.html>
-    [agent-reviewed]
-  - FATF, Guidance for a Risk-Based Approach for Legal Professionals (2019) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Risk-based-approach-legal-professionals.html>
-    [agent-reviewed]
-  - FATF, Guidance for a Risk-Based Approach for the Accounting Profession (2019) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Risk-based-approach-accounting-profession.html>
-    [agent-reviewed]
+    - "FATF, Money Laundering and Terrorist Financing Vulnerabilities of Legal Professionals (2013) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/ML-and-TF-vulnerabilities-legal-professionals.html> [agent-reviewed]"
+    - "FATF, Guidance for a Risk-Based Approach for Legal Professionals (2019) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Risk-based-approach-legal-professionals.html> [agent-reviewed]"
+    - "FATF, Guidance for a Risk-Based Approach for the Accounting Profession (2019) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Risk-based-approach-accounting-profession.html> [agent-reviewed]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients [unverified]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of clients [unverified]"
+    - "AUSTRAC, ML/TF risk indicators for accountants (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Accountants.pdf>, p. 1 – Have you noticed a client who: [unverified]"
+    - "AUSTRAC, ML/TF risk indicators for legal professionals (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Legal_professionals.pdf>, p. 1 – Have you noticed a client who: [unverified]"
   indicators:
-  - ref: IND-TXN-035
-    legacy_id: ML-GATEKEEPER-001
-    context: Funds pass through client account without a legal service.
-    name_in_typology: Client account used with no underlying legal work
-    false_positive_context: Deposits pending completion.
-    controls:
-    - CTL-119
-    - CTL-117
-    - CTL-040
-  - ref: IND-CPT-058
-    legacy_id: ML-GATEKEEPER-002
-    context: Sudden redirection of funds to unrelated beneficiaries.
-    name_in_typology: Instructions to transfer funds to third parties without explanation
-    severity_in_typology: high
-    false_positive_context: Settlement structures.
-    controls:
-    - CTL-070
-    - CTL-046
-  - ref: IND-OWN-002
-    legacy_id: ML-GATEKEEPER-003
-    context: Creation of layered entities and trusts.
-    name_in_typology: Complex structures with no commercial reason
-    false_positive_context: Tax planning.
-    controls:
-    - CTL-008
-    - CTL-025
-  - ref: IND-TXN-106
-    legacy_id: ML-GATEKEEPER-004
-    context: Deals cancelled and money sent to different parties.
-    false_positive_context: Deals collapse.
-    controls:
-    - CTL-089
-  - ref: IND-BEH-018
-    legacy_id: ML-GATEKEEPER-005
-    context: Pressure to bypass checks.
-    name_in_typology: Client insists on speed or secrecy
-    false_positive_context: Urgency exists.
-    controls:
-    - CTL-098
-    - CTL-169
-  - ref: IND-CUS-039
-    legacy_id: ML-GATEKEEPER-006
-    context: Refuses details of beneficial owner or source.
-    false_positive_context: Privacy.
-    controls:
-    - CTL-016
-    - CTL-117
-  - ref: IND-TXN-107
-    legacy_id: ML-GATEKEEPER-007
-    context: Fees or deposits in cash.
-    false_positive_context: Small firms.
-    controls:
-    - CTL-062
-    - CTL-134
-  - ref: IND-TYP-033
-    legacy_id: ML-GATEKEEPER-008
-    context: Professional acts as nominee, director, or intermediary beyond normal remit.
-    false_positive_context: Trust services.
-    controls:
-    - CTL-117
-    - CTL-007
-  - ref: IND-GEO-016
-    legacy_id: ML-GATEKEEPER-009
-    context: No reason to use this adviser.
-    false_positive_context: Specialist advice.
-    controls:
-    - CTL-011
-    - CTL-154
+    - ref: IND-TXN-035
+      legacy_id: ML-GATEKEEPER-001
+      context: Funds pass through client account without a legal service.
+      name_in_typology: Client account used with no underlying legal work
+      false_positive_context: Deposits pending completion.
+      controls:
+        - CTL-119
+        - CTL-117
+        - CTL-040
+    - ref: IND-CPT-058
+      legacy_id: ML-GATEKEEPER-002
+      context: Sudden redirection of funds to unrelated beneficiaries.
+      name_in_typology: Instructions to transfer funds to third parties without explanation
+      severity_in_typology: high
+      false_positive_context: Settlement structures.
+      controls:
+        - CTL-070
+        - CTL-046
+    - ref: IND-OWN-002
+      legacy_id: ML-GATEKEEPER-003
+      context: Creation of layered entities and trusts.
+      name_in_typology: Complex structures with no commercial reason
+      false_positive_context: Tax planning.
+      controls:
+        - CTL-008
+        - CTL-025
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services [unverified]"
+    - ref: IND-TXN-106
+      legacy_id: ML-GATEKEEPER-004
+      context: Deals cancelled and money sent to different parties.
+      false_positive_context: Deals collapse.
+      controls:
+        - CTL-089
+    - ref: IND-BEH-018
+      legacy_id: ML-GATEKEEPER-005
+      context: Pressure to bypass checks.
+      name_in_typology: Client insists on speed or secrecy
+      false_positive_context: Urgency exists.
+      controls:
+        - CTL-098
+        - CTL-169
+    - ref: IND-CUS-039
+      legacy_id: ML-GATEKEEPER-006
+      context: Refuses details of beneficial owner or source.
+      false_positive_context: Privacy.
+      controls:
+        - CTL-016
+        - CTL-117
+    - ref: IND-TXN-107
+      legacy_id: ML-GATEKEEPER-007
+      context: Fees or deposits in cash.
+      false_positive_context: Small firms.
+      controls:
+        - CTL-062
+        - CTL-134
+    - ref: IND-TYP-033
+      legacy_id: ML-GATEKEEPER-008
+      context: "Professional acts as nominee, director, or intermediary beyond normal remit."
+      false_positive_context: Trust services.
+      controls:
+        - CTL-117
+        - CTL-007
+    - ref: IND-GEO-016
+      legacy_id: ML-GATEKEEPER-009
+      context: No reason to use this adviser.
+      false_positive_context: Specialist advice.
+      controls:
+        - CTL-011
+        - CTL-154
+    - ref: IND-CUS-360
+      context: "high-net worth individuals – who may have more complex business and financial arrangements, including offshore accounts or trusts"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients [unverified]"
+    - ref: IND-PRD-002
+      context: clients you have limited face-to-face interaction with
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of clients [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-017
+      context: "non-residents, particularly from high-risk jurisdictions"
+      controls:
+        - CTL-011
+        - CTL-015
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients [unverified]"
+    - ref: IND-CUS-361
+      context: "clients connected to industries associated with higher ML/TF risks, including but not limited to those listed in Australia’s national risk assessments"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients [unverified]"
+    - ref: IND-OWN-005
+      context: clients where their business structure makes it difficult to identify the true beneficial owner
+      controls:
+        - CTL-005
+        - CTL-006
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of clients [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services [unverified]"
+    - ref: IND-CUS-362
+      context: "clients who make it hard to understand details about the purpose of their business, its ownership or the nature of their transactions"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients [unverified]"
+    - ref: IND-GEO-018
+      context: "companies operating, or with major subsidiaries, in high-risk jurisdictions."
+      controls:
+        - CTL-029
+        - CTL-149
+        - CTL-023
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk > Foreign jurisdiction suspicious indicators [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of clients [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Foreign jurisdiction risk > Foreign jurisdiction suspicious indicators [unverified]"
+    - ref: IND-BEH-161
+      context: is obstructive or secretive in their dealings with you
+      controls:
+        - CTL-098
+        - CTL-169
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-BEH-149
+      context: appears nervous or defensive when questioned
+      controls:
+        - CTL-016
+        - CTL-014
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-363
+      context: doesn’t seem to understand the business sector they’re operating in
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-364
+      context: ends the relationship after you ask for more information
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-365
+      context: appears to be following instructions of third parties
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-BEH-162
+      context: is reluctant to prove their identity or provides vague information during KYC processes
+      controls:
+        - CTL-098
+        - CTL-169
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-366
+      context: has documents in an unexpected format or seem forged or altered
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-367
+      context: tries to avoid know your customer (KYC) processes
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-368
+      context: has an unusual level of knowledge about AML/CTF requirements
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-369
+      context: "provides identity documents with inconsistencies or different details such as their name, address, date of birth or phone number"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-370
+      context: gives an address or phone number used by multiple people who don’t appear related
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-371
+      context: "has multiple bank accounts in their name, or the names of family members or corporate entities, with no clear purpose"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-372
+      context: has suspicious transactions or account activities but refuses or can’t answer questions about them
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-373
+      context: is prepared to pay higher fees without clear reasons.
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-374
+      context: provides business documents with activity that can’t be traced through company books
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-OWN-001
+      context: "uses complex business ownership structures, including nominee shareholders or bearer shares"
+      controls:
+        - CTL-007
+        - CTL-005
+        - CTL-006
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-DOC-007
+      context: provides only a post office box number without a residential or business address.
+      controls:
+        - CTL-003
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-375
+      context: "have been subject to negative media reports or other adverse information from a reliable source, connecting them to profit-generating criminal activity"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-376
+      context: have a lifestyle or transactions inconsistent with what you know about their business and personal information
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-377
+      context: "have changed professional advisers often and without real reasons, or has been refused service by others"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-378
+      context: take on work or employment outside their normal range of goods and services
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-379
+      context: "ask for shortcuts or speedy transactions, or other activities without clear reasons"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-380
+      context: have established a series of new relationships with different financial service businesses
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-016
+      context: are a politically exposed person (PEP) or closely linked to one. You must always treat foreign PEPs as high-risk clients
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-381
+      context: are on Australian or United Nations Security Council targeted financial sanctions lists or are close associates of entities on these lists.
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-382
+      context: "money laundering, including organised crime"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-384
+      context: proliferation of weapons of mass destruction
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-385
+      context: "is engaged in a business or industry known to have higher ML/TF risks, including but not limited to those identified in Australia’s national risk assessments"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-386
+      context: "provides records of business losses, but continues to operate without a reason"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-387
+      context: engages in a service unrelated to their profile with no economic reason
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-388
+      context: sells an interest in a new company to someone with no clear association
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-389
+      context: "says they have a business entity without any, or enough, knowledge about their business, its operations or sector"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-390
+      context: gives multiple addresses for the same business or changes their registered address or principal place of business address with no reason
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-391
+      context: gives a residential address as their business address where the circumstances don’t make sense for the business to be run from a person’s home
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-392
+      context: "has no employees, which may be unusual for their type of business"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-TYP-126
+      context: is suspected of using personal accounts for business or vice-versa.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-PRD-174
+      context: financial and tax advice – criminals may ask for help placing assets out of reach of local authorities or setting up offshore trusts and companies for tax avoidance
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services [unverified]"
+    - ref: IND-PRD-175
+      context: bookkeeping – criminals may disguise transactions or delete them from records. This can include accounts receivable and accounts payable
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services [unverified]"
+    - ref: IND-PRD-177
+      context: trying to hide ultimate ownership and control of assets through complex management layers
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services [unverified]"
+    - ref: IND-PRD-178
+      context: "buying or selling properties or businesses – criminals may use large purchases to hide, transfer or invest unlawful funds"
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services [unverified]"
+    - ref: IND-PRD-179
+      context: "managing funds, accounts, securities or other assets. This includes cash or shares transactions, foreign exchange operations, issuing or cashing cheques, and international funds transfers"
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services [unverified]"
+    - ref: IND-PRD-180
+      context: providing a registered or correspondence address. This helps criminals hide their true location and make their activities appear more legitimate
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services [unverified]"
+    - ref: IND-PRD-181
+      context: "introductions to banks and other financial institutions, and vice versa."
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services [unverified]"
+    - ref: IND-CUS-393
+      context: has high-value assets with no clear funding source
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-394
+      context: changes instructions multiple times or in a short period of time without good reason
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-395
+      context: "has funds or transaction activity that doesn’t match their financial standing, usual activities or employment status"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-396
+      context: has transactions exceeding projected activity at the start of the relationship
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-397
+      context: "makes transactions inconsistent with their expected and declared business. For example, no payroll payments"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-398
+      context: "won’t identify the source of their wealth or provides false, misleading, or wrong information"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-399
+      context: makes frequent overseas transfers that don’t match their profile
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-400
+      context: "conducts back-to-back property transactions, with rapidly increasing values or purchase prices"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-401
+      context: sets up companies with an unknown equity source or an equity source that’s difficult to value
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-402
+      context: is involved in business agreements or payments where the asset value is hidden or hard to determine
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-403
+      context: wants you to perform a series of complicated transfers on their behalf which may hide the true funding source from the person receiving those funds.
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-404
+      context: uses cryptocurrency or other virtual assets that don’t match their profile
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-405
+      context: makes unusual requests with no clear economic reason
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-DOC-097
+      context: splits or structures transactions to avoid identification or reporting thresholds of other financial services
+      controls:
+        - CTL-003
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-BEH-163
+      context: "stops activities or transactions after receiving funds, asks for a refund, or wants to send refunded money to a third party"
+      controls:
+        - CTL-098
+        - CTL-169
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-406
+      context: receives money from unrelated or unknown third parties without legitimate reason
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-407
+      context: "transacts in rounded sum values, not typical of what’s expected"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-408
+      context: "has accounts used for pass-through activities. For example, to receive and forward funds to others"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-409
+      context: "they may make quick ‘u-turn’ transactions, with money transferred to and from the same accounts for no apparent reason"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-410
+      context: "has complicated ownership structures, including cross-border arrangements, with no real or economic reason"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-411
+      context: asks you to form a business or act for a legal person or arrangement against your advice on the appropriateness of the structure or related matters
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-412
+      context: uses one company for transactions and trade before quickly replacing it with a new company
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-OWN-039
+      context: requests the creation of a trust where is it unlikely to be appropriate or necessary
+      controls:
+        - CTL-008
+        - CTL-025
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-413
+      context: "makes unusual changes to their company’s ownership and legal structure. This includes changing directors, shareholdings or company location"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-414
+      context: "is involved in transactions or requests for financial services, such as loans, that don’t make commercial sense, or with early settlement"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-415
+      context: transfers money for no economic benefit
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-416
+      context: "has a sudden and unexplained change to their financial profile, activity or transactions"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-417
+      context: "makes transactions between individuals or entities not usually connected. For example, a food importer dealing with a car parts exporter"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-418
+      context: has transactions consistent with trends in criminal activity
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-419
+      context: pays you by a method not in line with their profile
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-BEH-015
+      context: offers to pay higher fees for services
+      controls:
+        - CTL-170
+        - CTL-135
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-420
+      context: asks for quick transactions for no reason.
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-421
+      context: asks for complex business structures to hide beneficial ownership
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-422
+      context: asks for your assistance in creating complex structures in an effort to avoid tax
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-423
+      context: asks for a large volume of companies to be created
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-OWN-040
+      context: asks for a large volume of company or trust creations at one time (wholesale sales)
+      controls:
+        - CTL-008
+        - CTL-025
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-424
+      context: transfers large amounts between subsidiaries or similarly controlled companies for no apparent reason
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-200
+      context: uses aliases or name variations from one transaction to another
+      controls:
+        - CTL-028
+        - CTL-026
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-425
+      context: "provides confusing transaction details, or knows little about their purpose"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-OWN-041
+      context: "wants to create or use shell or shelf companies, to distance themselves from funds."
+      controls:
+        - CTL-008
+        - CTL-025
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-426
+      context: transfers money in and out of an account on the same day or a short period without a legitimate reason
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-427
+      context: is involved in significant bank transfers to or from multiple beneficiaries that don’t match the expected account use.
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-PRD-182
+      context: "avoids direct contact, or requests services with no face-to-face meetings"
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Delivery channel risk > Delivery channel suspicious indicators [unverified]"
+    - ref: IND-PRD-006
+      context: asks for unreasonable anonymity
+      controls:
+        - CTL-090
+        - CTL-073
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Delivery channel risk > Delivery channel suspicious indicators [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Delivery channel risk > Delivery channel suspicious indicators [unverified]"
+    - ref: IND-PRD-183
+      context: engages you through a third party with no clear reason.
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Delivery channel risk > Delivery channel suspicious indicators [unverified]"
+    - ref: IND-GEO-095
+      context: for illicit funds to move overseas that are proceeds from crimes committed in Australia
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-096
+      context: for the proceeds of foreign money laundering to be brought into Australia.
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-097
+      context: hide beneficial ownership and the true customer’s identity
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-098
+      context: increase the risk of tax evasion
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-099
+      context: make it harder for authorities to investigate or prosecute alleged criminal activity.
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-100
+      context: "with weak governance or AML/CTF regulations, or that is a tax haven or secrecy jurisdiction"
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-101
+      context: "with high rates of corruption, tax evasion or other serious crime"
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-103
+      context: in a conflict zone
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-105
+      context: transfers money or virtual assets to or from a country they have no connection with
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk > Foreign jurisdiction suspicious indicators [unverified]"
+    - ref: IND-TXN-483
+      context: uses multiple foreign bank accounts for no reason
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk > Foreign jurisdiction suspicious indicators [unverified]"
+    - ref: IND-GEO-106
+      context: "transacts with jurisdictions known to produce or move drugs, or precursor chemicals, without an economic reason"
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk > Foreign jurisdiction suspicious indicators [unverified]"
+    - ref: IND-GEO-107
+      context: pays unusual consultancy fees to offshore businesses
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk > Foreign jurisdiction suspicious indicators [unverified]"
+    - ref: IND-TXN-481
+      context: "deposits or receives funds in several accounts, then consolidates and transfers it overseas"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk > Foreign jurisdiction suspicious indicators [unverified]"
+    - ref: IND-GEO-108
+      context: uses complicated ownership structures with no legitimate or economic reason
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk > Foreign jurisdiction suspicious indicators [unverified]"
+    - ref: IND-GEO-109
+      context: makes frequent overseas transfers inconsistent with their financial profile.
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk > Foreign jurisdiction suspicious indicators [unverified]"
+    - ref: IND-CUS-436
+      context: ask for many high-risk services.
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-437
+      context: transfers an interest in a company without compensation to someone with no clear association or no economic reason
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-PRD-185
+      context: "companies usually have larger and more frequent transactions, providing opportunities to hide suspicious transactions among legitimate transfers"
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services [unverified]"
+    - ref: IND-PRD-186
+      context: complex structures or entities with connections to foreign jurisdictions – including those with weak AML/CTF laws – make it difficult for authorities to track beneficial owners or suspicious transactions
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services [unverified]"
+    - ref: IND-PRD-187
+      context: "criminal groups can force, or pay, people on temporary visas to set up companies in Australia. These companies are then used to launder money"
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services [unverified]"
+    - ref: IND-PRD-188
+      context: it can be harder for authorities to confiscate assets and crime proceeds from criminals when they are held in a company name. Criminals will conceal ownership and control through layers of companies to distance themselves from illicit activities
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services [unverified]"
+    - ref: IND-TXN-672
+      context: criminals can use stolen identities to start a company they’ll use to launder money.
+      controls:
+        - CTL-062
+        - CTL-046
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services [unverified]"
+    - ref: IND-PRD-189
+      context: trusts that have intricate structures and corporate beneficiaries.
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services [unverified]"
+    - ref: IND-CUS-438
+      context: "requests contracts for private loan agreements outside the financial system, with an unclear source of funds or wealth"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-439
+      context: "asks to buy aged shelf companies, rather than set up new ones"
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-440
+      context: buys companies in liquidation with no economic reason
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-CUS-441
+      context: asks for assistance in transferring personal assets into a complex business structure
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of services > Indicators of suspicious client activities [unverified]"
+    - ref: IND-GEO-113
+      context: "deposits or receives money in several accounts, then consolidates and transfers it overseas"
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Foreign jurisdiction risk > Foreign jurisdiction suspicious indicators [unverified]"
+    - ref: IND-PRD-208
+      context: is asking to set-up complex structures without a clear commercial reason?
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, ML/TF risk indicators for accountants (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Accountants.pdf>, p. 1 – Have you noticed a client who: [unverified]"
+    - ref: IND-TXN-772
+      context: "requests transfers, cash movements or bookkeeping edits that disguise transaction purpose?"
+      controls:
+        - CTL-119
+        - CTL-117
+        - CTL-040
+      references:
+        - "AUSTRAC, ML/TF risk indicators for accountants (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Accountants.pdf>, p. 1 – Have you noticed a client who: [unverified]"
+    - ref: IND-TXN-773
+      context: "has unexplained or unusual losses, loans or expenses?"
+      controls:
+        - CTL-119
+        - CTL-117
+        - CTL-040
+      references:
+        - "AUSTRAC, ML/TF risk indicators for accountants (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Accountants.pdf>, p. 1 – Have you noticed a client who: [unverified]"
+    - ref: IND-TXN-774
+      context: has transactions inconsistent with their business or income?
+      controls:
+        - CTL-119
+        - CTL-117
+        - CTL-040
+      references:
+        - "AUSTRAC, ML/TF risk indicators for accountants (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Accountants.pdf>, p. 1 – Have you noticed a client who: [unverified]"
+    - ref: IND-CUS-474
+      context: requests changes to company ownership without clear reasons?
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, ML/TF risk indicators for accountants (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Accountants.pdf>, p. 1 – Have you noticed a client who: [unverified]"
+    - ref: IND-PRD-210
+      context: has an overly complex legal structure without a clear reason?
+      controls:
+        - CTL-001
+        - CTL-020
+      references:
+        - "AUSTRAC, ML/TF risk indicators for legal professionals (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Legal_professionals.pdf>, p. 1 – Have you noticed a client who: [unverified]"
+    - ref: IND-TXN-780
+      context: is using legal advice mainly to move or hold funds?
+      controls:
+        - CTL-119
+        - CTL-117
+        - CTL-040
+      references:
+        - "AUSTRAC, ML/TF risk indicators for legal professionals (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Legal_professionals.pdf>, p. 1 – Have you noticed a client who: [unverified]"
+    - ref: IND-BEH-168
+      context: is reluctant to provide background information or meet directly?
+      controls:
+        - CTL-098
+        - CTL-169
+      references:
+        - "AUSTRAC, ML/TF risk indicators for legal professionals (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Legal_professionals.pdf>, p. 1 – Have you noticed a client who: [unverified]"
+    - ref: IND-CUS-479
+      context: frequently changes representatives or instructions?
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, ML/TF risk indicators for legal professionals (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Legal_professionals.pdf>, p. 1 – Have you noticed a client who: [unverified]"
+    - ref: IND-CUS-480
+      context: is overly concerned with secrecy rather than legal outcomes?
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, ML/TF risk indicators for legal professionals (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Legal_professionals.pdf>, p. 1 – Have you noticed a client who: [unverified]"
+    - ref: IND-GEO-123
+      context: is linked to countries with secrecy laws or uses offshore entities without a clear reason?
+      controls:
+        - CTL-011
+        - CTL-154
+      references:
+        - "AUSTRAC, ML/TF risk indicators for legal professionals (poster) (2026-06) <https://www.austrac.gov.au/sites/default/files/2026-06/2026_AMLCTF_Risk_Poster_Legal_professionals.pdf>, p. 1 – Have you noticed a client who: [unverified]"

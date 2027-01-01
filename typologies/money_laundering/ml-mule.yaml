@@ -2,200 +2,618 @@ typology:
   id: ML-MULE
   name: Money Mules
   domain: money_laundering
-  description: Individuals, witting or unwitting, whose accounts or identities are used to receive and
-    move criminal proceeds on behalf of others, often recruited via fake job offers, romance scams or
-    social media. Mule activity is a key layering and cash-out step for fraud and other crime proceeds.
+  description: "Individuals, witting or unwitting, whose accounts or identities are used to receive and move criminal proceeds on behalf of others, often recruited via fake job offers, romance scams or social media. Mule activity is a key layering and cash-out step for fraud and other crime proceeds."
   exposure:
     channels:
-    - mobile_app
-    - online_banking
+      - mobile_app
+      - online_banking
     payment_rails:
-    - fast_payments
-    - crypto_onramp_offramp
-    - cash
-    - loan_disbursement
+      - fast_payments
+      - crypto_onramp_offramp
+      - cash
+      - loan_disbursement
     customer_segments:
-    - student_youth
-    - new_to_bank
-    - vulnerable_elderly
+      - student_youth
+      - new_to_bank
+      - vulnerable_elderly
     products:
-    - transaction_account
+      - transaction_account
     basis: ai_inferred
-    rationale: Mule accounts receive and forward funds rapidly, often young or new customers.
+    rationale: "Mule accounts receive and forward funds rapidly, often young or new customers."
     consumer:
       relevant: true
       products:
-      - transaction_account
-      - savings_account
+        - transaction_account
+        - savings_account
       channels:
-      - mobile_app
-      - online_banking
-      - branch
-      - call_centre
+        - mobile_app
+        - online_banking
+        - branch
+        - call_centre
       basis: ai_inferred
-      rationale: 'Core consumer typology: mule accounts receive and forward fraud proceeds via digital
-        channels, with handler-accompanied branch and phone contact.'
+      rationale: "Core consumer typology: mule accounts receive and forward fraud proceeds via digital channels, with handler-accompanied branch and phone contact."
   stage:
-  - placement
-  - layering
+    - placement
+    - layering
   sectors:
-  - banking
-  - payments
-  - fintech
-  - crypto
+    - banking
+    - payments
+    - fintech
+    - crypto
   sources:
-  - Europol, EU Money Mule Action (EMMA) campaign press releases [replacement suggested, unverified]
-  - FATF, Money Laundering from Fraud typology guidance (general) [too vague, unverified]
-  - FinCEN, advisories on money mule activity (general) [too vague, unverified]
-  - 'UK FCA, Money mules: mule activity and cashing out findings (2026-09-23) <https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings>
-    [agent-retrieved 2026-12-18]'
-  - 'UK FCA, Firms crack down on money mules but need to do more (2026-09-23) <https://www.fca.org.uk/news/press-releases/firms-crack-down-money-mules-need-do-more>
-    [agent-retrieved 2026-12-18]'
-  - 'AUSTRAC, Combating the exploitation of international students as money mules <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/combating-exploitation-international-students-money-mules>
-    [agent-retrieved 2026-12-24]'
-  - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the exploitation of international students
-    as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>
-    [agent-retrieved 2026-12-24]'
+    - "Europol, EU Money Mule Action (EMMA) campaign press releases [replacement suggested, unverified]"
+    - "FATF, Money Laundering from Fraud typology guidance (general) [too vague, unverified]"
+    - "FinCEN, advisories on money mule activity (general) [too vague, unverified]"
+    - "UK FCA, Money mules: mule activity and cashing out findings (2026-09-23) <https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings> [agent-retrieved 2026-12-18]"
+    - "UK FCA, Firms crack down on money mules but need to do more (2026-09-23) <https://www.fca.org.uk/news/press-releases/firms-crack-down-money-mules-need-do-more> [agent-retrieved 2026-12-18]"
+    - "AUSTRAC, Combating the exploitation of international students as money mules <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/combating-exploitation-international-students-money-mules> [agent-retrieved 2026-12-24]"
+    - "AUSTRAC / Fintel Alliance, Financial crime guide: Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf> [agent-retrieved 2026-12-24]"
+    - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Cybercrime indicators [unverified]"
   indicators:
-  - ref: IND-TXN-001
-    legacy_id: ML-MULE-001
-    context: Account receives credits from unrelated payers and sends most funds onward within hours or
-      days, retaining a small amount.
-    name_in_typology: Inbound third-party payments followed by rapid outbound transfers
-    false_positive_context: Marketplace sellers, agents and family support flows may pass funds on quickly.
-    controls:
-    - CTL-051
-    - CTL-103
-  - ref: IND-BEH-020
-    legacy_id: ML-MULE-002
-    context: Account shows little history then abruptly receives many payments unrelated to the profile,
-      including a quiet student or temporary-visa account that becomes active shortly before overseas travel.
-    name_in_typology: New or recently opened account with sudden high activity
-    false_positive_context: Students or new arrivals may receive lump sums such as loans or grants.
-    controls:
-    - CTL-054
-    - CTL-072
-  - ref: IND-CUS-002
-    legacy_id: ML-MULE-003
-    context: Young, unemployed or newly arrived customers with high flows inconsistent with their stated
-      circumstances. AUSTRAC has separate guidance on international students recruited as money mules.
-      Profile, visa status or nationality alone is not a ground for suspicion.
-    name_in_typology: Account holder profile matches common recruitment demographics
-    references:
-    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the exploitation of international students
-      as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>
-      [agent-retrieved 2026-12-24]'
-    false_positive_context: Profile alone is not suspicious and must not drive discrimination.
-    controls:
-    - CTL-042
-    - CTL-165
-  - ref: IND-BEH-004
-    legacy_id: ML-MULE-004
-    context: In branch or in contact, the customer cannot explain transactions, reads from scripts, or
-      is accompanied by a handler.
-    name_in_typology: Customer follows instructions or is coached
-    false_positive_context: Vulnerable or elderly customers may need help for genuine reasons.
-    controls:
-    - CTL-170
-    - CTL-100
-  - ref: IND-CPT-037
-    legacy_id: ML-MULE-005
-    context: Multiple unrelated accounts share devices, phone numbers, email or addresses.
-    false_positive_context: Households and shared workplaces share details.
-    controls:
-    - CTL-049
-    - CTL-095
-  - ref: IND-TXN-029
-    legacy_id: ML-MULE-006
-    context: Inbound payments with references typical of fraud, e.g. invoice, loan fee, investment or
-      romance context.
-    name_in_typology: Payments carrying scam-related references
-    false_positive_context: Free-text references vary legitimately.
-    controls:
-    - CTL-030
-    - CTL-083
-  - ref: IND-PRD-048
-    legacy_id: ML-MULE-007
-    context: Logins from foreign IPs or remote-access tools soon after opening.
-    false_positive_context: Travel and VPN use are common.
-    controls:
-    - CTL-091
-    - CTL-073
-  - ref: IND-TXN-002
-    legacy_id: ML-MULE-008
-    context: Funds exit via overseas transfers, gift cards or crypto purchases after receipt. The FCA's
-      September 2026 review found crypto cash-outs were fewer but larger in value, and that higher-value
-      international cash-outs repeated the same destinations, including South Asia, West Africa and the
-      Middle East.
-    name_in_typology: International transfers or cryptocurrency purchases following credits
-    references:
-    - 'UK FCA, Money mules: mule activity and cashing out findings (2026-09-23) <https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings>
-      [agent-retrieved 2026-12-18]'
-    severity_in_typology: medium
-    false_positive_context: International students and migrants send money abroad.
-    controls:
-    - CTL-040
-    - CTL-070
-  - ref: IND-CUS-008
-    legacy_id: ML-MULE-009
-    context: One person or intermediary opens accounts at several institutions or products.
-    name_in_typology: Multiple accounts opened for same individual or by same agent
-    false_positive_context: Customers hold multiple accounts normally.
-    controls:
-    - CTL-004
-    - CTL-083
-  - ref: IND-TXN-186
-    context: In the FCA's review of 140 fraud cases, cash-out sat mainly between the second and fifth
-      mule account, and most often at the second. By then the payments had been broken into smaller amounts.
-    false_positive_context: Ordinary commercial payments also hop across a few accounts.
-    controls:
-    - CTL-051
-    - CTL-040
-    references:
-    - 'UK FCA, Money mules: mule activity and cashing out findings (2026-09-23) <https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings>
-      [agent-retrieved 2026-12-18]'
-  - ref: IND-BEH-136
-    context: The same account is used again for mule activity, or across more than one fraud type, before
-      the firm closes it. The FCA read that as organised infrastructure rather than a one-off.
-    false_positive_context: A customer can be victimised twice. Separate that from repeat complicit use.
-    controls:
-    - CTL-051
-    - CTL-048
-  - ref: IND-PRD-073
-    context: The most common cash-out in the FCA review was card spend, either many low-value payments
-      or higher-value payments to local shops, which can look like normal spending.
-    false_positive_context: Everyday card spend. Compare with a recent unexplained credit.
-    controls:
-    - CTL-051
-    - CTL-150
-  - ref: IND-CPT-060
-    context: More than one fraud recall or return against inbound credits on the same account. Use with
-      the repeat-use finding above. The FCA did not describe the recall channel itself. It described accounts
-      used more than once, including for fraud, before closure.
-    false_positive_context: Genuine payment disputes and duplicate recalls on one error.
-    controls:
-    - CTL-051
-    - CTL-103
-  - ref: IND-BEH-138
-    context: AUSTRAC describes accounts bought from students who are leaving Australia. Travel spend is
-      followed by a pause, then the online banking profile is used to open further accounts.
-    false_positive_context: Students commonly travel home at the end of a course.
-    controls:
-    - CTL-054
-    - CTL-017
-    - CTL-042
-    references:
-    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the exploitation of international students
-      as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-TXN-187
-    context: AUSTRAC records low-value test remittances, usually under $10, on fraud and scam-related
-      student mule accounts.
-    false_positive_context: Customers send small test remittances.
-    controls:
-    - CTL-037
-    - CTL-054
-    references:
-    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the exploitation of international students
-      as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>
-      [agent-retrieved 2026-12-24]'
+    - ref: IND-TXN-001
+      legacy_id: ML-MULE-001
+      context: "Account receives credits from unrelated payers and sends most funds onward within hours or days, retaining a small amount."
+      name_in_typology: Inbound third-party payments followed by rapid outbound transfers
+      false_positive_context: "Marketplace sellers, agents and family support flows may pass funds on quickly."
+      controls:
+        - CTL-051
+        - CTL-103
+    - ref: IND-BEH-020
+      legacy_id: ML-MULE-002
+      context: "Account shows little history then abruptly receives many payments unrelated to the profile, including a quiet student or temporary-visa account that becomes active shortly before overseas travel."
+      name_in_typology: New or recently opened account with sudden high activity
+      false_positive_context: Students or new arrivals may receive lump sums such as loans or grants.
+      controls:
+        - CTL-054
+        - CTL-072
+    - ref: IND-CUS-002
+      legacy_id: ML-MULE-003
+      context: "Young, unemployed or newly arrived customers with high flows inconsistent with their stated circumstances. AUSTRAC has separate guidance on international students recruited as money mules. Profile, visa status or nationality alone is not a ground for suspicion."
+      name_in_typology: Account holder profile matches common recruitment demographics
+      references:
+        - "AUSTRAC / Fintel Alliance, Financial crime guide: Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf> [agent-retrieved 2026-12-24]"
+      false_positive_context: Profile alone is not suspicious and must not drive discrimination.
+      controls:
+        - CTL-042
+        - CTL-165
+    - ref: IND-BEH-004
+      legacy_id: ML-MULE-004
+      context: "In branch or in contact, the customer cannot explain transactions, reads from scripts, or is accompanied by a handler."
+      name_in_typology: Customer follows instructions or is coached
+      false_positive_context: Vulnerable or elderly customers may need help for genuine reasons.
+      controls:
+        - CTL-170
+        - CTL-100
+    - ref: IND-CPT-037
+      legacy_id: ML-MULE-005
+      context: "Multiple unrelated accounts share devices, phone numbers, email or addresses."
+      false_positive_context: Households and shared workplaces share details.
+      controls:
+        - CTL-049
+        - CTL-095
+    - ref: IND-TXN-029
+      legacy_id: ML-MULE-006
+      context: "Inbound payments with references typical of fraud, e.g. invoice, loan fee, investment or romance context."
+      name_in_typology: Payments carrying scam-related references
+      false_positive_context: Free-text references vary legitimately.
+      controls:
+        - CTL-030
+        - CTL-083
+    - ref: IND-PRD-048
+      legacy_id: ML-MULE-007
+      context: Logins from foreign IPs or remote-access tools soon after opening.
+      false_positive_context: Travel and VPN use are common.
+      controls:
+        - CTL-091
+        - CTL-073
+    - ref: IND-TXN-002
+      legacy_id: ML-MULE-008
+      context: "Funds exit via overseas transfers, gift cards or crypto purchases after receipt. The FCA's September 2026 review found crypto cash-outs were fewer but larger in value, and that higher-value international cash-outs repeated the same destinations, including South Asia, West Africa and the Middle East."
+      name_in_typology: International transfers or cryptocurrency purchases following credits
+      references:
+        - "UK FCA, Money mules: mule activity and cashing out findings (2026-09-23) <https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings> [agent-retrieved 2026-12-18]"
+      severity_in_typology: medium
+      false_positive_context: International students and migrants send money abroad.
+      controls:
+        - CTL-040
+        - CTL-070
+    - ref: IND-CUS-008
+      legacy_id: ML-MULE-009
+      context: One person or intermediary opens accounts at several institutions or products.
+      name_in_typology: Multiple accounts opened for same individual or by same agent
+      false_positive_context: Customers hold multiple accounts normally.
+      controls:
+        - CTL-004
+        - CTL-083
+    - ref: IND-TXN-186
+      context: "In the FCA's review of 140 fraud cases, cash-out sat mainly between the second and fifth mule account, and most often at the second. By then the payments had been broken into smaller amounts."
+      false_positive_context: Ordinary commercial payments also hop across a few accounts.
+      controls:
+        - CTL-051
+        - CTL-040
+      references:
+        - "UK FCA, Money mules: mule activity and cashing out findings (2026-09-23) <https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings> [agent-retrieved 2026-12-18]"
+    - ref: IND-BEH-136
+      context: "The same account is used again for mule activity, or across more than one fraud type, before the firm closes it. The FCA read that as organised infrastructure rather than a one-off."
+      false_positive_context: A customer can be victimised twice. Separate that from repeat complicit use.
+      controls:
+        - CTL-051
+        - CTL-048
+    - ref: IND-PRD-073
+      context: "The most common cash-out in the FCA review was card spend, either many low-value payments or higher-value payments to local shops, which can look like normal spending."
+      false_positive_context: Everyday card spend. Compare with a recent unexplained credit.
+      controls:
+        - CTL-051
+        - CTL-150
+    - ref: IND-CPT-060
+      context: "More than one fraud recall or return against inbound credits on the same account. Use with the repeat-use finding above. The FCA did not describe the recall channel itself. It described accounts used more than once, including for fraud, before closure."
+      false_positive_context: Genuine payment disputes and duplicate recalls on one error.
+      controls:
+        - CTL-051
+        - CTL-103
+    - ref: IND-BEH-138
+      context: "AUSTRAC describes accounts bought from students who are leaving Australia. Travel spend is followed by a pause, then the online banking profile is used to open further accounts."
+      false_positive_context: Students commonly travel home at the end of a course.
+      controls:
+        - CTL-054
+        - CTL-017
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Financial crime guide: Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf> [agent-retrieved 2026-12-24]"
+    - ref: IND-TXN-187
+      context: "AUSTRAC records low-value test remittances, usually under $10, on fraud and scam-related student mule accounts."
+      false_positive_context: Customers send small test remittances.
+      controls:
+        - CTL-037
+        - CTL-054
+      references:
+        - "AUSTRAC / Fintel Alliance, Financial crime guide: Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf> [agent-retrieved 2026-12-24]"
+    - ref: IND-TYP-111
+      context: circumventing daily banking limits of individual accounts
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Identification Details [unverified]"
+    - ref: IND-TYP-112
+      context: increased volume of funds to be moved
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Identification Details [unverified]"
+    - ref: IND-TYP-113
+      context: increased number of bank accounts controlled by the criminal network
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Identification Details [unverified]"
+    - ref: IND-CUS-161
+      context: reduced know your customer (KYC) requirements for profiles that are already established.
+      controls:
+        - CTL-042
+        - CTL-165
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Identification Details [unverified]"
+    - ref: IND-CUS-162
+      context: Students and non-permanent residents from East Asia are higher risk but this is not an exclusive indicator.
+      controls:
+        - CTL-042
+        - CTL-165
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Individual Indicators [unverified]"
+    - ref: IND-CUS-163
+      context: Individuals with international passports and/or proof of age cards and who identify as a student.
+      controls:
+        - CTL-042
+        - CTL-165
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Individual Indicators [unverified]"
+    - ref: IND-TYP-114
+      context: Targeted by online games and advertisements.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Individual Indicators [unverified]"
+    - ref: IND-CUS-164
+      context: Targeted by migration agents and/or international student support organisations.
+      controls:
+        - CTL-042
+        - CTL-165
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Individual Indicators [unverified]"
+    - ref: IND-TYP-115
+      context: Targeted when they first arrive in Australia or as they are departing Australia.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Individual Indicators [unverified]"
+    - ref: IND-TXN-376
+      context: Significant funds flowing through accounts shortly after arriving in Australia.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Financial Indicators [unverified]"
+    - ref: IND-CUS-165
+      context: No declared income.
+      controls:
+        - CTL-042
+        - CTL-165
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Financial Indicators [unverified]"
+    - ref: IND-CUS-166
+      context: Disproportionate amounts of funds through accounts that cannot be accounted for by income or familial/educational support.
+      controls:
+        - CTL-042
+        - CTL-165
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Financial Indicators [unverified]"
+    - ref: IND-TXN-377
+      context: Multiple accounts and/or profiles opened across one or multiple financial institutions.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Financial Indicators [unverified]"
+    - ref: IND-TXN-378
+      context: "Common residential addresses, IP addresses, email addresses and/or phone numbers recorded against multiple customer profiles."
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Financial Indicators [unverified]"
+    - ref: IND-TXN-379
+      context: "Plane ticket purchases and several travel-related expenses recorded. Shortly after, online banking profiles are used to open new bank accounts."
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 9 – Financial Indicators [unverified]"
+    - ref: IND-CUS-011
+      context: have no online presence
+      controls:
+        - CTL-010
+        - CTL-065
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 10 – Foreign student money mules have been identified [unverified]"
+    - ref: IND-GEO-058
+      context: "have very few business-related transactions (i.e. payroll, tax, everyday business expenses) associated with their accounts"
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 10 – Foreign student money mules have been identified [unverified]"
+    - ref: IND-GEO-059
+      context: receive high-value or volume government payments inconsistent with their customer profile
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 10 – Foreign student money mules have been identified [unverified]"
+    - ref: IND-GEO-060
+      context: be registered to a residential address
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 10 – Foreign student money mules have been identified [unverified]"
+    - ref: IND-GEO-061
+      context: "have related company profiles that can be identified through common addresses and similarly structured business names, and may relate to cash-intensive industries like building and construction"
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 10 – Foreign student money mules have been identified [unverified]"
+    - ref: IND-GEO-062
+      context: be registered by individuals on a student visa who have recently arrived in or departed from Australia
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 10 – Foreign student money mules have been identified [unverified]"
+    - ref: IND-GEO-063
+      context: be directed by a student or non-permanent resident but controlled by a third party (i.e. someone else is the account signatory)
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 10 – Foreign student money mules have been identified [unverified]"
+    - ref: IND-GEO-064
+      context: have transactions that are inconsistent with their stated industry
+      controls:
+        - CTL-045
+        - CTL-023
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 10 – Foreign student money mules have been identified [unverified]"
+    - ref: IND-CUS-167
+      context: Company directors or secretaries are individuals on student visas who have recently arrived or departed Australia.
+      controls:
+        - CTL-042
+        - CTL-165
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 10 – Individual Indicators [unverified]"
+    - ref: IND-TXN-380
+      context: Companies displaying limited business-related transactions.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 10 – Financial Indicators [unverified]"
+    - ref: IND-CUS-168
+      context: Companies receiving significant government payments inconsistent with their profile.
+      controls:
+        - CTL-042
+        - CTL-165
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 10 – Financial Indicators [unverified]"
+    - ref: IND-TXN-381
+      context: Company address is residential.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 10 – Financial Indicators [unverified]"
+    - ref: IND-TXN-382
+      context: Multiple companies with a common registered address and similarly structured names.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 10 – Financial Indicators [unverified]"
+    - ref: IND-TXN-383
+      context: cash counting machines
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 11 – ➌ Cash Couriers [unverified]"
+    - ref: IND-TXN-384
+      context: several mobile phones
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 11 – ➌ Cash Couriers [unverified]"
+    - ref: IND-TXN-385
+      context: "freezer bags, supermarket shopping bags, cooler bags"
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 11 – ➌ Cash Couriers [unverified]"
+    - ref: IND-TXN-386
+      context: "elastic bands. SUMMARY OF INDICATORS INDIVIDUAL INDICATORS In possession of items such as:"
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 11 – ➌ Cash Couriers [unverified]"
+    - ref: IND-TXN-387
+      context: supermarket shopping bags
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 11 – ➌ Cash Couriers [unverified]"
+    - ref: IND-TXN-388
+      context: bank cards and receipts
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 11 – ➌ Cash Couriers [unverified]"
+    - ref: IND-TXN-389
+      context: copies of or written identification details
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 11 – ➌ Cash Couriers [unverified]"
+    - ref: IND-TXN-390
+      context: Cash runs – cash deposits into different accounts over a concentrated period of time.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 11 – Financial Indicators [unverified]"
+    - ref: IND-TXN-391
+      context: A single depositor making deposits into multiple accounts.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 11 – Financial Indicators [unverified]"
+    - ref: IND-TXN-392
+      context: A single account receiving deposits from multiple depositors.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 11 – Financial Indicators [unverified]"
+    - ref: IND-TXN-393
+      context: "concentrated deposits or withdrawals at the same branch, ATM, location or suburb."
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 11 – Financial Indicators [unverified]"
+    - ref: IND-TXN-394
+      context: mobile phones. / COMBATING THE EXPLOITATION OF INTERNATIONAL STUDENTS AS MONEY MULES
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 11 – Financial Indicators [unverified]"
+    - ref: IND-CUS-169
+      context: "a visa history that includes cancellations, breaches (including for overstaying) and/or multiple granted visas"
+      controls:
+        - CTL-042
+        - CTL-165
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 13 – Money mule indicators [unverified]"
+    - ref: IND-CUS-170
+      context: multiple educational course changes
+      controls:
+        - CTL-042
+        - CTL-165
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 13 – Money mule indicators [unverified]"
+    - ref: IND-CUS-171
+      context: "failure to attend their enrolled course, or are course non-compliant."
+      controls:
+        - CTL-042
+        - CTL-165
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 13 – Money mule indicators [unverified]"
+    - ref: IND-TXN-395
+      context: International transfers to South Asia.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 13 – Financial Indicators [unverified]"
+    - ref: IND-TXN-396
+      context: Transfers to money remitters.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 13 – Financial Indicators [unverified]"
+    - ref: IND-TXN-397
+      context: Poor visa history.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 13 – Financial Indicators [unverified]"
+    - ref: IND-TXN-398
+      context: Funds obtained are disproportionate to or inconsistent with a student’s wage.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 13 – Financial Indicators [unverified]"
+    - ref: IND-TXN-399
+      context: Do not end up studying in Australia.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 13 – Financial Indicators [unverified]"
+    - ref: IND-TXN-400
+      context: Multiple VEVO checks against name.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 13 – Financial Indicators [unverified]"
+    - ref: IND-TXN-401
+      context: Large amount of international transfers sent in short period of time.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 13 – Financial Indicators [unverified]"
+    - ref: IND-TXN-402
+      context: Low value ‘test’ remittances under $10.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 13 – Financial Indicators [unverified]"
+    - ref: IND-TXN-403
+      context: Multiple credit and debit accounts opened.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 13 – Financial Indicators [unverified]"
+    - ref: IND-TXN-404
+      context: Purchases of high-cost items such as high-end phones and luxury clothing.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 13 – Financial Indicators [unverified]"
+    - ref: IND-TXN-405
+      context: Lack of financial assistance from South Asia.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 13 – Financial Indicators [unverified]"
+    - ref: IND-TXN-406
+      context: Cash and bank draft deposits.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 15 – Financial Indicators [unverified]"
+    - ref: IND-TXN-407
+      context: Directors or secretaries of recently incorporated companies.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 15 – Financial Indicators [unverified]"
+    - ref: IND-CUS-172
+      context: Has access to more cash or wealth than would be expected for customer profile.
+      controls:
+        - CTL-042
+        - CTL-165
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 15 – Financial Indicators [unverified]"
+    - ref: IND-TXN-408
+      context: Transferring chips.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 15 – Financial Indicators [unverified]"
+    - ref: IND-TXN-409
+      context: Exchanging small to large denomination notes.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 15 – Financial Indicators [unverified]"
+    - ref: IND-TXN-410
+      context: Obtaining casino disbursement cheques.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 15 – Financial Indicators [unverified]"
+    - ref: IND-TXN-411
+      context: Carrying large amounts of cash.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 15 – Financial Indicators [unverified]"
+    - ref: IND-TXN-412
+      context: Sending funds internationally using remittance networks.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 15 – Financial Indicators [unverified]"
+    - ref: IND-TXN-413
+      context: Earning a percentage as a commission.
+      controls:
+        - CTL-051
+        - CTL-103
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the exploitation of international students as money mules (2024-06) <https://www.austrac.gov.au/sites/default/files/2024-06/2024_AUSTRAC_FCG_StudentMoneyMules.pdf>, p. 15 – Financial Indicators [unverified]"
+    - ref: IND-CUS-132
+      context: "has accounts that appear to have the characteristics of a mule account. For example, multiple accounts linked to the same contact details, addresses shared under different names, or customers stating they’re transacting for someone else"
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Cyber and digital > Cybercrime indicators [unverified]"

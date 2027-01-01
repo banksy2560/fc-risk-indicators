@@ -2,9 +2,7 @@ typology:
   id: XC-TXN-BEHAVIOUR
   name: Generic Transaction Behaviour
   domain: cross_cutting
-  description: Typology-agnostic transaction red flags applicable across all crime types. Covers rapid
-    movement of funds, absent economic rationale, activity out of line with profile, dormant account reactivation,
-    round amounts and third-party payments.
+  description: "Typology-agnostic transaction red flags applicable across all crime types. Covers rapid movement of funds, absent economic rationale, activity out of line with profile, dormant account reactivation, round amounts and third-party payments."
   exposure:
     channels: []
     payment_rails: []
@@ -17,104 +15,896 @@ typology:
       products: []
       channels: []
       basis: ai_inferred
-      rationale: Cross-cutting risk factor; applies across all consumer products and channels. Typology-agnostic
-        transaction red flags.
+      rationale: Cross-cutting risk factor; applies across all consumer products and channels. Typology-agnostic transaction red flags.
   sectors:
-  - all
+    - all
   sources:
-  - FATF, Guidance for a Risk-Based Approach (sector-specific guidance series, general principles) [too
-    vague, unverified]
-  - FATF Recommendations, Recommendation 1 and Interpretive Note (assessing risks and applying a risk-based
-    approach) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html>
-    [agent-reviewed]
+    - "FATF, Guidance for a Risk-Based Approach (sector-specific guidance series, general principles) [too vague, unverified]"
+    - "FATF Recommendations, Recommendation 1 and Interpretive Note (assessing risks and applying a risk-based approach) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html> [agent-reviewed]"
+    - "AUSTRAC, Suspicious Matter Reporting – Reference Guide (December 2025) (2025-12) <https://www.austrac.gov.au/sites/default/files/2025-12/AUSTRAC%20Suspicious%20Matter%20Reporting%20-%20Reference%20Guide%20December%202025.pdf>, p. 7 – (Red Flags) [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - "AUSTRAC, Fighting financial crime together – SMRs during the COVID-19 pandemic (2020-04-01) <https://www.austrac.gov.au/news-and-media/article/fighting-financial-crime-together-smrs-during-covid-19-pandemic>, Article body – COVID-19 suspicious activity indicators [unverified]"
+    - "AUSTRAC, Other domestic banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Other%20Domestic%20Banks_Risk%20Assessment_2021.pdf>, p. 40 – Indicators of suspicious activity by a visitor visa holder [unverified]"
+    - "AUSTRAC, Foreign subsidiary banks in Australia ML/TF risk assessment 2021 (2021-10) <https://www.austrac.gov.au/sites/default/files/2021-10/AUSTRAC_RiskAssessment2021_Foreign%20Subsidiary%20Banks_web_v2.pdf>, p. 23 – Suspicious Financial Activity [unverified]"
+    - "AUSTRAC, Independent remittance dealers in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_IndependentRemittanceDealersInAustralia_Web.pdf>, p. 21 – Common indicators of suspected money laundering [unverified]"
+    - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 20 – Common indicators of suspected money laundering [unverified]"
   indicators:
-  - ref: IND-TXN-001
-    legacy_id: XC-TXN-BEHAVIOUR-001
-    context: Funds are received and moved on within a short period, leaving little residual balance.
-    name_in_typology: Rapid in-and-out movement of funds
-    false_positive_context: Payment processors, escrow and pass-through business accounts behave this
-      way legitimately.
-    controls:
-    - CTL-040
-    - CTL-042
-  - ref: IND-TXN-043
-    legacy_id: XC-TXN-BEHAVIOUR-002
-    context: Transactions lack commercial logic given the customer's business or relationship.
-    false_positive_context: Atypical but genuine one-off deals occur.
-    controls:
-    - CTL-093
-    - CTL-022
-    - CTL-011
-    - CTL-042
-  - ref: IND-TXN-013
-    legacy_id: XC-TXN-BEHAVIOUR-003
-    context: Turnover, counterparties or products exceed or depart from expected behaviour.
-    severity_in_typology: medium
-    false_positive_context: Life events and growth change behaviour.
-    controls:
-    - CTL-042
-    - CTL-014
-  - ref: IND-TXN-011
-    legacy_id: XC-TXN-BEHAVIOUR-004
-    context: Long-inactive account receives sudden large or high-velocity activity.
-    name_in_typology: Dormant account suddenly reactivated
-    severity_in_typology: medium
-    false_positive_context: Seasonal use and inheritance can reactivate accounts.
-    controls:
-    - CTL-017
-  - ref: IND-TXN-010
-    legacy_id: XC-TXN-BEHAVIOUR-005
-    context: Frequent round-sum amounts without related invoices or obligations.
-    severity_in_typology: low
-    false_positive_context: Rent, salaries and gifts often use round numbers.
-    controls:
-    - CTL-044
-    - CTL-042
-  - ref: IND-CPT-058
-    legacy_id: XC-TXN-BEHAVIOUR-006
-    context: Funds regularly sent or received from parties with no clear link to the customer.
-    name_in_typology: Frequent third-party payments
-    severity_in_typology: high
-    false_positive_context: Family support, agents and platforms use third parties.
-    controls:
-    - CTL-053
-    - CTL-046
-  - ref: IND-TXN-006
-    legacy_id: XC-TXN-BEHAVIOUR-007
-    context: Series of transactions sized to remain just below limits.
-    name_in_typology: Structuring below reporting or monitoring thresholds
-    false_positive_context: Habitual amounts may coincide with limits.
-    controls:
-    - CTL-038
-    - CTL-039
-  - ref: IND-TXN-012
-    legacy_id: XC-TXN-BEHAVIOUR-008
-    context: Abrupt step change in value or count without explanation.
-    false_positive_context: Business seasonality and one-off sales.
-    controls:
-    - CTL-042
-    - CTL-022
-  - ref: IND-TXN-015
-    legacy_id: XC-TXN-BEHAVIOUR-009
-    context: Funds return to origin or pass through linked parties in loops.
-    name_in_typology: Circular or back-to-back flows
-    false_positive_context: Refunds and intercompany settlements.
-    controls:
-    - CTL-047
-    - CTL-048
-    - CTL-049
-  - ref: IND-TXN-044
-    legacy_id: XC-TXN-BEHAVIOUR-010
-    context: Customer spreads activity across many accounts, products or institutions.
-    false_positive_context: Customers separate budgets legitimately.
-    controls:
-    - CTL-039
-    - CTL-049
-  - ref: IND-CPT-059
-    legacy_id: XC-TXN-BEHAVIOUR-011
-    context: Payments to or from parties linked to adverse media, sanctions or higher-risk sectors.
-    name_in_typology: Transactions with high-risk counterparties
-    false_positive_context: Counterparty names can be ambiguous.
-    controls:
-    - CTL-029
-    - CTL-053
+    - ref: IND-TXN-001
+      legacy_id: XC-TXN-BEHAVIOUR-001
+      context: "Funds are received and moved on within a short period, leaving little residual balance."
+      name_in_typology: Rapid in-and-out movement of funds
+      false_positive_context: "Payment processors, escrow and pass-through business accounts behave this way legitimately."
+      controls:
+        - CTL-040
+        - CTL-042
+    - ref: IND-TXN-043
+      legacy_id: XC-TXN-BEHAVIOUR-002
+      context: "Transactions lack commercial logic given the customer's business or relationship."
+      false_positive_context: Atypical but genuine one-off deals occur.
+      controls:
+        - CTL-093
+        - CTL-022
+        - CTL-011
+        - CTL-042
+    - ref: IND-TXN-013
+      legacy_id: XC-TXN-BEHAVIOUR-003
+      context: "Turnover, counterparties or products exceed or depart from expected behaviour."
+      severity_in_typology: medium
+      false_positive_context: Life events and growth change behaviour.
+      controls:
+        - CTL-042
+        - CTL-014
+    - ref: IND-TXN-011
+      legacy_id: XC-TXN-BEHAVIOUR-004
+      context: Long-inactive account receives sudden large or high-velocity activity.
+      name_in_typology: Dormant account suddenly reactivated
+      severity_in_typology: medium
+      false_positive_context: Seasonal use and inheritance can reactivate accounts.
+      controls:
+        - CTL-017
+    - ref: IND-TXN-010
+      legacy_id: XC-TXN-BEHAVIOUR-005
+      context: Frequent round-sum amounts without related invoices or obligations.
+      severity_in_typology: low
+      false_positive_context: "Rent, salaries and gifts often use round numbers."
+      controls:
+        - CTL-044
+        - CTL-042
+    - ref: IND-CPT-058
+      legacy_id: XC-TXN-BEHAVIOUR-006
+      context: Funds regularly sent or received from parties with no clear link to the customer.
+      name_in_typology: Frequent third-party payments
+      severity_in_typology: high
+      false_positive_context: "Family support, agents and platforms use third parties."
+      controls:
+        - CTL-053
+        - CTL-046
+    - ref: IND-TXN-006
+      legacy_id: XC-TXN-BEHAVIOUR-007
+      context: Series of transactions sized to remain just below limits.
+      name_in_typology: Structuring below reporting or monitoring thresholds
+      false_positive_context: Habitual amounts may coincide with limits.
+      controls:
+        - CTL-038
+        - CTL-039
+    - ref: IND-TXN-012
+      legacy_id: XC-TXN-BEHAVIOUR-008
+      context: Abrupt step change in value or count without explanation.
+      false_positive_context: Business seasonality and one-off sales.
+      controls:
+        - CTL-042
+        - CTL-022
+    - ref: IND-TXN-015
+      legacy_id: XC-TXN-BEHAVIOUR-009
+      context: Funds return to origin or pass through linked parties in loops.
+      name_in_typology: Circular or back-to-back flows
+      false_positive_context: Refunds and intercompany settlements.
+      controls:
+        - CTL-047
+        - CTL-048
+        - CTL-049
+    - ref: IND-TXN-044
+      legacy_id: XC-TXN-BEHAVIOUR-010
+      context: "Customer spreads activity across many accounts, products or institutions."
+      false_positive_context: Customers separate budgets legitimately.
+      controls:
+        - CTL-039
+        - CTL-049
+    - ref: IND-CPT-059
+      legacy_id: XC-TXN-BEHAVIOUR-011
+      context: "Payments to or from parties linked to adverse media, sanctions or higher-risk sectors."
+      name_in_typology: Transactions with high-risk counterparties
+      false_positive_context: Counterparty names can be ambiguous.
+      controls:
+        - CTL-029
+        - CTL-053
+    - ref: IND-TXN-416
+      context: "Transaction volumes: much larger or more frequent-than-usual transactions."
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Suspicious Matter Reporting – Reference Guide (December 2025) (2025-12) <https://www.austrac.gov.au/sites/default/files/2025-12/AUSTRAC%20Suspicious%20Matter%20Reporting%20-%20Reference%20Guide%20December%202025.pdf>, p. 7 – (Red Flags) [unverified]"
+    - ref: IND-TXN-417
+      context: "Internal reporting policy: if the size or nature of the transaction/s triggers your internal reporting policies."
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Suspicious Matter Reporting – Reference Guide (December 2025) (2025-12) <https://www.austrac.gov.au/sites/default/files/2025-12/AUSTRAC%20Suspicious%20Matter%20Reporting%20-%20Reference%20Guide%20December%202025.pdf>, p. 7 – (Red Flags) [unverified]"
+    - ref: IND-GEO-018
+      context: "High-risk areas: transactions that are sent to or come from a high-risk country or region."
+      controls:
+        - CTL-029
+        - CTL-149
+        - CTL-023
+      references:
+        - "AUSTRAC, Suspicious Matter Reporting – Reference Guide (December 2025) (2025-12) <https://www.austrac.gov.au/sites/default/files/2025-12/AUSTRAC%20Suspicious%20Matter%20Reporting%20-%20Reference%20Guide%20December%202025.pdf>, p. 7 – (Red Flags) [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Child exploitation indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > International transaction indicators [unverified]"
+    - ref: IND-TYP-116
+      context: "Sanctions list: payments that are either sent to or come from a person or organisation on a sanctions list."
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Suspicious Matter Reporting – Reference Guide (December 2025) (2025-12) <https://www.austrac.gov.au/sites/default/files/2025-12/AUSTRAC%20Suspicious%20Matter%20Reporting%20-%20Reference%20Guide%20December%202025.pdf>, p. 7 – (Red Flags) [unverified]"
+    - ref: IND-TYP-117
+      context: "Suspicious identification: using false or stolen identities to open or access bank accounts."
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Suspicious Matter Reporting – Reference Guide (December 2025) (2025-12) <https://www.austrac.gov.au/sites/default/files/2025-12/AUSTRAC%20Suspicious%20Matter%20Reporting%20-%20Reference%20Guide%20December%202025.pdf>, p. 7 – (Red Flags) [unverified]"
+    - ref: IND-TYP-125
+      context: holds a visitor or other short-term visa and opens an account during a short stay in Australia
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-126
+      context: "is suspected of using a personal account for business purposes, or vice-versa"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-429
+      context: uses large amounts of cash to pay for international funds transfers
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-430
+      context: makes frequent cash deposits or withdrawals over multiple days
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-431
+      context: "has unusually large volumes of cash deposits and withdrawals, inconsistent with their profile"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-432
+      context: has third parties who structure cash deposits into their bank account
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-433
+      context: has third-party transfers to and from their account with no apparent economic rationale
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-434
+      context: has transactions that are inconsistent with their profile or transaction history
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-435
+      context: makes a rounded-sum transaction that appears inconsistent with what is expected from the customer
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-436
+      context: appears to use their accounts to transfer money through to other accounts only in an attempt to layer illicit funds
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-127
+      context: has an inactive account that begins to see frequent financial activity
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-437
+      context: makes transactions that are unnecessarily complex for their declared purpose
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-438
+      context: "makes transactions that involve persons or entities identified by media, law enforcement or intelligence agencies as being linked to criminal activities"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-OWN-002
+      context: uses complex company or trust structures and associated banking arrangements in an attempt to obscure the source and beneficial ownership of their funds
+      controls:
+        - CTL-008
+        - CTL-032
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TXN-439
+      context: attempts to layer funds through both domestic and international funds transfers to accounts held with multiple domestic and foreign banks
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-441
+      context: makes multiple transactions when one transaction would suffice
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-442
+      context: makes rapid or complex funds transfers through multiple accounts
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-443
+      context: "makes unusually rapid funds transfers in a manner inconsistent with their profile, or that have no economic rationale"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-444
+      context: "makes rapid and complex funds transfers between multiple companies linked by shareholders, trusts or beneficial owners"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-445
+      context: makes rapid international funds transfers immediately after a deposit
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-446
+      context: makes large or rapid domestic funds transfers between their personal and business transaction accounts
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-007
+      context: makes cash deposits on the same day across multiple branches and/or ATMs
+      controls:
+        - CTL-038
+        - CTL-064
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-447
+      context: makes cash deposits at both the branch (teller) and the same branch’s ATMs
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-217
+      context: makes multiple cash deposits at the same location over a short period of time
+      controls:
+        - CTL-046
+        - CTL-064
+        - CTL-022
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-448
+      context: has an account that receives deposits from multiple third parties
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-449
+      context: "has a newly opened account that receives large cash deposits or frequent cash deposits where the customer has no prior financial profile, or has a newly registered ABN/ACN"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-450
+      context: has transactions that appear inconsistent with their declared business.
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-CUS-149
+      context: "is suddenly involved in the import or export of goods, without having been involved in this type of activity previously"
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - ref: IND-TXN-282
+      context: is unable to produce appropriate documentation to support a transaction
+      controls:
+        - CTL-124
+        - CTL-123
+        - CTL-086
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - ref: IND-TXN-451
+      context: provides supporting documentation for transactions that includes unreasonably high or additional charges
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - ref: IND-TXN-452
+      context: "upon receiving an incoming international funds transfer, immediately either:"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - ref: IND-TXN-453
+      context: splits and transfers funds to multiple domestic company bank accounts
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - ref: IND-CUS-151
+      context: prefers to pay in cash even if they qualify for credit facilities
+      controls:
+        - CTL-133
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - ref: IND-TXN-454
+      context: has significant domestic transfers or cash transactions in excess of expectations for their declared business (possible co-mingling of illicit and licit funds)
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - ref: IND-TYP-129
+      context: trades in goods where prices may be subjective
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - ref: IND-TXN-455
+      context: makes international funds transfers to or from tax secrecy jurisdictions
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (personal) indicators [unverified]"
+    - ref: IND-TXN-456
+      context: who is based domestically uses non-resident accounts to receive cash deposits
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (personal) indicators [unverified]"
+    - ref: IND-TXN-457
+      context: makes funds transfers between personal and business accounts to obfuscate the source or destination of funds
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (personal) indicators [unverified]"
+    - ref: IND-CUS-043
+      context: uses business accounts for personal transactions
+      controls:
+        - CTL-042
+        - CTL-014
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (personal) indicators [unverified]"
+    - ref: IND-TXN-459
+      context: uses agent banking arrangements to deposit cash for no apparent logical reason or economic rationale.
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Tax evasion (personal) indicators [unverified]"
+    - ref: IND-TYP-130
+      context: "makes payments for VPN software, screen capture, live-streaming programs, metadata stripping or anonymising software"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Child exploitation indicators [unverified]"
+    - ref: IND-TXN-306
+      context: "has transactions that correspond to purchases of webcam or livestreaming platforms, including those providing adult entertainment"
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Child exploitation indicators [unverified]"
+    - ref: IND-TYP-131
+      context: has no work or family links to jurisdictions they are sending funds to
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Child exploitation indicators [unverified]"
+    - ref: IND-TXN-460
+      context: "attempts to disguise international funds transfers by describing payments as ‘accommodation,’ ‘education,’ ‘school,’ ‘uniform’ or 'medical bills'"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Child exploitation indicators [unverified]"
+    - ref: IND-DOC-005
+      context: "identification information that’s false, misleading, vague, or cannot be verified"
+      controls:
+        - CTL-002
+        - CTL-001
+        - CTL-004
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Identify fraud indicators [unverified]"
+    - ref: IND-TYP-132
+      context: residential address details of a vacant or non-existent property.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Identify fraud indicators [unverified]"
+    - ref: IND-TXN-461
+      context: a third party conducting a micro-transaction as a ‘test payment’ to confirm if a customer’s account is active.
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Identify fraud indicators [unverified]"
+    - ref: IND-TXN-462
+      context: receiving government benefits has transactions that are inconsistent with the expected profile of a customer receiving government benefits
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Welfare fraud indicators [unverified]"
+    - ref: IND-TXN-463
+      context: receiving government benefits has additional transactions that may indicate an additional source of income
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Welfare fraud indicators [unverified]"
+    - ref: IND-TXN-464
+      context: "withdraws sums of cash to lower their account balance, in an attempt to meet asset test requirements for eligibility for a government benefit"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Welfare fraud indicators [unverified]"
+    - ref: IND-TXN-467
+      context: "makes a large withdrawal following changes in their identification information, including email address or phone number"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Scams indicators [unverified]"
+    - ref: IND-TXN-468
+      context: has cash withdrawals from their account immediately following the receipt of apparently stolen funds
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Scams indicators [unverified]"
+    - ref: IND-TXN-469
+      context: makes rapid domestic funds transfers from their account following the receipt of apparently stolen funds
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Scams indicators [unverified]"
+    - ref: IND-TXN-470
+      context: "provides minimal, inconsistent information or avoids answering questions about the purpose of a transaction"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Scams indicators [unverified]"
+    - ref: IND-TXN-471
+      context: "receives deposits from multiple bank accounts in different names, inconsistent with their profile"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Scams indicators [unverified]"
+    - ref: IND-TXN-472
+      context: has transactions that are inconsistent with their profile
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Scams indicators [unverified]"
+    - ref: IND-TYP-135
+      context: advises they’re participating in an investment opportunity
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Scams indicators [unverified]"
+    - ref: IND-TYP-136
+      context: makes minimal business payments through bank accounts for daily business operations
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Serious financial and organised crime > Phoenixing indicators [unverified]"
+    - ref: IND-TYP-137
+      context: receives funds from multiple ‘service’ related companies
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Serious financial and organised crime > Phoenixing indicators [unverified]"
+    - ref: IND-TXN-473
+      context: makes multiple funds transfers to third party individual’s bank accounts.
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Serious financial and organised crime > Phoenixing indicators [unverified]"
+    - ref: IND-TXN-474
+      context: "withdraws or transfers all funds from a business account, with little or no balance remaining to cover business expenses"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Serious financial and organised crime > Phoenixing indicators [unverified]"
+    - ref: IND-TYP-139
+      context: "cannot explain changes in the name, contact details or signatories to their account"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Serious financial and organised crime > Phoenixing indicators [unverified]"
+    - ref: IND-TYP-140
+      context: "suddenly has financial activity on a dormant account, despite being a deregistered company"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Serious financial and organised crime > Phoenixing indicators [unverified]"
+    - ref: IND-TXN-475
+      context: "that’s newly registered and has the same, or similar, transactions and contact details (including directors or beneficial owners), as a recently closed company."
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Serious financial and organised crime > Phoenixing indicators [unverified]"
+    - ref: IND-TXN-476
+      context: transfers funds overseas similar in value to recent cash deposits
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > International transaction indicators [unverified]"
+    - ref: IND-TXN-477
+      context: sends multiple low-value international funds transfers
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > International transaction indicators [unverified]"
+    - ref: IND-TXN-478
+      context: sends multiple international funds transfers inconsistent with their profile
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > International transaction indicators [unverified]"
+    - ref: IND-TXN-479
+      context: "sends multiple outgoing funds transfers paid for in cash of amounts below the $10,000 reporting threshold"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > International transaction indicators [unverified]"
+    - ref: IND-TXN-480
+      context: sends or receives high-volume or high-value funds transfers with no apparent economic rationale
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > International transaction indicators [unverified]"
+    - ref: IND-TXN-481
+      context: "deposits or receives funds into several accounts, consolidates into a single account and then transfers the funds internationally"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > International transaction indicators [unverified]"
+    - ref: IND-TXN-482
+      context: transfers funds to a beneficiary where there’s no apparent existing relationship
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > International transaction indicators [unverified]"
+    - ref: IND-TXN-483
+      context: uses multiple foreign bank accounts for no apparent logical reason or economic rationale
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > International transaction indicators [unverified]"
+    - ref: IND-TXN-484
+      context: sends funds transfers to the same overseas beneficiary as multiple other customers.
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > International transaction indicators [unverified]"
+    - ref: IND-TXN-485
+      context: makes multiple low-value domestic transfers to a single account or has cash deposits from multiple third parties
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-TXN-486
+      context: makes multiple cash deposits into their account described as ‘donations’ or ‘family support’
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-TXN-487
+      context: transfers funds through multiple accounts followed by large cash withdrawals or outgoing international funds transfers
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-TYP-141
+      context: is matched through screening against an Australian or international sanctions list.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-TXN-490
+      context: company customer transfers funds between business and personal accounts inconsistent with the type of account held and or the expected transaction volume
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > Open-source information [unverified]"
+    - ref: IND-TYP-142
+      context: "trades in goods which are labelled with incorrect Australian Harmonized Export Commodity Classification (AHECC) code, exports classifications or description."
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-143
+      context: undertakes trade using unusual routes or transhipment points
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-144
+      context: trades in dual use goods without a clear end use or end user
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TXN-491
+      context: "share directors and management, addresses, emails, phone numbers or financial infrastructure with other entities in their networks"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-145
+      context: "obscure their identities and activities by:"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-146
+      context: using aliases and using alternate spellings or versions of company names
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-147
+      context: operating through subsidiaries or branches
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TXN-492
+      context: including third-country nationals in ownership structures
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-148
+      context: "registering in jurisdictions with opaque corporate registers, where information on ultimate beneficial ownership is not easily accessible."
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Proliferation financing indicators [unverified]"
+    - ref: IND-TYP-149
+      context: train staff on proliferation financing indicators and how to escalate matters
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Proliferation financing indicators > Actions and controls [unverified]"
+    - ref: IND-TXN-703
+      context: Targeting of government assistance programs through fraudulent applications and phishing scams.
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Fighting financial crime together – SMRs during the COVID-19 pandemic (2020-04-01) <https://www.austrac.gov.au/news-and-media/article/fighting-financial-crime-together-smrs-during-covid-19-pandemic>, Article body – COVID-19 suspicious activity indicators [unverified]"
+    - ref: IND-TXN-704
+      context: Movement of large amounts of cash following the purchase or sale of illegal or stockpiled goods.
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Fighting financial crime together – SMRs during the COVID-19 pandemic (2020-04-01) <https://www.austrac.gov.au/news-and-media/article/fighting-financial-crime-together-smrs-during-covid-19-pandemic>, Article body – COVID-19 suspicious activity indicators [unverified]"
+    - ref: IND-TXN-707
+      context: An increase in the risk of online child exploitation following restrictions on travel.
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Fighting financial crime together – SMRs during the COVID-19 pandemic (2020-04-01) <https://www.austrac.gov.au/news-and-media/article/fighting-financial-crime-together-smrs-during-covid-19-pandemic>, Article body – COVID-19 suspicious activity indicators [unverified]"
+    - ref: IND-TXN-708
+      context: A rise in extremist views either against members of the community or the government.
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Fighting financial crime together – SMRs during the COVID-19 pandemic (2020-04-01) <https://www.austrac.gov.au/news-and-media/article/fighting-financial-crime-together-smrs-during-covid-19-pandemic>, Article body – COVID-19 suspicious activity indicators [unverified]"
+    - ref: IND-TXN-716
+      context: establishing a banking profile shortly after arriving in Australia
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Other domestic banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Other%20Domestic%20Banks_Risk%20Assessment_2021.pdf>, p. 40 – Indicators of suspicious activity by a visitor visa holder [unverified]"
+    - ref: IND-TXN-717
+      context: "applying for products that do not match the profile of a tourist, such as business accounts"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Other domestic banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Other%20Domestic%20Banks_Risk%20Assessment_2021.pdf>, p. 40 – Indicators of suspicious activity by a visitor visa holder [unverified]"
+    - ref: IND-TXN-718
+      context: "large or frequent cash deposits, sometimes made anonymously or by third parties"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Other domestic banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Other%20Domestic%20Banks_Risk%20Assessment_2021.pdf>, p. 40 – Indicators of suspicious activity by a visitor visa holder [unverified]"
+    - ref: IND-TXN-719
+      context: "international transfers out of Australia, sometimes soon after deposits are made"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Other domestic banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Other%20Domestic%20Banks_Risk%20Assessment_2021.pdf>, p. 40 – Indicators of suspicious activity by a visitor visa holder [unverified]"
+    - ref: IND-TXN-720
+      context: significant domestic transfers to unknown third parties
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Other domestic banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Other%20Domestic%20Banks_Risk%20Assessment_2021.pdf>, p. 40 – Indicators of suspicious activity by a visitor visa holder [unverified]"
+    - ref: IND-TXN-721
+      context: "transactional activity after an individual’s visa has expired, especially if done in person (likely a visa over-stayer) or if it is known that the person has left Australia (likely an account being operated by a third party)"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Other domestic banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Other%20Domestic%20Banks_Risk%20Assessment_2021.pdf>, p. 40 – Indicators of suspicious activity by a visitor visa holder [unverified]"
+    - ref: IND-TXN-722
+      context: "use of a transient address, such as hotels or short-stay serviced apartments."
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Other domestic banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Other%20Domestic%20Banks_Risk%20Assessment_2021.pdf>, p. 40 – Indicators of suspicious activity by a visitor visa holder [unverified]"
+    - ref: IND-TXN-723
+      context: "Rapid outgoing transfer of funds to: – service the entity’s personal home loan – offshore companies involved in selling luxury goods – likely for the purchase of high-value assets – the entity’s business partner. RED FLAGS"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Foreign subsidiary banks in Australia ML/TF risk assessment 2021 (2021-10) <https://www.austrac.gov.au/sites/default/files/2021-10/AUSTRAC_RiskAssessment2021_Foreign%20Subsidiary%20Banks_web_v2.pdf>, p. 23 – Suspicious Financial Activity [unverified]"
+    - ref: IND-TXN-724
+      context: Relatively new client – suspicious activity commenced five months after account opening
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Foreign subsidiary banks in Australia ML/TF risk assessment 2021 (2021-10) <https://www.austrac.gov.au/sites/default/files/2021-10/AUSTRAC_RiskAssessment2021_Foreign%20Subsidiary%20Banks_web_v2.pdf>, p. 23 – Suspicious Financial Activity [unverified]"
+    - ref: IND-TXN-725
+      context: Suspected use of personal account for business activities
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Foreign subsidiary banks in Australia ML/TF risk assessment 2021 (2021-10) <https://www.austrac.gov.au/sites/default/files/2021-10/AUSTRAC_RiskAssessment2021_Foreign%20Subsidiary%20Banks_web_v2.pdf>, p. 23 – Suspicious Financial Activity [unverified]"
+    - ref: IND-TXN-726
+      context: Unclear source of funds
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Foreign subsidiary banks in Australia ML/TF risk assessment 2021 (2021-10) <https://www.austrac.gov.au/sites/default/files/2021-10/AUSTRAC_RiskAssessment2021_Foreign%20Subsidiary%20Banks_web_v2.pdf>, p. 23 – Suspicious Financial Activity [unverified]"
+    - ref: IND-TXN-727
+      context: "Multiple large cash transactions, particularly in a short period of time"
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Foreign subsidiary banks in Australia ML/TF risk assessment 2021 (2021-10) <https://www.austrac.gov.au/sites/default/files/2021-10/AUSTRAC_RiskAssessment2021_Foreign%20Subsidiary%20Banks_web_v2.pdf>, p. 23 – Suspicious Financial Activity [unverified]"
+    - ref: IND-TXN-728
+      context: Multiple third-party cash deposits.
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Foreign subsidiary banks in Australia ML/TF risk assessment 2021 (2021-10) <https://www.austrac.gov.au/sites/default/files/2021-10/AUSTRAC_RiskAssessment2021_Foreign%20Subsidiary%20Banks_web_v2.pdf>, p. 23 – Suspicious Financial Activity [unverified]"
+    - ref: IND-TXN-732
+      context: a customer enquiring about transaction limits or requesting their name be omitted from the transaction.
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Independent remittance dealers in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_IndependentRemittanceDealersInAustralia_Web.pdf>, p. 21 – Common indicators of suspected money laundering [unverified]"
+    - ref: IND-TXN-736
+      context: "transactions that do not align with a customer’s expected activity, for example high-value transactions by a customer supplying a backpacker hostel as a residential address."
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 20 – Common indicators of suspected money laundering [unverified]"

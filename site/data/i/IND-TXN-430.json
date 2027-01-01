@@ -1,0 +1,1 @@
+{"id":"IND-TXN-430","n":"Makes frequent cash deposits or withdrawals over multiple days","ds":"makes frequent cash deposits or withdrawals over multiple days","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

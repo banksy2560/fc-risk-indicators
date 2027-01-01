@@ -1,0 +1,1 @@
+{"id":"IND-TXN-568","n":"Attempts to make large withdrawals from a new account","ds":"attempts to make large withdrawals from a new account","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

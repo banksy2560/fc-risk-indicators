@@ -1,0 +1,1 @@
+{"id":"IND-TXN-552","n":"Makes large deposits into a newly-opened account","ds":"makes large deposits into a newly-opened account","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

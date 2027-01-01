@@ -1019,24 +1019,54 @@ indicators:
   confidence: unassessed
 - id: IND-CPT-058
   name: Payments from or to unrelated third parties
-  description: Funds are paid or received, or instructions are given to pay, through parties with no evident
-    link to the customer, contract, debt or insured interest. Includes third-party cheques, loan repayments,
-    premiums, gaming funds and goods payments not matching the documentation.
+  description: "Funds are paid or received, or instructions are given to pay, through parties with no evident link to the customer, contract, debt or insured interest. Includes third-party cheques, loan repayments, premiums, gaming funds and goods payments not matching the documentation."
   category: counterparty
   severity: medium
   detection_type:
-  - transaction_monitoring
-  - kyc_review
+    - transaction_monitoring
+    - kyc_review
   data_sources:
-  - transaction_records
-  - customer_profile
-  - contract_documents
-  false_positive_notes: Legitimate third-party payers exist, such as family members, parents, guarantors,
-    payment agents or corporate treasury entities, and are usually explainable with documentation.
+    - transaction_records
+    - customer_profile
+    - contract_documents
+  false_positive_notes: "Legitimate third-party payers exist, such as family members, parents, guarantors, payment agents or corporate treasury entities, and are usually explainable with documentation."
   status: draft
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: "Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators"
+      url: "https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf"
+      published: 2026-07
+      retrieved: 2027-01-01
+      excerpt: sale proceeds directed to unrelated third parties
+      extraction_confidence: unassessed
+      reference: p. 4 – Service / transaction risk
+      citation_status: unverified
+      afi_id: AFI-0556
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Risk insights and indicators of suspicious activity for the real estate sector
+      url: "https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector"
+      published: 2026-10
+      retrieved: 2027-01-01
+      excerpt: directs sale proceeds to an unrelated third party
+      extraction_confidence: unassessed
+      reference: "Section: Kinds of services > Indicators of suspicious transactions and activity"
+      citation_status: unverified
+      afi_id: AFI-1892
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  taxonomy_nodes:
+    - money_laundering/ML-REALESTATE
 - id: IND-CPT-059
   name: Adverse media or intelligence linking counterparties to criminal activity
   description: Counterparties, suppliers, respondents or controllers appear in adverse media, law-enforcement
@@ -1641,3 +1671,41 @@ indicators:
     checker: null
     decided: null
   added_in: 2026-12-27-ingest
+- id: IND-CPT-076
+  name: Vague explanations or trouble explaining the beneficiary
+  description: vague explanations or trouble explaining the beneficiary
+  category: counterparty
+  severity: medium
+  detection_type:
+    - screening
+    - transaction_monitoring
+  data_sources:
+    - account_transactions
+    - adverse_media
+  false_positive_notes: "The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts."
+  status: draft
+  provenance: ai_drafted
+  evidence_basis: regulator_typology
+  confidence: unassessed
+  taxonomy_nodes:
+    - fraud/FR-PONZ
+  evidence:
+    - source_id: SRC-AUSTRAC
+      authority: AUSTRAC
+      source_type: fiu
+      publication: Investment scams risk indicators fact sheet
+      url: "https://www.austrac.gov.au/sites/default/files/2026-11/Investment_scam_risk_indicators_factsheet_Nov_2026.pdf"
+      published: 2026-11
+      retrieved: 2027-01-01
+      excerpt: vague explanations or trouble explaining the beneficiary
+      extraction_confidence: unassessed
+      reference: p. 1 – Investment scam risk indicators
+      citation_status: unverified
+      afi_id: AFI-0607
+  review:
+    state: unreviewed
+    workflow: maker_checker_pending
+    maker: null
+    checker: null
+    decided: null
+  added_in: 2027-01-01-austrac

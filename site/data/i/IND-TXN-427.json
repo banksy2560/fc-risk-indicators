@@ -1,0 +1,1 @@
+{"id":"IND-TXN-427","n":"Has the value or frequency of transactions increased?","ds":"Has the value or frequency of transactions increased?","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

@@ -1,0 +1,1 @@
+{"id":"IND-TXN-564","n":"Makes deposits from a business account","ds":"makes deposits from a business account","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

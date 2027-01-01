@@ -5,6 +5,15 @@ An open-source catalogue of financial crime **risk indicators (red flags)** orga
 > **Status: v0.1 draft. Not reviewed.**
 > Content was drafted with AI assistance and has **not** been validated by subject-matter experts. Most source citations were written from model knowledge and **have not been verified**: check any citation before relying on it. Entries added by the weekly scan (from 2026-11-27) cite documents the agent actually retrieved, with excerpts and snapshot hashes, but are still AI-drafted and unreviewed. Indicators are red flags, not proof of crime. Nothing here is legal or compliance advice, and no institution should treat it as a complete or approved risk assessment.
 
+Current draft counts: **125 typologies, 2,239 canonical indicators, 179 controls**.
+
+## AUSTRAC and Fintel Alliance source (draft, unverified)
+A machine-extracted AUSTRAC / Fintel Alliance set of 2,224 indicators (AFI-0001 to AFI-2224) was mapped onto this catalogue by `tools/merge_austrac.py`. The extract is unverified. New entries are `status: draft`, citations are tagged `[unverified]`, and nothing is marked human-reviewed. AUSTRAC lists do not publish signal strength, so new indicators use `severity: medium` as a placeholder.
+
+Of the 2,224 rows, 277 were merged into existing indicators as extra citations, 406 were clustered onto a newly added indicator, 1,476 became new draft indicators, and 65 were skipped because they were not observable red flags (demographics, product definitions, fragments, SMR grounds or control advice). One draft typology was added: `TX-PHOENIX`.
+
+The extract covers AUSTRAC and Fintel Alliance publications from 2019 to 2026, including the illegal wildlife trafficking guide (2020), the casino sector indicators, the financial planners red-flags poster, and the 2026 ML/TF sector posters (including conveyancers and trust and company service providers). Remaining gaps: *Recognise and prevent money laundering in poker venues* is video only and has no indicator list; no standalone AUSTRAC or Fintel Alliance elder financial abuse or tax evasion guide published since 2019 was found.
+
 ## What this is (and isn't)
 - A reusable **input** to an institution's own ML/TF/fraud risk assessment, control design and monitoring scenarios.
 - **Typology is the unit of analysis.** Products, channels, payment rails and customer segments are exposure dimensions, not separate registers.
@@ -28,6 +37,7 @@ docs/architecture.md          # target design of the research agent that feeds t
 CHANGELOG.md                  # one entry per scan / release
 build/                        # generated reverse views (control -> typologies etc.), with current counts
 tools/validate.py             # integrity + duplicate checks (needs pyyaml)
+tools/merge_austrac.py        # maps the AUSTRAC / Fintel extract onto this catalogue
 tools/check_links.py          # checks typology source URLs; fails on HTTP 404/410
 tools/check_design.py         # site styles follow docs/DESIGN-SYSTEM.md
 tools/check_site.py           # uses the built site in Chrome at phone and desktop size

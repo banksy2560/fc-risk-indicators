@@ -2,180 +2,238 @@ typology:
   id: FR-ATO
   name: Account Takeover
   domain: fraud
-  description: Criminals gain control of customer accounts through phishing, credential stuffing, SIM
-    swap or malware, then change details and extract funds. Early detection relies on login, device and
-    change-of-details signals.
+  description: "Criminals gain control of customer accounts through phishing, credential stuffing, SIM swap or malware, then change details and extract funds. Early detection relies on login, device and change-of-details signals."
   exposure:
     channels:
-    - online_banking
-    - mobile_app
-    - call_centre
+      - online_banking
+      - mobile_app
+      - call_centre
     payment_rails:
-    - fast_payments
-    - card
-    - loan_disbursement
+      - fast_payments
+      - card
+      - loan_disbursement
     customer_segments:
-    - retail
+      - retail
     products:
-    - transaction_account
-    - credit_card
-    - crypto_custody
+      - transaction_account
+      - credit_card
+      - crypto_custody
     basis: ai_inferred
     rationale: Credential/device compromise in digital and call-centre channels.
     consumer:
       relevant: true
       products:
-      - transaction_account
-      - savings_account
-      - term_deposit
-      - credit_card
-      - personal_loan
-      - home_loan_variable
+        - transaction_account
+        - savings_account
+        - term_deposit
+        - credit_card
+        - personal_loan
+        - home_loan_variable
       channels:
-      - mobile_app
-      - online_banking
-      - call_centre
+        - mobile_app
+        - online_banking
+        - call_centre
       basis: ai_inferred
-      rationale: Credential, SIM-swap and device takeover enabling payments, card use, fraudulent loan
-        draws, redraw and term deposit break-outs.
+      rationale: "Credential, SIM-swap and device takeover enabling payments, card use, fraudulent loan draws, redraw and term deposit break-outs."
   sectors:
-  - banking
-  - payments
-  - crypto
-  - fintech
+    - banking
+    - payments
+    - crypto
+    - fintech
   sources:
-  - UK Finance, Annual Fraud Report (specify year, e.g. 2025) <https://www.ukfinance.org.uk/> [corrected,
-    agent-reviewed]
-  - FinCEN, Advisory to Financial Institutions on Cyber-Events and Cyber-Enabled Crime (FIN-2016-A005,
-    2016) [replacement suggested, unverified]
-  - FFIEC, Authentication and Access to Financial Institution Services and Systems (2021) [replacement
-    suggested, unverified]
-  - 'FinCEN, Financial Trend Analysis: Identity-Related Suspicious Activity Trends in Bank Secrecy Act
-    Data, 2019-2025 (press release 2026-12-18) <https://home.treasury.gov/news/press-releases/sb0718>
-    [agent-retrieved 2026-12-18]'
-  - 'Australian Payments Plus, Businesses come on board as Confirmation of Payee enters its second year
-    (2026-07-08) <https://www.auspayplus.com.au/businesses-come-on-board-as-confirmation-of-payee-enters-its-second-year>
-    [agent-retrieved 2026-12-18]'
-  - 'AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>
-    [agent-retrieved 2026-12-24]'
+    - "UK Finance, Annual Fraud Report (specify year, e.g. 2025) <https://www.ukfinance.org.uk/> [corrected, agent-reviewed]"
+    - "FinCEN, Advisory to Financial Institutions on Cyber-Events and Cyber-Enabled Crime (FIN-2016-A005, 2016) [replacement suggested, unverified]"
+    - "FFIEC, Authentication and Access to Financial Institution Services and Systems (2021) [replacement suggested, unverified]"
+    - "FinCEN, Financial Trend Analysis: Identity-Related Suspicious Activity Trends in Bank Secrecy Act Data, 2019-2025 (press release 2026-12-18) <https://home.treasury.gov/news/press-releases/sb0718> [agent-retrieved 2026-12-18]"
+    - "Australian Payments Plus, Businesses come on board as Confirmation of Payee enters its second year (2026-07-08) <https://www.auspayplus.com.au/businesses-come-on-board-as-confirmation-of-payee-enters-its-second-year> [agent-retrieved 2026-12-18]"
+    - "AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector> [agent-retrieved 2026-12-24]"
+    - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Fraud and scams > Identify fraud indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - "AUSTRAC, Australia’s mutual banking sector ML/TF risk assessment 2019 (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Mutual%20Banking%20ML-TF%20Risk%20Assessment%202019_0.pdf>, p. 30 – Account Opening [unverified]"
+    - "AUSTRAC, Australia’s non-bank lending and financing sector ML/TF risk assessment 2021 (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_RiskAssessment2021_NonBankLenders.pdf>, p. 36 – Online services expose the sector to cyber-enabled [unverified]"
   indicators:
-  - ref: IND-BEH-008
-    legacy_id: FR-ATO-001
-    context: Session originates from unfamiliar infrastructure, possibly using an emulator or anonymising
-      proxy.
-    name_in_typology: Login from new device, country or emulator
-    false_positive_context: Travel and new phones.
-    controls:
-    - CTL-090
-    - CTL-073
-    - CTL-091
-    references:
-    - UK Finance, Annual Fraud Report (published annually)
-  - ref: IND-BEH-009
-    legacy_id: FR-ATO-002
-    context: Credential stuffing or brute force pattern preceding successful access.
-    false_positive_context: Forgotten passwords.
-    controls:
-    - CTL-073
-    - CTL-090
-    - CTL-037
-    references:
-    - UK Finance, Annual Fraud Report (published annually)
-  - ref: IND-CUS-014
-    legacy_id: FR-ATO-003
-    context: Email, phone or address updated minutes before outbound transactions. AUSTRAC also lists
-      frequent changes of email address, phone number or IP address as a possible account-takeover
-      indicator, and a large withdrawal following a change of email or phone.
-    name_in_typology: Contact details or phone number changed then high-value payment
-    false_positive_context: Genuine moves.
-    controls:
-    - CTL-088
-    - CTL-073
-    - CTL-091
-    references:
-    - UK Finance, Annual Fraud Report (published annually)
-    - 'AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-BEH-010
-    legacy_id: FR-ATO-004
-    context: Telecom signals show recent SIM change before OTP-protected actions.
-    name_in_typology: SIM swap or number port detected
-    false_positive_context: Phone upgrades.
-    controls:
-    - CTL-073
-    - CTL-090
-    - CTL-088
-    references:
-    - UK Finance, Annual Fraud Report (published annually)
-  - ref: IND-TXN-064
-    legacy_id: FR-ATO-005
-    context: Attacker adds beneficiaries and transfers most of the balance in one session.
-    false_positive_context: Genuine house or business payments.
-    controls:
-    - CTL-071
-    - CTL-091
-    - CTL-037
-    references:
-    - UK Finance, Annual Fraud Report (published annually)
-  - ref: IND-BEH-059
-    legacy_id: FR-ATO-006
-    context: Self-service reset triggered from an unfamiliar environment.
-    false_positive_context: Lost devices.
-    controls:
-    - CTL-073
-    - CTL-088
-    - CTL-090
-    references:
-    - UK Finance, Annual Fraud Report (published annually)
-  - ref: IND-PRD-029
-    legacy_id: FR-ATO-007
-    context: Attacker requests cards or tokens to alternate addresses.
-    false_positive_context: Genuine moves.
-    controls:
-    - CTL-088
-    - CTL-073
-    - CTL-037
-    references:
-    - UK Finance, Annual Fraud Report (published annually)
-  - ref: IND-TXN-003
-    legacy_id: FR-ATO-008
-    context: Receiving accounts show forward-and-cash-out behaviour.
-    name_in_typology: Mule accounts receiving compromised funds
-    false_positive_context: Merchant accounts.
-    controls:
-    - CTL-051
-    - CTL-083
-    - CTL-103
-    references:
-    - UK Finance, Annual Fraud Report (published annually)
-  - ref: IND-BEH-060
-    legacy_id: FR-ATO-009
-    context: Non-human timing, headless browser or scripted API calls.
-    false_positive_context: Accessibility tools.
-    controls:
-    - CTL-091
-    - CTL-090
-    - CTL-073
-    references:
-    - UK Finance, Annual Fraud Report (published annually)
-  - ref: IND-DOC-073
-    context: AUSTRAC lists a third party using stolen identity documents to gain access to a customer's
-      bank account to steal funds.
-    false_positive_context: A customer may replace lost documents or send an authorised representative.
-    controls:
-    - CTL-002
-    - CTL-073
-    - CTL-001
-    references:
-    - 'AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-TXN-187
-    context: AUSTRAC lists a third party conducting a micro-transaction as a test payment to confirm if
-      a customer's account is active.
-    false_positive_context: Customers send small test payments to new payees.
-    controls:
-    - CTL-037
-    - CTL-071
-    references:
-    - 'AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>
-      [agent-retrieved 2026-12-24]'
+    - ref: IND-BEH-008
+      legacy_id: FR-ATO-001
+      context: "Session originates from unfamiliar infrastructure, possibly using an emulator or anonymising proxy."
+      name_in_typology: "Login from new device, country or emulator"
+      false_positive_context: Travel and new phones.
+      controls:
+        - CTL-090
+        - CTL-073
+        - CTL-091
+      references:
+        - "UK Finance, Annual Fraud Report (published annually)"
+    - ref: IND-BEH-009
+      legacy_id: FR-ATO-002
+      context: Credential stuffing or brute force pattern preceding successful access.
+      false_positive_context: Forgotten passwords.
+      controls:
+        - CTL-073
+        - CTL-090
+        - CTL-037
+      references:
+        - "UK Finance, Annual Fraud Report (published annually)"
+    - ref: IND-CUS-014
+      legacy_id: FR-ATO-003
+      context: "Email, phone or address updated minutes before outbound transactions. AUSTRAC also lists frequent changes of email address, phone number or IP address as a possible account-takeover indicator, and a large withdrawal following a change of email or phone."
+      name_in_typology: Contact details or phone number changed then high-value payment
+      false_positive_context: Genuine moves.
+      controls:
+        - CTL-088
+        - CTL-073
+        - CTL-091
+      references:
+        - "UK Finance, Annual Fraud Report (published annually)"
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector> [agent-retrieved 2026-12-24]"
+        - "AUSTRAC, Australia’s mutual banking sector ML/TF risk assessment 2019 (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Mutual%20Banking%20ML-TF%20Risk%20Assessment%202019_0.pdf>, p. 30 – Account Opening [unverified]"
+    - ref: IND-BEH-010
+      legacy_id: FR-ATO-004
+      context: Telecom signals show recent SIM change before OTP-protected actions.
+      name_in_typology: SIM swap or number port detected
+      false_positive_context: Phone upgrades.
+      controls:
+        - CTL-073
+        - CTL-090
+        - CTL-088
+      references:
+        - "UK Finance, Annual Fraud Report (published annually)"
+    - ref: IND-TXN-064
+      legacy_id: FR-ATO-005
+      context: Attacker adds beneficiaries and transfers most of the balance in one session.
+      false_positive_context: Genuine house or business payments.
+      controls:
+        - CTL-071
+        - CTL-091
+        - CTL-037
+      references:
+        - "UK Finance, Annual Fraud Report (published annually)"
+    - ref: IND-BEH-059
+      legacy_id: FR-ATO-006
+      context: Self-service reset triggered from an unfamiliar environment.
+      false_positive_context: Lost devices.
+      controls:
+        - CTL-073
+        - CTL-088
+        - CTL-090
+      references:
+        - "UK Finance, Annual Fraud Report (published annually)"
+    - ref: IND-PRD-029
+      legacy_id: FR-ATO-007
+      context: Attacker requests cards or tokens to alternate addresses.
+      false_positive_context: Genuine moves.
+      controls:
+        - CTL-088
+        - CTL-073
+        - CTL-037
+      references:
+        - "UK Finance, Annual Fraud Report (published annually)"
+    - ref: IND-TXN-003
+      legacy_id: FR-ATO-008
+      context: Receiving accounts show forward-and-cash-out behaviour.
+      name_in_typology: Mule accounts receiving compromised funds
+      false_positive_context: Merchant accounts.
+      controls:
+        - CTL-051
+        - CTL-083
+        - CTL-103
+      references:
+        - "UK Finance, Annual Fraud Report (published annually)"
+    - ref: IND-BEH-060
+      legacy_id: FR-ATO-009
+      context: "Non-human timing, headless browser or scripted API calls."
+      false_positive_context: Accessibility tools.
+      controls:
+        - CTL-091
+        - CTL-090
+        - CTL-073
+      references:
+        - "UK Finance, Annual Fraud Report (published annually)"
+    - ref: IND-DOC-073
+      context: "AUSTRAC lists a third party using stolen identity documents to gain access to a customer's bank account to steal funds."
+      false_positive_context: A customer may replace lost documents or send an authorised representative.
+      controls:
+        - CTL-002
+        - CTL-073
+        - CTL-001
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector> [agent-retrieved 2026-12-24]"
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Identify fraud indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Fraud and scams > Identify fraud indicators [unverified]"
+    - ref: IND-TXN-187
+      context: "AUSTRAC lists a third party conducting a micro-transaction as a test payment to confirm if a customer's account is active."
+      false_positive_context: Customers send small test payments to new payees.
+      controls:
+        - CTL-037
+        - CTL-071
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector> [agent-retrieved 2026-12-24]"
+    - ref: IND-TYP-134
+      context: "frequently changes their identification information, including email addresses, phone number or IP address which may also indicate an account takeover"
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Tax crimes, fraud and scams > Scams indicators [unverified]"
+    - ref: IND-DOC-076
+      context: "frequently changes their identification information, including email addresses, IP addresses or financial information which may also indicate an account takeover"
+      controls:
+        - CTL-002
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Customer identification and behaviour > Customer identification indicators [unverified]"
+    - ref: IND-CUS-007
+      context: "addresses, phone numbers, customer details and answers to security questions that were common across a number of newly created accounts."
+      controls:
+        - CTL-004
+        - CTL-048
+        - CTL-091
+      references:
+        - "AUSTRAC, Australia’s mutual banking sector ML/TF risk assessment 2019 (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Mutual%20Banking%20ML-TF%20Risk%20Assessment%202019_0.pdf>, p. 30 – Account Opening [unverified]"
+    - ref: IND-TXN-709
+      context: "illogical or nonsensical answers to customers’ security questions, sometimes common across several accounts."
+      controls:
+        - CTL-071
+        - CTL-091
+        - CTL-037
+      references:
+        - "AUSTRAC, Australia’s mutual banking sector ML/TF risk assessment 2019 (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Mutual%20Banking%20ML-TF%20Risk%20Assessment%202019_0.pdf>, p. 30 – Account Opening [unverified]"
+    - ref: IND-TXN-710
+      context: the provision of contact details where email addresses and/or phone numbers were invalid/ disconnected.
+      controls:
+        - CTL-071
+        - CTL-091
+        - CTL-037
+      references:
+        - "AUSTRAC, Australia’s mutual banking sector ML/TF risk assessment 2019 (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Mutual%20Banking%20ML-TF%20Risk%20Assessment%202019_0.pdf>, p. 30 – Account Opening [unverified]"
+    - ref: IND-TXN-711
+      context: "the detection and rejection of any contact from an IP address that was masked, and"
+      controls:
+        - CTL-071
+        - CTL-091
+        - CTL-037
+      references:
+        - "AUSTRAC, Australia’s mutual banking sector ML/TF risk assessment 2019 (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Mutual%20Banking%20ML-TF%20Risk%20Assessment%202019_0.pdf>, p. 30 – Account Opening [unverified]"
+    - ref: IND-TXN-712
+      context: "ongoing testing of computer systems, networks and web applications to detect vulnerabilities. One mutual still requires a share to be purchased for a small fee before any type of account opening, and found the fee dissuaded most fraudsters from attempting to open an account."
+      controls:
+        - CTL-071
+        - CTL-091
+        - CTL-037
+      references:
+        - "AUSTRAC, Australia’s mutual banking sector ML/TF risk assessment 2019 (2019-10) <https://www.austrac.gov.au/sites/default/files/2019-10/Mutual%20Banking%20ML-TF%20Risk%20Assessment%202019_0.pdf>, p. 30 – Account Opening [unverified]"
+    - ref: IND-PRD-195
+      context: "passwords, physical and IP addresses, phone numbers, disbursement accounts, customer details, and answers to security questions that were common across a number of loan applications"
+      controls:
+        - CTL-088
+        - CTL-073
+        - CTL-037
+      references:
+        - "AUSTRAC, Australia’s non-bank lending and financing sector ML/TF risk assessment 2021 (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_RiskAssessment2021_NonBankLenders.pdf>, p. 36 – Online services expose the sector to cyber-enabled [unverified]"
+    - ref: IND-PRD-196
+      context: "contact information that was changed immediately after a successful loan application. Online delivery channels also increase the speed with which funds can be moved between accounts and financial institutions, making illicit funds more difficult to restrain or confiscate."
+      controls:
+        - CTL-088
+        - CTL-073
+        - CTL-037
+      references:
+        - "AUSTRAC, Australia’s non-bank lending and financing sector ML/TF risk assessment 2021 (2021-06) <https://www.austrac.gov.au/sites/default/files/2021-06/AUSTRAC_RiskAssessment2021_NonBankLenders.pdf>, p. 36 – Online services expose the sector to cyber-enabled [unverified]"

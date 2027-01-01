@@ -2,23 +2,20 @@ typology:
   id: CY-RANSOM
   name: Ransomware Payment Laundering
   domain: cyber_enabled
-  description: Ransomware operators demand payment in virtual assets and then launder proceeds through
-    chains of wallets, mixers, exchanges and over-the-counter brokers. Victims and their facilitators,
-    such as incident response firms and insurers, also create exposure. Institutions may detect either
-    victim payments or operator cash-out.
+  description: "Ransomware operators demand payment in virtual assets and then launder proceeds through chains of wallets, mixers, exchanges and over-the-counter brokers. Victims and their facilitators, such as incident response firms and insurers, also create exposure. Institutions may detect either victim payments or operator cash-out."
   exposure:
     channels:
-    - online_banking
+      - online_banking
     payment_rails:
-    - crypto_onramp_offramp
-    - wire_swift
+      - crypto_onramp_offramp
+      - wire_swift
     customer_segments:
-    - corporate
-    - sme
-    - professional_intermediary
+      - corporate
+      - sme
+      - professional_intermediary
     products:
-    - crypto_custody
-    - insurance_pension
+      - crypto_custody
+      - insurance_pension
     basis: ai_inferred
     rationale: Victim payments via exchanges/OTC and operator cash-out; insurers and IR facilitators.
     consumer:
@@ -26,115 +23,437 @@ typology:
       products: []
       channels: []
       basis: ai_inferred
-      rationale: Ransomware payments are mainly business victims and crypto operator cash-out; not a realistic
-        consumer product pattern.
+      rationale: Ransomware payments are mainly business victims and crypto operator cash-out; not a realistic consumer product pattern.
   stage:
-  - layering
-  - integration
+    - layering
+    - integration
   sectors:
-  - crypto
-  - banking
-  - fintech
-  - insurance
+    - crypto
+    - banking
+    - fintech
+    - insurance
   sources:
-  - FATF, Countering Ransomware Financing (2023) [unverified]
-  - FinCEN, Advisory on Ransomware and the Use of the Financial System to Facilitate Ransom Payments (FIN-2021-A004,
-    2021) [unverified]
-  - 'FATF, Virtual Assets: Red Flag Indicators of Money Laundering and Terrorist Financing (2020) <https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html>
-    [agent-reviewed]'
+    - "FATF, Countering Ransomware Financing (2023) [unverified]"
+    - "FinCEN, Advisory on Ransomware and the Use of the Financial System to Facilitate Ransom Payments (FIN-2021-A004, 2021) [unverified]"
+    - "FATF, Virtual Assets: Red Flag Indicators of Money Laundering and Terrorist Financing (2020) <https://www.fatf-gafi.org/content/fatf-gafi/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html> [agent-reviewed]"
+    - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Transactions And Accounts [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"
   indicators:
-  - ref: IND-TXN-055
-    legacy_id: CY-RANSOM-001
-    context: A first-time or unsophisticated buyer buys a large amount and withdraws it all to an unfamiliar
-      address, consistent with a victim ransom payment.
-    false_positive_context: Legitimate first-time investors.
-    controls:
-    - CTL-037
-    - CTL-072
-    - CTL-068
-  - ref: IND-CUS-022
-    legacy_id: CY-RANSOM-002
-    context: Business customer suddenly funds a crypto purchase beyond normal activity, with mention of
-      an IT incident or urgent deadline.
-    false_positive_context: Genuine treasury diversification.
-    controls:
-    - CTL-023
-    - CTL-037
-    - CTL-068
-  - ref: IND-TYP-019
-    legacy_id: CY-RANSOM-003
-    context: Destination or source wallet is attributed to ransomware affiliates or flagged in published
-      designations.
-    name_in_typology: Withdrawal address attributed to ransomware actors
-    false_positive_context: Attribution may be outdated.
-    controls:
-    - CTL-029
-    - CTL-145
-    - CTL-103
-  - ref: IND-TXN-003
-    legacy_id: CY-RANSOM-004
-    context: Account collects payments of similar sizes from unrelated first-time wallets and moves them
-      on within a short period.
-    name_in_typology: Inbound funds from many victim-like wallets then rapid layering
-    false_positive_context: Fundraising campaigns.
-    controls:
-    - CTL-145
-    - CTL-048
-    - CTL-093
-  - ref: IND-TYP-005
-    legacy_id: CY-RANSOM-005
-    context: Receipts are converted into privacy-enhanced assets or sent to mixing services before exit.
-    name_in_typology: Large conversion into privacy coins or mixer use after receipt
-    false_positive_context: Privacy-focused users.
-    controls:
-    - CTL-145
-    - CTL-037
-    - CTL-093
-  - ref: IND-CPT-015
-    legacy_id: CY-RANSOM-006
-    context: Large OTC trades for customers that avoid identity verification or pay via third parties.
-    name_in_typology: Use of OTC desks or brokers with minimal due diligence
-    false_positive_context: Legitimate large OTC investors.
-    controls:
-    - CTL-023
-    - CTL-012
-    - CTL-149
-  - ref: IND-CUS-023
-    legacy_id: CY-RANSOM-007
-    context: Incident response firm, broker or insurer funds crypto on behalf of a client, with unclear
-      client identity or authorisation.
-    false_positive_context: Legitimate professional ransom-negotiation services, subject to sanctions
-      checks.
-    controls:
-    - CTL-023
-    - CTL-029
-    - CTL-162
-  - ref: IND-TXN-018
-    legacy_id: CY-RANSOM-008
-    context: Funds are moved across chains and wrapped tokens shortly after receipt to break attribution.
-    name_in_typology: Chain-hopping or bridge usage after a large inbound payment
-    severity_in_typology: medium
-    false_positive_context: Multi-chain users.
-    controls:
-    - CTL-145
-    - CTL-037
-    - CTL-093
-  - ref: IND-GEO-018
-    legacy_id: CY-RANSOM-009
-    context: Final withdrawals go to exchanges or accounts in jurisdictions with poor AML supervision
-      or known to shelter cybercriminals.
-    name_in_typology: Cash-out in jurisdictions with weak controls
-    false_positive_context: Customers legitimately resident there.
-    controls:
-    - CTL-149
-    - CTL-145
-    - CTL-092
-  - ref: IND-BEH-049
-    legacy_id: CY-RANSOM-010
-    context: Dormant or low-activity account abruptly receives or sends large volumes in a pattern tied
-      to publicised ransomware campaigns.
-    false_positive_context: Seasonal or one-off events.
-    controls:
-    - CTL-037
-    - CTL-083
-    - CTL-093
+    - ref: IND-TXN-055
+      legacy_id: CY-RANSOM-001
+      context: "A first-time or unsophisticated buyer buys a large amount and withdraws it all to an unfamiliar address, consistent with a victim ransom payment."
+      false_positive_context: Legitimate first-time investors.
+      controls:
+        - CTL-037
+        - CTL-072
+        - CTL-068
+    - ref: IND-CUS-022
+      legacy_id: CY-RANSOM-002
+      context: "Business customer suddenly funds a crypto purchase beyond normal activity, with mention of an IT incident or urgent deadline."
+      false_positive_context: Genuine treasury diversification.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+    - ref: IND-TYP-019
+      legacy_id: CY-RANSOM-003
+      context: Destination or source wallet is attributed to ransomware affiliates or flagged in published designations.
+      name_in_typology: Withdrawal address attributed to ransomware actors
+      false_positive_context: Attribution may be outdated.
+      controls:
+        - CTL-029
+        - CTL-145
+        - CTL-103
+    - ref: IND-TXN-003
+      legacy_id: CY-RANSOM-004
+      context: Account collects payments of similar sizes from unrelated first-time wallets and moves them on within a short period.
+      name_in_typology: Inbound funds from many victim-like wallets then rapid layering
+      false_positive_context: Fundraising campaigns.
+      controls:
+        - CTL-145
+        - CTL-048
+        - CTL-093
+    - ref: IND-TYP-005
+      legacy_id: CY-RANSOM-005
+      context: Receipts are converted into privacy-enhanced assets or sent to mixing services before exit.
+      name_in_typology: Large conversion into privacy coins or mixer use after receipt
+      false_positive_context: Privacy-focused users.
+      controls:
+        - CTL-145
+        - CTL-037
+        - CTL-093
+    - ref: IND-CPT-015
+      legacy_id: CY-RANSOM-006
+      context: Large OTC trades for customers that avoid identity verification or pay via third parties.
+      name_in_typology: Use of OTC desks or brokers with minimal due diligence
+      false_positive_context: Legitimate large OTC investors.
+      controls:
+        - CTL-023
+        - CTL-012
+        - CTL-149
+    - ref: IND-CUS-023
+      legacy_id: CY-RANSOM-007
+      context: "Incident response firm, broker or insurer funds crypto on behalf of a client, with unclear client identity or authorisation."
+      false_positive_context: "Legitimate professional ransom-negotiation services, subject to sanctions checks."
+      controls:
+        - CTL-023
+        - CTL-029
+        - CTL-162
+    - ref: IND-TXN-018
+      legacy_id: CY-RANSOM-008
+      context: Funds are moved across chains and wrapped tokens shortly after receipt to break attribution.
+      name_in_typology: Chain-hopping or bridge usage after a large inbound payment
+      severity_in_typology: medium
+      false_positive_context: Multi-chain users.
+      controls:
+        - CTL-145
+        - CTL-037
+        - CTL-093
+    - ref: IND-GEO-018
+      legacy_id: CY-RANSOM-009
+      context: Final withdrawals go to exchanges or accounts in jurisdictions with poor AML supervision or known to shelter cybercriminals.
+      name_in_typology: Cash-out in jurisdictions with weak controls
+      false_positive_context: Customers legitimately resident there.
+      controls:
+        - CTL-149
+        - CTL-145
+        - CTL-092
+    - ref: IND-BEH-049
+      legacy_id: CY-RANSOM-010
+      context: Dormant or low-activity account abruptly receives or sends large volumes in a pattern tied to publicised ransomware campaigns.
+      false_positive_context: Seasonal or one-off events.
+      controls:
+        - CTL-037
+        - CTL-083
+        - CTL-093
+    - ref: IND-TXN-277
+      context: A customer increases the limit on their account and then quickly sends funds to a third party.
+      controls:
+        - CTL-037
+        - CTL-072
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Transactions And Accounts [unverified]"
+    - ref: IND-TXN-278
+      context: A business that would not normally be expected to transact in digital currency is attempting to do so.
+      controls:
+        - CTL-037
+        - CTL-072
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Transactions And Accounts [unverified]"
+    - ref: IND-CUS-096
+      context: A customer seems anxious or impatient with the time taken to make a large outgoing payment.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Transactions And Accounts [unverified]"
+    - ref: IND-TXN-279
+      context: A transaction occurs between an organisation and a data recovery firm or cyber insurance company.
+      controls:
+        - CTL-037
+        - CTL-072
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Transactions And Accounts [unverified]"
+    - ref: IND-TXN-280
+      context: Customer seems overly concerned with the speed of a transaction and or withdrawal approvals.
+      controls:
+        - CTL-037
+        - CTL-072
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Transactions And Accounts [unverified]"
+    - ref: IND-CUS-119
+      context: A customer says that their transaction is in response to a cyber-attack.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-BEH-144
+      context: A customer is evasive when asked about the reason for their transaction.
+      controls:
+        - CTL-037
+        - CTL-083
+        - CTL-093
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-112
+      context: A customer shows little knowledge of digital currency during on-boarding.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-120
+      context: The customer has been reported in the media as being subject to a ransomware attack.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-121
+      context: Customer mentions an “adviser” or that they are being assisted to purchase cryptocurrency.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-122
+      context: "Following an initial large digital currency transfer, a customer has little or no further digital currency activity."
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-123
+      context: Customer’s digital currency account is linked to or funded by multiple bank accounts at several different institutions.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-124
+      context: A customer’s digital currency address has sent funds to a ransomware address identified in the media or open source.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-125
+      context: "A business customer’s operations appear to have changed significantly, e.g. no longer transacting, operations have come to a halt, significantly downsizing."
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-126
+      context: "A newly on-boarded customer wants to make an immediate and large purchase of digital currency, followed by an immediate withdrawal to an external digital currency address."
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 12 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-DOC-075
+      context: Verification information is a photograph of data on a computer screen.
+      controls:
+        - CTL-002
+        - CTL-023
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 13 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-127
+      context: IP addresses match other accounts operated by the exchange/service.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 13 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-128
+      context: Customer’s language or syntax does not match the customer’s demographic.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 13 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-129
+      context: Customer presents ID or images with a file name containing “WhatsApp image” or similar
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 13 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-084
+      context: Publicly available information or World-Check indicates the customer is known to law enforcement.
+      controls:
+        - CTL-037
+        - CTL-048
+        - CTL-023
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 13 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-130
+      context: KYC information shows the customer holds an email account known for high privacy such as Tutanota or Protonmail.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 13 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-DOC-077
+      context: Inconsistent identification details or an attempt to create an account with a false identity.
+      controls:
+        - CTL-002
+        - CTL-023
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 13 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-131
+      context: "Images of ID appear to be kept in a holder or wallet, indicating the person may be trying to hide that the ID is a single sheet of paper."
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 13 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-132
+      context: "Accounts that appear to have the characteristics of a mule account, such as multiple accounts linked to the same contact details, addresses shared under different names, or customers saying they are transacting for someone else."
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 13 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-133
+      context: If a customer’s digital currency address is directly linked to a known ransomware address.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 13 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-134
+      context: "If a customer’s digital currency address is indirectly linked to a known ransomware address, particularly where there is evidence of a peel chain towards the cluster. A cluster is a collection of addresses which blockchain analytic software determines are controlled by one entity and likely to be part of the same wallet."
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 13 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-PRD-056
+      context: A customer uncharacteristically sends a large amount of digital currency to an unrelated address and this digital currency ends up at a mixer or high-risk exchange.
+      controls:
+        - CTL-145
+        - CTL-042
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 13 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-135
+      context: "A customer’s addresses show high exposure to high-risk exchanges, mixing services, peerto-peer exchanges, scam activity clusters, fraud shops, and gambling services, but in contrast, low exposure to more legitimate exchanges and services."
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 13 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-136
+      context: "The customer appears to use a Virtual Private Network (VPN). VPNs provide online privacy and anonymity by creating a private network from a public internet connection. VPNs mask a user’s IP address and establish a secure, encrypted connection."
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 13 – Behavioural And On-Boarding [unverified]"
+    - ref: IND-CUS-137
+      context: Software and device information such as the operating system or browser.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 14 – Victims are often reluctant to report an attack and [unverified]"
+    - ref: IND-CUS-138
+      context: Potential links to other businesses or individuals via compromised computer.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 14 – Victims are often reluctant to report an attack and [unverified]"
+    - ref: IND-CUS-139
+      context: Screenshots taken at any stage of the ransomware incident by victim/customer.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 14 – Victims are often reluctant to report an attack and [unverified]"
+    - ref: IND-CUS-140
+      context: Use of the term ‘ransomware’ in the ‘grounds for suspicion’ and or ‘reason for suspicion’ fields.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 14 – Victims are often reluctant to report an attack and [unverified]"
+    - ref: IND-CUS-141
+      context: Contact details that the customer has for the perpetrator (e.g. contact email/ telephone number).
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 14 – Victims are often reluctant to report an attack and [unverified]"
+    - ref: IND-CUS-142
+      context: Unique identifiers such as the user’s device ID.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 14 – Victims are often reluctant to report an attack and [unverified]"
+    - ref: IND-CUS-143
+      context: Transaction hash for the ransomware payment.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 14 – Victims are often reluctant to report an attack and [unverified]"
+    - ref: IND-CUS-144
+      context: IP address used at the time of the ransomware payment.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 14 – Victims are often reluctant to report an attack and [unverified]"
+    - ref: IND-CUS-145
+      context: Wallet addresses given to the customer by the cybercriminal.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 14 – Victims are often reluctant to report an attack and [unverified]"
+    - ref: IND-CUS-146
+      context: Whether the customer reported the incident to ReportCyber or police.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 14 – Cyber Security Centre [unverified]"
+    - ref: IND-PRD-092
+      context: The name of the data recovery firm used by the customer if applicable.
+      controls:
+        - CTL-145
+        - CTL-042
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 14 – Cyber Security Centre [unverified]"
+    - ref: IND-CUS-147
+      context: Wallet address of the customer who has made the ransomware payment.
+      controls:
+        - CTL-023
+        - CTL-037
+        - CTL-068
+      references:
+        - "AUSTRAC, Detecting and stopping ransomware payments (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_DetectingAndReportingRansomware_FINAL.pdf>, p. 14 – Cyber Security Centre [unverified]"
+    - ref: IND-PRD-152
+      context: "uses wallet addresses that are flagged as having a high or extreme risk exposure, such as scam receipts, ransomware payments, darknet transactions, terrorism financing or child exploitation"
+      controls:
+        - CTL-145
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Indicators specific to cryptocurrency ATM misuse [unverified]"

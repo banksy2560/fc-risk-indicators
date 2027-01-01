@@ -1,0 +1,1 @@
+{"id":"IND-CUS-298","n":"Seeks to open multiple accounts under the same name","ds":"seeks to open multiple accounts under the same name","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["kyc_review","investigator_judgement"],"cat":"customer"}

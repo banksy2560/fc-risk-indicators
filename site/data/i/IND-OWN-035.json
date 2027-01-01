@@ -1,0 +1,1 @@
+{"id":"IND-OWN-035","n":"Opens accounts using front or shell companies","ds":"opens accounts using front or shell companies","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["kyc_review"],"cat":"ownership_structure"}

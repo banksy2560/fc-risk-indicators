@@ -1,0 +1,1 @@
+{"id":"IND-CUS-207","n":"Knows few details about a transaction or its purpose","ds":"knows few details about a transaction or its purpose","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["kyc_review","investigator_judgement"],"cat":"customer"}

@@ -1,0 +1,1 @@
+{"id":"IND-TXN-678","n":"Pays below transaction reporting thresholds or obligations","ds":"pays below transaction reporting thresholds or obligations","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

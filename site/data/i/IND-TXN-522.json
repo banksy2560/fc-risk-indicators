@@ -1,0 +1,1 @@
+{"id":"IND-TXN-522","n":"Makes rapid transactions in and out of offset or loan accounts","ds":"makes rapid transactions in and out of offset or loan accounts","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

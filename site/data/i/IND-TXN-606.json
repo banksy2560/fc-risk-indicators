@@ -1,0 +1,1 @@
+{"id":"IND-TXN-606","n":"Requests that their name be omitted from the transaction","ds":"requests that their name be omitted from the transaction","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

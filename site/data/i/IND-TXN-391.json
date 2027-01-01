@@ -1,0 +1,1 @@
+{"id":"IND-TXN-391","n":"A single depositor making deposits into multiple accounts.","ds":"A single depositor making deposits into multiple accounts.","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

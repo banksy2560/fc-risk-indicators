@@ -2,380 +2,1052 @@ typology:
   id: HT-OCSE
   name: Online Child Sexual Exploitation (Financial Indicators)
   domain: human_trafficking_modern_slavery
-  description: Financial footprints of paying for, or profiting from, live-streamed abuse, recorded
-    abuse material, travel to offend, and the purchase of child-like sex dolls. Financially motivated
-    sexual extortion is HT-SEXTORT. No single indicator is conclusive; FINTRAC states that indicators
-    must be read with the customer profile and other facts. Staff must never access, view or retain illegal
-    material, and should escalate to specialist teams and law enforcement.
+  description: "Financial footprints of paying for, or profiting from, live-streamed abuse, recorded abuse material, travel to offend, and the purchase of child-like sex dolls. Financially motivated sexual extortion is HT-SEXTORT. No single indicator is conclusive; FINTRAC states that indicators must be read with the customer profile and other facts. Staff must never access, view or retain illegal material, and should escalate to specialist teams and law enforcement."
   exposure:
     channels:
-    - online_banking
-    - mobile_app
-    - atm
+      - online_banking
+      - mobile_app
+      - atm
     payment_rails:
-    - cross_border_remittance
-    - crypto_onramp_offramp
-    - card
-    - stored_value_wallet
-    - fast_payments
+      - cross_border_remittance
+      - crypto_onramp_offramp
+      - card
+      - stored_value_wallet
+      - fast_payments
     customer_segments:
-    - retail
+      - retail
     products:
-    - transaction_account
-    - crypto_custody
-    - prepaid_stored_value
-    - credit_card
+      - transaction_account
+      - crypto_custody
+      - prepaid_stored_value
+      - credit_card
     basis: ai_inferred
-    rationale: Small recurring payments to individuals or sites; wallets, crypto, remittance.
+    rationale: "Small recurring payments to individuals or sites; wallets, crypto, remittance."
     consumer:
       relevant: true
       products:
-      - transaction_account
-      - credit_card
+        - transaction_account
+        - credit_card
       channels:
-      - mobile_app
-      - online_banking
+        - mobile_app
+        - online_banking
       basis: ai_inferred
-      rationale: Small recurring payments to individuals or sites by card or fast payment from personal
-        accounts.
+      rationale: Small recurring payments to individuals or sites by card or fast payment from personal accounts.
   sectors:
-  - banking
-  - payments
-  - crypto
-  - fintech
+    - banking
+    - payments
+    - crypto
+    - fintech
   sources:
-  - FATF and APG, Financial Flows from Human Trafficking (2018) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Human-trafficking.html>
-    [agent-reviewed]
-  - WeProtect Global Alliance, Global Threat Assessment (2023 edition; earlier 2019, 2021) <https://www.weprotect.org/global-threat-assessment-23/>
-    [corrected, agent-reviewed]
-  - UNODC and ECPAT public material on online child sexual exploitation [too vague, unverified]
-  - 'FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (Project
-    Shadow, 2025-11) <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved
-    2026-12-18]'
-  - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children for
-    financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
-    [agent-retrieved 2026-12-23]'
-  - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf>
-    [agent-retrieved 2026-12-24]'
-  - 'AUSTRAC, Child sexual exploitation (CSE) risk indicators (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>
-    [agent-retrieved 2026-12-24]'
-  - 'AUSTRAC, Child sexual exploitation: common myths and facts (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_myth_vs_fact_2026.pdf>
-    [agent-retrieved 2026-12-24]'
-  - 'AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>
-    [agent-retrieved 2026-12-24]'
-  - 'UK National Crime Agency, NCA launches initiative with banks to stop criminals who livestream child
-    sexual abuse (2026-05-18) <https://www.nationalcrimeagency.gov.uk/news/nca-launches-initiative-with-banks-to-stop-criminals-who-livestream-child-sexual-abuse>
-    [agent-retrieved 2026-12-24]'
-  - 'Egmont Group, Combatting child sexual abuse and exploitation through financial intelligence <https://egmontgroup.org/news/combatting-child-sexual-abuse-and-exploitation-the-iewg-project-report-is-now-available/>
-    [agent-reviewed]'
+    - "FATF and APG, Financial Flows from Human Trafficking (2018) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/Human-trafficking.html> [agent-reviewed]"
+    - "WeProtect Global Alliance, Global Threat Assessment (2023 edition; earlier 2019, 2021) <https://www.weprotect.org/global-threat-assessment-23/> [corrected, agent-reviewed]"
+    - "UNODC and ECPAT public material on online child sexual exploitation [too vague, unverified]"
+    - "FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (Project Shadow, 2025-11) <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved 2026-12-18]"
+    - "AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf> [agent-retrieved 2026-12-23]"
+    - "FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf> [agent-retrieved 2026-12-24]"
+    - "AUSTRAC, Child sexual exploitation (CSE) risk indicators (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf> [agent-retrieved 2026-12-24]"
+    - "AUSTRAC, Child sexual exploitation: common myths and facts (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_myth_vs_fact_2026.pdf> [agent-retrieved 2026-12-24]"
+    - "AUSTRAC, Indicators of suspicious activity for the banking sector (updated 2026-12-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector> [agent-retrieved 2026-12-24]"
+    - "UK National Crime Agency, NCA launches initiative with banks to stop criminals who livestream child sexual abuse (2026-05-18) <https://www.nationalcrimeagency.gov.uk/news/nca-launches-initiative-with-banks-to-stop-criminals-who-livestream-child-sexual-abuse> [agent-retrieved 2026-12-24]"
+    - "Egmont Group, Combatting child sexual abuse and exploitation through financial intelligence <https://egmontgroup.org/news/combatting-child-sexual-abuse-and-exploitation-the-iewg-project-report-is-now-available/> [agent-reviewed]"
+    - "Fintel Alliance, Combating the sexual exploitation of children for financial gain: Activity indicators report (2019-11) <https://www.austrac.gov.au/sites/default/files/2019-11/Fintel%20Alliance%20Financial%20Indicators%20Report.pdf>, p. 9 – Financial indicators (Small amounts) [unverified]"
+    - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Description [unverified]"
   indicators:
-  - ref: IND-TXN-091
-    legacy_id: HT-OCSE-001
-    context: Small recurring transfers to individuals in jurisdictions of known high-risk, with references
-      to live shows or streaming. FINTRAC describes the same pattern as frequent low-value transfers,
-      often through a money-service app, sometimes several times in a day, often to the same beneficiary.
-    false_positive_context: Remittances to family and creator payments are common.
-    references:
-    - 'FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (2025-11)
-      <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved 2026-12-18]'
-    controls:
-    - CTL-030
-    - CTL-093
-  - ref: IND-CPT-031
-    legacy_id: HT-OCSE-002
-    context: Payments to websites, hosting or payment accounts identified in intelligence as selling abuse
-      material.
-    false_positive_context: Domain intelligence can include false matches.
-    controls:
-    - CTL-029
-    - CTL-057
-  - ref: IND-TXN-092
-    legacy_id: HT-OCSE-003
-    context: Customer sends virtual assets to wallets clustered with abuse-related services.
-    false_positive_context: Mixed-use services create indirect exposure.
-    controls:
-    - CTL-145
-    - CTL-093
-  - ref: IND-TXN-004
-    legacy_id: HT-OCSE-004
-    context: A facilitator or seller receives many small payments from unrelated senders, including senders
-      in other countries, and may withdraw or forward the funds at once. FINTRAC also describes low-value
-      peer-to-peer receipts from mostly male payers abroad, with sexual or social-media references.
-    name_in_typology: Pattern of many small payments from many accounts to one recipient
-    severity_in_typology: medium
-    false_positive_context: Content creators receive many small tips.
-    controls:
-    - CTL-041
-    - CTL-093
-  - ref: IND-BEH-086
-    legacy_id: HT-OCSE-005
-    context: Account shows payments in return for introductions or access, plus use of prepaid cards and
-      anonymous payment methods.
-    false_positive_context: Unrelated legitimate activity can resemble these flows.
-    controls:
-    - CTL-150
-    - CTL-100
-  - ref: IND-CUS-008
-    legacy_id: HT-OCSE-006
-    context: Same user holds several e-wallets under various identities, funded with cash vouchers.
-    name_in_typology: Use of multiple payment apps and e-wallets with different names
-    false_positive_context: Privacy-conscious users may split wallets.
-    controls:
-    - CTL-049
-    - CTL-001
-  - ref: IND-BEH-087
-    legacy_id: HT-OCSE-007
-    context: Customer uses deceptive references or asks to avoid records on payments.
-    false_positive_context: Privacy reasons are common.
-    controls:
-    - CTL-170
-    - CTL-098
-  - ref: IND-CUS-003
-    legacy_id: HT-OCSE-008
-    context: Customer appears in credible reports or sanctions of offences against children.
-    name_in_typology: Payments from or to persons with prior convictions or adverse media relating to
-      child exploitation
-    false_positive_context: Records may be old or mismatched.
-    controls:
-    - CTL-032
-    - CTL-103
-  - ref: IND-TXN-176
-    context: Core live-streaming payer pattern. Frequent low-value remittances to one or a few people in
-      a higher-risk jurisdiction, with no apparent family or other legitimate link. AUSTRAC reports
-      payments generally under $500, sometimes several on one day or consecutive days, typical session
-      amounts of about $13 to $50, and amounts typically rounded in the native currency of the high-risk
-      jurisdiction or the offender's country. AUSTRAC identifies the Philippines as traditionally the
-      primary country for Australian offenders.
-    false_positive_context: Genuine family and education payments to the same countries.
-    controls:
-    - CTL-045
-    - CTL-042
-    references:
-    - 'FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (2025-11)
-      <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved 2026-12-18]'
-  - ref: IND-TXN-178
-    context: Payments to a higher-risk jurisdiction described as school fees, family support or medical
-      bills, which offenders use to disguise payments.
-    false_positive_context: Short payment labels on genuine support.
-    controls:
-    - CTL-030
-    - CTL-042
-  - ref: IND-TXN-179
-    context: Flights, hotels or taxis cluster around the higher-risk-country transfers, or the travel is
-      longer or more frequent than the customer's usual pattern. FINTRAC links this to travel to offend
-      after online payments.
-    false_positive_context: Holidays and family visits.
-    controls:
-    - CTL-045
-    - CTL-042
-  - ref: IND-GEO-047
-    context: While in the higher-risk country the customer withdraws cash, uses the card, or buys jewellery
-      or clothing that does not fit the profile, or logs in from an IP address there.
-    false_positive_context: Tourism and gifts.
-    controls:
-    - CTL-045
-    - CTL-042
-  - ref: IND-BEH-133
-    context: Payments for VPNs, encryption or tracking-removal tools that do not fit the occupation, read
-      with the payment pattern rather than alone.
-    false_positive_context: Lawful privacy tools.
-    controls:
-    - CTL-042
-    - CTL-150
-  - ref: IND-CPT-072
-    context: Payments for domain registration, website hosting or file sharing that the profile does not
-      explain, including on the seller side.
-    false_positive_context: Ordinary cloud storage and business hosting.
-    controls:
-    - CTL-150
-    - CTL-042
-  - ref: IND-PRD-056
-    context: Frequent low-value use of privacy coins, mixers or instant exchanges. FINTRAC reports Bitcoin
-      as the main asset for this market and a rise in Monero, cited from Chainalysis.
-    false_positive_context: Lawful privacy use.
-    controls:
-    - CTL-145
-    - CTL-042
-    references:
-    - 'FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (2025-11)
-      <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved 2026-12-18]'
-  - ref: IND-TXN-181
-    context: Low-value peer-to-peer memos use sexual language or name a social-media, file-sharing or
-      creator site.
-    false_positive_context: Lawful creator payments and informal notes.
-    controls:
-    - CTL-030
-    - CTL-042
-  - ref: IND-CPT-069
-    context: Payments to adult websites, adult content or related social platforms, or small payments to
-      processors that serve adult-entertainment or file-hosting merchants.
-    false_positive_context: Lawful adult spend and ordinary hosting.
-    controls:
-    - CTL-150
-    - CTL-042
-  - ref: IND-CPT-070
-    context: Payments to webcam, livestream, dating or adult sites, especially those with chat.
-    false_positive_context: Lawful adult use of the same merchant categories.
-    controls:
-    - CTL-150
-    - CTL-042
-  - ref: IND-BEH-134
-    context: Repeated purchases on online games that minors use and that offer chat. Not sufficient alone.
-    false_positive_context: Parents and adult players.
-    controls:
-    - CTL-042
-    - CTL-150
-  - ref: IND-BEH-135
-    context: Seller-side or consumer-side payments for screen-capture or video software that do not fit
-      the occupation.
-    false_positive_context: Creators, teachers and IT staff.
-    controls:
-    - CTL-042
-    - CTL-150
-  - ref: IND-TXN-182
-    context: Payments to a supplier of child-like sex dolls, often overseas, with unusual freight or purchases
-      of children's clothing, toys or accessories; AUSTRAC reports values between $500 and $2,500. AUSTRAC
-      lists suppliers in China, Hong Kong, Japan or Singapore, freight or express-mail payments, and buy
-      now, pay later among the payment methods. FINTRAC names China and Japan as frequent manufacturing
-      locations and Chinese-based shippers as a common route.
-    false_positive_context: Lawful adult products and ordinary freight.
-    controls:
-    - CTL-042
-    - CTL-150
-  - ref: IND-BEH-137
-    context: AUSTRAC says an offender may use the account of a family member or friend that they can access
-      to send payments.
-    false_positive_context: Shared family accounts are common.
-    controls:
-    - CTL-046
-    - CTL-042
-    references:
-    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
-      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-TXN-188
-    context: AUSTRAC says offenders can establish long-term relationships with facilitators and that the
-      financial history can extend many years.
-    false_positive_context: Long-running family support.
-    controls:
-    - CTL-042
-    - CTL-045
-    references:
-    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
-      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-PRD-076
-    context: AUSTRAC lists payments or international transfers to mobile wallets, and low-value high-frequency
-      spend on digital technology products.
-    false_positive_context: Ordinary wallet and app spend.
-    controls:
-    - CTL-150
-    - CTL-042
-    references:
-    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
-      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-PRD-079
-    context: AUSTRAC's 2026 poster lists use of multiple payment channels, products or platforms, including
-      online payment applications, digital wallets, remittance services or digital currency.
-    false_positive_context: Customers commonly hold more than one payment product.
-    controls:
-    - CTL-039
-    - CTL-042
-    references:
-    - 'AUSTRAC, Child sexual exploitation (CSE) risk indicators (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-PRD-078
-    context: AUSTRAC's 2026 poster lists repeated low-value payments for gaming credits, gift cards, prepaid
-      mobile top-ups or digital products.
-    false_positive_context: These products are ordinary customer activity.
-    controls:
-    - CTL-150
-    - CTL-042
-    references:
-    - 'AUSTRAC, Child sexual exploitation (CSE) risk indicators (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-GEO-049
-    context: AUSTRAC lists financial activity in transit countries such as Singapore, Hong Kong and Malaysia,
-      followed by spending in a high-risk country.
-    false_positive_context: Stopovers and connecting travel.
-    controls:
-    - CTL-045
-    - CTL-042
-    references:
-    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
-      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-PRD-077
-    context: AUSTRAC lists purchase of a travel money card or prepaid credit card, including cards accepted
-      in higher-risk jurisdictions.
-    false_positive_context: Ordinary travel cards.
-    controls:
-    - CTL-150
-    - CTL-045
-    references:
-    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
-      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-TXN-189
-    context: AUSTRAC lists purchase of a SIM card, payphone card or telecommunications services in a high-risk
-      country, and purchase of mobile phones for facilitators while in the country.
-    false_positive_context: Travellers buy local SIMs and phones.
-    controls:
-    - CTL-045
-    - CTL-042
-    references:
-    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
-      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-TXN-190
-    context: AUSTRAC describes domestic self-production in which a young recipient receives small payments
-      from multiple people not tied to family. Staff must not ask for or view any material.
-    false_positive_context: Gifts and shared payments to young people.
-    controls:
-    - CTL-100
-    - CTL-042
-    - CTL-093
-    references:
-    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
-      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-BEH-139
-    context: AUSTRAC lists purchase of spyware applications among offender-side patterns.
-    false_positive_context: Parental-control and device-management apps.
-    controls:
-    - CTL-042
-    - CTL-150
-    references:
-    - 'AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children
-      for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-TXN-191
-    context: FATF lists transactions made late at night or early in the morning as one live-streaming indicator.
-      AUSTRAC's 2019 activity indicators said there is no pattern in the timing of payments, so timing
-      is not used alone.
-    false_positive_context: Night-shift work and other time zones.
-    controls:
-    - CTL-037
-    - CTL-045
-    references:
-    - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-CPT-073
-    context: FATF says money remittances received by facilitators or abusers are usually withdrawn immediately.
-    false_positive_context: Recipients often withdraw remittances promptly.
-    controls:
-    - CTL-040
-    - CTL-041
-    references:
-    - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf>
-      [agent-retrieved 2026-12-24]'
-  - ref: IND-CPT-074
-    context: FATF lists a high volume of transactions to social media sites, app stores or creator platforms.
-    false_positive_context: Ordinary social-media and app spend.
-    controls:
-    - CTL-150
-    - CTL-042
-    references:
-    - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf>
-      [agent-retrieved 2026-12-24]'
+    - ref: IND-TXN-091
+      legacy_id: HT-OCSE-001
+      context: "Small recurring transfers to individuals in jurisdictions of known high-risk, with references to live shows or streaming. FINTRAC describes the same pattern as frequent low-value transfers, often through a money-service app, sometimes several times in a day, often to the same beneficiary."
+      false_positive_context: Remittances to family and creator payments are common.
+      references:
+        - "FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (2025-11) <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved 2026-12-18]"
+      controls:
+        - CTL-030
+        - CTL-093
+    - ref: IND-CPT-031
+      legacy_id: HT-OCSE-002
+      context: "Payments to websites, hosting or payment accounts identified in intelligence as selling abuse material."
+      false_positive_context: Domain intelligence can include false matches.
+      controls:
+        - CTL-029
+        - CTL-057
+    - ref: IND-TXN-092
+      legacy_id: HT-OCSE-003
+      context: Customer sends virtual assets to wallets clustered with abuse-related services.
+      false_positive_context: Mixed-use services create indirect exposure.
+      controls:
+        - CTL-145
+        - CTL-093
+    - ref: IND-TXN-004
+      legacy_id: HT-OCSE-004
+      context: "A facilitator or seller receives many small payments from unrelated senders, including senders in other countries, and may withdraw or forward the funds at once. FINTRAC also describes low-value peer-to-peer receipts from mostly male payers abroad, with sexual or social-media references."
+      name_in_typology: Pattern of many small payments from many accounts to one recipient
+      severity_in_typology: medium
+      false_positive_context: Content creators receive many small tips.
+      controls:
+        - CTL-041
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment patterns [unverified]"
+    - ref: IND-BEH-086
+      legacy_id: HT-OCSE-005
+      context: "Account shows payments in return for introductions or access, plus use of prepaid cards and anonymous payment methods."
+      false_positive_context: Unrelated legitimate activity can resemble these flows.
+      controls:
+        - CTL-150
+        - CTL-100
+    - ref: IND-CUS-008
+      legacy_id: HT-OCSE-006
+      context: "Same user holds several e-wallets under various identities, funded with cash vouchers."
+      name_in_typology: Use of multiple payment apps and e-wallets with different names
+      false_positive_context: Privacy-conscious users may split wallets.
+      controls:
+        - CTL-049
+        - CTL-001
+    - ref: IND-BEH-087
+      legacy_id: HT-OCSE-007
+      context: Customer uses deceptive references or asks to avoid records on payments.
+      false_positive_context: Privacy reasons are common.
+      controls:
+        - CTL-170
+        - CTL-098
+    - ref: IND-CUS-003
+      legacy_id: HT-OCSE-008
+      context: Customer appears in credible reports or sanctions of offences against children.
+      name_in_typology: Payments from or to persons with prior convictions or adverse media relating to child exploitation
+      false_positive_context: Records may be old or mismatched.
+      controls:
+        - CTL-032
+        - CTL-103
+    - ref: IND-TXN-176
+      context: "Core live-streaming payer pattern. Frequent low-value remittances to one or a few people in a higher-risk jurisdiction, with no apparent family or other legitimate link. AUSTRAC reports payments generally under $500, sometimes several on one day or consecutive days, typical session amounts of about $13 to $50, and amounts typically rounded in the native currency of the high-risk jurisdiction or the offender's country. AUSTRAC identifies the Philippines as traditionally the primary country for Australian offenders."
+      false_positive_context: Genuine family and education payments to the same countries.
+      controls:
+        - CTL-045
+        - CTL-042
+      references:
+        - "FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (2025-11) <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved 2026-12-18]"
+    - ref: IND-TXN-178
+      context: "Payments to a higher-risk jurisdiction described as school fees, family support or medical bills, which offenders use to disguise payments."
+      false_positive_context: Short payment labels on genuine support.
+      controls:
+        - CTL-030
+        - CTL-042
+    - ref: IND-TXN-179
+      context: "Flights, hotels or taxis cluster around the higher-risk-country transfers, or the travel is longer or more frequent than the customer's usual pattern. FINTRAC links this to travel to offend after online payments."
+      false_positive_context: Holidays and family visits.
+      controls:
+        - CTL-045
+        - CTL-042
+    - ref: IND-GEO-047
+      context: "While in the higher-risk country the customer withdraws cash, uses the card, or buys jewellery or clothing that does not fit the profile, or logs in from an IP address there."
+      false_positive_context: Tourism and gifts.
+      controls:
+        - CTL-045
+        - CTL-042
+    - ref: IND-BEH-133
+      context: "Payments for VPNs, encryption or tracking-removal tools that do not fit the occupation, read with the payment pattern rather than alone."
+      false_positive_context: Lawful privacy tools.
+      controls:
+        - CTL-042
+        - CTL-150
+    - ref: IND-CPT-072
+      context: "Payments for domain registration, website hosting or file sharing that the profile does not explain, including on the seller side."
+      false_positive_context: Ordinary cloud storage and business hosting.
+      controls:
+        - CTL-150
+        - CTL-042
+    - ref: IND-PRD-056
+      context: "Frequent low-value use of privacy coins, mixers or instant exchanges. FINTRAC reports Bitcoin as the main asset for this market and a rise in Monero, cited from Chainalysis."
+      false_positive_context: Lawful privacy use.
+      controls:
+        - CTL-145
+        - CTL-042
+      references:
+        - "FINTRAC, Operational alert: Laundering the proceeds of online child sexual exploitation (2025-11) <https://www.fintrac-canafe.gc.ca/intel/operation/exploitation-eng> [agent-retrieved 2026-12-18]"
+    - ref: IND-TXN-181
+      context: "Low-value peer-to-peer memos use sexual language or name a social-media, file-sharing or creator site."
+      false_positive_context: Lawful creator payments and informal notes.
+      controls:
+        - CTL-030
+        - CTL-042
+    - ref: IND-CPT-069
+      context: "Payments to adult websites, adult content or related social platforms, or small payments to processors that serve adult-entertainment or file-hosting merchants."
+      false_positive_context: Lawful adult spend and ordinary hosting.
+      controls:
+        - CTL-150
+        - CTL-042
+    - ref: IND-CPT-070
+      context: "Payments to webcam, livestream, dating or adult sites, especially those with chat."
+      false_positive_context: Lawful adult use of the same merchant categories.
+      controls:
+        - CTL-150
+        - CTL-042
+    - ref: IND-BEH-134
+      context: Repeated purchases on online games that minors use and that offer chat. Not sufficient alone.
+      false_positive_context: Parents and adult players.
+      controls:
+        - CTL-042
+        - CTL-150
+    - ref: IND-BEH-135
+      context: Seller-side or consumer-side payments for screen-capture or video software that do not fit the occupation.
+      false_positive_context: "Creators, teachers and IT staff."
+      controls:
+        - CTL-042
+        - CTL-150
+    - ref: IND-TXN-182
+      context: "Payments to a supplier of child-like sex dolls, often overseas, with unusual freight or purchases of children's clothing, toys or accessories; AUSTRAC reports values between $500 and $2,500. AUSTRAC lists suppliers in China, Hong Kong, Japan or Singapore, freight or express-mail payments, and buy now, pay later among the payment methods. FINTRAC names China and Japan as frequent manufacturing locations and Chinese-based shippers as a common route."
+      false_positive_context: Lawful adult products and ordinary freight.
+      controls:
+        - CTL-042
+        - CTL-150
+    - ref: IND-BEH-137
+      context: AUSTRAC says an offender may use the account of a family member or friend that they can access to send payments.
+      false_positive_context: Shared family accounts are common.
+      controls:
+        - CTL-046
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf> [agent-retrieved 2026-12-24]"
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+    - ref: IND-TXN-188
+      context: AUSTRAC says offenders can establish long-term relationships with facilitators and that the financial history can extend many years.
+      false_positive_context: Long-running family support.
+      controls:
+        - CTL-042
+        - CTL-045
+      references:
+        - "AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf> [agent-retrieved 2026-12-24]"
+    - ref: IND-PRD-076
+      context: "AUSTRAC lists payments or international transfers to mobile wallets, and low-value high-frequency spend on digital technology products."
+      false_positive_context: Ordinary wallet and app spend.
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf> [agent-retrieved 2026-12-24]"
+    - ref: IND-PRD-079
+      context: "AUSTRAC's 2026 poster lists use of multiple payment channels, products or platforms, including online payment applications, digital wallets, remittance services or digital currency."
+      false_positive_context: Customers commonly hold more than one payment product.
+      controls:
+        - CTL-039
+        - CTL-042
+      references:
+        - "AUSTRAC, Child sexual exploitation (CSE) risk indicators (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf> [agent-retrieved 2026-12-24]"
+        - "AUSTRAC, Child sexual exploitation (CSE) risk indicators poster (2026) (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>, p. 1 – CSE risk indicators [unverified]"
+    - ref: IND-PRD-078
+      context: "AUSTRAC's 2026 poster lists repeated low-value payments for gaming credits, gift cards, prepaid mobile top-ups or digital products."
+      false_positive_context: These products are ordinary customer activity.
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "AUSTRAC, Child sexual exploitation (CSE) risk indicators (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf> [agent-retrieved 2026-12-24]"
+        - "AUSTRAC, Child sexual exploitation (CSE) risk indicators poster (2026) (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>, p. 1 – CSE risk indicators [unverified]"
+    - ref: IND-GEO-049
+      context: "AUSTRAC lists financial activity in transit countries such as Singapore, Hong Kong and Malaysia, followed by spending in a high-risk country."
+      false_positive_context: Stopovers and connecting travel.
+      controls:
+        - CTL-045
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf> [agent-retrieved 2026-12-24]"
+    - ref: IND-PRD-077
+      context: "AUSTRAC lists purchase of a travel money card or prepaid credit card, including cards accepted in higher-risk jurisdictions."
+      false_positive_context: Ordinary travel cards.
+      controls:
+        - CTL-150
+        - CTL-045
+      references:
+        - "AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf> [agent-retrieved 2026-12-24]"
+    - ref: IND-TXN-189
+      context: "AUSTRAC lists purchase of a SIM card, payphone card or telecommunications services in a high-risk country, and purchase of mobile phones for facilitators while in the country."
+      false_positive_context: Travellers buy local SIMs and phones.
+      controls:
+        - CTL-045
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf> [agent-retrieved 2026-12-24]"
+    - ref: IND-TXN-190
+      context: AUSTRAC describes domestic self-production in which a young recipient receives small payments from multiple people not tied to family. Staff must not ask for or view any material.
+      false_positive_context: Gifts and shared payments to young people.
+      controls:
+        - CTL-100
+        - CTL-042
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf> [agent-retrieved 2026-12-24]"
+    - ref: IND-BEH-139
+      context: AUSTRAC lists purchase of spyware applications among offender-side patterns.
+      false_positive_context: Parental-control and device-management apps.
+      controls:
+        - CTL-042
+        - CTL-150
+      references:
+        - "AUSTRAC / Fintel Alliance, Financial crime guide: Combating the sexual exploitation of children for financial gain (2022-12) <https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf> [agent-retrieved 2026-12-24]"
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment patterns [unverified]"
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 26 – Payment patterns [unverified]"
+    - ref: IND-TXN-191
+      context: "FATF lists transactions made late at night or early in the morning as one live-streaming indicator. AUSTRAC's 2019 activity indicators said there is no pattern in the timing of payments, so timing is not used alone."
+      false_positive_context: Night-shift work and other time zones.
+      controls:
+        - CTL-037
+        - CTL-045
+      references:
+        - "FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf> [agent-retrieved 2026-12-24]"
+    - ref: IND-CPT-073
+      context: FATF says money remittances received by facilitators or abusers are usually withdrawn immediately.
+      false_positive_context: Recipients often withdraw remittances promptly.
+      controls:
+        - CTL-040
+        - CTL-041
+      references:
+        - "FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf> [agent-retrieved 2026-12-24]"
+    - ref: IND-CPT-074
+      context: "FATF lists a high volume of transactions to social media sites, app stores or creator platforms."
+      false_positive_context: Ordinary social-media and app spend.
+      controls:
+        - CTL-150
+        - CTL-042
+      references:
+        - "FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf> [agent-retrieved 2026-12-24]"
+    - ref: IND-TXN-205
+      context: "Financial transactions involved with live-distance child abuse are generally of a small value (ranging from $15 to $500), with the amount negotiated and funds sent prior to the offending taking place."
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "Fintel Alliance, Combating the sexual exploitation of children for financial gain: Activity indicators report (2019-11) <https://www.austrac.gov.au/sites/default/files/2019-11/Fintel%20Alliance%20Financial%20Indicators%20Report.pdf>, p. 9 – Financial indicators (Small amounts) [unverified]"
+    - ref: IND-TXN-206
+      context: Multiple payments made by an offender on a single day or over a number of consecutive days; a facilitator broadcasting the sexual exploitation of children can receive payments from different offenders at the same time.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "Fintel Alliance, Combating the sexual exploitation of children for financial gain: Activity indicators report (2019-11) <https://www.austrac.gov.au/sites/default/files/2019-11/Fintel%20Alliance%20Financial%20Indicators%20Report.pdf>, p. 9 – Financial indicators (Frequency) [unverified]"
+    - ref: IND-GEO-050
+      context: "Offenders are unlikely to have a work or family link to the countries where they are sending funds, raising questions around the reason for the payments."
+      controls:
+        - CTL-045
+        - CTL-042
+      references:
+        - "Fintel Alliance, Combating the sexual exploitation of children for financial gain: Activity indicators report (2019-11) <https://www.austrac.gov.au/sites/default/files/2019-11/Fintel%20Alliance%20Financial%20Indicators%20Report.pdf>, p. 9 – Financial indicators (Offenders) [unverified]"
+    - ref: IND-CUS-068
+      context: "Offenders take steps to hide their activity online and from family and friends; while predominantly male, the movement of funds to enable offending can be conducted through accounts managed by both males and females."
+      controls:
+        - CTL-049
+        - CTL-001
+      references:
+        - "Fintel Alliance, Combating the sexual exploitation of children for financial gain: Activity indicators report (2019-11) <https://www.austrac.gov.au/sites/default/files/2019-11/Fintel%20Alliance%20Financial%20Indicators%20Report.pdf>, p. 9 – Financial indicators (Offenders) [unverified]"
+    - ref: IND-TXN-207
+      context: "Offenders often send small-value electronic transfers under $500 to a remittance provider when purchasing live-distance child abuse material from facilitators; offenders generally will not send more than $1,000 offshore in a single transaction unless they intend to travel to the country."
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "Fintel Alliance, Combating the sexual exploitation of children for financial gain: Activity indicators report (2019-11) <https://www.austrac.gov.au/sites/default/files/2019-11/Fintel%20Alliance%20Financial%20Indicators%20Report.pdf>, p. 10 – Financial institutions / Remittance service providers [unverified]"
+    - ref: IND-GEO-018
+      context: Payments to airlines and accommodation providers indicating planned travel to high-risk destinations for the sexual exploitation of children.
+      controls:
+        - CTL-029
+        - CTL-149
+        - CTL-023
+      references:
+        - "Fintel Alliance, Combating the sexual exploitation of children for financial gain: Activity indicators report (2019-11) <https://www.austrac.gov.au/sites/default/files/2019-11/Fintel%20Alliance%20Financial%20Indicators%20Report.pdf>, p. 10 – Financial institutions / Remittance service providers [unverified]"
+        - "Fintel Alliance, Combating the sexual exploitation of children for financial gain: Activity indicators report (2019-11) <https://www.austrac.gov.au/sites/default/files/2019-11/Fintel%20Alliance%20Financial%20Indicators%20Report.pdf>, p. 11 – Financial intelligence [unverified]"
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 22 – Description [unverified]"
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 22 – Payment patterns [unverified]"
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 29 – Payment patterns [unverified]"
+        - "AUSTRAC, Child sexual exploitation (CSE) risk indicators poster (2026) (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>, p. 1 – CSE risk indicators [unverified]"
+    - ref: IND-GEO-051
+      context: Withdrawal of cash from ATMs or use of a credit card in areas vulnerable to the sexual exploitation of children while travelling.
+      controls:
+        - CTL-045
+        - CTL-042
+      references:
+        - "Fintel Alliance, Combating the sexual exploitation of children for financial gain: Activity indicators report (2019-11) <https://www.austrac.gov.au/sites/default/files/2019-11/Fintel%20Alliance%20Financial%20Indicators%20Report.pdf>, p. 10 – Financial institutions / Remittance service providers [unverified]"
+    - ref: IND-PRD-080
+      context: "Use of multiple different financial institutions and remittance service providers to send payments to offshore facilitators to avoid raising suspicion, or moving to another provider after an account is closed due to suspicious activity."
+      controls:
+        - CTL-145
+        - CTL-042
+      references:
+        - "Fintel Alliance, Combating the sexual exploitation of children for financial gain: Activity indicators report (2019-11) <https://www.austrac.gov.au/sites/default/files/2019-11/Fintel%20Alliance%20Financial%20Indicators%20Report.pdf>, p. 10 – Financial institutions / Remittance service providers [unverified]"
+    - ref: IND-TYP-101
+      context: facilitator can receive payments from different offenders at the same time (common when broadcasting child sexual exploitation)
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Description [unverified]"
+    - ref: IND-TXN-298
+      context: payment is sent prior to the offending taking place.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Description [unverified]"
+    - ref: IND-PRD-096
+      context: approximate ranges between $13 and $50
+      controls:
+        - CTL-145
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Description [unverified]"
+    - ref: IND-TYP-102
+      context: higher amounts are paid depending on the extreme nature of the child sexual exploitation material
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Description [unverified]"
+    - ref: IND-TYP-103
+      context: "for the involvement of multiple children or acts of torture, payments can vary between $500 and $1,000."
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Description [unverified]"
+    - ref: IND-TXN-299
+      context: "small in value, generally under $500 per transaction"
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+    - ref: IND-TXN-300
+      context: multiple same and consecutive day payments to facilitators
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+    - ref: IND-TXN-301
+      context: there may be days or weeks between payments
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+    - ref: IND-TXN-302
+      context: offenders can establish long-term relationships with facilitators and their financial history can extend many years.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+    - ref: IND-TXN-303
+      context: receiving small value transfers from multiple payers
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+    - ref: IND-TXN-304
+      context: payments made for domain registration or to website hosting companies
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+    - ref: IND-TXN-305
+      context: "receiving funds from payment processors, including digital currencies."
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+    - ref: IND-TXN-306
+      context: "purchases on webcam or livestreaming platforms, including those providing adult entertainment"
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+    - ref: IND-TXN-307
+      context: "purchases on dating platforms, dating websites or websites that also offer adult entertainment"
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+    - ref: IND-TXN-308
+      context: purchases on online gaming platforms or gaming stores
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+    - ref: IND-TXN-309
+      context: payments or international transfers made to mobile wallets
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+    - ref: IND-TXN-310
+      context: low value but high frequency spend on digital technology products that present a risk for child sexual exploitation.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+    - ref: IND-TXN-311
+      context: may use friends and/or family to collect payments from remittance service providers or offenders to distance themselves from the offending.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 19 – Payment patterns [unverified]"
+    - ref: IND-TXN-312
+      context: purchase of clothing and toys
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 20 – Payment [unverified]"
+    - ref: IND-TXN-313
+      context: "description may include declared relationship (friend, boyfriend, girlfriend, sponsor)."
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 20 – Payment [unverified]"
+    - ref: IND-TXN-314
+      context: remittance service providers
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 20 – Payment methods [unverified]"
+    - ref: IND-TXN-315
+      context: digital wallets and mobile money
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 20 – Payment methods [unverified]"
+    - ref: IND-TXN-316
+      context: prepaid debit or credit cards
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 20 – Payment methods [unverified]"
+    - ref: IND-TXN-317
+      context: global phone recharge top-ups
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 20 – Payment methods [unverified]"
+    - ref: IND-TXN-318
+      context: online payment applications.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 20 – Payment methods [unverified]"
+    - ref: IND-TXN-319
+      context: "amounts are usually negotiated prior to the offender travelling, with payment made when the offender meets the victim."
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 22 – Description [unverified]"
+    - ref: IND-TXN-320
+      context: purchase of a travel money card/pre-paid credit card
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 22 – Payment patterns [unverified]"
+    - ref: IND-TXN-321
+      context: payments to hotel staff and transport providers
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 22 – Payment patterns [unverified]"
+    - ref: IND-TXN-322
+      context: purchase of mobile phones for facilitators while in the country. The phones can then be used to facilitate live online child sexual abuse once the offender returns to their home country.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 22 – Payment patterns [unverified]"
+    - ref: IND-TXN-323
+      context: payment descriptions may be similar to live online child sexual abuse payment descriptions but in most instances the amounts will be higher
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 22 – Payment [unverified]"
+    - ref: IND-TXN-324
+      context: cash withdrawals overseas
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 22 – Payment [unverified]"
+    - ref: IND-TXN-325
+      context: prepaid travel cards
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 22 – Payment [unverified]"
+    - ref: IND-TXN-326
+      context: money transfer businesses.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 22 – Payment [unverified]"
+    - ref: IND-TXN-327
+      context: payments may be irregular as children usually need time to arrange funds and a payment method.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Description [unverified]"
+    - ref: IND-TYP-104
+      context: single or multiple payments in a week
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Description [unverified]"
+    - ref: IND-TYP-105
+      context: "the average child pays between $50 and $1,500 in total before they run out of funds, but some victims have paid up to $10,000."
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Description [unverified]"
+    - ref: IND-TXN-328
+      context: "offenders initially demand a large payment, then negotiate a lower amount to be paid."
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Description [unverified]"
+    - ref: IND-TXN-329
+      context: payments made to offenders with which the victim has no identified link
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment patterns [unverified]"
+    - ref: IND-TXN-330
+      context: most victims are between 15 and 16 years of age (however some victims have been as young as 10 years of age)
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment patterns [unverified]"
+    - ref: IND-TXN-331
+      context: use of payment platforms and processors to send funds
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment patterns [unverified]"
+    - ref: IND-TXN-332
+      context: payments referencing social media platforms.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment patterns [unverified]"
+    - ref: IND-TXN-333
+      context: payments can be irregular depending on targeting of children.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment patterns [unverified]"
+    - ref: IND-TXN-334
+      context: third party payment funds quickly moved out of accounts
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment patterns [unverified]"
+    - ref: IND-TXN-335
+      context: holds multiple bank accounts at different institutions with accounts held for a short period of time
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment patterns [unverified]"
+    - ref: IND-TXN-336
+      context: payments for additional features on social media platforms
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment patterns [unverified]"
+    - ref: IND-TXN-337
+      context: payments to vendors supplying software for capturing video from websites or social media platforms
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment patterns [unverified]"
+    - ref: IND-TXN-338
+      context: threatening or pleading language
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment [unverified]"
+    - ref: IND-TXN-339
+      context: social media usernames
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment [unverified]"
+    - ref: IND-TXN-340
+      context: references to explicit material taken including photos and videos
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment [unverified]"
+    - ref: IND-TXN-341
+      context: social media site titles with reference to where the content is situated
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment [unverified]"
+    - ref: IND-TXN-342
+      context: offender’s name or online nickname
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment [unverified]"
+    - ref: IND-TXN-343
+      context: time or date child sexual exploitation material occurred or was requested.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment [unverified]"
+    - ref: IND-TXN-344
+      context: domestic bank transfers
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment methods [unverified]"
+    - ref: IND-TXN-345
+      context: online gaming/gift cards
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment methods [unverified]"
+    - ref: IND-TXN-346
+      context: payment platform payments
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment methods [unverified]"
+    - ref: IND-TXN-347
+      context: digital currency. / FINANCIAL CRIME GUIDE - COMBATING THE SEXUAL EXPLOITATION OF CHILDREN FOR FINANCIAL GAIN
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 24 – Payment methods [unverified]"
+    - ref: IND-TYP-106
+      context: multiple payments from a single or multiple offenders on a single day or over a number of consecutive days
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 26 – Description [unverified]"
+    - ref: IND-TYP-107
+      context: payments may be irregular as victims usually need to find time and privacy to create exploitation material (this can include live-streaming)
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 26 – Description [unverified]"
+    - ref: IND-TYP-108
+      context: payments can be irregular depending on when exploitation material becomes available for purchase.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 26 – Description [unverified]"
+    - ref: IND-TYP-109
+      context: between $5 and $500 depending on the type of material being shared
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 26 – Description [unverified]"
+    - ref: IND-TYP-110
+      context: the victim usually negotiates with the offender for the amount to be paid.
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 26 – Description [unverified]"
+    - ref: IND-TXN-348
+      context: payments from multiple people not tied to family and from various Australian jurisdictions
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 26 – Payment patterns [unverified]"
+    - ref: IND-TXN-349
+      context: payments relating to the purchase of adult content
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 26 – Payment patterns [unverified]"
+    - ref: IND-TXN-350
+      context: offenders are typically male aged between 18 and 60 years
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 26 – Payment patterns [unverified]"
+    - ref: IND-TXN-351
+      context: use of payment platforms and processors to receive funds
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 26 – Payment patterns [unverified]"
+    - ref: IND-TXN-352
+      context: "victims may live close to each other, suggesting a social connection."
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 26 – Payment patterns [unverified]"
+    - ref: IND-TXN-353
+      context: payments to adult websites and social platforms.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 26 – Payment patterns [unverified]"
+    - ref: IND-TXN-354
+      context: sexual commentary or requests
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 27 – Payment [unverified]"
+    - ref: IND-TXN-355
+      context: "names of offenders (first name, last name or both, or their social media username)"
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 27 – Payment [unverified]"
+    - ref: IND-TXN-356
+      context: offenders online nickname or alias
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 27 – Payment [unverified]"
+    - ref: IND-TXN-357
+      context: payments referencing hotel purchases may indicate escalation to contact offending
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 27 – Payment [unverified]"
+    - ref: IND-TXN-358
+      context: payments to social media applications or tools
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 27 – Payment [unverified]"
+    - ref: IND-TXN-359
+      context: "in some instances an influx of payments may be followed by excessive expenditure (luxury items, stores) with no other clear source of income"
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 27 – Payment [unverified]"
+    - ref: IND-TXN-360
+      context: "adult-related expenditure also noted (sex items, clothing)"
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 27 – Payment [unverified]"
+    - ref: IND-TXN-361
+      context: references to time paid for activity or specific request.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 27 – Payment [unverified]"
+    - ref: IND-TXN-362
+      context: domestic or bank transfers
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 27 – Payment methods [unverified]"
+    - ref: IND-TXN-363
+      context: digital payment applications
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 27 – Payment methods [unverified]"
+    - ref: IND-TXN-364
+      context: "transaction values are between $500 and $2,500"
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 29 – Description [unverified]"
+    - ref: IND-PRD-097
+      context: "customised dolls can be purchased worldwide and cost approximately $800 for standard dolls and up to $2,500 for high-end dolls."
+      controls:
+        - CTL-145
+        - CTL-042
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 29 – Description [unverified]"
+    - ref: IND-TXN-365
+      context: "payments are primarily made to suppliers located in China, Hong Kong, Japan or Singapore"
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 29 – Payment patterns [unverified]"
+    - ref: IND-TXN-366
+      context: payments directly to manufacturers or online marketplaces
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 29 – Payment patterns [unverified]"
+    - ref: IND-TXN-367
+      context: payments to freight forwarders or express mail services
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 29 – Payment patterns [unverified]"
+    - ref: IND-TXN-368
+      context: payments can be one off or multiple smaller payments to the same supplier. Depending on the total value this may indicate multiple dolls or doll parts being purchased.
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 29 – Payment patterns [unverified]"
+    - ref: IND-TXN-369
+      context: "along with a doll purchase, purchasing associated items including: children’s clothing or school uniforms, underwear, wigs, accessories/toys, computer equipment, sex toys, herbal sex supplements, heating sticks and payments to virtual reality software companies"
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 29 – Payment patterns [unverified]"
+    - ref: IND-TXN-370
+      context: operating manuals for general maintenance and instructions on how to engage in sexual intercourse with a mannequin
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 29 – Payment patterns [unverified]"
+    - ref: IND-TXN-371
+      context: payments to virtual reality software or communities and 3D virtual reality gaming companies
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 29 – Payment patterns [unverified]"
+    - ref: IND-TXN-372
+      context: "multiple computer accessories such as external hard drives, flash drives, memory sticks and ‘sun glasses’ with hidden camera devices."
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 29 – Payment patterns [unverified]"
+    - ref: IND-TXN-373
+      context: "purchases are described as children’s clothing (swimwear, underwear, school uniforms), doll parts, wigs, heating rod or inflatable doll."
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 29 – Payment [unverified]"
+    - ref: IND-TXN-374
+      context: credit or debit card
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 29 – Payment methods [unverified]"
+    - ref: IND-TXN-375
+      context: "buy now, pay later. / FINANCIAL CRIME GUIDE - COMBATING THE SEXUAL EXPLOITATION OF CHILDREN FOR FINANCIAL GAIN"
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC / Fintel Alliance, Combating the sexual exploitation of children for financial gain – Financial Crime Guide (2022) <https://www.austrac.gov.au/sites/default/files/2023-05/AUSTRAC_2022_FCG_Combating_the_sexual_exploitation_of_children_web_0.pdf>, p. 29 – Payment methods [unverified]"
+    - ref: IND-TXN-421
+      context: "Payment descriptions that may not explain the activity. For example, gift, school fees, medical expenses, support, accommodation, clothing or uniforms."
+      controls:
+        - CTL-030
+        - CTL-093
+      references:
+        - "AUSTRAC, Child sexual exploitation (CSE) risk indicators poster (2026) (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>, p. 1 – CSE risk indicators [unverified]"
+    - ref: IND-TYP-118
+      context: "Privacy or enabling technology indicators. This includes VPNs, screen capture or live-streaming software, metadata stripping or anonymising tools."
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Child sexual exploitation (CSE) risk indicators poster (2026) (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>, p. 1 – CSE risk indicators [unverified]"
+    - ref: IND-CUS-194
+      context: Can the activity be reasonably explained and does it align with what is known about the customer?
+      controls:
+        - CTL-049
+        - CTL-001
+      references:
+        - "AUSTRAC, Child sexual exploitation (CSE) risk indicators poster (2026) (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>, p. 1 – CSE risk indicators [unverified]"
+    - ref: IND-PRD-128
+      context: "Are funds moving across multiple channels, products or countries?"
+      controls:
+        - CTL-145
+        - CTL-042
+      references:
+        - "AUSTRAC, Child sexual exploitation (CSE) risk indicators poster (2026) (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>, p. 1 – CSE risk indicators [unverified]"
+    - ref: IND-TYP-119
+      context: Does the activity warrant further review or reporting?
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Child sexual exploitation (CSE) risk indicators poster (2026) (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>, p. 1 – CSE risk indicators [unverified]"
+    - ref: IND-TYP-120
+      context: "No single indicator confirms criminal activity. Consider the behaviour, context and overall pattern of activity."
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Child sexual exploitation (CSE) risk indicators poster (2026) (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>, p. 1 – CSE risk indicators [unverified]"
+    - ref: IND-TYP-121
+      context: "If you form a suspicion, submit a suspicious matter report (SMR) to AUSTRAC."
+      controls:
+        - CTL-171
+        - CTL-042
+      references:
+        - "AUSTRAC, Child sexual exploitation (CSE) risk indicators poster (2026) (2026-09) <https://www.austrac.gov.au/sites/default/files/2026-09/AML30_Poster_-_child_sexual_exploitation_%28CSE%29_risk_indicators_2026.pdf>, p. 1 – CSE risk indicators [unverified]"

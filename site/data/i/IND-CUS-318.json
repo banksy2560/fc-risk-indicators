@@ -1,0 +1,1 @@
+{"id":"IND-CUS-318","n":"Opens an account on behalf of an NPO customer","ds":"opens an account on behalf of an NPO customer","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["kyc_review","investigator_judgement"],"cat":"customer"}

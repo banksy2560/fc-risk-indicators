@@ -1,0 +1,1 @@
+{"id":"IND-TXN-262","n":"Frequent or large adult store purchases","ds":"frequent or large adult store purchases","s":"medium","fp":"The source lists this as a possible indicator, not proof. Legitimate activity can look the same; review against the customer profile and other facts.","det":["transaction_monitoring"],"cat":"transaction"}

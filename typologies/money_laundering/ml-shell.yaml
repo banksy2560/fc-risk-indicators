@@ -2,22 +2,20 @@ typology:
   id: ML-SHELL
   name: Shell and Front Companies
   domain: money_laundering
-  description: Use of companies with no or minimal real operations to hold, move or obscure criminal funds,
-    or of operating businesses used as a front to mix illicit and legitimate income. Complex structures
-    and nominee arrangements hide beneficial ownership.
+  description: "Use of companies with no or minimal real operations to hold, move or obscure criminal funds, or of operating businesses used as a front to mix illicit and legitimate income. Complex structures and nominee arrangements hide beneficial ownership."
   exposure:
     channels:
-    - online_banking
-    - branch
+      - online_banking
+      - branch
     payment_rails:
-    - wire_swift
-    - cross_border_remittance
+      - wire_swift
+      - cross_border_remittance
     customer_segments:
-    - corporate
-    - sme
-    - non_resident
+      - corporate
+      - sme
+      - non_resident
     products:
-    - transaction_account
+      - transaction_account
     basis: ai_inferred
     rationale: Shell/front company accounts moving funds without operations.
     consumer:
@@ -27,88 +25,108 @@ typology:
       basis: ai_inferred
       rationale: Shell and front companies are corporate customers; no consumer product exposure.
   stage:
-  - layering
-  - integration
+    - layering
+    - integration
   sectors:
-  - banking
-  - corporate_services
-  - dnfbp
+    - banking
+    - corporate_services
+    - dnfbp
   sources:
-  - FATF and Egmont Group, Concealment of Beneficial Ownership (2018) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/FATF-Egmont-Concealment-beneficial-ownership.html>
-    [corrected, agent-reviewed]
-  - FATF, Guidance on Transparency and Beneficial Ownership (2014) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-transparency-beneficial-ownership.html>
-    [agent-reviewed]
+    - "FATF and Egmont Group, Concealment of Beneficial Ownership (2018) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/FATF-Egmont-Concealment-beneficial-ownership.html> [corrected, agent-reviewed]"
+    - "FATF, Guidance on Transparency and Beneficial Ownership (2014) <https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-transparency-beneficial-ownership.html> [agent-reviewed]"
+    - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
   indicators:
-  - ref: IND-CUS-011
-    legacy_id: ML-SHELL-001
-    context: Company lacks staff, premises, website, supplier payments or payroll despite substantial
-      turnover.
-    false_positive_context: Holding companies and start-ups have little activity.
-    controls:
-    - CTL-010
-    - CTL-017
-  - ref: IND-OWN-008
-    legacy_id: ML-SHELL-002
-    context: Address is a mass-registration or virtual office used by large numbers of entities.
-    name_in_typology: Registered address shared with many companies
-    false_positive_context: Formation agents' offices are legitimate hosts.
-    controls:
-    - CTL-003
-    - CTL-010
-  - ref: IND-OWN-001
-    legacy_id: ML-SHELL-003
-    context: Directors or shareholders appear to act for undisclosed principals.
-    false_positive_context: Nominees are lawful in some jurisdictions for privacy or administration.
-    controls:
-    - CTL-007
-    - CTL-005
-  - ref: IND-OWN-002
-    legacy_id: ML-SHELL-004
-    context: Chains of entities in secrecy or low-transparency jurisdictions without commercial need.
-    name_in_typology: Layered ownership across multiple jurisdictions
-    false_positive_context: Tax-neutral fund or group structures may be normal.
-    controls:
-    - CTL-008
-    - CTL-005
-    - CTL-010
-  - ref: IND-TXN-001
-    legacy_id: ML-SHELL-005
-    context: Funds enter and leave quickly in similar amounts with no operating cost.
-    name_in_typology: Pass-through flows with minimal balance
-    false_positive_context: Payment intermediaries and agents have pass-through flows.
-    controls:
-    - CTL-040
-    - CTL-042
-  - ref: IND-GEO-019
-    legacy_id: ML-SHELL-006
-    context: Payments involve countries with no link to declared business.
-    name_in_typology: Payments to or from unrelated high-risk jurisdictions
-    false_positive_context: Diaspora and project-specific payments occur.
-    controls:
-    - CTL-045
-    - CTL-027
-  - ref: IND-DOC-046
-    legacy_id: ML-SHELL-007
-    context: Vague business descriptions such as consulting or general trading; documents inconsistent
-      with the activity.
-    false_positive_context: Genuine small consultancies are common.
-    controls:
-    - CTL-011
-    - CTL-002
-  - ref: IND-BEH-020
-    legacy_id: ML-SHELL-008
-    context: Rapid account use shortly after incorporation, with no history.
-    name_in_typology: Company formed very recently before large transactions
-    severity_in_typology: medium
-    false_positive_context: New ventures start quickly.
-    controls:
-    - CTL-054
-    - CTL-012
-  - ref: IND-DOC-047
-    legacy_id: ML-SHELL-009
-    context: Intercompany loans or invoices with no agreements, interest or repayment.
-    name_in_typology: Loans or invoices with related parties lacking documentation
-    false_positive_context: Informal group funding is common in small groups.
-    controls:
-    - CTL-047
-    - CTL-151
+    - ref: IND-CUS-011
+      legacy_id: ML-SHELL-001
+      context: "Company lacks staff, premises, website, supplier payments or payroll despite substantial turnover."
+      false_positive_context: Holding companies and start-ups have little activity.
+      controls:
+        - CTL-010
+        - CTL-017
+    - ref: IND-OWN-008
+      legacy_id: ML-SHELL-002
+      context: Address is a mass-registration or virtual office used by large numbers of entities.
+      name_in_typology: Registered address shared with many companies
+      false_positive_context: "Formation agents' offices are legitimate hosts."
+      controls:
+        - CTL-003
+        - CTL-010
+    - ref: IND-OWN-001
+      legacy_id: ML-SHELL-003
+      context: Directors or shareholders appear to act for undisclosed principals.
+      false_positive_context: Nominees are lawful in some jurisdictions for privacy or administration.
+      controls:
+        - CTL-007
+        - CTL-005
+    - ref: IND-OWN-002
+      legacy_id: ML-SHELL-004
+      context: Chains of entities in secrecy or low-transparency jurisdictions without commercial need.
+      name_in_typology: Layered ownership across multiple jurisdictions
+      false_positive_context: Tax-neutral fund or group structures may be normal.
+      controls:
+        - CTL-008
+        - CTL-005
+        - CTL-010
+    - ref: IND-TXN-001
+      legacy_id: ML-SHELL-005
+      context: Funds enter and leave quickly in similar amounts with no operating cost.
+      name_in_typology: Pass-through flows with minimal balance
+      false_positive_context: Payment intermediaries and agents have pass-through flows.
+      controls:
+        - CTL-040
+        - CTL-042
+    - ref: IND-GEO-019
+      legacy_id: ML-SHELL-006
+      context: Payments involve countries with no link to declared business.
+      name_in_typology: Payments to or from unrelated high-risk jurisdictions
+      false_positive_context: Diaspora and project-specific payments occur.
+      controls:
+        - CTL-045
+        - CTL-027
+    - ref: IND-DOC-046
+      legacy_id: ML-SHELL-007
+      context: Vague business descriptions such as consulting or general trading; documents inconsistent with the activity.
+      false_positive_context: Genuine small consultancies are common.
+      controls:
+        - CTL-011
+        - CTL-002
+    - ref: IND-BEH-020
+      legacy_id: ML-SHELL-008
+      context: "Rapid account use shortly after incorporation, with no history."
+      name_in_typology: Company formed very recently before large transactions
+      severity_in_typology: medium
+      false_positive_context: New ventures start quickly.
+      controls:
+        - CTL-054
+        - CTL-012
+    - ref: IND-DOC-047
+      legacy_id: ML-SHELL-009
+      context: "Intercompany loans or invoices with no agreements, interest or repayment."
+      name_in_typology: Loans or invoices with related parties lacking documentation
+      false_positive_context: Informal group funding is common in small groups.
+      controls:
+        - CTL-047
+        - CTL-151
+    - ref: IND-OWN-035
+      context: opens accounts using front or shell companies
+      controls:
+        - CTL-003
+        - CTL-010
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TXN-611
+      context: makes transactions involve the use of front or shell companies
+      controls:
+        - CTL-040
+        - CTL-042
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Money laundering > Trade-based money laundering indicators [unverified]"
+    - ref: IND-OWN-042
+      context: "use a corporate or legal entity with a complex structure or financing, such as a shell company or trust, especially when purchasing a residential property"
+      controls:
+        - CTL-003
+        - CTL-010
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"

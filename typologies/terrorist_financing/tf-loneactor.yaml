@@ -2,125 +2,312 @@ typology:
   id: TF-LONEACTOR
   name: Lone Actor and Small-Value Terrorist Funding
   domain: terrorist_financing
-  description: Individuals or very small cells fund attacks, travel or equipment from personal income,
-    savings, consumer credit or small gifts, producing low-value activity that blends into normal retail
-    banking. Detection relies on combinations of weak signals and on external intelligence rather than
-    any single threshold.
+  description: "Individuals or very small cells fund attacks, travel or equipment from personal income, savings, consumer credit or small gifts, producing low-value activity that blends into normal retail banking. Detection relies on combinations of weak signals and on external intelligence rather than any single threshold."
   exposure:
     channels:
-    - branch
-    - mobile_app
-    - online_banking
+      - branch
+      - mobile_app
+      - online_banking
     payment_rails:
-    - card
-    - cash
-    - loan_disbursement
-    - bnpl_cash_like
+      - card
+      - cash
+      - loan_disbursement
+      - bnpl_cash_like
     customer_segments:
-    - retail
-    - student_youth
+      - retail
+      - student_youth
     products:
-    - transaction_account
-    - credit_card
-    - personal_loan
-    - home_loan_fixed
-    - home_loan_variable
-    - prepaid_stored_value
+      - transaction_account
+      - credit_card
+      - personal_loan
+      - home_loan_fixed
+      - home_loan_variable
+      - prepaid_stored_value
     basis: ai_inferred
-    rationale: 'Low-value retail activity: credit, asset liquidation and cash.'
+    rationale: "Low-value retail activity: credit, asset liquidation and cash."
     consumer:
       relevant: true
       products:
-      - transaction_account
-      - savings_account
-      - credit_card
-      - personal_loan
+        - transaction_account
+        - savings_account
+        - credit_card
+        - personal_loan
       channels:
-      - mobile_app
-      - online_banking
-      - branch
+        - mobile_app
+        - online_banking
+        - branch
       basis: ai_inferred
-      rationale: Small attacker self-funds from savings, cards and personal loans, with cash-out and purchases;
-        blends into retail banking.
+      rationale: "Small attacker self-funds from savings, cards and personal loans, with cash-out and purchases; blends into retail banking."
   sectors:
-  - banking
-  - payments
-  - fintech
+    - banking
+    - payments
+    - fintech
   sources:
-  - FATF, Terrorist Financing Risk Assessment Guidance (2019) [unverified]
-  - FATF, Ethnically or Racially Motivated Terrorism Financing (2021) [unverified]
+    - "FATF, Terrorist Financing Risk Assessment Guidance (2019) [unverified]"
+    - "FATF, Ethnically or Racially Motivated Terrorism Financing (2021) [unverified]"
+    - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 16 – Financial Indicators [unverified]"
+    - "AUSTRAC, Suspicious Matter Reporting – Reference Guide (December 2025) (2025-12) <https://www.austrac.gov.au/sites/default/files/2025-12/AUSTRAC%20Suspicious%20Matter%20Reporting%20-%20Reference%20Guide%20December%202025.pdf>, p. 7 – (Red Flags) [unverified]"
+    - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 6 – Foreign jurisdiction risk [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the bullion sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-bullion-sector>, Section: Terrorism financing [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the on-course bookmaker sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-course-bookmaker-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Terrorism financing [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the securities and derivatives sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-securities-and-derivatives-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the superannuation sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-superannuation-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for legal professionals (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-legal-professionals>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - "AUSTRAC, Risk insights and indicators of suspicious activity for the real estate sector (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-real-estate-sector>, Section: Kinds of customers > Indicators of suspicious customers [unverified]"
+    - "AUSTRAC, Major banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Major%20Banks%20ML_TF_Risk%20Assessment%202021.pdf>, p. 29 – Common indicators of terrorism financing [unverified]"
+    - "AUSTRAC, Other domestic banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Other%20Domestic%20Banks_Risk%20Assessment_2021.pdf>, p. 24 – Common indicators of terrorism financing [unverified]"
+    - "AUSTRAC, Independent remittance dealers in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_IndependentRemittanceDealersInAustralia_Web.pdf>, p. 26 – Common indicators of terrorism financing [unverified]"
+    - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 23 – Common indicators of terrorism financing [unverified]"
+    - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
   indicators:
-  - ref: IND-TXN-152
-    legacy_id: TF-LONEACTOR-001
-    context: Customer takes several unsecured loans, credit cards or overdraft limits in a short window
-      and withdraws or transfers the proceeds quickly, then ceases repayment.
-    false_positive_context: Common in financial distress, gambling or fraud victimisation; most such patterns
-      are not terrorism related.
-    controls:
-    - CTL-037
-    - CTL-039
-  - ref: IND-TXN-025
-    legacy_id: TF-LONEACTOR-002
-    context: Customer liquidates property, vehicle or investments and withdraws cash or moves funds abroad
-      without an evident life event.
-    name_in_typology: Sale of assets and liquidation of savings followed by withdrawal
-    false_positive_context: Relocation, divorce, bereavement and business downturn are frequent legitimate
-      drivers.
-    controls:
-    - CTL-037
-    - CTL-022
-  - ref: IND-TYP-057
-    legacy_id: TF-LONEACTOR-003
-    context: Spending on items or services that match typologies shared by law enforcement or public-private
-      partnerships, such as particular combinations of retail goods, vehicle hire and reconnaissance-type
-      travel.
-    false_positive_context: Individual purchases are lawful; only the combination, timing and external
-      intel make it meaningful.
-    controls:
-    - CTL-052
-    - CTL-097
-  - ref: IND-CUS-003
-    legacy_id: TF-LONEACTOR-004
-    context: Customer is named in credible reporting or intelligence-led alerts for extremist advocacy,
-      associations or prior convictions linked to violence.
-    name_in_typology: Adverse media or open-source concern about extremist engagement
-    false_positive_context: Media can be wrong, outdated or about a namesake; association alone is not
-      proof of funding intent.
-    controls:
-    - CTL-032
-    - CTL-023
-    - CTL-102
-  - ref: IND-BEH-117
-    legacy_id: TF-LONEACTOR-005
-    context: Customer shifts from stable spending to minimal discretionary spend, repeated cash withdrawals,
-      closing of long-standing products or giving away assets.
-    false_positive_context: Religious observance, health events, job loss or emigration plans can look
-      identical.
-    controls:
-    - CTL-042
-    - CTL-172
-  - ref: IND-CPT-055
-    legacy_id: TF-LONEACTOR-006
-    context: Low-value payments with parties linked to previously reported subjects or to persons arrested
-      in connection with violent extremism.
-    name_in_typology: Small transfers to or from a person on a watch or investigative list
-    false_positive_context: Family, employment or community connections to a subject can be innocent.
-    controls:
-    - CTL-101
-    - CTL-031
-  - ref: IND-GEO-033
-    legacy_id: TF-LONEACTOR-007
-    context: Spending on flights, border-area hotels or overland transport near conflict zones inconsistent
-      with known occupation or history.
-    false_positive_context: Tourism, aid work, journalism and family visits explain most such spending.
-    controls:
-    - CTL-045
-    - CTL-011
-  - ref: IND-PRD-067
-    legacy_id: TF-LONEACTOR-008
-    context: Funds spread across several accounts, prepaid cards or wallets at the same or different providers,
-      each carrying small balances before consolidated cash-out.
-    false_positive_context: Students, migrants and unbanked users frequently use multiple small products.
-    controls:
-    - CTL-049
-    - CTL-072
+    - ref: IND-TXN-152
+      legacy_id: TF-LONEACTOR-001
+      context: "Customer takes several unsecured loans, credit cards or overdraft limits in a short window and withdraws or transfers the proceeds quickly, then ceases repayment."
+      false_positive_context: "Common in financial distress, gambling or fraud victimisation; most such patterns are not terrorism related."
+      controls:
+        - CTL-037
+        - CTL-039
+    - ref: IND-TXN-025
+      legacy_id: TF-LONEACTOR-002
+      context: "Customer liquidates property, vehicle or investments and withdraws cash or moves funds abroad without an evident life event."
+      name_in_typology: Sale of assets and liquidation of savings followed by withdrawal
+      false_positive_context: "Relocation, divorce, bereavement and business downturn are frequent legitimate drivers."
+      controls:
+        - CTL-037
+        - CTL-022
+    - ref: IND-TYP-057
+      legacy_id: TF-LONEACTOR-003
+      context: "Spending on items or services that match typologies shared by law enforcement or public-private partnerships, such as particular combinations of retail goods, vehicle hire and reconnaissance-type travel."
+      false_positive_context: "Individual purchases are lawful; only the combination, timing and external intel make it meaningful."
+      controls:
+        - CTL-052
+        - CTL-097
+    - ref: IND-CUS-003
+      legacy_id: TF-LONEACTOR-004
+      context: "Customer is named in credible reporting or intelligence-led alerts for extremist advocacy, associations or prior convictions linked to violence."
+      name_in_typology: Adverse media or open-source concern about extremist engagement
+      false_positive_context: "Media can be wrong, outdated or about a namesake; association alone is not proof of funding intent."
+      controls:
+        - CTL-032
+        - CTL-023
+        - CTL-102
+    - ref: IND-BEH-117
+      legacy_id: TF-LONEACTOR-005
+      context: "Customer shifts from stable spending to minimal discretionary spend, repeated cash withdrawals, closing of long-standing products or giving away assets."
+      false_positive_context: "Religious observance, health events, job loss or emigration plans can look identical."
+      controls:
+        - CTL-042
+        - CTL-172
+    - ref: IND-CPT-055
+      legacy_id: TF-LONEACTOR-006
+      context: Low-value payments with parties linked to previously reported subjects or to persons arrested in connection with violent extremism.
+      name_in_typology: Small transfers to or from a person on a watch or investigative list
+      false_positive_context: "Family, employment or community connections to a subject can be innocent."
+      controls:
+        - CTL-101
+        - CTL-031
+    - ref: IND-GEO-033
+      legacy_id: TF-LONEACTOR-007
+      context: "Spending on flights, border-area hotels or overland transport near conflict zones inconsistent with known occupation or history."
+      false_positive_context: "Tourism, aid work, journalism and family visits explain most such spending."
+      controls:
+        - CTL-045
+        - CTL-011
+    - ref: IND-PRD-067
+      legacy_id: TF-LONEACTOR-008
+      context: "Funds spread across several accounts, prepaid cards or wallets at the same or different providers, each carrying small balances before consolidated cash-out."
+      false_positive_context: "Students, migrants and unbanked users frequently use multiple small products."
+      controls:
+        - CTL-049
+        - CTL-072
+    - ref: IND-TXN-273
+      context: Public information or blockchain analysis tools indicate a customer has transacted with websites or wallet addresses considered to be high risk for terrorism activities or proliferation financing.
+      controls:
+        - CTL-037
+        - CTL-039
+      references:
+        - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 16 – Financial Indicators [unverified]"
+    - ref: IND-TXN-418
+      context: "Unusual account activity: any other unusual account activity from a customer that may indicate money laundering or terrorism financing, such as transactional activity inconsistent with the customer’s profile or typical patterns of behaviour."
+      controls:
+        - CTL-037
+        - CTL-039
+      references:
+        - "AUSTRAC, Suspicious Matter Reporting – Reference Guide (December 2025) (2025-12) <https://www.austrac.gov.au/sites/default/files/2025-12/AUSTRAC%20Suspicious%20Matter%20Reporting%20-%20Reference%20Guide%20December%202025.pdf>, p. 7 – (Red Flags) [unverified]"
+    - ref: IND-GEO-072
+      context: "connections to corruption, organised crime or terrorism risk."
+      controls:
+        - CTL-045
+        - CTL-011
+      references:
+        - "AUSTRAC, Real Estate Industry Education – Module 2 Quick Reference Guide: ML/TF Risks and Indicators (2026-07) <https://www.austrac.gov.au/sites/default/files/2026-07/REI%20Education%20-%20Module%202%20Quick%20Reference%20Guide%20MLTF%20Risks%20and%20Indicators.pdf>, p. 6 – Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-018
+      context: makes international funds transfers to multiple beneficiaries in the same higher-risk jurisdiction for terrorism financing
+      controls:
+        - CTL-029
+        - CTL-149
+        - CTL-023
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > Open-source information [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for dealers in precious stones, metals and other products (2026-10) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-dealers-precious-stones-metals-and-other-products>, Section: Foreign jurisdiction risk > Foreign jurisdiction suspicious indicators [unverified]"
+        - "AUSTRAC, Independent remittance dealers in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_IndependentRemittanceDealersInAustralia_Web.pdf>, p. 26 – Common indicators of terrorism financing [unverified]"
+        - "AUSTRAC, Remittance network providers and their affiliates in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_RemittanceNetworkProvidersAndAffiliatesInAustralia_Web.pdf>, p. 23 – Common indicators of terrorism financing [unverified]"
+        - "AUSTRAC, Indicators of suspicious activity for the casino sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-casino-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-TXN-488
+      context: "is identified as a proscribed entity suspected of terrorism or terrorism-financing using a third-party’s account to conduct transfers, deposits or withdrawals"
+      controls:
+        - CTL-037
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-TXN-489
+      context: identifies a party to a transaction to have links to known terrorist organisations or terrorism activities
+      controls:
+        - CTL-037
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Terrorism, national security and international crime > Open-source information [unverified]"
+    - ref: IND-GEO-077
+      context: screen customers against the Department of Foreign Affairs and Trade (DFAT) consolidated list for known terrorists and sanctioned entities
+      controls:
+        - CTL-045
+        - CTL-011
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the banking sector (2026-12) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-banking-sector>, Section: Proliferation financing indicators > Actions and controls [unverified]"
+    - ref: IND-TXN-510
+      context: makes transactions that appear to have links to known terrorist entities or terrorism activities
+      controls:
+        - CTL-037
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the financial planners sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-financial-planners-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-TXN-520
+      context: "shows up on watch list for terrorism or terrorism financing, or the funds for a transaction appears to, or is reasonably suspected to, have a connection with terrorism financing"
+      controls:
+        - CTL-037
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the life insurance sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-life-insurance-sector>, Section: Money laundering > Money laundering indicators [unverified]"
+    - ref: IND-TYP-177
+      context: has links to terrorist groups or terrorism activities
+      controls:
+        - CTL-052
+        - CTL-097
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-CUS-292
+      context: "conduct searches for open-source information on customers, their associates or organisations to determine any associations or affiliations to terrorism. This may include reviewing social media accounts held by the customer"
+      controls:
+        - CTL-032
+        - CTL-023
+        - CTL-102
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-GEO-084
+      context: "be aware of entities, regions and countries known to be at high-risk of terrorism activities."
+      controls:
+        - CTL-045
+        - CTL-011
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for non-bank lenders and financiers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-non-bank-lenders-and-financiers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-CUS-309
+      context: "Open-source information indicates customer is linked to a known terrorist organisation, or terrorist activities"
+      controls:
+        - CTL-032
+        - CTL-023
+        - CTL-102
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the online betting agencies sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-online-betting-agencies-sector>, Section: Terrorism financing [unverified]"
+    - ref: IND-CUS-317
+      context: "indicates customer is a member of, or linked to, a known terrorist organisation or terrorism activities"
+      controls:
+        - CTL-032
+        - CTL-023
+        - CTL-102
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the pubs and clubs sector (2026-09) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-pubs-and-clubs-sector>, Section: Terrorism financing > Terrorism financing indicators [unverified]"
+    - ref: IND-TXN-615
+      context: "makes transactions in the name of an entity, foundation or association which may be linked to or suspected of being involved with a terrorist organisation"
+      controls:
+        - CTL-037
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-GEO-090
+      context: sends or receives funds to or from countries known to be high risk for terrorism financing
+      controls:
+        - CTL-045
+        - CTL-011
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-TXN-617
+      context: or parties to the customer’s transaction may have links to known terrorist entities or terrorist activities
+      controls:
+        - CTL-037
+        - CTL-039
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for the remittance service providers sector (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-remittance-service-providers-sector>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-PRD-173
+      context: "has transacted with websites or wallet addresses considered to be higher risk for terrorism financing, as indicated by blockchain analysis"
+      controls:
+        - CTL-049
+        - CTL-072
+      references:
+        - "AUSTRAC, Indicators of suspicious activity for virtual asset service providers (2026-03) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/indicators-suspicious-activity-virtual-asset-service-providers>, Section: Terrorism, national security and international crime > Terrorism financing indicators [unverified]"
+    - ref: IND-CUS-383
+      context: "terrorist acts or terrorism financing, including providing money or support for terrorist activities"
+      controls:
+        - CTL-032
+        - CTL-023
+        - CTL-102
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Kinds of clients > Indicators of suspicious clients [unverified]"
+    - ref: IND-CUS-384
+      context: to fund terrorist activity or proliferation of weapons of mass destruction
+      controls:
+        - CTL-016
+        - CTL-117
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-GEO-102
+      context: "financing or supporting terrorist acts, or associated with a terrorist organisation"
+      controls:
+        - CTL-045
+        - CTL-011
+      references:
+        - "AUSTRAC, Risk insights and indicators of suspicious activity for accountants (2026-07) <https://www.austrac.gov.au/industry-and-business/education-and-resources/publications-and-resources/risk-insights-and-indicators-suspicious-activity-accountants>, Section: Foreign jurisdiction risk [unverified]"
+    - ref: IND-TXN-714
+      context: a customer conducting international funds transfers to multiple beneficiaries located in the same jurisdiction that is deemed higher risk for terrorism financing
+      controls:
+        - CTL-037
+        - CTL-039
+      references:
+        - "AUSTRAC, Major banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Major%20Banks%20ML_TF_Risk%20Assessment%202021.pdf>, p. 29 – Common indicators of terrorism financing [unverified]"
+    - ref: IND-TXN-715
+      context: unusual or unusually large cash withdrawals after a financial institution refused to conduct an international transfer to a jurisdiction deemed higher risk for terrorism financing
+      controls:
+        - CTL-037
+        - CTL-039
+      references:
+        - "AUSTRAC, Major banks in Australia ML/TF risk assessment 2021 (2021-09) <https://www.austrac.gov.au/sites/default/files/2021-09/Major%20Banks%20ML_TF_Risk%20Assessment%202021.pdf>, p. 29 – Common indicators of terrorism financing [unverified]"
+    - ref: IND-TXN-734
+      context: "multiple customers remitting funds to the same beneficiary, especially in jurisdictions deemed higher-risk for terrorism financing"
+      controls:
+        - CTL-037
+        - CTL-039
+      references:
+        - "AUSTRAC, Independent remittance dealers in Australia ML/TF risk assessment 2022 (2022-09) <https://www.austrac.gov.au/sites/default/files/2022-09/AUSTRAC_RA_IndependentRemittanceDealersInAustralia_Web.pdf>, p. 26 – Common indicators of terrorism financing [unverified]"

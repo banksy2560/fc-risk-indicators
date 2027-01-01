@@ -19,13 +19,13 @@ typology:
     - correspondent_account
     basis: ai_inferred
     rationale: Commission/consultancy payments to agents or shells for foreign official benefit via international
-      wires.
+      transfers.
     consumer:
       relevant: false
       products: []
       channels: []
       basis: ai_inferred
-      rationale: Commission payments to agents for foreign officials via international wires; corporate
+      rationale: Commission payments to agents for foreign officials via international transfers; corporate
         and correspondent flows.
   sectors:
   - banking

@@ -26,7 +26,7 @@ SRC = os.path.join(ROOT, 'tools', 'site_src')
 BASE_URL = 'https://fc-risk-indicators.vercel.app'  # canonical, og:url and og:image
 
 DOMAINS = [
-    ('money_laundering', 'Money laundering'), ('terrorist_financing', 'Terrorist financing'),
+    ('money_laundering', 'Money laundering'), ('terrorist_financing', 'Terrorism financing'),
     ('proliferation_financing', 'Proliferation financing'), ('sanctions', 'Sanctions evasion'),
     ('fraud', 'Fraud'), ('bribery_corruption', 'Bribery and corruption'), ('tax_evasion', 'Tax evasion'),
     ('human_trafficking_modern_slavery', 'Human trafficking and modern slavery'),
@@ -36,8 +36,8 @@ DOMAINS = [
 DIMS = [('channels', 'ch', 'Channels'), ('payment_rails', 'rl', 'Payment rails'),
         ('customer_segments', 'sg', 'Customer segments'), ('products', 'pr', 'Products')]
 OVERRIDE = {
-    'atm': 'ATM', 'api_open_banking': 'API / open banking', 'wire_swift': 'Wire transfer (SWIFT)',
-    'crypto_onramp_offramp': 'Crypto on/off-ramp', 'informal_value_transfer': 'Informal value transfer (hawala)',
+    'atm': 'ATM', 'api_open_banking': 'API / open banking', 'wire_swift': 'International funds transfer (SWIFT)',
+    'crypto_onramp_offramp': 'Virtual asset on/off-ramp', 'informal_value_transfer': 'Informal value transfer (hawala)',
     'direct_debit_batch': 'Direct debit and batch', 'payroll_expense': 'Payroll, petty cash and expenses',
     'insurance_premium_claim': 'Insurance premium or claim', 'securities_settlement': 'Securities settlement',
     'cross_border_remittance': 'Cross-border remittance', 'stored_value_wallet': 'Stored-value wallet',
@@ -45,18 +45,19 @@ OVERRIDE = {
     'face_to_face_professional': 'Face-to-face professional', 'digital_onboarding': 'Digital (remote) onboarding',
     'online_platform': 'Online platform', 'remote_contact': 'Remote contact (email, phone, SMS)',
     'broker_intermediary': 'Broker or intermediary', 'merchant_acquiring': 'Merchant acquiring', 'call_centre': 'Call centre',
-    'sme': 'SME', 'pep_related': 'PEP-related', 'msb_remitter': 'MSB / remitter', 'fintech_psp': 'Fintech / payment service provider',
-    'regulated_nonbank_dnfbp': 'Regulated non-bank / DNFBP', 'designated_person': 'Designated or sanctioned person',
+    'sme': 'SME', 'pep_related': 'PEP-related', 'msb_remitter': 'Remittance service provider', 'fintech_psp': 'Fintech / payment service provider',
+    'regulated_nonbank_dnfbp': 'Regulated non-bank business', 'designated_person': 'Designated or sanctioned person',
     'vulnerable_elderly': 'Vulnerable or elderly', 'student_youth': 'Student or youth', 'new_to_bank': 'New to bank',
     'cash_intensive_business': 'Cash-intensive business', 'non_resident': 'Non-resident', 'employee_internal': 'Employee or internal',
     'professional_intermediary': 'Professional intermediary', 'private_wealth': 'Private wealth', 'public_sector': 'Public sector',
-    'loan_mortgage': 'Loan or mortgage', 'investment_securities': 'Investments and securities', 'insurance_pension': 'Insurance and pensions',
+    'loan_mortgage': 'Loan or mortgage', 'investment_securities': 'Investments and securities', 'insurance_pension': 'Insurance, superannuation and pensions',
     'prepaid_stored_value': 'Prepaid and stored value', 'safe_deposit_custody': 'Safe deposit and custody',
-    'correspondent_account': 'Correspondent account', 'crypto_custody': 'Crypto custody', 'onchain_defi': 'On-chain and DeFi',
+    'correspondent_account': 'Correspondent account', 'crypto_custody': 'Virtual asset custody', 'onchain_defi': 'On-chain and DeFi',
     'real_assets': 'Real assets (property, art, vessels, commodities)', 'company_formation_services': 'Company formation services',
     'transaction_account': 'Transaction account', 'savings_deposit': 'Savings and deposits', 'credit_card': 'Credit card',
     'trade_finance': 'Trade finance', 'merchant_services': 'Merchant services', 'card': 'Card', 'cash': 'Cash', 'cheque': 'Cheque',
     'bnpl_cash_like': 'BNPL and cash-like credit',
+    'kyc_review': 'Customer due diligence review', 'crypto': 'Virtual assets', 'mvts': 'Remittance', 'dnfbp': 'Other regulated non-banks',
 }
 
 

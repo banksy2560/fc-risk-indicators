@@ -47,7 +47,7 @@ typology:
   - ref: IND-GEO-018
     legacy_id: ML-CORRBANK-002
     context: Respondent operates where regulation or supervision is weak.
-    name_in_typology: Respondent based in high-risk jurisdiction with weak AML supervision
+    name_in_typology: Respondent based in high-risk jurisdiction with weak AML/CTF supervision
     severity_in_typology: high
     false_positive_context: Large regional banks in higher-risk countries serve real trade.
     controls:
@@ -61,7 +61,7 @@ typology:
     - CTL-106
   - ref: IND-DOC-015
     legacy_id: ML-CORRBANK-004
-    context: Messages lack originator or beneficiary data or use unclear references.
+    context: Messages lack payer or payee data or use unclear references.
     name_in_typology: Missing or poor-quality payment message information
     false_positive_context: Legacy systems and truncation.
     controls:

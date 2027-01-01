@@ -20,7 +20,7 @@ typology:
     - crypto_custody
     - transaction_account
     basis: ai_inferred
-    rationale: Darknet vendors and buyers fund and cash out through crypto platforms and P2P sellers,
+    rationale: Darknet vendors and buyers fund and cash out through virtual asset platforms and P2P sellers,
       with Tor/burner-based onboarding and gift-card/prepaid cash-out.
     consumer:
       relevant: true
@@ -72,7 +72,7 @@ typology:
     context: Account receives numerous small transfers from unconnected wallets then consolidates and
       sends onward in large amounts.
     name_in_typology: Vendor-style inflows from many unrelated senders
-    false_positive_context: Merchants, creators and fundraisers accepting crypto.
+    false_positive_context: Merchants, creators and fundraisers accepting virtual assets.
     controls:
     - CTL-145
     - CTL-048
@@ -124,7 +124,7 @@ typology:
   - ref: IND-PRD-022
     legacy_id: CY-DARKNET-009
     context: Fiat-conversion occurs through informal P2P sellers paid by cash deposit or gift cards soon
-      after receiving crypto.
+      after receiving virtual assets.
     false_positive_context: Legitimate P2P use in underbanked regions.
     controls:
     - CTL-037

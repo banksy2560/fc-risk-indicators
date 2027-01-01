@@ -38,7 +38,7 @@ typology:
     legacy_id: SANC-STRIPPING-001
     context: Payments carry placeholders such as 'customer' or incomplete addresses for parties in higher-risk
       jurisdictions.
-    name_in_typology: Originator or beneficiary fields missing, generic or truncated
+    name_in_typology: Payer or payee fields missing, generic or truncated
     false_positive_context: Legacy systems truncate data.
     controls:
     - CTL-110
@@ -74,7 +74,7 @@ typology:
     - CTL-106
   - ref: IND-DOC-065
     legacy_id: SANC-STRIPPING-006
-    context: Payment shows one remitter while documents show another.
+    context: Payment shows one payer while documents show another.
     false_positive_context: Third-party payers exist.
     controls:
     - CTL-123

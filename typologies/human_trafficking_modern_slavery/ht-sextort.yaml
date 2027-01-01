@@ -81,7 +81,7 @@ typology:
     - CTL-068
   - ref: IND-TXN-055
     context: A minor or young customer buys virtual assets on a peer-to-peer platform and sends them to
-      an unhosted wallet with illicit-finance exposure, or to a wallet they have not used before, with
+      a self-hosted wallet with illicit-finance exposure, or to a wallet they have not used before, with
       no apparent lawful purpose.
     false_positive_context: First-time investors sending to their own wallet.
     controls:
@@ -136,7 +136,7 @@ typology:
     - 'FATF, Detecting, Disrupting and Investigating Online Child Sexual Exploitation (2025) <https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Online%20Child%20Sexual%20Exploitation%20Report.pdf>
       [agent-retrieved 2026-12-24]'
   - ref: IND-TXN-192
-    context: FATF lists diminishment of funds in the remitter's accounts within hours, usually less than
+    context: FATF lists diminishment of funds in the sender's accounts within hours, usually less than
       24 hours, and multiple transactions that then stop entirely.
     false_positive_context: Young customers can empty an account for ordinary reasons.
     controls:

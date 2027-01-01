@@ -1,6 +1,6 @@
 controls:
 - id: CTL-023
-  name: Risk-based enhanced due diligence
+  name: Risk-based enhanced customer due diligence
   family: enhanced_due_diligence
   type: preventive
   implementation: process
@@ -18,13 +18,13 @@ controls:
   - Enhanced monitoring
   - Enhanced due diligence and activity review
 - id: CTL-024
-  name: Sector-tailored enhanced due diligence
+  name: Sector-tailored enhanced customer due diligence
   family: enhanced_due_diligence
   type: preventive
   implementation: process
   effectiveness: medium
   description: Applies targeted enhanced checks to customer types or sectors known to be vulnerable to
-    misuse, such as cash-intensive trades, money service businesses, high-value dealers, professional
+    misuse, such as cash-intensive trades, remittance service providers, high-value dealers, professional
     services, charities or waste handlers. Questions and evidence are tailored to how the sector normally
     operates.
   also_known_as:
@@ -37,14 +37,12 @@ controls:
   - MSB customer risk controls
   - Professional sector EDD
 - id: CTL-025
-  name: Senior management approval and risk acceptance
+  name: Senior manager approval and risk acceptance
   family: enhanced_due_diligence
   type: governance
   implementation: policy
   effectiveness: medium
-  description: Requires named senior management or a committee to approve onboarding, continuation or
-    waivers for higher-risk relationships, with documented mitigations and periodic re-approval. It adds
-    accountability and an independent challenge to risk acceptance.
+  description: Requires a named senior manager or a committee to approve onboarding, continuation or waivers for higher-risk relationships, with documented mitigations and periodic re-approval. It adds accountability and an independent challenge to risk acceptance.
   also_known_as:
   - Senior management PEP approval
   - Risk acceptance committee review

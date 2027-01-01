@@ -61,7 +61,7 @@ typology:
         - CTL-023
     - ref: IND-BEH-002
       legacy_id: XC-CUSTOMER-005
-      context: "Customer delays, refuses or gives evasive answers to KYC or refresh requests, or withdraws when questioned."
+      context: "Customer delays, refuses or gives evasive answers to customer due diligence requests, or withdraws when questioned."
       name_in_typology: Unwillingness or inability to provide information
       false_positive_context: "Customers may be privacy-conscious, unfamiliar with requirements or have genuinely lost documents."
       controls:
@@ -100,7 +100,7 @@ typology:
         - CTL-042
     - ref: IND-CUS-018
       legacy_id: XC-CUSTOMER-010
-      context: "Customer operates in a sector with elevated misuse risk, such as precious metals, gambling, crypto, arms, or money transfer."
+      context: "Customer operates in a sector with elevated misuse risk, such as precious metals, gambling, virtual assets, arms, or money transfer."
       false_positive_context: Most firms in these sectors are regulated and compliant.
       controls:
         - CTL-015

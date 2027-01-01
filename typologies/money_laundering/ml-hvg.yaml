@@ -19,7 +19,7 @@ typology:
       - real_assets
       - transaction_account
     basis: ai_inferred
-    rationale: "Dealers in art, jewellery, metals and luxury vehicles (DNFBPs) receive cash or wires from wealthy buyers; the goods are real assets held outside the bank."
+    rationale: "Dealers in art, jewellery, metals and luxury vehicles receive cash or transfers from wealthy buyers; the goods are real assets held outside the bank."
     consumer:
       relevant: true
       products:

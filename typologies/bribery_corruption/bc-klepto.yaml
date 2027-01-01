@@ -25,7 +25,7 @@ typology:
     - home_loan_fixed
     - home_loan_variable
     basis: ai_inferred
-    rationale: PEP-network proceeds via offshore structures, private banking, cross-border wires and property
+    rationale: PEP-network proceeds via offshore structures, private banking, cross-border transfers and property
       purchases.
     consumer:
       relevant: true

@@ -1,8 +1,8 @@
 typology:
   id: CY-UNHOSTED
-  name: Unhosted Wallets and Peer-to-Peer Exchange Abuse
+  name: Self-Hosted Wallets and Peer-to-Peer Exchange Abuse
   domain: cyber_enabled
-  description: "Value moves between self-custodied wallets and informal P2P sellers outside regulated intermediaries, limiting identity information and supervision. Offenders use these channels to receive, hold and exchange illicit funds. Regulated platforms see the risk at the edges: transfers to or from unhosted wallets and P2P advertisers."
+  description: "Value moves between self-custodied wallets and informal P2P sellers outside regulated intermediaries, limiting identity information and supervision. Offenders use these channels to receive, hold and exchange illicit funds. Regulated platforms see the risk at the edges: transfers to or from self-hosted wallets and P2P advertisers."
   exposure:
     channels:
       - online_banking
@@ -15,7 +15,7 @@ typology:
     products:
       - crypto_custody
     basis: ai_inferred
-    rationale: Transfers to unhosted wallets and P2P exchange at fiat on/off-ramps.
+    rationale: Transfers to self-hosted wallets and P2P exchange at fiat on/off-ramps.
     consumer:
       relevant: true
       products:
@@ -24,7 +24,7 @@ typology:
         - mobile_app
         - online_banking
       basis: ai_inferred
-      rationale: "Customers send fiat to exchanges and P2P sellers for unhosted wallets, often scam-driven; seen through everyday account payments."
+      rationale: "Customers send fiat to exchanges and P2P sellers for self-hosted wallets, often scam-driven; seen through everyday account payments."
   stage:
     - placement
     - layering
@@ -68,7 +68,7 @@ typology:
         - "AUSTRAC / Fintel Alliance, Preventing the criminal abuse of digital currencies (2022-04) <https://www.austrac.gov.au/sites/default/files/2022-04/AUSTRAC_FCG_PreventingCriminalAbuseOfDigitalCurrencies_FINAL.pdf>, p. 15 – Financial Indicators [unverified]"
     - ref: IND-CUS-024
       legacy_id: CY-UNHOSTED-004
-      context: "Seller trades large volume with numerous buyers across payment methods and accounts, resembling unlicensed money transmission."
+      context: "Seller trades large volume with numerous buyers across payment methods and accounts, resembling an unregistered virtual asset or remittance service."
       false_positive_context: Registered small traders.
       controls:
         - CTL-037
@@ -85,7 +85,7 @@ typology:
     - ref: IND-TXN-030
       legacy_id: CY-UNHOSTED-006
       context: "Fiat deposits are converted and sent to external wallets within minutes, leaving no balance."
-      name_in_typology: Rapid cash-in then withdrawal to unhosted wallet
+      name_in_typology: Rapid cash-in then withdrawal to self-hosted wallet
       false_positive_context: Customers who dislike custodial risk.
       controls:
         - CTL-037

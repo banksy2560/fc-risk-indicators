@@ -222,7 +222,7 @@ indicators:
   confidence: unassessed
 - id: IND-GEO-015
   name: Funds sent offshore soon after collection
-  description: Aggregated funds are wired or sent through remittance to foreign jurisdictions.
+  description: Aggregated funds are transferred or sent through remittance to foreign jurisdictions.
   category: geographic
   severity: high
   detection_type:
@@ -266,8 +266,8 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-GEO-018
-  name: Counterparty or flows in higher-risk jurisdictions with weak AML controls
-  description: "Funds, counterparties or institutions are located in jurisdictions with weak AML supervision, sanctions exposure or limited VASP regulation."
+  name: Counterparty or flows in higher-risk jurisdictions with weak AML/CTF controls
+  description: "Funds, counterparties or institutions are located in jurisdictions with weak AML/CTF supervision, sanctions exposure or limited VASP regulation."
   category: geographic
   severity: medium
   detection_type:
@@ -1468,7 +1468,7 @@ indicators:
   confidence: unassessed
 - id: IND-GEO-034
   name: Customer location inconsistent with declared residence
-  description: IP or device signals suggest access from conflict-adjacent regions while KYC indicates
+  description: IP or device signals suggest access from conflict-adjacent regions while KYC information indicates
     elsewhere.
   category: geographic
   severity: medium
@@ -1501,7 +1501,7 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-GEO-036
-  name: Nexus to FATF black-listed jurisdiction
+  name: Nexus to FATF high-risk jurisdiction subject to a call for action (black list)
   description: Customer, owner or counterparty is connected to a jurisdiction subject to a FATF call for
     action.
   category: geographic
@@ -1518,7 +1518,7 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-GEO-037
-  name: Nexus to FATF grey-listed jurisdiction
+  name: Nexus to jurisdiction under FATF increased monitoring (grey list)
   description: Connection to a jurisdiction under increased monitoring for strategic deficiencies.
   category: geographic
   severity: medium
@@ -1655,7 +1655,7 @@ indicators:
 - id: IND-GEO-045
   name: Exchange provider obscures its location or structure while appearing to operate in a scam-centre
     region
-  description: A payment service provider offering digital asset exchange appears to operate from a jurisdiction
+  description: A payment service provider offering virtual asset exchange appears to operate from a jurisdiction
     associated with scam centres and takes steps to hide where it is based or who owns it.
   category: geographic
   severity: medium

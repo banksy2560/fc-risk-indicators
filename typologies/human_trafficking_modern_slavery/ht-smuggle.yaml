@@ -1,6 +1,6 @@
 typology:
   id: HT-SMUGGLE
-  name: Migrant Smuggling
+  name: People Smuggling
   domain: human_trafficking_modern_slavery
   description: Facilitation of illegal border crossings for payment, typically organised by networks which
     collect fees from migrants or their families, often through informal value transfer, and spend on
@@ -106,7 +106,7 @@ typology:
     - CTL-022
   - ref: IND-PRD-027
     legacy_id: HT-SMUGGLE-008
-    context: Informal operators promote crossing services and collect fees through payment apps or crypto.
+    context: Informal operators promote crossing services and collect fees through payment apps or virtual assets.
     name_in_typology: Social-media-advertised travel services using payment apps
     severity_in_typology: medium
     false_positive_context: Genuine travel agents use social platforms.

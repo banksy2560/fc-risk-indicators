@@ -106,7 +106,7 @@ typology:
     - CTL-037
   - ref: IND-TXN-032
     legacy_id: CY-PREPAID-008
-    context: Funds hop across stored-value accounts to peer wallets, then to cash or crypto.
+    context: Funds hop across stored-value accounts to peer wallets, then to cash or virtual assets.
     name_in_typology: Rapid transfers of stored value between wallets then cash-out
     false_positive_context: Peer payments.
     controls:

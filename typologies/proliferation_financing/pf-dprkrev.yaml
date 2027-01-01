@@ -112,7 +112,7 @@ typology:
     controls:
     - CTL-002
   - ref: IND-BEH-131
-    context: State-linked cyber actors lure blockchain or crypto DevOps staff into fraudulent hiring code reviews requiring cloning and running a malware-laced Git repository to steal credentials and exfiltrate company virtual assets.
+    context: State-linked cyber actors lure blockchain or cryptocurrency DevOps staff into fraudulent hiring code reviews requiring cloning and running a malware-laced Git repository to steal credentials and exfiltrate company virtual assets.
     false_positive_context: Legitimate engineering interviews use coding tests, but not unsolicited execution of unverified repositories on corporate devices.
     controls:
     - CTL-180

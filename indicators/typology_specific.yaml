@@ -104,7 +104,7 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-TYP-006
-  name: Payments for postage, packaging or related services alongside crypto activity
+  name: Payments for postage, packaging or related services alongside virtual asset activity
   description: Card and bank transactions to shipping supplies and anonymous mailbox services coincide
     with virtual asset sales or purchases.
   category: typology_specific
@@ -186,7 +186,7 @@ indicators:
   confidence: unassessed
 - id: IND-TYP-011
   name: Buyers directed off-platform to pay
-  description: Messaging encourages payment via transfer or crypto outside platform protections.
+  description: Messaging encourages payment via transfer or virtual assets outside platform protections.
   category: typology_specific
   severity: medium
   detection_type:
@@ -332,7 +332,7 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-TYP-020
-  name: Unhosted wallet with high-risk counterparties in history
+  name: Self-hosted wallet with high-risk counterparties in history
   description: Self-hosted address has prior exposure to illicit services, scams or sanctioned addresses.
   category: typology_specific
   severity: high
@@ -607,7 +607,7 @@ indicators:
   confidence: unassessed
 - id: IND-TYP-038
   name: Complex use of multiple services for single flow
-  description: One flow touches cash, remitters, trade invoices, crypto and corporate accounts in a short
+  description: One flow touches cash, remitters, trade invoices, virtual assets and corporate accounts in a short
     time.
   category: typology_specific
   severity: medium
@@ -680,7 +680,7 @@ indicators:
   confidence: unassessed
 - id: IND-TYP-041
   name: Bulk company formation for undisclosed clients
-  description: TCSP forms large numbers of entities with little client information.
+  description: A trust and company service provider forms large numbers of entities with little client information.
   category: typology_specific
   severity: high
   detection_type:
@@ -1284,7 +1284,7 @@ indicators:
   added_in: 2026-12-07-ingest
 - id: IND-TYP-071
   name: 'Fuel sale payments come from a foreign buyer without the permit needed to import fuel'
-  description: 'An oil, gas or fuel trading customer receives wire payments for fuel exports directly from a foreign company that does not hold the import permit the destination country requires, or from a domestic distributor that is not allowed to import.'
+  description: 'An oil, gas or fuel trading customer receives bank transfers for fuel exports directly from a foreign company that does not hold the import permit the destination country requires, or from a domestic distributor that is not allowed to import.'
   category: typology_specific
   severity: high
   detection_type:
@@ -1321,7 +1321,7 @@ indicators:
   added_in: 2026-12-14-ingest
 - id: IND-TYP-072
   name: 'Money laundering-as-a-service (MLaaS) infrastructure reused to facilitate sanctions circumvention'
-  description: 'A specialised money laundering network combining licit and illicit corporate structures, professional enablers, informal value transfer systems and crypto rails is observed servicing both predicate-crime laundering and sanctions circumvention flows through shared company-formation, transaction-execution and asset-management infrastructure.'
+  description: 'A specialised money laundering network combining licit and illicit corporate structures, professional enablers, informal value transfer systems and virtual asset rails is observed servicing both predicate-crime laundering and sanctions circumvention flows through shared company-formation, transaction-execution and asset-management infrastructure.'
   category: typology_specific
   severity: high
   detection_type:
@@ -1382,7 +1382,7 @@ indicators:
   - blockchain_analytics
   - customer_complaints
   - threat_intel
-  false_positive_notes: 'Legitimate OTC desks and regulated escrow services exist for digital asset sales; check platform registration, independent reviews, and whether upfront release fees are demanded.'
+  false_positive_notes: 'Legitimate OTC desks and regulated escrow services exist for virtual asset sales; check platform registration, independent reviews, and whether upfront release fees are demanded.'
   status: draft
   provenance: ai_drafted
   evidence_basis: case_study

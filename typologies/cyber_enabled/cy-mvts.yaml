@@ -1,6 +1,6 @@
 typology:
   id: CY-MVTS
-  name: Mobile Money and Remittance (MVTS) Abuse
+  name: Mobile Money and Remittance Service Abuse
   domain: cyber_enabled
   description: "Money or value transfer services and mobile money wallets move funds quickly across borders, often to cash-based endpoints. Offenders use them to send scam proceeds, structure payments through many senders and receivers, and operate unlicensed or complicit agents. Cyber-enabled aspects include compromised wallets, SIM swaps and automated account farms."
   exposure:
@@ -121,7 +121,7 @@ typology:
     - ref: IND-DOC-015
       legacy_id: CY-MVTS-009
       context: "Payment messages incomplete, inconsistent or use placeholder data."
-      name_in_typology: Missing or inconsistent originator and beneficiary information
+      name_in_typology: Missing or inconsistent payer and payee information
       severity_in_typology: medium
       false_positive_context: Poor data from correspondent partners.
       controls:

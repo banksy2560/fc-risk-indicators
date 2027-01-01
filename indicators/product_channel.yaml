@@ -221,8 +221,8 @@ indicators:
     checker: null
     decided: null
 - id: IND-PRD-004
-  name: Reliance on third-party CDD
-  description: Institution relies on another entity's due diligence without testing it.
+  name: Reliance on customer identification by a third party
+  description: Institution relies on another entity's customer due diligence without testing it.
   category: product_channel
   severity: high
   detection_type:
@@ -565,7 +565,7 @@ indicators:
 - id: IND-PRD-022
   name: Rapid withdrawal to personal cash via peer-to-peer sellers
   description: Fiat-conversion occurs through informal P2P sellers paid by cash deposit or gift cards
-    soon after receiving crypto.
+    soon after receiving virtual assets.
   category: product_channel
   severity: medium
   detection_type:
@@ -593,7 +593,7 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-PRD-024
-  name: Marketplace or game operator lacks AML controls
+  name: Marketplace or game operator lacks AML/CTF controls
   description: Operator permits unlimited withdrawal and trade, ignores abuse reports and does not verify
     high-value users.
   category: product_channel
@@ -639,9 +639,9 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-PRD-027
-  name: Illicit sales or services advertised on social media or marketplaces with app or crypto payments
+  name: Illicit sales or services advertised on social media or marketplaces with app or virtual asset payments
   description: Informal sellers or operators advertise online and collect payment through payment apps,
-    crypto or unlabelled payments.
+    virtual assets or unlabelled payments.
   category: product_channel
   severity: high
   detection_type:
@@ -925,8 +925,8 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-PRD-046
-  name: Frequent use of money service businesses, exchange houses or cash couriers alongside bank flows
-  description: Account activity regularly blends MSB, exchange house or cash courier movements with bank
+  name: Frequent use of remittance service providers, exchange houses or cash couriers alongside bank flows
+  description: Account activity regularly blends remittance, exchange house or cash courier movements with bank
     transfers.
   category: product_channel
   severity: medium
@@ -1259,8 +1259,8 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-PRD-058
-  name: Use of crypto and prepaid cards for gambling top-ups
-  description: Layering via crypto into betting accounts.
+  name: Use of virtual assets and prepaid cards for gambling top-ups
+  description: Layering via virtual assets into betting accounts.
   category: product_channel
   severity: medium
   detection_type:
@@ -1268,7 +1268,7 @@ indicators:
   - external_intel
   data_sources:
   - blockchain_analytics
-  false_positive_notes: Crypto betting is legal in places.
+  false_positive_notes: Betting with virtual assets is legal in places.
   status: draft
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
@@ -1322,7 +1322,7 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-PRD-062
-  name: Cash transferred to offshore through MVTS or cash couriers
+  name: Cash transferred to offshore through remittance service providers or cash couriers
   description: Cash takings leave the country via money transfer, hawala-style networks or couriers.
   category: product_channel
   severity: high
@@ -1339,7 +1339,7 @@ indicators:
   confidence: unassessed
 - id: IND-PRD-063
   name: Donations routed to cryptocurrency addresses or messaging-app collection points
-  description: Appeal asks for crypto transfers or direct contact on encrypted channels instead of regulated
+  description: Appeal asks for virtual asset transfers or direct contact on encrypted channels instead of regulated
     payment methods.
   category: product_channel
   severity: medium
@@ -1349,7 +1349,7 @@ indicators:
   data_sources:
   - blockchain_analytics
   - platform_content
-  false_positive_notes: Crypto donations are legitimate in some communities.
+  false_positive_notes: Virtual asset donations are legitimate in some communities.
   status: draft
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
@@ -1371,7 +1371,7 @@ indicators:
   confidence: unassessed
 - id: IND-PRD-065
   name: Funds routed via informal agents or cash couriers into conflict areas
-  description: Funds reach regions with armed groups through informal value transfer, MVTS or cash couriers.
+  description: Funds reach regions with armed groups through informal value transfer, remittance service providers or cash couriers.
   category: product_channel
   severity: high
   detection_type:

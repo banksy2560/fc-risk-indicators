@@ -120,7 +120,7 @@ typology:
     - UK Finance, Annual Fraud Report (published annually)
   - ref: IND-TXN-003
     legacy_id: FR-IMP-007
-    context: Receiving accounts withdraw cash or buy crypto promptly after credits.
+    context: Receiving accounts withdraw cash or buy virtual assets promptly after credits.
     name_in_typology: Mule accounts receiving phished funds then cashing out
     false_positive_context: Cash-heavy businesses.
     controls:
@@ -150,8 +150,8 @@ typology:
     references:
     - UK Finance, Annual Fraud Report (published annually)
   - ref: IND-BEH-121
-    context: 'Government or police impersonation: the ''official'' directs payment in crypto, gift cards,
-      precious metals or by international wire.'
+    context: 'Government or police impersonation: the ''official'' directs payment in virtual assets, gift cards,
+      precious metals or by international transfer.'
     controls:
     - CTL-068
     - CTL-170

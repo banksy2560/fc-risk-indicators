@@ -53,7 +53,7 @@ typology:
   - ref: IND-TXN-007
     legacy_id: OP-DRUGS-001
     context: Many low-value cash deposits into one account from different locations, often followed by
-      wires out.
+      transfers out.
     name_in_typology: Structured cash deposits across many branches by multiple people
     false_positive_context: Retail businesses deposit cash daily.
     controls:
@@ -99,8 +99,8 @@ typology:
     - CTL-043
   - ref: IND-PRD-027
     legacy_id: OP-DRUGS-007
-    context: Receipt of numerous small payments from unrelated persons and crypto conversions to cash.
-    name_in_typology: Dark-web or social media sales with crypto or payment app proceeds
+    context: Receipt of numerous small payments from unrelated persons and virtual asset conversions to cash.
+    name_in_typology: Dark-web or social media sales with virtual asset or payment app proceeds
     false_positive_context: Peer-to-peer marketplaces are common.
     controls:
     - CTL-145

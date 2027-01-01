@@ -49,7 +49,7 @@ indicators:
     checker: null
     decided: null
 - id: IND-TXN-002
-  name: Rapid movement offshore or to crypto after receipt
+  name: Rapid movement offshore or to virtual assets after receipt
   description: Incoming funds are quickly sent abroad or converted to virtual assets soon after being
     credited.
   category: transaction
@@ -59,7 +59,7 @@ indicators:
   data_sources:
   - account_data
   - transaction_data
-  false_positive_notes: Genuine international payments or planned crypto purchases by established customers.
+  false_positive_notes: Genuine international payments or planned virtual asset purchases by established customers.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology
@@ -158,8 +158,8 @@ indicators:
   taxonomy_nodes:
     - human_trafficking_modern_slavery/HT-OCSE
 - id: IND-TXN-005
-  name: Transfers to many newly created crypto addresses
-  description: Repeated small or fixed-amount transfers to many fresh or new crypto addresses.
+  name: Transfers to many newly created virtual asset addresses
+  description: Repeated small or fixed-amount transfers to many fresh or new virtual asset addresses.
   category: transaction
   severity: medium
   detection_type:
@@ -707,8 +707,8 @@ indicators:
   taxonomy_nodes:
     - money_laundering/ML-TBML
 - id: IND-TXN-021
-  name: High-value purchases paid in cash, crypto or non-standard funds
-  description: High-value assets are bought with cash, crypto, third-party or otherwise non-standard funding.
+  name: High-value purchases paid in cash, virtual assets or non-standard funds
+  description: High-value assets are bought with cash, virtual assets, third-party or otherwise non-standard funding.
   category: transaction
   severity: high
   detection_type:
@@ -719,7 +719,7 @@ indicators:
   data_sources:
   - payment_records
   - payment_data
-  false_positive_notes: Some buyers legitimately pay with cash or crypto; verify source of funds.
+  false_positive_notes: Some buyers legitimately pay with cash or virtual assets; verify source of funds.
   status: draft
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
@@ -868,7 +868,7 @@ indicators:
 - id: IND-TXN-030
   name: Rapid onward movement after cash credits
   description: Cash deposited is quickly withdrawn or transferred onward, including to another location
-    or to unhosted wallets.
+    or to self-hosted wallets.
   category: transaction
   severity: medium
   detection_type:
@@ -1256,7 +1256,7 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-TXN-054
-  name: Fast conversion of in-game currency to cash or crypto
+  name: Fast conversion of in-game currency to cash or virtual assets
   description: Large currency amounts earned or received are cashed out through third-party sites within
     a short period.
   category: transaction
@@ -1314,7 +1314,7 @@ indicators:
     decided: null
   added_in: 2026-12-18-briefing
 - id: IND-TXN-056
-  name: Large transfers to or from unhosted wallets without ownership proof
+  name: Large transfers to or from self-hosted wallets without ownership proof
   description: High-value transfers involve self-hosted addresses where the customer has not demonstrated
     control.
   category: transaction
@@ -1642,8 +1642,8 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-TXN-078
-  name: Escalating transfers to crypto exchanges by a first-time buyer
-  description: 'Victim-side: a customer with no crypto history makes repeated, rising purchases and onward
+  name: Escalating transfers to virtual asset exchanges by a first-time buyer
+  description: 'Victim-side: a customer with no virtual asset history makes repeated, rising purchases and onward
     transfers to external wallets within weeks.'
   category: transaction
   severity: high
@@ -1653,7 +1653,7 @@ indicators:
   data_sources:
   - payment_data
   - exchange_flows
-  false_positive_notes: Genuine retail interest in crypto.
+  false_positive_notes: Genuine retail interest in virtual assets.
   status: draft
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
@@ -1855,7 +1855,7 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-TXN-092
-  name: Crypto transfers to addresses linked to abuse marketplaces
+  name: Virtual asset transfers to addresses linked to abuse marketplaces
   description: Customer sends virtual assets to wallets clustered with abuse-related services.
   category: transaction
   severity: high
@@ -2920,8 +2920,8 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-TXN-156
-  name: Sudden large inflows from newly funded unhosted wallets
-  description: Large first deposits from unhosted wallets with no history, followed by immediate transfers
+  name: Sudden large inflows from newly funded self-hosted wallets
+  description: Large first deposits from self-hosted wallets with no history, followed by immediate transfers
     out.
   category: transaction
   severity: medium
@@ -3112,8 +3112,8 @@ indicators:
     decided: null
   added_in: 2026-11-27-scan
 - id: IND-TXN-164
-  name: Stablecoins received from a DeFi service without AML controls, converted and withdrawn as fiat
-  description: Stablecoin deposits arrive from a decentralised service lacking AML/CFT controls and are
+  name: Stablecoins received from a DeFi service without AML/CTF controls, converted and withdrawn as fiat
+  description: Stablecoin deposits arrive from a decentralised service lacking AML/CTF controls and are
     promptly converted to fiat currency and withdrawn.
   category: transaction
   severity: medium
@@ -3198,10 +3198,9 @@ indicators:
     decided: null
   added_in: 2026-11-27-scan
 - id: IND-TXN-166
-  name: Trade customer pays in stablecoins for commodities not usually bought with digital assets
+  name: Trade customer pays in stablecoins for commodities not usually bought with virtual assets
   description: An importer, exporter or shipping customer uses stablecoins for large or high-volume purchases,
-    especially of goods such as military, dual-use or petroleum products that are rarely paid for in digital
-    assets.
+    especially of goods such as military, dual-use or petroleum products that are rarely paid for in virtual assets.
   category: transaction
   severity: high
   detection_type:
@@ -3211,7 +3210,7 @@ indicators:
   - account_transactions
   - trade_documents
   - blockchain_analytics
-  false_positive_notes: Established digital-asset-native merchants trading goods where crypto settlement
+  false_positive_notes: Established virtual-asset-native merchants trading goods where virtual asset settlement
     is common.
   status: draft
   provenance: ai_drafted
@@ -3478,7 +3477,7 @@ indicators:
   added_in: 2026-11-27-scan
 - id: IND-TXN-174
   name: 'Same-day large payments to a refinery or distributor for fuel exports, then matching inbound payments from unpermitted or newly formed firms'
-  description: 'A fuel trading customer sends many large wires to a major refinery or fuel distributor for exports in a single day, then receives equivalent amounts from a foreign buyer without an import permit or from small, recently formed oil, freight or logistics companies.'
+  description: 'A fuel trading customer sends many large bank transfers to a major refinery or fuel distributor for exports in a single day, then receives equivalent amounts from a foreign buyer without an import permit or from small, recently formed oil, freight or logistics companies.'
   category: transaction
   severity: high
   detection_type:
@@ -4260,7 +4259,7 @@ indicators:
   added_in: 2026-12-27-ingest
 - id: IND-TXN-194
   name: 'Payment to a sanctioned state for safe passage through a strait'
-  description: 'A toll or fee demanded by a sanctioned state or its representatives for safe passage through a strait is paid in fiat currency or digital assets, or takes the form of an offset, informal swap or in-kind payment, such as a nominally charitable donation or a payment to an embassy account.'
+  description: 'A toll or fee demanded by a sanctioned state or its representatives for safe passage through a strait is paid in fiat currency or virtual assets, or takes the form of an offset, informal swap or in-kind payment, such as a nominally charitable donation or a payment to an embassy account.'
   category: transaction
   severity: high
   detection_type:

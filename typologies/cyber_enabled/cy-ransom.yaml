@@ -23,7 +23,7 @@ typology:
       products: []
       channels: []
       basis: ai_inferred
-      rationale: Ransomware payments are mainly business victims and crypto operator cash-out; not a realistic consumer product pattern.
+      rationale: Ransomware payments are mainly business victims and virtual asset operator cash-out; not a realistic consumer product pattern.
   stage:
     - layering
     - integration
@@ -49,7 +49,7 @@ typology:
         - CTL-068
     - ref: IND-CUS-022
       legacy_id: CY-RANSOM-002
-      context: "Business customer suddenly funds a crypto purchase beyond normal activity, with mention of an IT incident or urgent deadline."
+      context: "Business customer suddenly funds a virtual asset purchase beyond normal activity, with mention of an IT incident or urgent deadline."
       false_positive_context: Genuine treasury diversification.
       controls:
         - CTL-023
@@ -93,7 +93,7 @@ typology:
         - CTL-149
     - ref: IND-CUS-023
       legacy_id: CY-RANSOM-007
-      context: "Incident response firm, broker or insurer funds crypto on behalf of a client, with unclear client identity or authorisation."
+      context: "Incident response firm, broker or insurer funds virtual assets on behalf of a client, with unclear client identity or authorisation."
       false_positive_context: "Legitimate professional ransom-negotiation services, subject to sanctions checks."
       controls:
         - CTL-023
@@ -111,7 +111,7 @@ typology:
         - CTL-093
     - ref: IND-GEO-018
       legacy_id: CY-RANSOM-009
-      context: Final withdrawals go to exchanges or accounts in jurisdictions with poor AML supervision or known to shelter cybercriminals.
+      context: Final withdrawals go to exchanges or accounts in jurisdictions with poor AML/CTF supervision or known to shelter cybercriminals.
       name_in_typology: Cash-out in jurisdictions with weak controls
       false_positive_context: Customers legitimately resident there.
       controls:

@@ -1,8 +1,8 @@
 typology:
   id: TF-HAWALA
-  name: Hawala and Money or Value Transfer Services for Terrorist Financing
+  name: Hawala and Remittance Services for Terrorism Financing
   domain: terrorist_financing
-  description: Informal value transfer systems and unregulated or poorly supervised MVTS can move funds
+  description: Informal value transfer systems and unregulated or poorly supervised remittance service providers can move funds
     across borders using settlement by trade, netting or cash, leaving limited records. They are important
     to many legitimate communities but can be abused to transfer money to terrorist actors in regions
     with limited banking access.
@@ -23,7 +23,7 @@ typology:
     products:
     - transaction_account
     basis: ai_inferred
-    rationale: Informal and poorly supervised MVTS operators with pooled accounts, structured cash and
+    rationale: Informal and poorly supervised remittance service providers with pooled accounts, structured cash and
       trade-based settlement to conflict areas.
     consumer:
       relevant: true
@@ -48,9 +48,9 @@ typology:
   indicators:
   - ref: IND-CUS-053
     legacy_id: TF-HAWALA-001
-    context: Business accounts of an MVTS or agent receive large pooled deposits and send bulk payments
+    context: Business accounts of a remittance service provider or agent receive large pooled deposits and send bulk payments
       to a small set of foreign counterparties.
-    false_positive_context: Genuine MVTS legitimately pool funds.
+    false_positive_context: Genuine remittance service providers legitimately pool funds.
     controls:
     - CTL-116
     - CTL-061
@@ -65,8 +65,7 @@ typology:
     - CTL-016
   - ref: IND-TXN-007
     legacy_id: TF-HAWALA-003
-    context: Numerous cash deposits below thresholds by different people into one account, then wires
-      to settlement partners.
+    context: Numerous cash deposits below thresholds by different people into one account, then transfers to settlement partners.
     name_in_typology: Structured cash deposits across branches followed by overseas settlement
     severity_in_typology: medium
     false_positive_context: Cash-heavy communities and retail trades show similar patterns.
@@ -91,7 +90,7 @@ typology:
     - CTL-041
   - ref: IND-DOC-015
     legacy_id: TF-HAWALA-006
-    context: Payment messages lack complete originator or beneficiary details.
+    context: Payment messages lack complete payer or payee details.
     name_in_typology: Poor or missing sender and recipient information in transfers
     severity_in_typology: medium
     false_positive_context: Systems limitations may cause incomplete data.

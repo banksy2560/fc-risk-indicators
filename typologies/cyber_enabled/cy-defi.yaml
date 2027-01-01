@@ -95,7 +95,7 @@ typology:
     - CTL-171
   - ref: IND-CPT-009
     legacy_id: CY-DEFI-007
-    context: Flows route through aggregators or bridges without KYC and with no governance accountability.
+    context: Flows route through aggregators or bridges without customer due diligence and with no governance accountability.
     false_positive_context: Many such services are used by mainstream traders.
     controls:
     - CTL-149

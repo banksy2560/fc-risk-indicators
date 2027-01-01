@@ -1,8 +1,8 @@
 typology:
   id: CY-ATM
-  name: Crypto ATM and Kiosk Abuse
+  name: Cryptocurrency ATM and Kiosk Abuse
   domain: cyber_enabled
-  description: "Virtual asset kiosks let users convert cash to crypto with light verification, making them attractive for scam victims forced to pay and for criminals placing cash. Risk centres on structuring, repeated high-value use, third-party direction and destination wallets tied to scams or mixers."
+  description: "Virtual asset kiosks let users convert cash to virtual assets with light verification, making them attractive for scam victims forced to pay and for criminals placing cash. Risk centres on structuring, repeated high-value use, third-party direction and destination wallets tied to scams or mixers."
   exposure:
     channels:
       - atm
@@ -16,7 +16,7 @@ typology:
     products:
       - crypto_custody
     basis: ai_inferred
-    rationale: Cash-to-crypto kiosks used by scam victims and for placement.
+    rationale: Cash-to-virtual-asset kiosks used by scam victims and for placement.
     consumer:
       relevant: true
       products:

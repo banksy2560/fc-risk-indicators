@@ -91,8 +91,8 @@ typology:
     - CTL-175
   - ref: IND-PRD-046
     legacy_id: ML-HAWALA-006
-    context: Multiple MSB transactions and exchange houses, often similar amounts.
-    name_in_typology: Frequent use of money service businesses and exchange houses by the same account
+    context: Multiple remittance transactions and exchange houses, often similar amounts.
+    name_in_typology: Frequent use of remittance service providers and exchange houses by the same account
     false_positive_context: Migrant workers send regularly.
     controls:
     - CTL-039

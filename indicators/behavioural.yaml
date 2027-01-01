@@ -45,7 +45,7 @@ indicators:
   updated_in: 2026-12-27-ingest
 - id: IND-BEH-002
   name: Refusal or delay in answering due diligence requests
-  description: "Customer or counterparty delays, refuses or gives incomplete or evasive responses to KYC, refresh or request-for-information enquiries."
+  description: "Customer or counterparty delays, refuses or gives incomplete or evasive responses to customer due diligence, KYC information review or request-for-information enquiries."
   category: behavioural
   severity: high
   detection_type:
@@ -941,7 +941,7 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-BEH-029
-  name: Weak AML governance and oversight
+  name: Weak AML/CTF governance and oversight
   description: 'Board and senior management receive limited or irregular financial crime reporting and there is unclear accountability, or high-risk customer relationships are kept for revenue despite known criminal links.'
   category: behavioural
   severity: high
@@ -1059,7 +1059,7 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-BEH-034
-  name: Overdue periodic reviews or KYC refresh
+  name: Overdue periodic reviews or KYC information updates
   description: Customer reviews exceed scheduled dates, particularly for high-risk customers.
   category: behavioural
   severity: medium
@@ -1076,7 +1076,7 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-BEH-035
-  name: Inadequate or outdated enterprise risk assessment
+  name: Inadequate or outdated ML/TF risk assessment
   description: Risk assessment is stale, unscoped, or not used to drive controls.
   category: behavioural
   severity: high
@@ -1111,8 +1111,8 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-BEH-037
-  name: Slow or poor-quality suspicious activity reporting
-  description: Reports are filed late, are thin in content or the volume is out of line with peers.
+  name: Slow or poor-quality suspicious matter reporting
+  description: Suspicious matter reports are submitted late, are thin in content or the volume is out of line with peers.
   category: behavioural
   severity: high
   detection_type:
@@ -1871,7 +1871,7 @@ indicators:
   confidence: unassessed
 - id: IND-BEH-079
   name: Accounts used as pass-through for overseas scam operations
-  description: recruited accounts receive victim funds and convert quickly to stablecoins or wire abroad.
+  description: recruited accounts receive victim funds and convert quickly to stablecoins or send them abroad.
   category: behavioural
   severity: high
   detection_type:
@@ -2234,7 +2234,7 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-BEH-099
-  name: Customers sending funds to crypto exchanges after being contacted by 'advisers'
+  name: Customers sending funds to virtual asset exchanges after being contacted by 'advisers'
   description: Scam victims transferring under pressure.
   category: behavioural
   severity: high
@@ -2660,9 +2660,9 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-BEH-121
-  name: Customer says an official told them to pay in crypto, gold, gift cards or by international wire
+  name: Customer says an official told them to pay in virtual assets, gold, gift cards or by international transfer
   description: The customer explains a payment as instructed by someone claiming to be police, a regulator
-    or another government body, using digital assets, precious metals, gift cards or an overseas wire.
+    or another government body, using virtual assets, precious metals, gift cards or an overseas transfer.
   category: behavioural
   severity: high
   detection_type:
@@ -3018,7 +3018,7 @@ indicators:
     decided: null
   added_in: 2026-12-14-ingest
 - id: IND-BEH-131
-  name: 'Unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified code'
+  name: 'Unsolicited recruitment outreach directing cryptocurrency or fintech staff to clone and run unverified code'
   description: 'Technical staff (such as DevOps or engineering personnel at blockchain, cryptocurrency or fintech firms) receive unsolicited job offers or recruitment messages via professional networking platforms and are asked to complete a code review test or skill assessment by cloning and executing an unverified Git repository on a corporate or personal device, enabling malware installation, credential theft, privilege escalation and virtual-asset exfiltration.'
   category: behavioural
   severity: high

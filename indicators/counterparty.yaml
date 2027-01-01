@@ -90,7 +90,7 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-CPT-006
-  name: Payments to crypto exchanges or cash-out channels soon after receipt
+  name: Payments to virtual asset exchanges or cash-out channels soon after receipt
   description: Funds sent to exchanges, gift-card merchants or remittance providers immediately.
   category: counterparty
   severity: medium
@@ -137,7 +137,7 @@ indicators:
   confidence: unassessed
 - id: IND-CPT-009
   name: Counterparty is a non-compliant cross-chain service
-  description: Flows route through aggregators or bridges without KYC and with no governance accountability.
+  description: Flows route through aggregators or bridges without customer due diligence and with no governance accountability.
   category: counterparty
   severity: medium
   detection_type:
@@ -172,7 +172,7 @@ indicators:
   confidence: unassessed
 - id: IND-CPT-011
   name: Funds sent to unlicensed or weakly regulated exchanges
-  description: Withdrawals or flows go to exchanges or VASPs that lack licensing or effective AML and
+  description: Withdrawals or flows go to exchanges or VASPs that lack licensing or effective AML/CTF and
     sanctions controls.
   category: counterparty
   severity: high
@@ -706,8 +706,8 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-CPT-040
-  name: Bank accounts opened or operated by TCSP staff
-  description: TCSP is signatory or conduit for client funds.
+  name: Bank accounts opened or operated by trust and company service provider staff
+  description: A trust and company service provider is signatory or conduit for client funds.
   category: counterparty
   severity: high
   detection_type:
@@ -1196,9 +1196,7 @@ indicators:
   added_in: 2026-11-27-scan
 - id: IND-CPT-064
   name: Receiving exchange or remitter advertises 'no KYC' or claims false regulator approval
-  description: Open-source checks show the money service business or digital asset exchange receiving
-    customer funds markets itself as needing no identity checks, or falsely claims it is approved by a
-    regulator or FIU.
+  description: Open-source checks show the remittance service provider or virtual asset exchange receiving customer funds markets itself as needing no identity checks, or falsely claims it is approved by a regulator or financial intelligence unit.
   category: counterparty
   severity: medium
   detection_type:
@@ -1333,7 +1331,7 @@ indicators:
   data_sources:
   - account_transactions
   - merchant_data
-  false_positive_notes: Genuine call centres, data-heavy start-ups, crypto miners or marketing agencies.
+  false_positive_notes: Genuine call centres, data-heavy start-ups, cryptocurrency miners or marketing agencies.
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology

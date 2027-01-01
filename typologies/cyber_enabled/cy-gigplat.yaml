@@ -125,7 +125,7 @@ typology:
     - CTL-092
   - ref: IND-TYP-011
     legacy_id: CY-GIGPLAT-010
-    context: Messaging encourages payment via transfer or crypto outside platform protections.
+    context: Messaging encourages payment via transfer or virtual assets outside platform protections.
     false_positive_context: Local community norms.
     controls:
     - CTL-083

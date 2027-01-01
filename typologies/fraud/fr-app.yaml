@@ -127,7 +127,7 @@ typology:
   - ref: IND-TXN-001
     legacy_id: FR-APP-007
     context: 'Mule-side: funds credited by multiple unrelated individuals are moved out within minutes
-      or hours to other accounts, cash or crypto.'
+      or hours to other accounts, cash or virtual assets.'
     name_in_typology: Receiving account rapidly forwards incoming credits
     false_positive_context: Pass-through for legitimate marketplace sellers or agents.
     controls:
@@ -149,7 +149,7 @@ typology:
     - UK Finance, Annual Fraud Report (published annually)
   - ref: IND-TXN-029
     legacy_id: FR-APP-009
-    context: 'Victim-side: references such as ''safe account'', ''HMRC'', ''fees'' or crypto platform
+    context: 'Victim-side: references such as ''safe account'', ''HMRC'', ''fees'' or virtual asset platform
       names appear alongside atypical transfers.'
     name_in_typology: Payment narrative or reference suggests safe-account or investment script
     false_positive_context: Genuine references to tax or investment platforms.

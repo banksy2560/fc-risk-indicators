@@ -27,15 +27,15 @@ IND-BEH-025,Repeated wins by the same supplier with narrow margins,behavioural,m
 IND-BEH-026,Luxury asset spending inconsistent with profile,behavioural,medium,2,BC-KLEPTO;OP-FUELSMUG
 IND-BEH-027,Channel used inconsistent with customer profile,behavioural,low,1,XC-CHANNEL
 IND-BEH-028,Occupation or business inconsistent with wealth,behavioural,medium,1,XC-CUSTOMER
-IND-BEH-029,Weak AML governance and oversight,behavioural,high,1,XC-INSTITUTIONAL
+IND-BEH-029,Weak AML/CTF governance and oversight,behavioural,high,1,XC-INSTITUTIONAL
 IND-BEH-030,Persistent alert backlog,behavioural,high,1,XC-INSTITUTIONAL
 IND-BEH-031,Monitoring scenarios not tuned or validated,behavioural,high,1,XC-INSTITUTIONAL
 IND-BEH-032,Poor customer and transaction data quality,behavioural,high,1,XC-INSTITUTIONAL
 IND-BEH-033,Significant outsourcing of control activities,behavioural,medium,1,XC-INSTITUTIONAL
-IND-BEH-034,Overdue periodic reviews or KYC refresh,behavioural,medium,1,XC-INSTITUTIONAL
-IND-BEH-035,Inadequate or outdated enterprise risk assessment,behavioural,high,1,XC-INSTITUTIONAL
+IND-BEH-034,Overdue periodic reviews or KYC information updates,behavioural,medium,1,XC-INSTITUTIONAL
+IND-BEH-035,Inadequate or outdated ML/TF risk assessment,behavioural,high,1,XC-INSTITUTIONAL
 IND-BEH-036,Insufficient training or low staff awareness,behavioural,medium,1,XC-INSTITUTIONAL
-IND-BEH-037,Slow or poor-quality suspicious activity reporting,behavioural,high,1,XC-INSTITUTIONAL
+IND-BEH-037,Slow or poor-quality suspicious matter reporting,behavioural,high,1,XC-INSTITUTIONAL
 IND-BEH-038,Unresolved audit or regulatory findings,behavioural,medium,1,XC-INSTITUTIONAL
 IND-BEH-039,Older customer on first use with large amounts,behavioural,high,1,CY-ATM
 IND-BEH-040,Use of multiple kiosks across locations in one day,behavioural,medium,1,CY-ATM
@@ -97,7 +97,7 @@ IND-BEH-095,Buyers or agents reluctant to provide information,behavioural,medium
 IND-BEH-096,Customer reacts to reporting or ID requirements,behavioural,high,1,ML-STRUCT
 IND-BEH-097,Frequent amendments or letter of credit changes,behavioural,medium,1,ML-TBML
 IND-BEH-098,Merchant chargebacks and complaints about fake goods,behavioural,medium,1,OP-COUNTER
-IND-BEH-099,Customers sending funds to crypto exchanges after being contacted by 'advisers',behavioural,high,1,OP-CYBERPROC
+IND-BEH-099,Customers sending funds to virtual asset exchanges after being contacted by 'advisers',behavioural,high,1,OP-CYBERPROC
 IND-BEH-100,Cash couriering or bulk cash seizures linked to customer,behavioural,high,1,OP-DRUGS
 IND-BEH-101,"Proceeds spent on assets, vehicles or in casinos and then converted",behavioural,medium,1,OP-DRUGS
 IND-BEH-102,Sudden cash withdrawals followed by pay-outs under apparent pressure,behavioural,high,1,OP-EXTORT
@@ -119,7 +119,7 @@ IND-BEH-117,Sudden change in financial behaviour and lifestyle,behavioural,low,1
 IND-BEH-118,Activity inconsistent with registered purpose,behavioural,medium,1,TF-NPO
 IND-BEH-119,Fundraising claims inconsistent with use of funds,behavioural,medium,1,TF-NPO
 IND-BEH-120,"Internal reporting on specific customers blocked, withdrawn or never raised",behavioural,high,1,XC-COMPLICITFI
-IND-BEH-121,"Customer says an official told them to pay in crypto, gold, gift cards or by international wire",behavioural,high,2,FR-IMP;FR-RECOV
+IND-BEH-121,"Customer says an official told them to pay in virtual assets, gold, gift cards or by international transfer",behavioural,high,2,FR-IMP;FR-RECOV
 IND-BEH-122,"Cash, bank cards, gold or other valuables handed to a courier at the customer's home",behavioural,high,3,FR-IMP;FR-RECOV;FR-VULN
 IND-BEH-123,"Account accessed through VPN, email or web infrastructure publicly tied to a designated network",behavioural,high,1,SANC-SETTLE
 IND-BEH-124,One-sided payment messaging that continues without reply or after warnings,behavioural,medium,1,OP-PAYTEXT
@@ -127,7 +127,7 @@ IND-BEH-125,Customer shares account or payment-alias details with an online gamb
 IND-BEH-126,"Gambler conceals identity or location with repeated VPN use, many devices or mismatched residence",behavioural,medium,1,ML-CASINO
 IND-BEH-128,Superannuation switch or rollover soon after an unsolicited call offering a free super review,behavioural,medium,1,FR-IMP
 IND-BEH-129,Wagering operator recruits a high-risk customer as a paid affiliate,behavioural,high,1,ML-CASINO
-IND-BEH-131,Unsolicited recruitment outreach directing crypto or fintech staff to clone and run unverified code,behavioural,high,1,PF-DPRKREV
+IND-BEH-131,Unsolicited recruitment outreach directing cryptocurrency or fintech staff to clone and run unverified code,behavioural,high,1,PF-DPRKREV
 IND-BEH-133,"Spend on VPN, encryption or tools that wipe online tracking",behavioural,medium,1,HT-OCSE
 IND-BEH-134,Repeated purchases on chat games known to be used by children,behavioural,medium,1,HT-OCSE
 IND-BEH-135,Spend on screen-capture or livestream software that does not fit the job,behavioural,medium,1,HT-OCSE
@@ -172,7 +172,7 @@ IND-CPT-002,Third party has no anti-bribery policy or refuses audit rights,count
 IND-CPT-003,Intermediary introduced by official or customer insists on use,counterparty,high,1,BC-FACILIT
 IND-CPT-004,Intermediary linked to a public official or relative,counterparty,high,1,BC-FBRIBE
 IND-CPT-005,Vendor linked to employee or without verifiable existence,counterparty,high,2,BC-KICKBACK;FR-INSD
-IND-CPT-006,Payments to crypto exchanges or cash-out channels soon after receipt,counterparty,medium,1,CY-ATOMULE
+IND-CPT-006,Payments to virtual asset exchanges or cash-out channels soon after receipt,counterparty,medium,1,CY-ATOMULE
 IND-CPT-007,Same beneficiary reached by many mule accounts,counterparty,high,1,CY-ATOMULE
 IND-CPT-008,Cash-out through multiple accounts of same user group,counterparty,medium,1,CY-DARKNET
 IND-CPT-009,Counterparty is a non-compliant cross-chain service,counterparty,medium,1,CY-DEFI
@@ -206,7 +206,7 @@ IND-CPT-036,Auction or intermediary used to obscure parties,counterparty,medium,
 IND-CPT-037,"Shared devices, IP addresses or contact details across accounts",counterparty,high,2,FR-SCOMP;ML-MULE
 IND-CPT-038,Large payments from state entities or contractors,counterparty,high,1,ML-PEP
 IND-CPT-039,Use of intermediaries and agents to handle funds,counterparty,medium,1,ML-PEP
-IND-CPT-040,Bank accounts opened or operated by TCSP staff,counterparty,high,1,ML-TCSP
+IND-CPT-040,Bank accounts opened or operated by trust and company service provider staff,counterparty,high,1,ML-TCSP
 IND-CPT-041,Transfers pass through accounts of relatives or employees,counterparty,medium,1,ML-THIRDPARTY
 IND-CPT-042,Brokers or dealers lacking licences or end-user certificates,counterparty,high,1,OP-ARMS
 IND-CPT-043,Payments from or to sanctioned or embargoed parties,counterparty,high,1,OP-ARMS
@@ -263,7 +263,7 @@ IND-CUS-018,Customer in a high-risk sector,customer,medium,1,XC-CUSTOMER
 IND-CUS-019,Customer claims to be a DeFi developer or protocol team without evidence,customer,medium,1,CY-DEFI
 IND-CUS-020,Account opened for a young or elderly person but controlled by another,customer,medium,1,CY-NEOBANK
 IND-CUS-021,Marketplace sellers with no identity verification receiving large payouts,customer,medium,1,CY-NFTGAME
-IND-CUS-022,Corporate account pays an unusual crypto purchase after a cyber event,customer,medium,1,CY-RANSOM
+IND-CUS-022,Corporate account pays an unusual virtual asset purchase after a cyber event,customer,medium,1,CY-RANSOM
 IND-CUS-023,Third-party payer funds purchase on behalf of a victim,customer,medium,1,CY-RANSOM
 IND-CUS-024,P2P advertiser with high volume and many unrelated counterparties,customer,high,1,CY-UNHOSTED
 IND-CUS-025,Vessel with history of AIS gaps or name and flag changes,customer,high,1,EC-FISHING
@@ -296,7 +296,7 @@ IND-CUS-051,Inconsistent tax residency declarations,customer,high,1,TX-OFFSHORE
 IND-CUS-052,Minors or young adults funded by third parties,customer,medium,1,TF-FTF
 IND-CUS-053,Operator account with transactions inconsistent with a retail remittance profile,customer,high,1,TF-HAWALA
 IND-CUS-054,Operating-company profile with scam-infrastructure spending and no business footprint,customer,medium,1,FR-SCOMP
-IND-CUS-055,"OTC or block-trading crypto firm with sudden unexplained growth, thin online presence and short history",customer,medium,1,SANC-SETTLE
+IND-CUS-055,"OTC or block-trading virtual asset firm with sudden unexplained growth, thin online presence and short history",customer,medium,1,SANC-SETTLE
 IND-CUS-056,Gambling account holder does not match the payment method used to fund or withdraw,customer,medium,1,ML-CASINO
 IND-CUS-058,"Transfer of a designated person's former property with no apparent business purpose, or to someone without relevant experience",customer,medium,1,SANC-OWNERSHIP
 IND-CUS-059,The company/director will apply to voluntarily de-register the phoenix company,customer,medium,1,TX-PHOENIX
@@ -747,9 +747,9 @@ IND-DOC-011,"Expired, unusual or low-assurance documents",document,low,1,XC-ONBO
 IND-DOC-012,Applicant details match watchlist or fraud record,document,high,1,XC-ONBOARDING-DOC
 IND-DOC-013,Signature or contact details differ on later instructions,document,medium,1,XC-ONBOARDING-DOC
 IND-DOC-014,Payee name verification fails or mismatches,document,medium,1,CY-ATOMULE
-IND-DOC-015,"Missing, incomplete or placeholder originator and beneficiary information",document,high,6,CY-MVTS;FR-XBMULE;ML-CORRBANK;PF-CORRESP;SANC-STRIPPING;TF-HAWALA
+IND-DOC-015,"Missing, incomplete or placeholder payer and payee information",document,high,6,CY-MVTS;FR-XBMULE;ML-CORRBANK;PF-CORRESP;SANC-STRIPPING;TF-HAWALA
 IND-DOC-016,Selfie or video shows signs of synthetic or injected media,document,high,1,CY-SYNTHID
-IND-DOC-017,"Dates of birth, SSN or national ID not matching authoritative records",document,high,1,CY-SYNTHID
+IND-DOC-017,Dates of birth or government identity numbers not matching authoritative records,document,high,1,CY-SYNTHID
 IND-DOC-018,Project lacking verifiable registry entry or independent verification,document,high,1,EC-CARBON
 IND-DOC-019,Catch documentation inconsistent with vessel capacity or licence,document,high,1,EC-FISHING
 IND-DOC-020,Trade documents inconsistent with each other,document,high,5,EC-LOGGING;FR-TFIN;ML-TBML;PF-TRADEFIN;TF-STATESPONSOR
@@ -849,7 +849,7 @@ IND-GEO-014,Cash deposits from many states or regions,geographic,high,1,ML-FUNNE
 IND-GEO-015,Funds sent offshore soon after collection,geographic,high,2,ML-FUNNEL;ML-PENSION
 IND-GEO-016,Customer geography far from the professional's practice,geographic,low,1,ML-GATEKEEPER
 IND-GEO-017,Funds return from offshore as foreign investment,geographic,high,1,ML-LOANBACK
-IND-GEO-018,Counterparty or flows in higher-risk jurisdictions with weak AML controls,geographic,medium,15,CY-MVTS;CY-NFTGAME;CY-RANSOM;CY-UNHOSTED;HT-OCSE;ML-CORRBANK;ML-GATEKEEPER;ML-INSSEC;ML-NPO;ML-REALESTATE;ML-TBML;TF-LONEACTOR;TF-NPO;XC-GEOGRAPHY;XC-TXN-BEHAVIOUR
+IND-GEO-018,Counterparty or flows in higher-risk jurisdictions with weak AML/CTF controls,geographic,medium,15,CY-MVTS;CY-NFTGAME;CY-RANSOM;CY-UNHOSTED;HT-OCSE;ML-CORRBANK;ML-GATEKEEPER;ML-INSSEC;ML-NPO;ML-REALESTATE;ML-TBML;TF-LONEACTOR;TF-NPO;XC-GEOGRAPHY;XC-TXN-BEHAVIOUR
 IND-GEO-019,Payments or activity in jurisdictions unrelated to the customer's business or goods,geographic,medium,6,BC-FBRIBE;CY-PAYFAC;ML-SHELL;TF-HAWALA;TX-VATFRAUD;XC-GEOGRAPHY
 IND-GEO-020,Shipping through high-risk transit hubs with changed destinations,geographic,high,1,OP-ARMS
 IND-GEO-021,Objects from conflict zones or countries with looting,geographic,high,1,OP-ART
@@ -867,8 +867,8 @@ IND-GEO-032,Transfers following threat or abduction reports from region,geograph
 IND-GEO-033,Travel and accommodation spending to conflict-adjacent regions,geographic,medium,1,TF-LONEACTOR
 IND-GEO-034,Customer location inconsistent with declared residence,geographic,medium,1,TF-VASP
 IND-GEO-035,Transfers to jurisdictions with weak transparency soon after reporting changes,geographic,high,1,TX-OFFSHORE
-IND-GEO-036,Nexus to FATF black-listed jurisdiction,geographic,high,1,XC-GEOGRAPHY
-IND-GEO-037,Nexus to FATF grey-listed jurisdiction,geographic,medium,1,XC-GEOGRAPHY
+IND-GEO-036,Nexus to FATF high-risk jurisdiction subject to a call for action (black list),geographic,high,1,XC-GEOGRAPHY
+IND-GEO-037,Nexus to jurisdiction under FATF increased monitoring (grey list),geographic,medium,1,XC-GEOGRAPHY
 IND-GEO-038,Secrecy or low-transparency jurisdiction nexus,geographic,high,4,ML-SPORTS;ML-TCSP;TX-TRANSFERPRICE;XC-GEOGRAPHY
 IND-GEO-039,Conflict zone or fragile state exposure,geographic,high,1,XC-GEOGRAPHY
 IND-GEO-040,High-corruption jurisdiction nexus,geographic,medium,2,ML-PEP;XC-GEOGRAPHY
@@ -1003,7 +1003,7 @@ IND-OWN-043,"Buy a property inconsistent with their business profile. For exampl
 IND-PRD-001,Prime real estate purchases in foreign cities,product_channel,medium,3,BC-KLEPTO;FR-SCOMP;ML-REALESTATE
 IND-PRD-002,Non-face-to-face relationship,product_channel,medium,4,ML-GATEKEEPER;ML-HVG;ML-REALESTATE;XC-CHANNEL
 IND-PRD-003,Use of introducers or intermediaries,product_channel,high,2,ML-PENSION;XC-CHANNEL
-IND-PRD-004,Reliance on third-party CDD,product_channel,high,1,XC-CHANNEL
+IND-PRD-004,Reliance on customer identification by a third party,product_channel,high,1,XC-CHANNEL
 IND-PRD-005,"Spike in volume via a single channel, agent or source",product_channel,medium,2,FR-PROC;XC-CHANNEL
 IND-PRD-006,Anonymous or masked access,product_channel,medium,3,ML-GATEKEEPER;ML-HVG;XC-CHANNEL
 IND-PRD-007,Agent or branch network with weak oversight,product_channel,high,1,XC-CHANNEL
@@ -1023,10 +1023,10 @@ IND-PRD-020,Anonymity-enhancing features,product_channel,high,1,XC-PRODUCT
 IND-PRD-021,Kiosk placed in high-risk locations without monitoring,product_channel,medium,1,CY-ATM
 IND-PRD-022,Rapid withdrawal to personal cash via peer-to-peer sellers,product_channel,medium,1,CY-DARKNET
 IND-PRD-023,Listings for services priced at nonsensical levels,product_channel,medium,1,CY-GIGPLAT
-IND-PRD-024,Marketplace or game operator lacks AML controls,product_channel,medium,1,CY-NFTGAME
+IND-PRD-024,Marketplace or game operator lacks AML/CTF controls,product_channel,medium,1,CY-NFTGAME
 IND-PRD-025,Website content differs from the underwriting file,product_channel,high,1,CY-PAYFAC
 IND-PRD-026,"Jewellery, scrap gold or recycled metal used to mask origin",product_channel,medium,1,EC-MINING
-IND-PRD-027,Illicit sales or services advertised on social media or marketplaces with app or crypto payments,product_channel,high,3,EC-WILDLIFE;HT-SMUGGLE;OP-DRUGS
+IND-PRD-027,Illicit sales or services advertised on social media or marketplaces with app or virtual asset payments,product_channel,high,3,EC-WILDLIFE;HT-SMUGGLE;OP-DRUGS
 IND-PRD-028,Prepaid cards or gift card codes purchased and shared,product_channel,medium,1,FR-ADV
 IND-PRD-029,Card replacement or wallet provisioning to new address,product_channel,medium,1,FR-ATO
 IND-PRD-030,3-D Secure bypass or failed authentication retried,product_channel,medium,1,FR-CNP
@@ -1045,7 +1045,7 @@ IND-PRD-042,"Bulk cash purchases of precious goods, vehicles or remittance",prod
 IND-PRD-043,Funds deposited and withdrawn from casino account with little play,product_channel,high,1,ML-CASINO
 IND-PRD-044,Online gaming accounts with deposit via multiple cards or wallets,product_channel,medium,1,ML-CASINO
 IND-PRD-045,Use of cash deposit machines and cards across multiple accounts,product_channel,medium,1,ML-FUNNEL
-IND-PRD-046,"Frequent use of money service businesses, exchange houses or cash couriers alongside bank flows",product_channel,medium,2,ML-HAWALA;ML-PMLN
+IND-PRD-046,"Frequent use of remittance service providers, exchange houses or cash couriers alongside bank flows",product_channel,medium,2,ML-HAWALA;ML-PMLN
 IND-PRD-047,Trading in low-liquidity securities with unrelated parties,product_channel,medium,3,ML-INSSEC;ML-PENSION;OP-MKTABUSE
 IND-PRD-048,Account credentials accessed from remote locations or by third parties,product_channel,medium,1,ML-MULE
 IND-PRD-049,Frequent purchase of monetary instruments in small amounts,product_channel,medium,2,ML-FREEPORT;ML-STRUCT
@@ -1057,11 +1057,11 @@ IND-PRD-054,Use of art as collateral or for loan with unclear valuations,product
 IND-PRD-055,Branded or duty-paid goods priced far below genuine market levels,product_channel,medium,2,OP-COUNTER;OP-TOBACCO
 IND-PRD-056,"Use of mixers, chain-hopping or privacy coins",product_channel,high,7,CY-MIXER;CY-RANSOM;HT-OCSE;OP-CYBERPROC;SANC-CRYPTO;TF-NPO;TF-VASP
 IND-PRD-057,Bulk purchases of precursor chemicals or lab equipment,product_channel,high,1,OP-DRUGS
-IND-PRD-058,Use of crypto and prepaid cards for gambling top-ups,product_channel,medium,1,OP-GAMBLE
+IND-PRD-058,Use of virtual assets and prepaid cards for gambling top-ups,product_channel,medium,1,OP-GAMBLE
 IND-PRD-059,"Facilitator relying on informal channels, cash or trade offsets for clients",product_channel,medium,1,SANC-ENABLERS
 IND-PRD-060,Loans or credit cards used to access hidden funds,product_channel,medium,1,TX-OFFSHORE
 IND-PRD-061,POS software with sales-suppression features or tampered records,product_channel,high,1,TX-SKIM
-IND-PRD-062,Cash transferred to offshore through MVTS or cash couriers,product_channel,high,1,TX-SKIM
+IND-PRD-062,Cash transferred to offshore through remittance service providers or cash couriers,product_channel,high,1,TX-SKIM
 IND-PRD-063,Donations routed to cryptocurrency addresses or messaging-app collection points,product_channel,medium,1,TF-CROWDFUND
 IND-PRD-064,Kidnap and ransom insurance claims with unusual payee structure,product_channel,medium,1,TF-EXTORT
 IND-PRD-065,Funds routed via informal agents or cash couriers into conflict areas,product_channel,high,2,TF-EXTORT;TF-NPO
@@ -1211,10 +1211,10 @@ IND-PRD-209,Settling through a non-bank or crypto channel?,product_channel,mediu
 IND-PRD-210,Has an overly complex legal structure without a clear reason?,product_channel,medium,1,ML-GATEKEEPER
 IND-PRD-211,Offers to buy someone’s TITO ticket or machine credits?,product_channel,medium,1,ML-CASINO
 IND-TXN-001,Rapid pass-through of received funds,transaction,high,11,CY-ATOMULE;CY-MIXER;FR-APP;FR-XBMULE;HT-SEXTORT;ML-MULE;ML-NPO;ML-SHELL;OP-FUELSMUG;TF-NPO;XC-TXN-BEHAVIOUR
-IND-TXN-002,Rapid movement offshore or to crypto after receipt,transaction,high,4,FR-BEC;FR-SCOMP;ML-MULE;OP-MKTABUSE
+IND-TXN-002,Rapid movement offshore or to virtual assets after receipt,transaction,high,4,FR-BEC;FR-SCOMP;ML-MULE;OP-MKTABUSE
 IND-TXN-003,Account receiving funds from multiple apparent fraud victims,transaction,high,6,CY-ATOMULE;CY-RANSOM;FR-ATO;FR-IMP;FR-SCOMP;OP-CYBERPROC
 IND-TXN-004,Many unrelated senders paying a single account or recipient,transaction,high,8,CY-DARKNET;CY-MVTS;CY-NEOBANK;CY-NFTGAME;CY-PREPAID;FR-PONZ;HT-OCSE;OP-GAMBLE
-IND-TXN-005,Transfers to many newly created crypto addresses,transaction,medium,2,CY-MIXER;TF-VASP
+IND-TXN-005,Transfers to many newly created virtual asset addresses,transaction,medium,2,CY-MIXER;TF-VASP
 IND-TXN-006,Cash deposits just below reporting or identification threshold,transaction,high,5,CY-ATM;ML-CUCKOO;ML-STRUCT;TX-PHOENIX;XC-TXN-BEHAVIOUR
 IND-TXN-007,"Cash deposits split across branches, ATMs or accounts",transaction,high,7,EC-WILDLIFE;ML-CUCKOO;ML-STRUCT;OP-DRUGS;TF-HAWALA;TX-SKIM;XC-TXN-BEHAVIOUR
 IND-TXN-008,Non-cash transfers or loads just below identification or reporting thresholds,transaction,medium,4,CY-MVTS;CY-PREPAID;CY-UNHOSTED;ML-HAWALA
@@ -1230,7 +1230,7 @@ IND-TXN-017,Workers paid to third-party or multiple accounts,transaction,high,2,
 IND-TXN-018,Chain-hopping through bridges shortly after receipt,transaction,high,3,CY-MIXER;CY-RANSOM;PF-DPRKREV
 IND-TXN-019,Refund and chargeback abuse,transaction,high,2,CY-GIGPLAT;CY-PAYFAC
 IND-TXN-020,Transaction price materially different from market value,transaction,high,9,BC-KICKBACK;CY-NFTGAME;EC-CARBON;ML-HVG;ML-REALESTATE;ML-SPORTS;ML-TBML;OP-ART;TX-TRANSFERPRICE
-IND-TXN-021,"High-value purchases paid in cash, crypto or non-standard funds",transaction,high,5,ML-FREEPORT;ML-HVG;ML-REALESTATE;OP-ART;SANC-LUXURY
+IND-TXN-021,"High-value purchases paid in cash, virtual assets or non-standard funds",transaction,high,5,ML-FREEPORT;ML-HVG;ML-REALESTATE;OP-ART;SANC-LUXURY
 IND-TXN-022,Cash payments to informal suppliers or ground-level operators,transaction,medium,4,EC-LOGGING;EC-MINING;EC-WASTE;EC-WILDLIFE
 IND-TXN-023,Payments from or for third parties unrelated to the underlying trade,transaction,medium,4,PF-DUALUSE;PF-MARITIME;PF-TRADEFIN;SANC-LUXURY
 IND-TXN-024,Payment directed to personal or third-party account,transaction,high,4,BC-FACILIT;BC-KICKBACK;FR-INS;FR-TAX
@@ -1263,9 +1263,9 @@ IND-TXN-050,Wrapped or low-liquidity token conversions at poor rates,transaction
 IND-TXN-051,Sales of high-value items with no shipping or delivery evidence,transaction,high,1,CY-GIGPLAT
 IND-TXN-052,Rapid sequential conversions across many asset types,transaction,high,2,CY-MIXER;FR-XBMULE
 IND-TXN-053,Newly minted NFT sold immediately for large sums to unrelated wallet,transaction,medium,1,CY-NFTGAME
-IND-TXN-054,Fast conversion of in-game currency to cash or crypto,transaction,medium,1,CY-NFTGAME
+IND-TXN-054,Fast conversion of in-game currency to cash or virtual assets,transaction,medium,1,CY-NFTGAME
 IND-TXN-055,Customer purchases virtual assets and sends them immediately to a new wallet,transaction,medium,2,CY-RANSOM;HT-SEXTORT
-IND-TXN-056,Large transfers to or from unhosted wallets without ownership proof,transaction,medium,1,CY-UNHOSTED
+IND-TXN-056,Large transfers to or from self-hosted wallets without ownership proof,transaction,medium,1,CY-UNHOSTED
 IND-TXN-057,P2P payments received from third-party bank accounts,transaction,medium,1,CY-UNHOSTED
 IND-TXN-058,Same credits sold multiple times or retired and resold,transaction,high,1,EC-CARBON
 IND-TXN-059,"Payments for at-sea transhipment, fuel and supplies",transaction,medium,1,EC-FISHING
@@ -1287,7 +1287,7 @@ IND-TXN-074,Deposit or equity funded by unexplained third party,transaction,medi
 IND-TXN-075,Loan proceeds diverted immediately offshore or to unrelated parties,transaction,high,1,FR-LOAN
 IND-TXN-076,Outflows paying earlier investors in matching round amounts,transaction,high,1,FR-PONZ
 IND-TXN-077,Investor funds diverted to personal assets or luxury spending,transaction,medium,1,FR-PONZ
-IND-TXN-078,Escalating transfers to crypto exchanges by a first-time buyer,transaction,high,1,FR-ROM
+IND-TXN-078,Escalating transfers to virtual asset exchanges by a first-time buyer,transaction,high,1,FR-ROM
 IND-TXN-079,Funds routed to multiple small accounts then consolidated,transaction,high,2,FR-ROM;FR-SCOMP
 IND-TXN-080,Gift-card or peer-to-peer payments to a single remote contact,transaction,medium,1,FR-ROM
 IND-TXN-081,Multiple refunds into the same account,transaction,high,1,FR-TAX
@@ -1301,7 +1301,7 @@ IND-TXN-088,Recruitment fees charged to workers,transaction,high,1,HT-FORCEDLAB
 IND-TXN-089,Payment of workers in cash with no payroll records,transaction,medium,1,HT-FORCEDLAB
 IND-TXN-090,Seasonal worker mass remittance to few beneficiaries,transaction,medium,1,HT-FORCEDLAB
 IND-TXN-091,Repeated low-value payments to overseas recipients with live-stream links,transaction,high,1,HT-OCSE
-IND-TXN-092,Crypto transfers to addresses linked to abuse marketplaces,transaction,high,1,HT-OCSE
+IND-TXN-092,Virtual asset transfers to addresses linked to abuse marketplaces,transaction,high,1,HT-OCSE
 IND-TXN-093,Family remittances for 'travel arrangements' to unfamiliar counterparties,transaction,medium,1,HT-SMUGGLE
 IND-TXN-094,"Purchase of vessels, vehicles or boats and cash payments to boat suppliers",transaction,high,1,HT-SMUGGLE
 IND-TXN-095,"Hotel, safe house or apartment payments for groups in transit hubs",transaction,medium,1,HT-SMUGGLE
@@ -1365,7 +1365,7 @@ IND-TXN-152,Rapid consumer credit drawdown with no stated purpose,transaction,me
 IND-TXN-153,Payments to intermediaries in neighbouring transit jurisdictions,transaction,medium,1,TF-STATESPONSOR
 IND-TXN-154,Unusual use of cash or barter in commodity deals,transaction,medium,1,TF-STATESPONSOR
 IND-TXN-155,Rapid conversion of donations to stablecoins then off-ramp through peer-to-peer channels,transaction,medium,1,TF-VASP
-IND-TXN-156,Sudden large inflows from newly funded unhosted wallets,transaction,medium,1,TF-VASP
+IND-TXN-156,Sudden large inflows from newly funded self-hosted wallets,transaction,medium,1,TF-VASP
 IND-TXN-157,Rapid chain of transfers between retirement schemes or providers,transaction,medium,1,ML-PENSION
 IND-TXN-158,Settlement or award funded by a party with no link to the dispute,transaction,high,1,ML-SHAMLEGAL
 IND-TXN-159,Orders placed and cancelled without intent to execute,transaction,medium,1,OP-MKTABUSE
@@ -1373,9 +1373,9 @@ IND-TXN-160,Year-end or retrospective price adjustments between related parties,
 IND-TXN-161,Manual entries through internal or suspense accounts hiding customer flows,transaction,high,1,XC-COMPLICITFI
 IND-TXN-162,Substantial use of a stablecoin marketed as unfreezable or not cooperating with law enforcement,transaction,high,2,CY-GUARANTEE;SANC-CRYPTO
 IND-TXN-163,Exchange customer runs offsetting trades like an unregistered OTC or P2P desk,transaction,medium,1,CY-GUARANTEE
-IND-TXN-164,"Stablecoins received from a DeFi service without AML controls, converted and withdrawn as fiat",transaction,medium,1,FR-SCOMP
+IND-TXN-164,"Stablecoins received from a DeFi service without AML/CTF controls, converted and withdrawn as fiat",transaction,medium,1,FR-SCOMP
 IND-TXN-165,Exposure to a sanctions-linked settlement stablecoin or its wrapped versions,transaction,high,2,SANC-CRYPTO;SANC-SETTLE
-IND-TXN-166,Trade customer pays in stablecoins for commodities not usually bought with digital assets,transaction,high,2,OP-FUELSMUG;SANC-SETTLE
+IND-TXN-166,Trade customer pays in stablecoins for commodities not usually bought with virtual assets,transaction,high,2,OP-FUELSMUG;SANC-SETTLE
 IND-TXN-167,Payments routed through several shell companies in different jurisdictions before reaching the end recipient,transaction,high,1,SANC-SETTLE
 IND-TXN-168,Account expecting an overseas transfer instead receives domestic third-party cash deposits,transaction,high,1,ML-CUCKOO
 IND-TXN-169,One card or phone number used to make cash deposits into many unrelated accounts,transaction,high,1,ML-CUCKOO
@@ -2000,7 +2000,7 @@ IND-TYP-002,Destination wallet linked to scam or fraud clusters,typology_specifi
 IND-TYP-003,Operator lacks effective transaction monitoring,typology_specific,medium,1,CY-ATM
 IND-TYP-004,Direct exposure to known darknet market addresses,typology_specific,high,1,CY-DARKNET
 IND-TYP-005,"Use of mixers, privacy coins or privacy pools around platform activity",typology_specific,high,5,CY-DARKNET;CY-DEFI;CY-MIXER;CY-NFTGAME;CY-RANSOM
-IND-TYP-006,"Payments for postage, packaging or related services alongside crypto activity",typology_specific,low,1,CY-DARKNET
+IND-TYP-006,"Payments for postage, packaging or related services alongside virtual asset activity",typology_specific,low,1,CY-DARKNET
 IND-TYP-007,Law-enforcement or media notice naming customer or wallet,typology_specific,high,1,CY-DARKNET
 IND-TYP-008,Inbound funds traced to exploited protocols or hacks,typology_specific,high,1,CY-DEFI
 IND-TYP-009,"Interaction with sanctioned or designated contracts, mixers or addresses",typology_specific,high,2,CY-DEFI;CY-MIXER
@@ -2014,7 +2014,7 @@ IND-TYP-016,Transaction descriptors or products inconsistent with registered bus
 IND-TYP-017,Use of multiple shell merchant accounts to spread volume,typology_specific,medium,1,CY-PAYFAC
 IND-TYP-018,Tops-up with fraudulent funding sources,typology_specific,high,1,CY-PREPAID
 IND-TYP-019,Wallet attributed to ransomware or theft actors,typology_specific,high,2,CY-RANSOM;SANC-CRYPTO
-IND-TYP-020,Unhosted wallet with high-risk counterparties in history,typology_specific,high,1,CY-UNHOSTED
+IND-TYP-020,Self-hosted wallet with high-risk counterparties in history,typology_specific,high,1,CY-UNHOSTED
 IND-TYP-021,Inflated baseline or additionality claims,typology_specific,medium,1,EC-CARBON
 IND-TYP-022,"Mercury, cyanide and equipment purchases without mining licence",typology_specific,medium,1,EC-MINING
 IND-TYP-023,Scam web domains or phone numbers reported,typology_specific,medium,1,FR-ADV

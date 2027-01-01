@@ -28,7 +28,7 @@ typology:
     - crypto_custody
     basis: ai_inferred
     rationale: Betting payments via card/bank to disguised merchants, nested processors, e-wallets and
-      crypto.
+      virtual assets.
     consumer:
       relevant: true
       products:
@@ -114,8 +114,8 @@ typology:
     - CTL-012
   - ref: IND-PRD-058
     legacy_id: OP-GAMBLE-008
-    context: Layering via crypto into betting accounts.
-    false_positive_context: Crypto betting is legal in places.
+    context: Layering via virtual assets into betting accounts.
+    false_positive_context: Betting with virtual assets is legal in places.
     controls:
     - CTL-145
     - CTL-012

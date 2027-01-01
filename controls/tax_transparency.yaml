@@ -5,7 +5,7 @@ controls:
   type: detective
   implementation: process
   effectiveness: medium
-  description: Compares account flows with filed accounts, VAT or sales tax data and tax remittances,
+  description: Compares account flows with filed accounts, GST, VAT or sales tax data and tax payments,
     and links to VAT-fraud controls. It spots under-declared revenue and tax fraud proceeds.
   also_known_as:
   - VAT risk review

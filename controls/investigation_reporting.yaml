@@ -1,13 +1,11 @@
 controls:
 - id: CTL-093
-  name: Specialist investigation and suspicious activity reporting
+  name: Specialist investigation and suspicious matter reporting
   family: investigation_reporting
   type: corrective
   implementation: process
   effectiveness: high
-  description: Trained analysts investigate alerts with typology playbooks, document rationale and file
-    reports where suspicion is formed, with prompt reporting to the competent authority. It converts alerts
-    into actionable intelligence.
+  description: Trained analysts investigate alerts with typology playbooks, document rationale and submit suspicious matter reports where suspicion is formed, with prompt reporting to the financial intelligence unit (AUSTRAC in Australia). It converts alerts into actionable intelligence.
   also_known_as:
   - Analyst review with documented rationale test
   - Specialist team escalation
@@ -87,15 +85,12 @@ controls:
   - Unusual activity reporting channel
   - Cash handling observation log
 - id: CTL-099
-  name: Suspicious reporting timeliness and quality assurance
+  name: Suspicious matter reporting timeliness and quality assurance
   family: investigation_reporting
   type: detective
   implementation: process
   effectiveness: medium
-  description: Measures how quickly suspicious activity reports are filed after suspicion forms and subjects
-    narratives to peer or second-line review for completeness and usefulness. Weak or late reports are
-    corrected and root causes fed back to analysts, so intelligence reaches authorities on time and in
-    a usable form.
+  description: Measures how quickly suspicious matter reports are submitted after suspicion forms and subjects narratives to peer or second-line review for completeness and usefulness. Weak or late reports are corrected and root causes fed back to analysts, so intelligence reaches authorities on time and in a usable form.
   also_known_as:
   - SAR timeliness and quality metrics
   - Filing quality review

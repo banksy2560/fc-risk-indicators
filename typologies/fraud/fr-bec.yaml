@@ -3,7 +3,7 @@ typology:
   name: Business Email Compromise and Invoice Redirection
   domain: fraud
   description: Criminals compromise or spoof email accounts to impersonate executives or suppliers and
-    redirect payments to accounts they control. Typical outcomes are urgent wire requests or changed bank
+    redirect payments to accounts they control. Typical outcomes are urgent transfer requests or changed bank
     details on genuine invoices.
   exposure:
     channels:
@@ -20,7 +20,7 @@ typology:
     products:
     - transaction_account
     basis: ai_inferred
-    rationale: Business payment redirection via email compromise, mostly wires.
+    rationale: Business payment redirection via email compromise, mostly by bank transfer.
     consumer:
       relevant: true
       products:
@@ -30,7 +30,7 @@ typology:
       - online_banking
       basis: ai_inferred
       rationale: Consumers pay deposits or settlement funds to redirected details on spoofed invoices
-        (e.g. conveyancing, tradespeople); business wire variants are out of scope.
+        (e.g. conveyancing, tradespeople); business transfer variants are out of scope.
   sectors:
   - banking
   - payments
@@ -57,7 +57,7 @@ typology:
     - FinCEN, Advisory on Email Compromise Fraud Schemes (2019)
   - ref: IND-BEH-013
     legacy_id: FR-BEC-002
-    context: 'Victim-side: finance staff receive a request, often outside normal workflow, to wire funds
+    context: 'Victim-side: finance staff receive a request, often outside normal workflow, to transfer funds
       quickly and not discuss it.'
     name_in_typology: Urgent confidential payment request from a senior executive
     false_positive_context: Genuine time-critical deals.
@@ -92,7 +92,7 @@ typology:
     legacy_id: FR-BEC-005
     context: 'Mule-side: a recipient account (often newly opened or a shell) forwards BEC proceeds within
       hours.'
-    name_in_typology: Business account receives funds then moves them offshore or to crypto quickly
+    name_in_typology: Business account receives funds then moves them offshore or to virtual assets quickly
     false_positive_context: Trading accounts with legitimate turnover.
     controls:
     - CTL-051

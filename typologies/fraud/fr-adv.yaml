@@ -130,7 +130,7 @@ typology:
     references:
     - UK Finance, Annual Fraud Report (published annually)
   - ref: IND-TYP-073
-    context: Holders of devalued digital tokens are lured into selling via a fake crypto escrow platform,
+    context: Holders of devalued digital tokens are lured into selling via a fake cryptocurrency escrow platform,
       shown falsified proof of payment, and asked for additional release fees or personal data.
     controls:
     - CTL-068

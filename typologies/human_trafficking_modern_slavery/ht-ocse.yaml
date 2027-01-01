@@ -22,7 +22,7 @@ typology:
       - prepaid_stored_value
       - credit_card
     basis: ai_inferred
-    rationale: "Small recurring payments to individuals or sites; wallets, crypto, remittance."
+    rationale: "Small recurring payments to individuals or sites; wallets, virtual assets, remittance."
     consumer:
       relevant: true
       products:

@@ -22,9 +22,7 @@ controls:
   type: preventive
   implementation: technology
   effectiveness: high
-  description: Collects, validates and transmits required originator and beneficiary information with
-    virtual asset transfers and holds or blocks transfers where counterparty data is missing or unreliable.
-    It brings wire-like transparency to virtual asset payments.
+  description: Collects, validates and transmits required payer and payee information with virtual asset transfers and holds or blocks transfers where counterparty data is missing or unreliable. It brings the transparency of bank transfers to virtual asset payments.
   also_known_as:
   - Travel rule data exchange and counterparty checks
   - Travel-rule compliance
@@ -43,7 +41,7 @@ controls:
   - Exposure-tiered response
   - Mixer and privacy-asset exposure rules
 - id: CTL-148
-  name: Unhosted wallet ownership proof
+  name: Self-hosted wallet ownership proof
   family: virtual_assets
   type: preventive
   implementation: process
@@ -58,7 +56,7 @@ controls:
   type: preventive
   implementation: process
   effectiveness: medium
-  description: Assesses the licensing, AML controls, jurisdiction and reputation of counterparty exchanges,
+  description: Assesses the licensing, AML/CTF controls, jurisdiction and reputation of counterparty exchanges,
     over-the-counter desks and other virtual asset service providers before enabling flows, and reviews
     them periodically. It limits exposure through weak or complicit counterparties.
   also_known_as:

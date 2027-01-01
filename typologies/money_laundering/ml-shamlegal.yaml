@@ -20,7 +20,7 @@ typology:
     - transaction_account
     basis: ai_inferred
     rationale: Law-firm client and escrow accounts and receiving banks handle settlement and award payouts
-      between related parties; wire-based.
+      between related parties; paid by bank transfer.
     consumer:
       relevant: false
       products: []

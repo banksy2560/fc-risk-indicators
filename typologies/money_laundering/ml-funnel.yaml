@@ -87,7 +87,7 @@ typology:
     - CTL-046
   - ref: IND-GEO-015
     legacy_id: ML-FUNNEL-006
-    context: Aggregated funds are wired or sent through remittance to foreign jurisdictions.
+    context: Aggregated funds are transferred or sent through remittance to foreign jurisdictions.
     false_positive_context: International students and migrants send funds abroad.
     controls:
     - CTL-040

@@ -19,7 +19,7 @@ CTL-010,Substance and physical presence verification,customer_due_diligence,prev
 CTL-011,Purpose and intended nature of relationship,customer_due_diligence,preventive,47,23,EC-WILDLIFE;HT-TRAFFICK;ML-CASHBIZ;ML-FUNNEL;ML-GATEKEEPER;ML-HAWALA;ML-HVG;ML-INSSEC;ML-LOANBACK;ML-PMLN;ML-REALESTATE;ML-SHAMLEGAL;ML-SHELL;ML-TCSP;ML-THIRDPARTY;PF-DUALUSE;SANC-ENABLERS;TF-LONEACTOR;TX-SKIM;XC-CUSTOMER;XC-GEOGRAPHY;XC-PRODUCT;XC-TXN-BEHAVIOUR
 CTL-012,Source of funds verification,customer_due_diligence,preventive,69,29,CY-DARKNET;CY-DEFI;CY-MVTS;CY-NEOBANK;CY-NFTGAME;CY-RANSOM;EC-MINING;ML-BULKCASH;ML-CASHBIZ;ML-CASINO;ML-FREEPORT;ML-HVG;ML-LOANBACK;ML-NPO;ML-PENSION;ML-PEP;ML-REALESTATE;ML-SHAMLEGAL;ML-SHELL;ML-STRUCT;ML-THIRDPARTY;OP-GAMBLE;PF-DPRKREV;SANC-CRYPTO;SANC-LUXURY;TF-EXTORT;TX-OFFSHORE;XC-OWNERSHIP;XC-PRODUCT
 CTL-013,Source of wealth corroboration,customer_due_diligence,preventive,81,13,BC-KLEPTO;CY-MVTS;CY-UNHOSTED;FR-SCOMP;ML-CASINO;ML-INSSEC;ML-LOANBACK;ML-PENSION;ML-PEP;ML-REALESTATE;TX-SKIM;XC-CUSTOMER;XC-GEOGRAPHY
-CTL-014,Periodic and event-driven KYC refresh,customer_due_diligence,preventive,60,36,CY-ATM;CY-MVTS;CY-UNHOSTED;FR-ADV;FR-APP;FR-CARGO;FR-CHQ;FR-INSD;FR-LOAN;FR-PONZ;FR-TAX;FR-TFIN;FR-VULN;ML-CASHBIZ;ML-CASINO;ML-CUCKOO;ML-GATEKEEPER;ML-HVG;ML-INSSEC;ML-LOANBACK;ML-NPO;ML-PENSION;ML-PEP;ML-REALESTATE;ML-TCSP;ML-THIRDPARTY;OP-PAYTEXT;SANC-DIVERSION;SANC-ENABLERS;TX-OFFSHORE;TX-PHOENIX;XC-CUSTOMER;XC-INSTITUTIONAL;XC-ONBOARDING-DOC;XC-OWNERSHIP;XC-TXN-BEHAVIOUR
+CTL-014,Periodic and trigger-based review of KYC information,customer_due_diligence,preventive,60,36,CY-ATM;CY-MVTS;CY-UNHOSTED;FR-ADV;FR-APP;FR-CARGO;FR-CHQ;FR-INSD;FR-LOAN;FR-PONZ;FR-TAX;FR-TFIN;FR-VULN;ML-CASHBIZ;ML-CASINO;ML-CUCKOO;ML-GATEKEEPER;ML-HVG;ML-INSSEC;ML-LOANBACK;ML-NPO;ML-PENSION;ML-PEP;ML-REALESTATE;ML-TCSP;ML-THIRDPARTY;OP-PAYTEXT;SANC-DIVERSION;SANC-ENABLERS;TX-OFFSHORE;TX-PHOENIX;XC-CUSTOMER;XC-INSTITUTIONAL;XC-ONBOARDING-DOC;XC-OWNERSHIP;XC-TXN-BEHAVIOUR
 CTL-015,Customer risk rating and classification,customer_due_diligence,preventive,5,6,ML-GATEKEEPER;ML-REALESTATE;TF-NPO;TX-VATFRAUD;XC-CUSTOMER;XC-INSTITUTIONAL
 CTL-016,"Account restriction, decline and exit policy",customer_due_diligence,corrective,93,25,BC-FACILIT;CY-MVTS;CY-UNHOSTED;EC-LOGGING;HT-FORCEDLAB;ML-CASINO;ML-CORRBANK;ML-GATEKEEPER;ML-HAWALA;ML-HVG;ML-INSSEC;ML-LOANBACK;ML-PENSION;ML-PEP;ML-REALESTATE;ML-TCSP;OP-PAYTEXT;PF-CORRESP;PF-DUALUSE;SANC-CRYPTO;SANC-DIVERSION;TF-HAWALA;TF-LONEACTOR;XC-CUSTOMER;XC-ONBOARDING-DOC
 CTL-017,Dormant account reactivation controls,customer_due_diligence,preventive,4,4,ML-MULE;ML-SHELL;TX-VATFRAUD;XC-TXN-BEHAVIOUR
@@ -31,9 +31,9 @@ CTL-022,Customer enquiry on unusual activity,customer_due_diligence,corrective,3
 CTL-176,Data quality and ownership controls,data_and_technology,detective,1,1,XC-INSTITUTIONAL
 CTL-177,Privileged access and user-activity monitoring,data_and_technology,detective,5,4,ML-CASINO;PF-DPRKREV;XC-COMPLICITFI;XC-INSTITUTIONAL
 CTL-180,Endpoint detection and ban on executing external recruitment code on corporate or BYOD devices,data_and_technology,preventive,1,1,PF-DPRKREV
-CTL-023,Risk-based enhanced due diligence,enhanced_due_diligence,preventive,211,47,CY-ATM;CY-ATOMULE;CY-DARKNET;CY-DEFI;CY-GIGPLAT;CY-MIXER;CY-MVTS;CY-NEOBANK;CY-NFTGAME;CY-PAYFAC;CY-RANSOM;CY-SYNTHID;CY-UNHOSTED;FR-ATO;FR-PONZ;FR-PROC;HT-OCSE;HT-TRAFFICK;ML-BULKCASH;ML-CASINO;ML-CORRBANK;ML-CUCKOO;ML-FREEPORT;ML-FUNNEL;ML-GATEKEEPER;ML-HVG;ML-INSSEC;ML-LOANBACK;ML-MULE;ML-NPO;ML-PENSION;ML-PMLN;ML-REALESTATE;ML-TBML;OP-PAYTEXT;OP-TOBACCO;SANC-ENABLERS;TF-LONEACTOR;TF-NPO;TX-PHOENIX;TX-TRANSFERPRICE;XC-COMPLICITFI;XC-CUSTOMER;XC-GEOGRAPHY;XC-OWNERSHIP;XC-PRODUCT;XC-TXN-BEHAVIOUR
-CTL-024,Sector-tailored enhanced due diligence,enhanced_due_diligence,preventive,35,19,CY-MVTS;CY-UNHOSTED;EC-CARBON;EC-WASTE;ML-HVG;ML-LOANBACK;ML-PMLN;ML-THIRDPARTY;OP-ARMS;OP-ART;OP-DRUGS;OP-FUELSMUG;OP-GAMBLE;OP-TOBACCO;PF-DUALUSE;TF-HAWALA;TF-NPO;XC-GEOGRAPHY;XC-PRODUCT
-CTL-025,Senior management approval and risk acceptance,enhanced_due_diligence,governance,30,14,BC-KLEPTO;CY-MVTS;CY-UNHOSTED;ML-CASINO;ML-CORRBANK;ML-GATEKEEPER;ML-INSSEC;ML-LOANBACK;ML-PENSION;ML-PEP;ML-REALESTATE;SANC-OILCAP;XC-CUSTOMER;XC-ONBOARDING-DOC
+CTL-023,Risk-based enhanced customer due diligence,enhanced_due_diligence,preventive,211,47,CY-ATM;CY-ATOMULE;CY-DARKNET;CY-DEFI;CY-GIGPLAT;CY-MIXER;CY-MVTS;CY-NEOBANK;CY-NFTGAME;CY-PAYFAC;CY-RANSOM;CY-SYNTHID;CY-UNHOSTED;FR-ATO;FR-PONZ;FR-PROC;HT-OCSE;HT-TRAFFICK;ML-BULKCASH;ML-CASINO;ML-CORRBANK;ML-CUCKOO;ML-FREEPORT;ML-FUNNEL;ML-GATEKEEPER;ML-HVG;ML-INSSEC;ML-LOANBACK;ML-MULE;ML-NPO;ML-PENSION;ML-PMLN;ML-REALESTATE;ML-TBML;OP-PAYTEXT;OP-TOBACCO;SANC-ENABLERS;TF-LONEACTOR;TF-NPO;TX-PHOENIX;TX-TRANSFERPRICE;XC-COMPLICITFI;XC-CUSTOMER;XC-GEOGRAPHY;XC-OWNERSHIP;XC-PRODUCT;XC-TXN-BEHAVIOUR
+CTL-024,Sector-tailored enhanced customer due diligence,enhanced_due_diligence,preventive,35,19,CY-MVTS;CY-UNHOSTED;EC-CARBON;EC-WASTE;ML-HVG;ML-LOANBACK;ML-PMLN;ML-THIRDPARTY;OP-ARMS;OP-ART;OP-DRUGS;OP-FUELSMUG;OP-GAMBLE;OP-TOBACCO;PF-DUALUSE;TF-HAWALA;TF-NPO;XC-GEOGRAPHY;XC-PRODUCT
+CTL-025,Senior manager approval and risk acceptance,enhanced_due_diligence,governance,30,14,BC-KLEPTO;CY-MVTS;CY-UNHOSTED;ML-CASINO;ML-CORRBANK;ML-GATEKEEPER;ML-INSSEC;ML-LOANBACK;ML-PENSION;ML-PEP;ML-REALESTATE;SANC-OILCAP;XC-CUSTOMER;XC-ONBOARDING-DOC
 CTL-026,PEP enhanced measures,enhanced_due_diligence,preventive,46,15,BC-KLEPTO;CY-MVTS;CY-UNHOSTED;ML-CASINO;ML-GATEKEEPER;ML-HVG;ML-INSSEC;ML-LOANBACK;ML-PENSION;ML-PEP;ML-REALESTATE;ML-TBML;TF-NPO;TF-STATESPONSOR;XC-CUSTOMER
 CTL-027,High-risk jurisdiction enhanced measures,enhanced_due_diligence,preventive,63,16,CY-GUARANTEE;CY-MVTS;CY-UNHOSTED;ML-HAWALA;ML-HVG;ML-LOANBACK;ML-REALESTATE;ML-SHELL;ML-SPORTS;ML-TCSP;PF-TRADEFIN;TF-HAWALA;TF-NPO;TF-VASP;TX-TRANSFERPRICE;XC-GEOGRAPHY
 CTL-067,Merchant onboarding and business verification,fraud_prevention_friction,preventive,11,6,CY-PAYFAC;FR-BUST;FR-CNP;OP-COUNTER;OP-GAMBLE;TX-SKIM
@@ -62,7 +62,7 @@ CTL-089,Refund destination and validation controls,fraud_prevention_friction,pre
 CTL-154,"Country, corridor and port risk rating framework",governance_policy,governance,28,14,EC-FISHING;EC-MINING;EC-WASTE;FR-XBMULE;ML-GATEKEEPER;ML-HAWALA;ML-HVG;ML-REALESTATE;ML-SPORTS;PF-MARITIME;PF-TRADEFIN;SANC-DIVERSION;TX-TRANSFERPRICE;XC-GEOGRAPHY
 CTL-155,Three lines of defence accountability,governance_policy,governance,2,1,XC-INSTITUTIONAL
 CTL-156,Management information and board challenge,governance_policy,governance,1,1,XC-INSTITUTIONAL
-CTL-157,Enterprise and product risk assessment,governance_policy,governance,5,4,EC-MINING;PF-DPRKREV;SANC-LUXURY;XC-INSTITUTIONAL
+CTL-157,Enterprise ML/TF and product risk assessment,governance_policy,governance,5,4,EC-MINING;PF-DPRKREV;SANC-LUXURY;XC-INSTITUTIONAL
 CTL-158,New product and change approval,governance_policy,governance,2,1,XC-PRODUCT
 CTL-159,Scenario tuning and independent model validation,governance_policy,governance,3,3,SANC-DIVERSION;SANC-STRIPPING;XC-INSTITUTIONAL
 CTL-160,Backlog management and surge resourcing,governance_policy,corrective,2,1,XC-INSTITUTIONAL
@@ -74,13 +74,13 @@ CTL-165,Fair-treatment and de-risking safeguards,governance_policy,governance,23
 CTL-166,Regulatory and typology intelligence updates,governance_policy,governance,2,2,TF-FTF;TX-OFFSHORE
 CTL-167,Sector and commodity risk policy,governance_policy,governance,5,5,EC-CARBON;SANC-LUXURY;TF-CROWDFUND;TF-EXTORT;TF-STATESPONSOR
 CTL-168,"Gifts, hospitality and expense controls",governance_policy,preventive,4,3,BC-FACILIT;BC-FBRIBE;ML-NPO
-CTL-093,Specialist investigation and suspicious activity reporting,investigation_reporting,corrective,176,21,CY-ATM;CY-ATOMULE;CY-DARKNET;CY-DEFI;CY-GIGPLAT;CY-MIXER;CY-MVTS;CY-NEOBANK;CY-NFTGAME;CY-PAYFAC;CY-PREPAID;CY-RANSOM;CY-SYNTHID;CY-UNHOSTED;FR-SCOMP;HT-OCSE;ML-PENSION;ML-REALESTATE;ML-STRUCT;OP-PAYTEXT;XC-TXN-BEHAVIOUR
+CTL-093,Specialist investigation and suspicious matter reporting,investigation_reporting,corrective,176,21,CY-ATM;CY-ATOMULE;CY-DARKNET;CY-DEFI;CY-GIGPLAT;CY-MIXER;CY-MVTS;CY-NEOBANK;CY-NFTGAME;CY-PAYFAC;CY-PREPAID;CY-RANSOM;CY-SYNTHID;CY-UNHOSTED;FR-SCOMP;HT-OCSE;ML-PENSION;ML-REALESTATE;ML-STRUCT;OP-PAYTEXT;XC-TXN-BEHAVIOUR
 CTL-094,Case management and cross-team escalation,investigation_reporting,governance,20,13,EC-WILDLIFE;FR-ADV;FR-APP;FR-BEC;FR-BUST;FR-CNP;FR-IDT;FR-INSD;FR-PONZ;FR-PROC;FR-TAX;FR-VULN;OP-COUNTER
 CTL-095,Network case investigation,investigation_reporting,corrective,7,7,FR-SCOMP;ML-HAWALA;ML-MULE;ML-PMLN;OP-DRUGS;OP-EXTORT;TX-VATFRAUD
 CTL-096,Law enforcement request handling and liaison,investigation_reporting,governance,3,3,HT-SMUGGLE;OP-DRUGS;TX-VATFRAUD
 CTL-097,Information sharing and public-private partnership,investigation_reporting,governance,26,19,BC-KICKBACK;EC-FISHING;EC-LOGGING;EC-WILDLIFE;HT-TRAFFICK;ML-BULKCASH;ML-PMLN;OP-ARMS;OP-COUNTER;OP-EXTORT;OP-GAMBLE;OP-TOBACCO;PF-CORRESP;PF-DPRKREV;TF-CROWDFUND;TF-FTF;TF-LONEACTOR;TF-VASP;TX-PAYROLL
 CTL-098,Internal unusual-activity reporting channel,investigation_reporting,governance,11,7,HT-OCSE;ML-BULKCASH;ML-GATEKEEPER;ML-REALESTATE;ML-STRUCT;XC-COMPLICITFI;XC-INSTITUTIONAL
-CTL-099,Suspicious reporting timeliness and quality assurance,investigation_reporting,detective,3,2,XC-COMPLICITFI;XC-INSTITUTIONAL
+CTL-099,Suspicious matter reporting timeliness and quality assurance,investigation_reporting,detective,3,2,XC-COMPLICITFI;XC-INSTITUTIONAL
 CTL-100,Safeguarding and victim-centred referral protocol,investigation_reporting,corrective,26,10,EC-FISHING;FR-SCOMP;HT-OCSE;HT-SEXTORT;HT-SMUGGLE;HT-TRAFFICK;ML-MULE;OP-EXTORT;OP-PAYTEXT;TF-FTF
 CTL-101,Prior-report cross-reference and feedback loop,investigation_reporting,detective,4,5,FR-XBMULE;PF-CORRESP;TF-FTF;TF-HAWALA;TF-LONEACTOR
 CTL-102,Suspicion escalation and reporting decision protocol,investigation_reporting,governance,11,6,PF-DUALUSE;SANC-ENABLERS;SANC-STRIPPING;TF-EXTORT;TF-FTF;TF-LONEACTOR
@@ -114,7 +114,7 @@ CTL-113,Vendor onboarding verification,third_party_correspondent,preventive,2,2,
 CTL-114,Ongoing third-party monitoring,third_party_correspondent,detective,5,3,BC-FACILIT;BC-FBRIBE;XC-CHANNEL
 CTL-115,Outsourcing and vendor oversight,third_party_correspondent,preventive,1,1,XC-INSTITUTIONAL
 CTL-116,Licence and regulatory status verification,third_party_correspondent,preventive,33,17,CY-GUARANTEE;EC-MINING;EC-WASTE;FR-CARGO;FR-SCOMP;HT-SMUGGLE;ML-CORRBANK;ML-HAWALA;ML-NPO;ML-PENSION;OP-ARMS;OP-GAMBLE;SANC-ENABLERS;TF-HAWALA;TF-NPO;XC-COMPLICITFI;XC-CUSTOMER
-CTL-117,Gatekeeper and company service provider due diligence,third_party_correspondent,preventive,87,9,ML-GATEKEEPER;ML-HVG;ML-REALESTATE;ML-SHAMLEGAL;ML-TCSP;OP-GAMBLE;SANC-ENABLERS;SANC-LUXURY;TF-LONEACTOR
+CTL-117,Professional and company service provider due diligence,third_party_correspondent,preventive,87,9,ML-GATEKEEPER;ML-HVG;ML-REALESTATE;ML-SHAMLEGAL;ML-TCSP;OP-GAMBLE;SANC-ENABLERS;SANC-LUXURY;TF-LONEACTOR
 CTL-118,Omnibus and pooled account transparency,third_party_correspondent,preventive,6,4,ML-INSSEC;ML-TCSP;XC-CHANNEL;XC-PRODUCT
 CTL-119,Client money account verification and rules,third_party_correspondent,preventive,7,3,ML-GATEKEEPER;ML-PMLN;ML-SHAMLEGAL
 CTL-120,Contractual compliance clauses,third_party_correspondent,preventive,5,3,BC-FACILIT;HT-FORCEDLAB;XC-CHANNEL
@@ -171,10 +171,10 @@ CTL-057,Merchant transaction and portfolio monitoring,transaction_monitoring,det
 CTL-058,Public-funds payment monitoring and contract evidence,transaction_monitoring,detective,4,4,BC-KICKBACK;BC-KLEPTO;ML-PEP;TF-STATESPONSOR
 CTL-059,Procurement bid and award analytics,transaction_monitoring,detective,27,4,BC-FBRIBE;BC-KICKBACK;FR-INSD;FR-PROC
 CTL-060,Intermediary payment and commission controls,transaction_monitoring,preventive,8,6,BC-FACILIT;BC-FBRIBE;ML-CASINO;ML-SPORTS;SANC-ENABLERS;TF-EXTORT
-CTL-061,Unlicensed money transfer detection,transaction_monitoring,detective,7,6,CY-GUARANTEE;ML-CUCKOO;ML-HAWALA;SANC-ENABLERS;TF-EXTORT;TF-HAWALA
+CTL-061,Unregistered remittance detection,transaction_monitoring,detective,7,6,CY-GUARANTEE;ML-CUCKOO;ML-HAWALA;SANC-ENABLERS;TF-EXTORT;TF-HAWALA
 CTL-178,Operational-infrastructure spend anomaly monitoring,transaction_monitoring,detective,1,1,FR-SCOMP
 CTL-145,Blockchain analytics and wallet attribution,virtual_assets,detective,90,27,CY-ATM;CY-ATOMULE;CY-DARKNET;CY-DEFI;CY-GUARANTEE;CY-MIXER;CY-NFTGAME;CY-RANSOM;CY-UNHOSTED;FR-ROM;FR-SCOMP;FR-XBMULE;HT-OCSE;HT-SEXTORT;HT-SMUGGLE;OP-CYBERPROC;OP-DRUGS;OP-FUELSMUG;OP-GAMBLE;OP-MKTABUSE;PF-DPRKREV;SANC-CRYPTO;SANC-SETTLE;TF-CROWDFUND;TF-NPO;TF-VASP;XC-PRODUCT
 CTL-146,Travel rule data exchange,virtual_assets,preventive,38,5,CY-MIXER;CY-MVTS;CY-UNHOSTED;TF-VASP;XC-PRODUCT
 CTL-147,Obfuscation exposure and thresholds,virtual_assets,detective,8,6,CY-GUARANTEE;FR-SCOMP;FR-XBMULE;OP-MKTABUSE;SANC-CRYPTO;TF-VASP
-CTL-148,Unhosted wallet ownership proof,virtual_assets,preventive,1,1,TF-VASP
+CTL-148,Self-hosted wallet ownership proof,virtual_assets,preventive,1,1,TF-VASP
 CTL-149,Counterparty VASP and platform due diligence,virtual_assets,preventive,24,23,CY-DEFI;CY-GUARANTEE;CY-MIXER;CY-MVTS;CY-PAYFAC;CY-RANSOM;CY-UNHOSTED;FR-ADV;FR-SCOMP;FR-XBMULE;HT-OCSE;ML-GATEKEEPER;ML-INSSEC;ML-TBML;OP-CYBERPROC;OP-MKTABUSE;PF-DPRKREV;SANC-CRYPTO;SANC-SETTLE;TF-LONEACTOR;TF-NPO;XC-GEOGRAPHY;XC-TXN-BEHAVIOUR

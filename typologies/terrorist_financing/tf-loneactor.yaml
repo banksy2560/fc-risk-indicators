@@ -1,6 +1,6 @@
 typology:
   id: TF-LONEACTOR
-  name: Lone Actor and Small-Value Terrorist Funding
+  name: Lone Actor and Small-Value Terrorism Financing
   domain: terrorist_financing
   description: "Individuals or very small cells fund attacks, travel or equipment from personal income, savings, consumer credit or small gifts, producing low-value activity that blends into normal retail banking. Detection relies on combinations of weak signals and on external intelligence rather than any single threshold."
   exposure:

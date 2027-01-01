@@ -108,7 +108,7 @@ typology:
         - CTL-073
     - ref: IND-TXN-002
       legacy_id: ML-MULE-008
-      context: "Funds exit via overseas transfers, gift cards or crypto purchases after receipt. The FCA's September 2026 review found crypto cash-outs were fewer but larger in value, and that higher-value international cash-outs repeated the same destinations, including South Asia, West Africa and the Middle East."
+      context: "Funds exit via overseas transfers, gift cards or virtual asset purchases after receipt. The FCA's September 2026 review found crypto cash-outs were fewer but larger in value, and that higher-value international cash-outs repeated the same destinations, including South Asia, West Africa and the Middle East."
       name_in_typology: International transfers or cryptocurrency purchases following credits
       references:
         - "UK FCA, Money mules: mule activity and cashing out findings (2026-09-23) <https://www.fca.org.uk/publications/multi-firm-reviews/money-mules-activity-cashing-out-findings> [agent-retrieved 2026-12-18]"

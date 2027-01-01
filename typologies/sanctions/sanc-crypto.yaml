@@ -1,9 +1,9 @@
 typology:
   id: SANC-CRYPTO
-  name: Crypto Sanctions Evasion
+  name: Sanctions Evasion Using Virtual Assets
   domain: sanctions
   description: Designated persons and sanctioned jurisdictions may use virtual assets to hold or move
-    value outside the traditional banking system, via exchanges with weak controls, unhosted wallets,
+    value outside the traditional banking system, via exchanges with weak controls, self-hosted wallets,
     mixers and cross-chain swaps. Blockchain analytics, geolocation and travel rule data are the core
     detection tools.
   exposure:
@@ -22,7 +22,7 @@ typology:
     - crypto_custody
     - transaction_account
     basis: ai_inferred
-    rationale: Exchanges, unhosted wallets, mixers and stablecoins; VASP exposure.
+    rationale: Exchanges, self-hosted wallets, mixers and stablecoins; VASP exposure.
     consumer:
       relevant: true
       products:
@@ -31,7 +31,7 @@ typology:
       - mobile_app
       - online_banking
       basis: ai_inferred
-      rationale: Customers send or receive funds to crypto exchanges and wallets from everyday accounts;
+      rationale: Customers send or receive funds to virtual asset exchanges and wallets from everyday accounts;
         custody itself out of scope.
   sectors:
   - crypto

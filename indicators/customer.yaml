@@ -206,7 +206,7 @@ indicators:
   - kyc_profile
   - remittance_data
   false_positive_notes: Life events, gifts or a recent change of employment can explain higher activity;
-    compare with updated KYC data.
+    compare with updated KYC information.
   status: draft
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
@@ -1008,7 +1008,7 @@ indicators:
 - id: IND-CUS-018
   name: Customer in a high-risk sector
   description: Customer operates in a sector with elevated misuse risk, such as precious metals, gambling,
-    crypto, arms, or money transfer.
+    virtual assets, arms, or money transfer.
   category: customer
   severity: medium
   detection_type:
@@ -1069,8 +1069,8 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-CUS-022
-  name: Corporate account pays an unusual crypto purchase after a cyber event
-  description: Business customer suddenly funds a crypto purchase beyond normal activity, with mention
+  name: Corporate account pays an unusual virtual asset purchase after a cyber event
+  description: Business customer suddenly funds a virtual asset purchase beyond normal activity, with mention
     of an IT incident or urgent deadline.
   category: customer
   severity: medium
@@ -1087,7 +1087,7 @@ indicators:
   confidence: unassessed
 - id: IND-CUS-023
   name: Third-party payer funds purchase on behalf of a victim
-  description: Incident response firm, broker or insurer funds crypto on behalf of a client, with unclear
+  description: Incident response firm, broker or insurer funds virtual assets on behalf of a client, with unclear
     client identity or authorisation.
   category: customer
   severity: medium
@@ -1103,8 +1103,7 @@ indicators:
   confidence: unassessed
 - id: IND-CUS-024
   name: P2P advertiser with high volume and many unrelated counterparties
-  description: Seller trades large volume with numerous buyers across payment methods and accounts, resembling
-    unlicensed money transmission.
+  description: Seller trades large volume with numerous buyers across payment methods and accounts, resembling an unregistered virtual asset or remittance service.
   category: customer
   severity: high
   detection_type:
@@ -1376,7 +1375,7 @@ indicators:
   confidence: unassessed
 - id: IND-CUS-042
   name: Introduced customers with no direct contact
-  description: Client business introduced through TCSP with no face-to-face contact and little data.
+  description: Client business introduced through a trust and company service provider with no face-to-face contact and little data.
   category: customer
   severity: medium
   detection_type:
@@ -1575,8 +1574,7 @@ indicators:
   confidence: unassessed
 - id: IND-CUS-053
   name: Operator account with transactions inconsistent with a retail remittance profile
-  description: Business accounts of an MVTS or agent receive large pooled deposits and send bulk payments
-    to a small set of foreign counterparties.
+  description: Business accounts of a remittance service provider or agent receive large pooled deposits and send bulk payments to a small set of foreign counterparties.
   category: customer
   severity: high
   detection_type:
@@ -1585,14 +1583,14 @@ indicators:
   data_sources:
   - account_activity
   - licensing_data
-  false_positive_notes: Genuine MVTS legitimately pool funds.
+  false_positive_notes: Genuine remittance service providers legitimately pool funds.
   status: draft
   provenance: ai_drafted
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-CUS-054
   name: Operating-company profile with scam-infrastructure spending and no business footprint
-  description: A corporate customer in recruitment, customer-service outsourcing, gaming, crypto or consultancy,
+  description: A corporate customer in recruitment, customer-service outsourcing, gaming, virtual assets or consultancy,
     often with remote principals, shows spending on bulk telecoms, servers, hosting, domains, devices
     and accommodation but little revenue, payroll or customer activity consistent with its stated business.
   category: customer
@@ -1612,10 +1610,9 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-CUS-055
-  name: OTC or block-trading crypto firm with sudden unexplained growth, thin online presence and short
+  name: OTC or block-trading virtual asset firm with sudden unexplained growth, thin online presence and short
     history
-  description: A digital asset firm focused on stablecoin-fiat pairs, or suspected of unregistered money
-    transmission, shows abrupt unexplained growth linked to jurisdictions of concern while having little
+  description: A virtual asset firm focused on stablecoin-fiat pairs, or suspected of operating without registration, shows abrupt unexplained growth linked to jurisdictions of concern while having little
     public footprint or operating history.
   category: customer
   severity: medium

@@ -53,9 +53,9 @@ typology:
   indicators:
   - ref: IND-TXN-078
     legacy_id: FR-ROM-001
-    context: 'Victim-side: a customer with no crypto history makes repeated, rising purchases and onward
+    context: 'Victim-side: a customer with no virtual asset history makes repeated, rising purchases and onward
       transfers to external wallets within weeks.'
-    false_positive_context: Genuine retail interest in crypto.
+    false_positive_context: Genuine retail interest in virtual assets.
     controls:
     - CTL-145
     - CTL-068
@@ -133,7 +133,7 @@ typology:
   - ref: IND-BEH-079
     legacy_id: FR-ROM-008
     context: 'Mule-side: recruited accounts receive victim funds and convert quickly to stablecoins or
-      wire abroad.'
+      send them abroad.'
     false_positive_context: Cross-border workers sending remittances.
     controls:
     - CTL-051

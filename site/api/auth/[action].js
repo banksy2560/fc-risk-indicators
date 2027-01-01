@@ -63,7 +63,7 @@ const POST = {
       if (!(e instanceof ServiceError) || e.status >= 500) throw e;
       if (e.status === 429) return fail(429, BUSY);
       const why = JSON.stringify(e.body);
-      if (/password/i.test(why) && !/email/i.test(why)) return fail(400, 'Choose a password that is harder to guess, such as four unrelated words.', 'password');
+      if (/password/i.test(why) && !/email/i.test(why)) return fail(400, 'Choose a longer password that you don’t use anywhere else, such as four unrelated words.', 'password');
       return fail(400, 'We couldn’t create an account with that email. If you already have one, sign in or reset your password.', 'email');
     }
     return signIn(request, fields);
@@ -99,7 +99,7 @@ const POST = {
     try { user = await workos('POST', '/user_management/password_reset/confirm', { token, new_password: next }); }
     catch (e) {
       if (!(e instanceof ServiceError) || e.status >= 500) throw e;
-      if (/password_(strength|too)|weak|breach/i.test(JSON.stringify(e.body))) return fail(400, 'Choose a password that is harder to guess, such as four unrelated words.', 'password');
+      if (/password_(strength|too)|weak|breach/i.test(JSON.stringify(e.body))) return fail(400, 'Choose a longer password that you don’t use anywhere else, such as four unrelated words.', 'password');
       return fail(400, 'This link has run out or was already used. Ask for a new one.');
     }
     await setMetadata((user.user || user).id, { valid_from: String(Date.now()) });   // signs out every device

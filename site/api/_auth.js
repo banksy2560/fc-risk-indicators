@@ -10,7 +10,10 @@ export const SESSION_DAYS = 7;
 const RECHECK_MS = 60 * 1000;   // how long the gate trusts its last look at an account, so removing access takes up to a minute
 
 export class ServiceError extends Error {
-  constructor(status, body) { super('account service ' + status); this.status = status; this.body = body || {}; }
+  constructor(status, body) {
+    const why = [(body || {}).code, (body || {}).required_scope].filter(v => /^[\w:.-]{1,60}$/.test(v || '')).join(' ');   // the service's own names only
+    super('account service ' + status + (why ? ' ' + why : '')); this.status = status; this.body = body || {};
+  }
 }
 
 const env = name => {
@@ -32,8 +35,9 @@ export async function workos(method, path, body) {
     throw e;
   }
   const data = await r.json().catch(() => ({}));
-  // our own key was refused: that is an outage to log, never a wrong password to blame on the visitor
+  // our own key was refused, or isn't allowed to do this: that is an outage to log, never a mistake to blame on the visitor
   if (r.status === 401 && !data.code && (!data.error || data.error === 'invalid_client')) throw new ServiceError(502, data);
+  if (r.status === 403 && ['insufficient_scope', 'route_not_allowed'].includes(data.code)) throw new ServiceError(502, data);
   if (!r.ok) throw new ServiceError(r.status, data);
   return data;
 }

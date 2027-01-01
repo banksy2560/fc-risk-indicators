@@ -4049,7 +4049,7 @@ indicators:
   added_in: 2026-12-24-briefing
 - id: IND-TXN-189
   name: 'SIM, telecom or phone purchases in a higher-risk country'
-  description: 'The customer pays for a SIM card, payphone card or telecommunications services in a higher-risk country, or buys mobile phones for other people while in that country.'
+  description: 'The customer pays for a SIM card, payphone card or telecommunications services in a higher-risk country, or buys mobile phones for facilitators while in that country.'
   category: transaction
   severity: medium
   detection_type:
@@ -4077,6 +4077,15 @@ indicators:
       of: pdf_bytes
     excerpt: 'purchase or payment for a SIM card, payphone card or telecommunications services in a high-risk country'
     extraction_confidence: high
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: 2022-12
+    retrieved: '2027-01-01'
+    excerpt: 'purchase of mobile phones for facilitators while in the country.'
+    extraction_confidence: high
   review:
     state: unreviewed
     workflow: maker_checker_pending
@@ -4086,7 +4095,7 @@ indicators:
   added_in: 2026-12-24-briefing
 - id: IND-TXN-190
   name: 'Young recipient receives small payments from unrelated people in several places'
-  description: 'A young account holder receives small payments, reported as between $5 and $500, from multiple people who are not family and who may live in different places.'
+  description: 'A young account holder receives small payments, reported as between $5 and $500, from multiple people who are not family and who are in various Australian jurisdictions.'
   category: transaction
   severity: high
   detection_type:
@@ -4115,6 +4124,24 @@ indicators:
       of: pdf_bytes
     excerpt: 'payments from multiple people not tied to family and from various Australian jurisdictions'
     extraction_confidence: high
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: 2022-12
+    retrieved: '2027-01-01'
+    excerpt: 'The domestic self-production of child sexual exploitation material involves a victim (usually aged between 14 and 17, but can be as young as 10) performing the role of both facilitator and victim, receiving small payments from one or multiple offenders for self-generated material.'
+    extraction_confidence: high
+  - source_id: SRC-AUSTRAC
+    authority: AUSTRAC
+    source_type: fiu
+    publication: 'Combating the sexual exploitation of children for financial gain: financial crime guide'
+    url: https://www.austrac.gov.au/sites/default/files/2022-12/2022%20AUSTRAC%20Child%20Sexual%20Exploitation%20Financial%20Crime%20Guide.pdf
+    published: 2022-12
+    retrieved: '2027-01-01'
+    excerpt: 'between $5 and $500 depending on the type of material being shared'
+    extraction_confidence: high
   review:
     state: unreviewed
     workflow: maker_checker_pending
@@ -4123,8 +4150,8 @@ indicators:
     decided: null
   added_in: 2026-12-24-briefing
 - id: IND-TXN-191
-  name: 'Transfers to a higher-risk jurisdiction made late at night or early in the morning'
-  description: 'Transfers to a jurisdiction assessed as higher risk for child sexual exploitation are made late at night or early in the morning.'
+  name: 'Transactions made late at night or early in the morning'
+  description: 'Transactions are made late at night or early in the morning, signalling that the consumer may be in a different time zone.'
   category: transaction
   severity: medium
   detection_type:
@@ -4157,8 +4184,8 @@ indicators:
     decided: null
   added_in: 2026-12-24-briefing
 - id: IND-TXN-192
-  name: "Young customer's account is depleted within hours by a short run of payments"
-  description: "A teenage or young adult customer's funds fall sharply within hours, often in less than a day, during a short run of payments that then stops."
+  name: "Funds in the remitter's account run down within hours"
+  description: "Funds in the remitter's accounts diminish within a matter of hours, usually less than 24 hours."
   category: transaction
   severity: high
   detection_type:

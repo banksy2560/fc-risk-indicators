@@ -78,7 +78,8 @@ Maker/checker pending for the new typology OP-FUELSMUG, 7 new indicators (IND-BE
 
 ## 2026-12-24 retrieved-source update for the identity and child-exploitation briefings
 - Maker/checker pending for 17 new indicators and the new links on HT-OCSE, HT-SEXTORT, FR-ATO, FR-IDT and ML-MULE. See [CHANGELOG.md](CHANGELOG.md).
-- IND-TXN-191 (late-night or early-morning transfers) rests on FATF 2025. AUSTRAC's 2019 activity indicators said there is no pattern in payment timing. Confirm the indicator should stay, with that qualifier, or be withdrawn.
+- IND-TXN-191 (late-night or early-morning transactions) rests on FATF 2025, and since 2027-01-01 covers timing only. AUSTRAC's 2019 activity indicators said there is no pattern in payment timing; the sentence after it is about payments on one day, consecutive days or weeks apart, and the report does not mention time of day. Confirm the indicator should stay, with that qualifier, or be withdrawn.
+- IND-TXN-192 no longer mentions the customer's age or payments that then stop, because its FATF quote covers neither. If a reviewer wants them back, quote the FATF bullets that give them.
 - IND-TXN-190 describes a young recipient receiving payments. Confirm the wording stays victim-centred and that staff guidance on HT-OCSE is enough.
 - FATF excerpts have no snapshot hash because the PDF returned HTTP 403 to scripted download. Check them against the report before approval.
 - AIC T&I 718 was not retrieved. Do not add its value bands until the paper is read.

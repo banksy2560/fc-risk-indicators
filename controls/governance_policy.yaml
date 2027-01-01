@@ -38,7 +38,7 @@ controls:
   also_known_as:
   - Regular board MI and challenge
 - id: CTL-157
-  name: Enterprise and product risk assessment
+  name: Enterprise ML/TF and product risk assessment
   family: governance_policy
   type: governance
   implementation: process

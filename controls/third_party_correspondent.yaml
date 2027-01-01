@@ -5,7 +5,7 @@ controls:
   type: preventive
   implementation: process
   effectiveness: high
-  description: Assesses respondent banks' jurisdiction, ownership, regulation, products and AML controls
+  description: Assesses respondent banks' jurisdiction, ownership, regulation, products and AML/CTF controls
     at onboarding using questionnaires and risk rating, including counterparty bank review. It sets the
     basis for correspondent relationships.
   also_known_as:
@@ -103,8 +103,7 @@ controls:
   type: preventive
   implementation: process
   effectiveness: medium
-  description: Compares the serial payment message with the accompanying cover message so that originator,
-    beneficiary and intermediary details can be checked for consistency. It stops parties being hidden
+  description: Compares the serial payment message with the accompanying cover message so that payer, payee and intermediary details can be checked for consistency. It stops parties being hidden
     by splitting a payment chain across messages.
   also_known_as: []
 - id: CTL-112
@@ -176,13 +175,12 @@ controls:
   - Regulator register checks
   - Registration verification at onboarding
 - id: CTL-117
-  name: Gatekeeper and company service provider due diligence
+  name: Professional and company service provider due diligence
   family: third_party_correspondent
   type: preventive
   implementation: process
   effectiveness: medium
-  description: Assesses licensing, CDD standards and client mix of formation agents, lawyers and similar
-    professionals and monitors formation volumes and concentration. It targets professional enablers.
+  description: Assesses licensing, customer due diligence standards and client mix of formation agents, lawyers and similar professional service providers and monitors formation volumes and concentration. It targets professional enablers.
   also_known_as:
   - TCSP due diligence
   - CDD standard

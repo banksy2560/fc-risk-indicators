@@ -68,7 +68,7 @@ typology:
   - ref: IND-DOC-015
     legacy_id: PF-CORRESP-005
     context: Messages omit key details or show inconsistent data.
-    name_in_typology: Payments with missing, truncated or inconsistent ordering or beneficiary information
+    name_in_typology: Payments with missing, truncated or inconsistent payer or payee information
     severity_in_typology: medium
     false_positive_context: Technical limitations cause some gaps.
     controls:

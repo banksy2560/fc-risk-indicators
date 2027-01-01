@@ -3,7 +3,7 @@ typology:
   name: Cross-border mule and payment-chain laundering of fraud proceeds
   domain: fraud
   description: Proceeds of authorised-push and online fraud are moved rapidly across several mule accounts,
-    payment institutions, correspondent chains and crypto off-ramps in different jurisdictions, so that
+    payment institutions, correspondent chains and virtual asset off-ramps in different jurisdictions, so that
     recall and freezing requests lag behind the funds. Each hop can look unremarkable alone; the signal
     lies in speed, chain length, data gaps in payment messages and repeated fraud-related recalls. Complements
     ML-MULE and FR-APP, which focus on single-account and victim-side views.
@@ -65,8 +65,7 @@ typology:
     - CTL-040
     - CTL-045
   - ref: IND-DOC-015
-    context: Incoming or outgoing payment messages carry placeholder, truncated or missing originator
-      and beneficiary data, hindering alignment checks and tracing along the chain.
+    context: Incoming or outgoing payment messages carry placeholder, truncated or missing payer and payee data, hindering alignment checks and tracing along the chain.
     controls:
     - CTL-110
     - CTL-111
@@ -83,7 +82,7 @@ typology:
     - CTL-039
     - CTL-048
   - ref: IND-TXN-052
-    context: At the crypto off-ramp, proceeds are swapped through multiple assets or stablecoins in quick
+    context: At the virtual asset off-ramp, proceeds are swapped through multiple assets or stablecoins in quick
       succession before withdrawal to a new platform or wallet.
     controls:
     - CTL-145

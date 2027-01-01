@@ -6,13 +6,13 @@
 
 | Control | Name | Typologies | Indicators |
 |---|---|---|---|
-| CTL-023 | Risk-based enhanced due diligence | 47 | 211 |
+| CTL-023 | Risk-based enhanced customer due diligence | 47 | 211 |
 | CTL-042 | Profile-versus-activity deviation monitoring | 45 | 276 |
 | CTL-032 | Adverse media and enforcement screening | 42 | 137 |
 | CTL-037 | Velocity, volume and threshold rules | 42 | 261 |
 | CTL-045 | Geographic and corridor-based monitoring | 41 | 80 |
 | CTL-049 | Shared-identifier clustering and entity linkage | 37 | 78 |
-| CTL-014 | Periodic and event-driven KYC refresh | 36 | 60 |
+| CTL-014 | Periodic and trigger-based review of KYC information | 36 | 60 |
 | CTL-040 | Pass-through and rapid movement detection | 36 | 109 |
 | CTL-029 | Sanctions and restricted-party screening | 35 | 44 |
 | CTL-048 | Graph and network link analytics | 35 | 120 |
@@ -38,7 +38,7 @@
 |---|---|---|
 | IND-OWN-002 | Complex layered structure without commercial rationale | 18 |
 | IND-CUS-003 | Adverse media on customer or associates | 16 |
-| IND-GEO-018 | Counterparty or flows in higher-risk jurisdictions with weak AML controls | 15 |
+| IND-GEO-018 | Counterparty or flows in higher-risk jurisdictions with weak AML/CTF controls | 15 |
 | IND-CUS-001 | Wealth or spending inconsistent with known means | 12 |
 | IND-CPT-058 | Payments from or to unrelated third parties | 11 |
 | IND-DOC-005 | Identity document tampering or forensic failure | 11 |

@@ -4,7 +4,7 @@ typology:
   domain: fraud
   description: People who have already lost money to scams are targeted again by fake law firms, 'investigators'
     or officials who promise to recover funds, or by callers posing as police or government who direct
-    them to pay in digital assets, gift cards, precious metals handed to couriers, or international wires.
+    them to pay in virtual assets, gift cards, precious metals handed to couriers, or international transfers.
   exposure:
     channels:
     - remote_contact
@@ -61,8 +61,8 @@ typology:
       Scam Centers (FIN-2026-Alert005) (2026-09-03) <https://www.fincen.gov/system/files/2026-08/FinCEN-Alert-Scam-Centers.pdf>
       [agent-retrieved 2026-11-27]
   - ref: IND-BEH-121
-    context: The customer says police or a government agency told them to pay in crypto, gift cards, gold
-      or by overseas wire.
+    context: The customer says police or a government agency told them to pay in virtual assets, gift cards, gold
+      or by overseas transfer.
     controls:
     - CTL-068
     - CTL-170

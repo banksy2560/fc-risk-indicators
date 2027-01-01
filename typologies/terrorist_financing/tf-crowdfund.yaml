@@ -1,6 +1,6 @@
 typology:
   id: TF-CROWDFUND
-  name: Crowdfunding and Social Media Fundraising for Terrorist Financing
+  name: Crowdfunding and Social Media Fundraising for Terrorism Financing
   domain: terrorist_financing
   description: Online fundraising platforms, social media appeals and messaging channels can be used to
     solicit small donations across many jurisdictions for violent groups, often presenting as humanitarian
@@ -84,9 +84,9 @@ typology:
     - CTL-004
   - ref: IND-PRD-063
     legacy_id: TF-CROWDFUND-005
-    context: Appeal asks for crypto transfers or direct contact on encrypted channels instead of regulated
+    context: Appeal asks for virtual asset transfers or direct contact on encrypted channels instead of regulated
       payment methods.
-    false_positive_context: Crypto donations are legitimate in some communities.
+    false_positive_context: Virtual asset donations are legitimate in some communities.
     controls:
     - CTL-145
     - CTL-167

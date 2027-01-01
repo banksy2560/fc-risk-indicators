@@ -2,6 +2,13 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2027-01-02: wording aligned to AUSTRAC terms
+The library's own wording now uses AUSTRAC's current terms, because its readers are in Australia. No entry was added, removed or reviewed, and every status is unchanged.
+
+- 245 pieces of wording in 16 controls, 64 indicators and 57 typologies, 11 display labels and 4 lines of the product mapper questions. Main changes: suspicious matter report, terrorism financing, AML/CTF, virtual asset, self-hosted wallet, remittance service provider, payer and payee, KYC information, enhanced customer due diligence, trust and company service provider.
+- Not changed: IDs, file names, tag keys, quotes, source titles, `also_known_as` lists, and the 1,476 indicators added on 2027-01-01, which are AUSTRAC's own words.
+- Search finds the renamed entries by their older names, such as crypto, unhosted, MSB, SAR and EDD.
+
 ## 2027-01-01: five child-exploitation indicators brought back to their sources
 Scope: the five entries added on 2026-12-24 that the 2026-12-28 checker list marked as saying more than their quoted source. No new indicators, links or sources. Every touched entry stays `status: draft` and `review.state: unreviewed`; this was an AI check, not a human review.
 

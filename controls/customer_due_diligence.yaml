@@ -216,14 +216,12 @@ controls:
   - Source-of-wealth verification
   - Net-worth source evidence
 - id: CTL-014
-  name: Periodic and event-driven KYC refresh
+  name: Periodic and trigger-based review of KYC information
   family: customer_due_diligence
   type: preventive
   implementation: process
   effectiveness: medium
-  description: Reviews and updates customer information on a risk-based cycle and when triggers occur,
-    such as ownership change, key attribute change, adverse information or out-of-profile activity. Fresh
-    data keeps risk ratings and expected-activity baselines current.
+  description: Reviews and, where needed, updates and re-verifies KYC information on a risk-based cycle and when triggers occur, such as ownership change, key attribute change, adverse information or out-of-profile activity. Current information keeps risk ratings and expected-activity baselines up to date.
   also_known_as:
   - Enhanced due diligence and periodic KYC review
   - Outstanding-request tracking
@@ -272,7 +270,7 @@ controls:
   implementation: rule
   effectiveness: medium
   description: Alerts when an inactive account abruptly resumes activity and requires identity re-verification
-    and updated due diligence before reactivation. Dormant accounts are attractive for takeover and for
+    and updated customer due diligence before reactivation. Dormant accounts are attractive for takeover and for
     passing illicit funds.
   also_known_as:
   - Dormant reactivation alert

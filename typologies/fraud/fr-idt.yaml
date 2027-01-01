@@ -61,7 +61,7 @@ typology:
   indicators:
   - ref: IND-DOC-006
     legacy_id: FR-IDT-001
-    context: Name, address, date of birth or SSN/national ID disagree across bureaux and documents.
+    context: Name, address, date of birth or government identity number disagree across bureaux and documents.
     name_in_typology: Application data inconsistent across sources
     false_positive_context: Data entry errors and recent moves.
     controls:

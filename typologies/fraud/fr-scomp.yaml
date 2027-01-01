@@ -5,7 +5,7 @@ typology:
   description: 'Industrialised online-fraud operations (investment, romance and impersonation scams, including
     pig-butchering) run from compound-style premises, often staffed by people recruited under false pretences
     and held in forced labour. The financial footprint spans victim payments, recruited receiving accounts,
-    consolidation, crypto conversion and cash-out, plus corporate fronts and infrastructure spending that
+    consolidation, virtual asset conversion and cash-out, plus corporate fronts and infrastructure spending that
     sustain the operation. Defensive framing: this entry lists observable financial signals for institutions,
     not operating methods. See FR-ROM (victim journey) and HT-FORCEDLAB (labour exploitation) for context
     only.'
@@ -29,7 +29,7 @@ typology:
     - crypto_custody
     basis: ai_inferred
     rationale: Victims approached via social and messaging platforms; mule accounts collect and consolidate,
-      then crypto off-ramps or wires abroad.
+      then virtual asset off-ramps or transfers abroad.
     consumer:
       relevant: true
       products:
@@ -40,8 +40,7 @@ typology:
       - online_banking
       - branch
       basis: ai_inferred
-      rationale: Recruited mule everyday and savings accounts collect and consolidate scam proceeds before
-        crypto or offshore cash-out.
+      rationale: Recruited mule everyday and savings accounts collect and consolidate scam proceeds before virtual asset or offshore cash-out.
   sectors:
   - banking
   - payments
@@ -65,7 +64,7 @@ typology:
   indicators:
   - ref: IND-BEH-079
     context: Recruited or complicit account holders receive victim funds and quickly convert to stablecoins
-      or wire abroad, the core mule step in the compound payment chain.
+      or send them abroad, the core mule step in the compound payment chain.
     controls:
     - CTL-051
     - CTL-095
@@ -109,7 +108,7 @@ typology:
     - CTL-145
   - ref: IND-CPT-011
     context: Consolidated proceeds are sent to exchanges, OTC desks or platforms with weak licensing or
-      AML controls, enabling off-ramp into fiat or further layering.
+      AML/CTF controls, enabling off-ramp into fiat or further layering.
     controls:
     - CTL-149
     - CTL-147
@@ -158,7 +157,7 @@ typology:
       Toolkit to the Fraud Epidemic (2026-11-05) <https://www.fatf-gafi.org/en/publications/Methodsandtrends/combating-illicit-financial-flows-linked-to-scam-compounds.html>
       [agent-retrieved 2026-11-27]'
   - ref: IND-TXN-164
-    context: Proceeds pass through DeFi services without AML controls and come back as stablecoins that
+    context: Proceeds pass through DeFi services without AML/CTF controls and come back as stablecoins that
       are cashed out.
     controls:
     - CTL-145

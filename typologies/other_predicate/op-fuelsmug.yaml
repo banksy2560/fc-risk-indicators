@@ -20,7 +20,7 @@ typology:
     - transaction_account
     - trade_finance
     basis: ai_inferred
-    rationale: 'Business accounts of fuel traders, freight and logistics firms and shell companies receiving cross-border wires, digital-asset payments and cash deposits.'
+    rationale: 'Business accounts of fuel traders, freight and logistics firms and shell companies receiving cross-border bank transfers, virtual asset payments and cash deposits.'
     consumer:
       relevant: false
       products: []
@@ -36,7 +36,7 @@ typology:
   - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   indicators:
   - ref: IND-TYP-071
-    context: 'A domestic fuel trader receives wires for fuel purchases directly from a foreign company that has no permit to import fuel into the destination country, which the source calls highly indicative of fuel smuggling.'
+    context: 'A domestic fuel trader receives bank transfers for fuel purchases directly from a foreign company that has no permit to import fuel into the destination country, which the source calls highly indicative of fuel smuggling.'
     controls:
     - CTL-134
     - CTL-123
@@ -44,7 +44,7 @@ typology:
     references:
     - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   - ref: IND-TXN-174
-    context: 'Many large same-day wires to a major refinery or distributor for fuel exports, followed by equivalent inbound wires from an unpermitted foreign buyer or from small, newly formed oil, freight or logistics firms.'
+    context: 'Many large same-day bank transfers to a major refinery or distributor for fuel exports, followed by equivalent inbound bank transfers from an unpermitted foreign buyer or from small, newly formed oil, freight or logistics firms.'
     controls:
     - CTL-047
     - CTL-140
@@ -60,7 +60,7 @@ typology:
     references:
     - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   - ref: IND-OWN-032
-    context: 'A small, recently formed oil, freight or logistics company or sole trader shares a name with a company across the border, sends large same-day wires to fuel distributors or refineries and later receives matching international wires from other foreign companies.'
+    context: 'A small, recently formed oil, freight or logistics company or sole trader shares a name with a company across the border, sends large same-day bank transfers to fuel distributors or refineries and later receives matching international bank transfers from other foreign companies.'
     controls:
     - CTL-010
     - CTL-005
@@ -77,14 +77,14 @@ typology:
     references:
     - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   - ref: IND-TXN-166
-    context: 'Fuel trader receives digital-asset payments, especially stablecoins, from foreign companies where energy trades are normally settled by wire or standard trade finance.'
+    context: 'Fuel trader receives virtual asset payments, especially stablecoins, from foreign companies where energy trades are normally settled by bank transfer or standard trade finance.'
     controls:
     - CTL-145
     - CTL-042
     references:
     - 'FinCEN (US Treasury), FinCEN Supplemental Alert on Fuel Smuggling and Tax Evasion Schemes on the Southern Border Associated with Mexico-Based Cartels (FIN-2026-Alert003) (2026-06-30) <https://www.fincen.gov/system/files/2026-06/FinCEN-Alert-Fiscal-Fuel-Theft.pdf> [agent-retrieved 2026-12-22]'
   - ref: IND-TXN-001
-    context: 'Oil, freight or logistics company receives many large wires from across the border and immediately pays the funds on to domestic oil and gas companies, acting as a pass-through account.'
+    context: 'Oil, freight or logistics company receives many large bank transfers from across the border and immediately pays the funds on to domestic oil and gas companies, acting as a pass-through account.'
     controls:
     - CTL-040
     - CTL-048

@@ -16,7 +16,7 @@ typology:
       - correspondent_account
       - trade_finance
     basis: ai_inferred
-    rationale: "Geography-linked flows: cross-border wires, remittance and trade via high-risk jurisdictions/hubs."
+    rationale: "Geography-linked flows: cross-border transfers, remittance and trade via high-risk jurisdictions/hubs."
     consumer:
       relevant: true
       products: []

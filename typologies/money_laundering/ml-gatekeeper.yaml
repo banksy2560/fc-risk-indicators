@@ -1,6 +1,6 @@
 typology:
   id: ML-GATEKEEPER
-  name: Legal-Sector and Accountant Gatekeeper Misuse
+  name: Legal and Accounting Professional Misuse
   domain: money_laundering
   description: "Misuse of lawyers, notaries, accountants and similar professionals, witting or unwitting, to create structures, hold or move client funds, buy assets or lend credibility to transactions. Client accounts and professional privilege are used to distance funds from their source."
   exposure:

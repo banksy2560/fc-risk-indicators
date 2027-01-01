@@ -635,9 +635,8 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-DOC-015
-  name: Missing, incomplete or placeholder originator and beneficiary information
-  description: Payment messages omit, truncate or use generic placeholder data for originator or beneficiary
-    details.
+  name: Missing, incomplete or placeholder payer and payee information
+  description: Payment messages omit, truncate or use generic placeholder data for payer or payee details.
   category: document
   severity: high
   detection_type:
@@ -667,7 +666,7 @@ indicators:
   evidence_basis: ai_draft_unreviewed
   confidence: unassessed
 - id: IND-DOC-017
-  name: Dates of birth, SSN or national ID not matching authoritative records
+  name: Dates of birth or government identity numbers not matching authoritative records
   description: Authoritative checks fail or show multiple identities on one number.
   category: document
   severity: high
@@ -1498,7 +1497,7 @@ indicators:
   confidence: unassessed
 - id: IND-DOC-065
   name: Different party name between message and underlying invoice
-  description: Payment shows one remitter while documents show another.
+  description: Payment shows one payer while documents show another.
   category: document
   severity: medium
   detection_type:

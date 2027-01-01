@@ -1,1 +1,1 @@
-{"id":"IND-PRD-004","n":"Reliance on third-party CDD","ds":"Institution relies on another entity's due diligence without testing it.","s":"high","fp":"Reliance is permitted when conditions are met.","det":["kyc_review"],"cat":"product_channel"}
+{"id":"IND-PRD-004","n":"Reliance on customer identification by a third party","ds":"Institution relies on another entity's customer due diligence without testing it.","s":"high","fp":"Reliance is permitted when conditions are met.","det":["kyc_review"],"cat":"product_channel"}

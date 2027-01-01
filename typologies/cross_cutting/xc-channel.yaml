@@ -50,7 +50,7 @@ typology:
     - CTL-120
   - ref: IND-PRD-004
     legacy_id: XC-CHANNEL-003
-    context: Institution relies on another entity's due diligence without testing it.
+    context: Institution relies on another entity's customer due diligence without testing it.
     false_positive_context: Reliance is permitted when conditions are met.
     controls:
     - CTL-019

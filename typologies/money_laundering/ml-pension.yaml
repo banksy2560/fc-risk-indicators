@@ -1,6 +1,6 @@
 typology:
   id: ML-PENSION
-  name: "Pension, superannuation and retirement-account misuse"
+  name: "Superannuation, pension and retirement-account misuse"
   domain: money_laundering
   description: "Illicit funds are paid into pension, superannuation or retirement accounts, or into self-managed schemes, to give them a long-term savings label. They may later be withdrawn early, transferred overseas or invested in related assets. Sham employers and fraudulent pension-transfer or early-access schemes can also be used to launder funds or to steal retirement savings from victims."
   exposure:

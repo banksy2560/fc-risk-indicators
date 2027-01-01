@@ -65,7 +65,7 @@ typology:
   - ref: IND-TXN-004
     legacy_id: CY-NEOBANK-003
     context: Accounts act as aggregation points for third-party funds, then pay out to exchanges.
-    name_in_typology: Inbound payments from many unrelated sources, outbound to crypto or abroad
+    name_in_typology: Inbound payments from many unrelated sources, outbound to virtual assets or abroad
     false_positive_context: Freelancers and marketplace sellers.
     controls:
     - CTL-051

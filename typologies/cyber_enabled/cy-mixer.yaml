@@ -16,13 +16,13 @@ typology:
       - crypto_custody
       - onchain_defi
     basis: ai_inferred
-    rationale: "Mixers, privacy coins and chain-hopping seen at crypto platform deposits and withdrawals; often remote and anonymised access."
+    rationale: "Mixers, privacy coins and chain-hopping seen at virtual asset platform deposits and withdrawals; often remote and anonymised access."
     consumer:
       relevant: false
       products: []
       channels: []
       basis: ai_inferred
-      rationale: Mixer and chain-hopping activity occurs inside crypto platforms; no consumer bank product exposure.
+      rationale: Mixer and chain-hopping activity occurs inside virtual asset platforms; no consumer bank product exposure.
   stage:
     - layering
   sectors:
@@ -101,7 +101,7 @@ typology:
         - CTL-093
     - ref: IND-CPT-011
       legacy_id: CY-MIXER-008
-      context: Withdrawals go to addresses attributed to exchanges that lack licensing or effective AML controls.
+      context: Withdrawals go to addresses attributed to exchanges that lack licensing or effective AML/CTF controls.
       name_in_typology: Cash-out to high-risk or unregistered exchanges
       false_positive_context: Attribution errors; unlicensed status may be unknown to user.
       controls:

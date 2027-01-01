@@ -1158,7 +1158,7 @@ indicators:
   - company_registry
   - customer_records
   - wire_transfer_data
-  false_positive_notes: 'Cross-border family businesses and start-ups often share names with related firms; the concern is the name match together with large same-day fuel payments and matching inbound wires.'
+  false_positive_notes: 'Cross-border family businesses and start-ups often share names with related firms; the concern is the name match together with large same-day fuel payments and matching inbound bank transfers.'
   status: draft
   provenance: ai_drafted
   evidence_basis: regulator_typology

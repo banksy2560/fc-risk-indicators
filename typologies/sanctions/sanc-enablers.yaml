@@ -22,7 +22,7 @@ typology:
     - company_formation_services
     - correspondent_account
     basis: ai_inferred
-    rationale: Lawyers, TCSPs and brokers structuring and moving funds for designated persons; informal
+    rationale: Lawyers, trust and company service providers and brokers structuring and moving funds for designated persons; informal
       netting and barter also seen.
     consumer:
       relevant: false
@@ -46,7 +46,7 @@ typology:
     legacy_id: SANC-ENABLERS-001
     context: Same provider sets up numerous similar entities for linked beneficial owners.
     name_in_typology: Service provider incorporates many entities for related clients with shared structures
-    false_positive_context: TCSPs create many entities legitimately.
+    false_positive_context: Trust and company service providers create many entities legitimately.
     controls:
     - CTL-117
     - CTL-049
@@ -114,7 +114,7 @@ typology:
     references:
     - 'Europol, Beyond money laundering: Europol exposes the financial architecture of organised crime (EFECTA 2026, 2026-12-16) <https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime> [agent-retrieved 2026-12-21]'
   - ref: IND-TYP-038
-    context: Sanctions-evasion facilitators blend licit and illicit corporate structures, informal value transfer systems and crypto rails into a single parallel settlement flow.
+    context: Sanctions-evasion facilitators blend licit and illicit corporate structures, informal value transfer systems and virtual asset rails into a single parallel settlement flow.
     false_positive_context: Legitimate multi-rail treasury and trade-finance flows.
     controls:
     - CTL-048

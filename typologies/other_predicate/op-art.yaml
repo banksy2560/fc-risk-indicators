@@ -21,7 +21,7 @@ typology:
     - real_assets
     - safe_deposit_custody
     basis: ai_inferred
-    rationale: Art and antiquities dealers, auction houses and agents settle by wire or cash; artworks
+    rationale: Art and antiquities dealers, auction houses and agents settle by bank transfer or cash; artworks
       are stored in free ports or custody and sometimes used as loan collateral.
     consumer:
       relevant: false
@@ -75,8 +75,8 @@ typology:
   - ref: IND-TXN-021
     legacy_id: OP-ART-005
     context: Large unusual settlement.
-    name_in_typology: Cash or crypto payment for high-value works
-    false_positive_context: Some buyers like crypto.
+    name_in_typology: Cash or virtual asset payment for high-value works
+    false_positive_context: Some buyers like virtual assets.
     controls:
     - CTL-062
     - CTL-052

@@ -23,7 +23,7 @@ typology:
     products:
     - transaction_account
     basis: ai_inferred
-    rationale: Specialist networks use front-company accounts, MSBs, couriers and informal value transfer
+    rationale: Specialist networks use front-company accounts, remittance service providers, couriers and informal value transfer
       with mirror transactions across jurisdictions.
     consumer:
       relevant: true
@@ -112,7 +112,7 @@ typology:
     - CTL-097
   - ref: IND-TYP-038
     legacy_id: ML-PMLN-007
-    context: One flow touches cash, remitters, trade invoices, crypto and corporate accounts in a short
+    context: One flow touches cash, remitters, trade invoices, virtual assets and corporate accounts in a short
       time.
     false_positive_context: Complex corporate treasury flows exist.
     controls:
@@ -129,9 +129,9 @@ typology:
     - CTL-170
   - ref: IND-PRD-046
     legacy_id: ML-PMLN-009
-    context: Cash movement is blended with bank transfers via associated money service businesses.
+    context: Cash movement is blended with bank transfers via associated remittance service providers.
     name_in_typology: Frequent use of cash couriers or exchange houses alongside bank flows
-    false_positive_context: MSB use is common in some communities.
+    false_positive_context: Use of remittance services is common in some communities.
     controls:
     - CTL-024
     - CTL-055

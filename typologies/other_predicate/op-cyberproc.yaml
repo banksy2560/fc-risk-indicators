@@ -3,7 +3,7 @@ typology:
   name: Cybercrime Proceeds
   domain: other_predicate
   description: Laundering of funds from ransomware, business email compromise, investment and romance
-    scams, hacking and account takeover. Money mules, rapid cross-border transfers, crypto conversion
+    scams, hacking and account takeover. Money mules, rapid cross-border transfers, virtual asset conversion
     and cash-out services are typical.
   exposure:
     channels:
@@ -22,7 +22,7 @@ typology:
     - transaction_account
     - crypto_custody
     basis: ai_inferred
-    rationale: Scam, BEC and ransomware proceeds via mules, instant payments and crypto.
+    rationale: Scam, BEC and ransomware proceeds via mules, instant payments and virtual assets.
     consumer:
       relevant: true
       products:
@@ -52,7 +52,7 @@ typology:
   indicators:
   - ref: IND-TXN-003
     legacy_id: OP-CYBERPROC-001
-    context: Incoming payments from unrelated individuals followed by transfers abroad or to crypto.
+    context: Incoming payments from unrelated individuals followed by transfers abroad or to virtual assets.
     name_in_typology: New account receives funds from many victims then moves them out
     false_positive_context: Marketplace sellers receive many payments.
     controls:
@@ -69,7 +69,7 @@ typology:
   - ref: IND-BEH-099
     legacy_id: OP-CYBERPROC-003
     context: Scam victims transferring under pressure.
-    false_positive_context: People invest in crypto.
+    false_positive_context: People invest in virtual assets.
     controls:
     - CTL-170
     - CTL-068

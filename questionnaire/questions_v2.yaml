@@ -515,9 +515,9 @@ questions:
         maps_to: {"payment_rails": ["cash", "card", "bnpl_cash_like"]}
         note: "Cash advances are cash-like credit: cash, card and bnpl_cash_like."
       - id: Q20-B
-        label: "Cash-like transactions (e.g. gambling, money orders, crypto purchases)"
+        label: "Cash-like transactions (e.g. gambling, money orders, virtual asset purchases)"
         maps_to: {"payment_rails": ["card", "crypto_onramp_offramp", "bnpl_cash_like"]}
-        note: "Cash-like purchases map to card, crypto on/off-ramp and bnpl_cash_like."
+        note: "Cash-like purchases map to card, virtual asset on/off-ramp and bnpl_cash_like."
       - id: Q20-C
         label: "Cash advances and cash-like transactions are blocked"
         maps_to: {}
@@ -615,9 +615,9 @@ questions:
         maps_to: {"payment_rails": ["card", "bnpl_cash_like"]}
         note: "BNPL and instalment features map to card and bnpl_cash_like."
       - id: Q24-D
-        label: "Gambling, crypto exchange or other higher-risk merchants not blocked"
+        label: "Gambling, virtual asset exchange or other higher-risk merchants not blocked"
         maps_to: {"payment_rails": ["card", "crypto_onramp_offramp", "bnpl_cash_like"]}
-        note: "Higher-risk and cash-like merchants map to card, crypto and bnpl_cash_like."
+        note: "Higher-risk and cash-like merchants map to card, virtual asset on/off-ramp and bnpl_cash_like."
       - id: Q24-E
         label: "Not sure / not applicable"
         maps_to: {}

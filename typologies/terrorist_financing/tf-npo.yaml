@@ -1,6 +1,6 @@
 typology:
   id: TF-NPO
-  name: Abuse of Non-Profit Organisations and Charities for Terrorist Financing
+  name: Abuse of Non-Profit Organisations and Charities for Terrorism Financing
   domain: terrorist_financing
   description: "Terrorist groups or their supporters may exploit charities and other non-profit organisations by diverting funds, using them as cover for transfers to conflict areas, or infiltrating their governance. Most non-profits are low risk, so controls must be proportionate and avoid de-risking legitimate humanitarian work."
   exposure:
@@ -96,7 +96,7 @@ typology:
         - CTL-032
     - ref: IND-PRD-065
       legacy_id: TF-NPO-007
-      context: "Charity uses third-party agents, MVTS or cash couriers to reach recipients where regulated banking is limited, with limited visibility of the final recipient."
+      context: "Charity uses third-party agents, remittance service providers or cash couriers to reach recipients where regulated banking is limited, with limited visibility of the final recipient."
       name_in_typology: Funds routed through intermediaries or informal value transfer in conflict zones
       severity_in_typology: medium
       false_positive_context: Banking access is genuinely restricted in some crisis settings.

@@ -2,7 +2,7 @@ typology:
   id: ML-TCSP
   name: Trust and Company Service Provider Misuse
   domain: money_laundering
-  description: "Misuse of trust and company service providers, including formation agents and nominee or registered-office services, to create, administer or obscure companies and trusts used for laundering. TCSPs may be witting, negligent or exploited."
+  description: "Misuse of trust and company service providers, including formation agents and nominee or registered-office services, to create, administer or obscure companies and trusts used for laundering. Trust and company service providers may be witting, negligent or exploited."
   exposure:
     channels:
       - face_to_face_professional
@@ -40,7 +40,7 @@ typology:
   indicators:
     - ref: IND-TYP-041
       legacy_id: ML-TCSP-001
-      context: TCSP forms large numbers of entities with little client information.
+      context: A trust and company service provider forms large numbers of entities with little client information.
       false_positive_context: Formation agents serve volume clients.
       controls:
         - CTL-117
@@ -57,7 +57,7 @@ typology:
         - CTL-006
     - ref: IND-CUS-042
       legacy_id: ML-TCSP-003
-      context: Client business introduced through TCSP with no face-to-face contact and little data.
+      context: Client business introduced through a trust and company service provider with no face-to-face contact and little data.
       false_positive_context: Remote introductions are common.
       controls:
         - CTL-019
@@ -88,14 +88,14 @@ typology:
         - CTL-014
     - ref: IND-CPT-040
       legacy_id: ML-TCSP-007
-      context: TCSP is signatory or conduit for client funds.
+      context: A trust and company service provider is signatory or conduit for client funds.
       false_positive_context: Administration services.
       controls:
         - CTL-018
         - CTL-118
     - ref: IND-BEH-001
       legacy_id: ML-TCSP-008
-      context: TCSP resists or delays beneficial ownership details.
+      context: A trust and company service provider resists or delays beneficial ownership details.
       name_in_typology: Reluctance to provide beneficial owner information
       false_positive_context: Confidentiality concerns.
       controls:

@@ -106,7 +106,7 @@ typology:
     - CTL-175
   - ref: IND-BEH-037
     legacy_id: XC-INSTITUTIONAL-010
-    context: Reports are filed late, are thin in content or the volume is out of line with peers.
+    context: Suspicious matter reports are submitted late, are thin in content or the volume is out of line with peers.
     false_positive_context: Volumes depend on portfolio.
     controls:
     - CTL-099

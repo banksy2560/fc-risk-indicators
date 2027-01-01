@@ -18,7 +18,7 @@ typology:
       - transaction_account
       - trade_finance
     basis: ai_inferred
-    rationale: "Front import-export businesses, payments to officials and ground-level cash; sales advertised on social media and marketplaces with app/crypto payments."
+    rationale: "Front import-export businesses, payments to officials and ground-level cash; sales advertised on social media and marketplaces with app or virtual asset payments."
     consumer:
       relevant: false
       products: []

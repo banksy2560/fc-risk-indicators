@@ -394,13 +394,12 @@ controls:
   - Deliverables evidence check
   - Invoice description analytics
 - id: CTL-061
-  name: Unlicensed money transfer detection
+  name: Unregistered remittance detection
   family: transaction_monitoring
   type: detective
   implementation: model
   effectiveness: medium
-  description: Detects remitter-like activity, pooled flows and informal channel use on accounts not authorised
-    for money transfer. It finds unregistered MVTS operators and hawala-type settlement.
+  description: Detects remitter-like activity, pooled flows and informal channel use on accounts not authorised for money transfer. It finds unregistered remittance service providers and hawala-type settlement.
   also_known_as:
   - Unregistered MVTS detection model
   - Remitter profile checks

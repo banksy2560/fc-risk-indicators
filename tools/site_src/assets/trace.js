@@ -29,13 +29,15 @@ function corpus(X) {
 FC.loadText = () => texts || (texts = FC.getJSON('/data/search.json').then(d => {
   ['T', 'I', 'C'].forEach(g => d[g].forEach(row => { const o = byId[row[0]]; if (!o) return; o.text = row[2] + (row[3] ? ' ' + row[3] : ''); const s = stems(o.text); o.set = new Set(s); o.run = ' ' + s.join(' ') + ' '; }));
 }).catch(() => { texts = null; }));
-/* exact ID, then ID prefix, name starts with, name contains, every word in the name, then the description */
+/* exact ID, then ID prefix, name starts with, name contains, every word in the name, then a similar word, then the description */
+const alike = (d, t) => (same[t] || []).some(x => d.hay.has(x[0]));
 function score(d, ql, toks, ts) {
   if (d.idL === ql) return 1000;
   if (ql.length >= 3 && /\d|-/.test(ql) && d.idL.startsWith(ql)) return 900;
   if (d.nameL.startsWith(ql)) return 800;
   if (d.nameL.includes(ql)) return 700;
   if (toks.every((t, n) => d.hayL.includes(t) || d.hay.has(ts[n]))) return 600;
+  if (toks.every((t, n) => d.hayL.includes(t) || d.hay.has(ts[n]) || alike(d, ts[n]))) return 500;
   if (d.set.size && toks.every((t, n) => d.hayL.includes(t) || d.hay.has(ts[n]) || d.set.has(ts[n]))) return 300 + (d.run.includes(' ' + ts.join(' ') + ' ') ? 50 : 0);
   return 0;
 }

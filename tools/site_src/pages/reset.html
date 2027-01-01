@@ -1,0 +1,37 @@
+<!--
+title: Reset your password | FC Risk Indicators
+description: Get a link to choose a new password for FC Risk Indicators.
+nav: none
+noindex: yes
+signedout: yes
+styles: auth.css
+scripts: auth.js
+-->
+<div class="wrap auth">
+<div class="authbox">
+<div id="ask">
+<h1 class="pagetitle">Reset your password</h1>
+<p class="lede">Enter your email and we’ll send you a link to choose a new one.</p>
+<form method="post" action="/api/auth/reset-request" data-auth="reset-request" novalidate>
+ <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+ <p class="autherr" role="alert"></p>
+ <button class="btn pri" type="submit">Send the link</button>
+</form>
+</div>
+<div id="sent" tabindex="-1" hidden>
+<h1 class="pagetitle">Check your email</h1>
+<p class="lede">If that address has an account, a link to choose a new password is on its way.</p>
+</div>
+<div id="choose" hidden>
+<h1 class="pagetitle">Choose a new password</h1>
+<p class="lede">You’ll be signed out everywhere else.</p>
+<form method="post" action="/api/auth/reset" data-auth="reset" novalidate>
+ <div class="field"><label for="password">New password</label><input type="password" id="password" name="password" autocomplete="new-password" minlength="10" aria-describedby="pw-help" required><p class="caption" id="pw-help">At least 10 characters.</p></div>
+ <label class="chk"><input type="checkbox" data-show> Show password</label>
+ <p class="autherr" role="alert"></p>
+ <button class="btn pri" type="submit">Save password</button>
+</form>
+</div>
+<nav class="authlinks" aria-label="Account help"><a href="/login">Back to sign in</a></nav>
+</div>
+{{GATE}}</div>

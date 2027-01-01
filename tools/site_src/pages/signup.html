@@ -1,0 +1,25 @@
+<!--
+title: Create an account | FC Risk Indicators
+description: Create an account to open FC Risk Indicators, a catalogue that links financial crime typologies to red flags and controls.
+nav: none
+noindex: yes
+signedout: yes
+styles: auth.css
+scripts: auth.js
+-->
+<div class="wrap auth">
+<div class="authbox">
+<h1 class="pagetitle">Create an account</h1>
+<form method="post" action="/api/auth/signup" data-auth="signup" novalidate>
+ <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" maxlength="100" required></div>
+ <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+ <div class="field"><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="new-password" minlength="10" aria-describedby="pw-help" required><p class="caption" id="pw-help">At least 10 characters.</p></div>
+ <label class="chk"><input type="checkbox" data-show> Show password</label>
+ <p class="autherr" id="err" role="alert"></p>
+ <button class="btn pri" type="submit">Create account</button>
+</form>
+<p class="caption authkeep">The site keeps your name, your email address and the times you sign in, so its owner can see who uses it. WorkOS, a sign-in service, stores them and sends the emails.</p>
+<nav class="authlinks" aria-label="Account help"><a href="/login" data-keep>I already have an account</a></nav>
+<noscript><p class="notice">Creating an account needs JavaScript. Turn it on in your browser, then load this page again.</p></noscript>
+</div>
+{{GATE}}</div>

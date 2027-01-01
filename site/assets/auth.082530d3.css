@@ -1,0 +1,48 @@
+/* The sign-in pages and the account page. Tokens and shared components are in app.css. */
+.at-signin .top nav,.at-signin .menu,.at-signin .foot-links a[href^="/"],.at-signin .banner a{display:none!important}
+.field input:not([type=checkbox]){background-color:var(--panel);border:var(--hair) solid var(--rule-strong);border-radius:var(--radius);padding:var(--s-2) var(--s-4);min-height:var(--tap);width:100%;font-size:var(--t-body);line-height:var(--l-body);transition:border-color var(--d-fast) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.field input:not([type=checkbox]):hover{border-color:var(--ink-3)}}
+.field input:not([type=checkbox]):focus-visible{border-color:var(--accent)}
+.field input[aria-invalid=true]{border-color:var(--warn)}
+#code{font-variant-numeric:tabular-nums}
+.auth{display:grid;gap:var(--s-6);padding-top:var(--s-6)}
+.authbox{width:100%;max-width:26rem;min-width:0}
+.auth .lede{margin-bottom:var(--s-5)}
+.auth form{display:grid;gap:var(--s-4);margin-top:var(--s-5)}
+.auth .lede+form{margin-top:0}
+.auth .chk{margin-top:calc(-1 * var(--s-2));width:fit-content}
+.auth .btn.pri{width:100%}
+.autherr{color:var(--warn);font-weight:var(--w-strong)}
+.autherr:empty{display:none}
+.authnote{color:var(--ink-2)}
+.authlinks{display:flex;flex-wrap:wrap;gap:0 var(--s-5);margin-top:var(--s-4)}
+.authlinks a{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:var(--w-strong)}
+.authkeep{margin-top:var(--s-4)}
+.gate{display:none;width:100%;height:auto}
+.gate-posts{fill:none;stroke:var(--rule-strong);stroke-width:2}
+
+.account{padding-top:var(--s-6)}
+.acc-head{max-width:var(--measure)}
+.acc-head .lede{margin-bottom:var(--s-4)}
+.acc-head .lede span{display:block}
+.acc-head .acts{margin-bottom:var(--s-4)}
+.people{margin-top:var(--s-7)}
+.people h2{font-weight:var(--w-head);font-size:var(--t-title2);line-height:var(--l-title2);letter-spacing:var(--tr-head)}
+.peoplelist{margin-top:var(--s-4);background:var(--panel);border:var(--hair) solid var(--rule);border-radius:var(--radius-lg);padding:0 var(--s-4)}
+.person{display:grid;gap:var(--s-2) var(--s-5);padding:var(--s-4) 0;border-top:var(--hair) solid var(--rule)}
+.person:first-child{border-top:0}
+.person>div{min-width:0}
+.pname{font-weight:var(--w-strong)}
+.pmail{color:var(--ink-2)}
+.person .times{margin:0;color:var(--ink-2);font-size:var(--t-footnote);line-height:var(--l-footnote)}
+.person .times li{padding:var(--s-1) 0}
+.person .btn{justify-self:start;align-self:start}
+@media (width>=840px){
+  .at-signin .themepick{grid-column:3}
+  .person .btn{justify-self:end}
+  .auth{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-7);align-items:start;padding-top:var(--s-7)}
+  .gate{display:block}
+  .person{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 9rem}
+}
+@media (width<840px){.at-signin .themepick{margin-right:calc(-1 * var(--s-3))}}
+@media (width>=1200px){.peoplelist{padding:0 var(--s-5)}}

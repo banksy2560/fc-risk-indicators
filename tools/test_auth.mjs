@@ -14,7 +14,7 @@ const listen = (server, port = 0) => new Promise(done => server.listen(port, '12
 const readBody = async req => { const parts = []; for await (const p of req) parts.push(p); return Buffer.concat(parts); };
 
 /* ---------- a stand-in for WorkOS ---------- */
-export const fake = { users: new Map(), events: [], pending: new Map(), resets: new Map(), down: false, calls: 0, n: 0 };
+export const fake = { users: new Map(), events: [], pending: new Map(), resets: new Map(), down: false, lacks: '', calls: 0, n: 0 };
 export function addUser(fields) {
   const id = 'user_' + String(++fake.n).padStart(4, '0');
   const user = { object: 'user', id, email_verified: false, metadata: {}, last_sign_in_at: null, created_at: new Date().toISOString(), ...fields };
@@ -88,7 +88,8 @@ function service(method, url, body) {
 const workosServer = http.createServer(async (req, res) => {
   fake.calls++;
   const raw = await readBody(req);
-  const [status, body] = fake.down ? [500, {}] : req.headers.authorization !== 'Bearer test-key' ? [401, {}] : service(req.method, new URL(req.url, 'http://x'), raw.length ? JSON.parse(raw) : {});
+  const [status, body] = fake.down ? [500, {}] : req.headers.authorization !== 'Bearer test-key' ? [401, {}] :
+    fake.lacks ? [403, { code: 'insufficient_scope', message: 'This API key needs the ' + fake.lacks + ' scope.', required_scope: fake.lacks }] : service(req.method, new URL(req.url, 'http://x'), raw.length ? JSON.parse(raw) : {});
   res.writeHead(status, { 'Content-Type': 'application/json' }).end(JSON.stringify(body));
 });
 
@@ -313,6 +314,19 @@ if (process.argv.includes('--serve')) {
         ['signup', { name: 'New', email: 'new-key@example.com', password: PASS }]];
       for (const [action, body] of people) assert.equal((await post(action, body)).status, 503, action);
     } finally { process.env.WORKOS_API_KEY = 'test-key'; }
+  });
+
+  test('if the key lacks a permission it is an outage, and the log names the permission', async t => {
+    const lines = []; t.mock.method(console, 'error', (...a) => lines.push(a.join(' ')));
+    const secret = 'a-password-to-look-for';
+    for (const [lacks, action, body] of [['authn:write', 'login', { email: 'sam@example.com', password: secret }],
+      ['user_creds:write', 'signup', { name: 'New', email: 'new-scope@example.com', password: secret }],
+      ['user_creds:write', 'reset-request', { email: 'sam@example.com' }], ['authn:write', 'reset', { token: 'reset-x', password: secret }]]) {
+      fake.lacks = lacks;
+      try { assert.equal((await post(action, body)).status, 503, action); } finally { fake.lacks = ''; }
+      assert.match(lines.pop(), new RegExp('insufficient_scope ' + lacks));
+    }
+    assert.doesNotMatch(lines.join(), /@example|a-password|test-key/);
   });
 
   test('a page load asks the service once, not once a file', async () => {

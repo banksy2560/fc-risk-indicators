@@ -56,17 +56,17 @@ def free_port():
         return sock.getsockname()[1]
 
 
-def wait_http(url, process, what):
-    deadline = time.time() + 20
+def wait_http(url, process, what, seconds=20):
+    deadline = time.time() + seconds
     while time.time() < deadline:
         if process.poll() is not None:
             sys.exit(f"{what} stopped before it was ready (exit {process.returncode})")
         try:
             urllib.request.urlopen(url, timeout=2).close()
-            return
+            return True
         except (urllib.error.URLError, OSError):
             time.sleep(0.2)
-    sys.exit(f"{what} did not start")
+    return False
 
 
 class Page:
@@ -451,14 +451,28 @@ def main():
             base = f"http://127.0.0.1:{port}"
             running.append(subprocess.Popen([sys.executable, str(ROOT / "tools" / "serve_site.py"), str(port)],
                                             stderr=subprocess.DEVNULL))
-            wait_http(base + "/", running[-1], "the local server")
-        port = free_port()
-        command = [chrome_path(), "--headless=new", f"--remote-debugging-port={port}",
-                   f"--user-data-dir={profile.name}", "--no-first-run", "--no-default-browser-check", "--hide-scrollbars"]
+            if not wait_http(base + "/", running[-1], "the local server"):
+                sys.exit("the local server did not start")
+        command = [chrome_path(), "--headless=new",
+                   f"--user-data-dir={profile.name}", "--no-first-run", "--no-default-browser-check", "--hide-scrollbars",
+                   "--disable-dev-shm-usage"]
         if hasattr(os, "geteuid") and os.geteuid() == 0:
             command.append("--no-sandbox")  # Chrome refuses to start as root without it (containers)
-        running.append(subprocess.Popen(command + ["about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
-        wait_http(f"http://127.0.0.1:{port}/json/version", running[-1], "Chrome")
+        chrome = None
+        for attempt in range(2):
+            port = free_port()
+            chrome = subprocess.Popen(command + [f"--remote-debugging-port={port}", "about:blank"],
+                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            running.append(chrome)
+            if wait_http(f"http://127.0.0.1:{port}/json/version", chrome, "Chrome", seconds=45):
+                break
+            chrome.terminate()
+            try:
+                chrome.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                chrome.kill()
+            if attempt == 1:
+                sys.exit("Chrome did not start")
         for size in (size for size in SIZES if args.only in (None, size[0])):
             checks = Checks(Page(port, base, size), args.shots)
             try:

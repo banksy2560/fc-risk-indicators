@@ -24,8 +24,10 @@ Find the first id that is free on **every** branch, because unmerged work may al
 
 ```
 git fetch origin '+refs/heads/*:refs/remotes/origin/*'
-git grep -hoE '\b(IND-[A-Z]{3}|CTL)-[0-9]{3}\b' $(git for-each-ref --format='%(refname)' refs/heads refs/remotes) -- indicators controls typologies CHANGELOG.md | sort -u | awk -F- '{n=$NF+0; p=$0; sub(/-[0-9]+$/,"",p); if(n>m[p]) m[p]=n} END{for(p in m) printf "%s-%03d\n",p,m[p]+1}' | sort
+python3 tools/next_catalogue_ids.py .
 ```
+
+Serial numbers are compared numerically. New ids below 1000 keep three-digit zero padding; from 1000 upward there is no padding.
 
 It reads the change log too, so an id that was removed is never used again.
 

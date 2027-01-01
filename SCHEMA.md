@@ -3,12 +3,14 @@
 Every concept is defined **once** and linked many times:
 
 ```
-controls/<family>.yaml        canonical controls          CTL-###
-indicators/<category>.yaml    canonical indicators        IND-<CAT>-###
+controls/<family>.yaml        canonical controls          CTL-<n>
+indicators/<category>.yaml    canonical indicators        IND-<CAT>-<n>
 typologies/<domain>/*.yaml    typologies; each links to canonical indicators and,
                               per link, to the controls used in that typology
 build/                        GENERATED reverse views (never edit by hand)
 ```
+
+Serial `<n>` is a decimal integer compared numerically, not as text. New ids use three-digit zero padding below 1000 (for example `IND-TXN-017`); from 1000 upward there is no padding (for example `IND-TXN-1000`). Removed ids recorded in `CHANGELOG.md` are never reused.
 
 Many-to-many: one control serves many indicators and typologies; one indicator appears in many typologies.
 To add a control or indicator that already exists in spirit, **link the existing one**. `tools/validate.py` warns on near-duplicate names.

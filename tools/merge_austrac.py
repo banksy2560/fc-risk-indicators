@@ -27,6 +27,11 @@ from pathlib import Path
 
 import yaml
 
+_SCRIPT = Path(__file__).resolve().parent
+if str(_SCRIPT) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT))
+from catalogue_ids import format_catalogue_id, max_serial_in_text  # noqa: E402
+
 ADDED_IN = "2027-01-01-austrac"
 RETRIEVED = "2027-01-01"
 SOURCE_ID = "SRC-AUSTRAC"
@@ -402,14 +407,12 @@ def split_indicator_file(text: str) -> tuple[str, list[tuple[str, str]]]:
 
 def next_ids(root: Path) -> dict[str, int]:
     nxt = {}
-    for cat, prefix in CAT_PREFIX.items():
+    changelog = (root / "CHANGELOG.md").read_text(encoding="utf-8") if (root / "CHANGELOG.md").exists() else ""
+    for _cat, prefix in CAT_PREFIX.items():
         mx = 0
         for path in (root / "indicators").glob("*.yaml"):
-            for m in re.finditer(rf"\b{prefix}-(\d+)\b", path.read_text(encoding="utf-8")):
-                mx = max(mx, int(m.group(1)))
-        changelog = (root / "CHANGELOG.md").read_text(encoding="utf-8") if (root / "CHANGELOG.md").exists() else ""
-        for m in re.finditer(rf"\b{prefix}-(\d+)\b", changelog):
-            mx = max(mx, int(m.group(1)))
+            mx = max(mx, max_serial_in_text(path.read_text(encoding="utf-8"), prefix))
+        mx = max(mx, max_serial_in_text(changelog, prefix))
         nxt[prefix] = mx + 1
     return nxt
 
@@ -956,7 +959,7 @@ def main() -> int:
             continue
 
         prefix = CAT_PREFIX[category]
-        iid = f"{prefix}-{ids[prefix]:03d}"
+        iid = format_catalogue_id(prefix, ids[prefix])
         ids[prefix] += 1
         name = make_name(item["indicator"], used_names)
         ind = new_indicator(iid, item, category, name)

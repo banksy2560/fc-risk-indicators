@@ -26,6 +26,7 @@ The extract covers AUSTRAC and Fintel Alliance publications from 2019 to 2026, i
 controls/<family>.yaml        # canonical controls, each defined once
 indicators/<category>.yaml    # canonical indicators, each defined once
 typologies/<domain>/*.yaml    # typologies linking to indicators + controls
+fines/largest.yaml            # draft ranking of large financial-crime fines, shown at /fines
 sources/registry.yaml         # public authoritative sources and publications scanned
 ingest/seen.json              # hash of each publication already seen, and when
 ingest/new/                   # genuinely new items from a weekly ingest run

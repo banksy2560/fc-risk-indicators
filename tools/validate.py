@@ -102,7 +102,64 @@ def main(root, strict):
         for (a, ta), (b, tb) in itertools.combinations(names, 2):
             if ta and tb and len(ta & tb) / len(ta | tb) >= 0.85:
                 warns.append(f"possible duplicate {label}s: {a} / {b}")
-    print(f"typologies={n_typ} indicators(canonical)={len(inds)} links={n_link} controls(canonical)={len(ctls)} errors={len(errs)} warnings={len(warns)}")
+    fines_path = pathlib.Path(root) / "fines" / "largest.yaml"
+    n_fines = 0
+    if not fines_path.exists():
+        errs.append("fines/largest.yaml missing")
+    else:
+        try:
+            fines = yaml.safe_load(fines_path.read_text())
+        except Exception as e:
+            print(f"PARSE ERROR {fines_path}: {e}"); sys.exit(1)
+        if not isinstance(fines, dict):
+            errs.append("fines/largest.yaml: expected a mapping")
+            fines = {}
+        if fines.get("status") != "draft":
+            errs.append("fines/largest.yaml: status must be draft")
+        method = fines.get("methodology") or {}
+        for k in ("scope", "amount_rule", "fx_rule", "fx_source", "fx_source_url", "retrieved"):
+            if not method.get(k):
+                errs.append(f"fines/largest.yaml: methodology missing {k}")
+        cases = fines.get("cases") or []
+        n_fines = len(cases)
+        if n_fines != 15:
+            errs.append(f"fines/largest.yaml: expected 15 cases, found {n_fines}")
+        seen_ids, prev_aud = set(), None
+        quals = {"exact", "more_than", "approximately"}
+        for i, c in enumerate(cases, 1):
+            cid = c.get("id") or f"case {i}"
+            if c.get("rank") != i:
+                errs.append(f"{cid}: rank must be {i}")
+            if cid in seen_ids:
+                errs.append(f"duplicate fines id {cid}")
+            seen_ids.add(cid)
+            for k in ("entity", "country", "year", "announced", "crime_type", "ranking_amount",
+                      "ranking_currency", "ranking_qualifier", "original_display", "amount_aud",
+                      "fx_rate", "fx_pair", "fx_date", "summary", "sources", "components", "regulators"):
+                if c.get(k) in (None, "", []):
+                    errs.append(f"{cid}: missing {k}")
+            if c.get("ranking_qualifier") not in quals:
+                errs.append(f"{cid}: bad ranking_qualifier")
+            if c.get("typology") and c["typology"] not in tids:
+                errs.append(f"{cid}: unknown typology {c['typology']}")
+            try:
+                expect = float(c["ranking_amount"]) / float(c["fx_rate"])
+                if abs(expect - float(c["amount_aud"])) > 0.02:
+                    errs.append(f"{cid}: amount_aud {c['amount_aud']} does not match ranking_amount / fx_rate ({expect:.2f})")
+            except (TypeError, ValueError, ZeroDivisionError, KeyError):
+                errs.append(f"{cid}: ranking_amount, fx_rate and amount_aud must be numbers")
+                expect = None
+            if expect is not None:
+                if prev_aud is not None and expect > prev_aud + 0.02:
+                    errs.append(f"{cid}: AUD amount is out of rank order")
+                prev_aud = expect
+            for s in c.get("sources") or []:
+                url = (s or {}).get("url", "")
+                if not str(url).startswith("https://"):
+                    errs.append(f"{cid}: source URL must be https")
+                if not (s or {}).get("title"):
+                    errs.append(f"{cid}: source missing title")
+    print(f"typologies={n_typ} indicators(canonical)={len(inds)} links={n_link} controls(canonical)={len(ctls)} fines={n_fines} errors={len(errs)} warnings={len(warns)}")
     for m in errs: print(" ERROR:", m)
     for m in warns[:40]: print(" warn:", m)
     sys.exit(1 if errs or (strict and warns) else 0)

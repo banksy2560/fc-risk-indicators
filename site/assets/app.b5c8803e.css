@@ -644,6 +644,32 @@ html.js .top.menu-open nav{animation:dropin var(--d-base) var(--ease-out)}
 :root[data-motion="off"] *,:root[data-motion="off"] *::before,:root[data-motion="off"] *::after,
 :root[data-input="kbd"] *,:root[data-input="kbd"] *::before,:root[data-input="kbd"] *::after{animation:none!important;transition:none!important}
 
+/* ---------- fines ---------- */
+.fn-page{padding-bottom:var(--s-8)}
+.fn-method{margin:0 0 var(--s-6);max-width:var(--measure)}
+.fn-method p{margin:0 0 var(--s-4);color:var(--ink-2)}
+.fn-list{display:grid;gap:var(--s-4)}
+.fn-card{background:var(--panel);border:var(--hair) solid var(--rule);border-radius:var(--radius-lg);padding:var(--s-4)}
+.fn-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s-3) var(--s-4);align-items:start}
+.fn-rank{margin:0;font-weight:var(--w-head);font-size:var(--t-title2);line-height:var(--l-title2);letter-spacing:var(--tr-head);font-variant-numeric:tabular-nums}
+.fn-card h2{margin:0;font-size:var(--t-title3);line-height:var(--l-title3)}
+.fn-meta,.fn-orig{margin:var(--s-1) 0 0;color:var(--ink-2);font-size:var(--t-footnote);line-height:var(--l-footnote)}
+.fn-aud{grid-column:1/-1;margin:0;font-weight:var(--w-head);font-size:var(--t-title2);line-height:var(--l-title2);letter-spacing:var(--tr-head);font-variant-numeric:tabular-nums}
+.fn-bar{margin:var(--s-3) 0;height:8px;background:var(--panel-2);border-radius:var(--radius-sm);overflow:hidden}
+.fn-bar svg{display:block;width:100%;height:8px}
+.fn-bar rect{fill:var(--accent)}
+.fn-card>p{margin:var(--s-3) 0 0}
+.fn-typ{margin:var(--s-3) 0 0}
+.fn-typ a,.fn-src a,.fn-method a{display:inline-flex;align-items:center;min-height:var(--tap)}
+.fn-card details{margin-top:var(--s-3)}
+.fn-card summary{min-height:var(--tap);display:flex;align-items:center;font-weight:var(--w-strong);cursor:pointer}
+.fn-card details ul{margin:var(--s-2) 0 0}
+@media (width>=840px){
+  .fn-card{padding:var(--s-5)}
+  .fn-top{grid-template-columns:auto minmax(0,1fr) auto}
+  .fn-aud{grid-column:auto;text-align:right}
+}
+
 /* ---------- preferences and print ---------- */
 @media (prefers-contrast:more){
   :root{--ink-3:light-dark(#33243f,#efe4f3);--ink-2:light-dark(#1f1229,#fdf7fb);--rule:light-dark(#75667f,#8f7d9c);--line:light-dark(#5a4a65,#b5a5bf);--rule-strong:light-dark(#33243f,#efe4f3);--plate:var(--bg)}

@@ -6,6 +6,7 @@ Static pages behind a sign-in, with no framework and no build step on the host. 
 - `/browse` Catalogue: the same flow, narrowed to what the address says. A domain shows its typologies; a typology shows its red flags and their controls; a red flag or a control shows every typology it belongs to. Pick a name to light its streams and read its details beside the flow, or in a sheet on a phone or tablet. On a phone a small flow stays at the top and follows the red flag being read. "Consumer bank view" (product and channel) narrows it. Copy link and CSV export act on what is displayed. The width of a stream counts links in the draft, never risk, and every flow says so.
 - `/product` Product mapper (consumer bank): pick one of 7 products, tick the channels (4), answer only the questions that apply, and see typologies as Strong / Possible / Base fit (specificity of fit, not risk). A flow shows how each typology got into the pack: product, channel, fit, domain. Also a 7 x 4 product-by-channel grid, manual include/exclude, "Follow the flow", and a product pack CSV. Everything runs in the browser; state lives in the URL hash and `localStorage`. A fresh visit without a hash starts blank and offers Resume / Forget for the saved answers.
 - `/about` status, how linking works, how the mapper works and its limits, citation tags, licences.
+- `/fines` draft ranking of large financial-crime fines, in Australian dollars and the original currency, with the exchange-rate method and a primary source for each case.
 
 Old routes redirect (see `vercel.json`): `/typologies`, `/indicators`, `/controls`, `/explorer`, `/relationships`, `/coverage` go to `/browse`; the hash is kept, so `/controls#CTL-012` lands on `/browse#CTL-012`. Shared catalogue links that still use `/` (`/#ML-MULE`, `/?…`) are forwarded to `/browse` by the front page, with the hash and query unchanged. The catalogue writes its state in the hash on `/browse`, and Copy link uses that path.
 
@@ -40,7 +41,7 @@ python3 tools/check_site.py          # uses the site in Chrome at phone and desk
 - `assets/<name>.<hash>.<ext>` content-hashed copies of `tools/site_src/assets/*`.
 - `*.html` assembled from `tools/site_src/layout.html` and `tools/site_src/pages/*.html`. `flow-app.html` and `typology-list.html` are shared by `/` and `/browse`. A page can name its own `scripts`, `styles` and `head` scripts in the comment at its top.
 - `proxy.js`, `api/` and `package.json` the sign-in gate and accounts. Written by hand here, not generated. See [Accounts](#accounts).
-- `sitemap.xml` the main pages (`/`, `/browse`, `/product`, `/about`).
+- `sitemap.xml` the main pages (`/`, `/browse`, `/product`, `/about`, `/fines`).
 The build prints the size of each data file. It fails on any unresolved link, any tag value not in `vocab.yaml` (including `consumer_scope`), a question mapping outside its allowed dimensions, or a bad profile. Edit sources in `tools/site_src/`, never the generated files.
 
 ## Caching

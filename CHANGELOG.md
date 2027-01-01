@@ -2,6 +2,9 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2027-01-01: draft page of large financial crime fines
+Added `/fines`, a draft and unverified ranking of 15 large financial-crime resolutions. Amounts are taken from the cited regulator, prosecutor or court releases, converted to Australian dollars at the Reserve Bank of Australia rate on the announcement date, and ranked by that AUD figure. The page is not a catalogue entry and no typology, indicator or control was changed.
+
 ## 2027-01-02: wording aligned to AUSTRAC terms
 The library's own wording now uses AUSTRAC's current terms, because its readers are in Australia. No entry was added, removed or reviewed, and every status is unchanged.
 

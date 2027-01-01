@@ -2,6 +2,20 @@
 
 All content is AI-drafted and unreviewed unless a human has marked it `sme_reviewed`. Each scan is one "model run" in the sense of [docs/architecture.md](docs/architecture.md).
 
+## 2027-01-01: five child-exploitation indicators brought back to their sources
+Scope: the five entries added on 2026-12-24 that the 2026-12-28 checker list marked as saying more than their quoted source. No new indicators, links or sources. Every touched entry stays `status: draft` and `review.state: unreviewed`; this was an AI check, not a human review.
+
+Quotes added from the AUSTRAC 2022 guide, already cited on each entry
+- IND-PRD-076: the low-value, high-frequency digital technology bullet is now quoted. The description keeps AUSTRAC's qualifier, products "that present a risk for child sexual exploitation".
+- IND-TXN-189: the mobile phone bullet is now quoted. "Other people" is now "facilitators", as AUSTRAC has it.
+- IND-TXN-190: the passage on the victim's age and small payments, and the $5 to $500 range, are now quoted. "May live in different places" is now "various Australian jurisdictions".
+
+Narrowed to the FATF quote already on the entry
+- IND-TXN-191: removed "to a higher-risk jurisdiction", which FATF's line does not say. Added its reason, that the consumer may be in a different time zone.
+- IND-TXN-192: removed the customer's age and "a short run of payments that then stops". The quote covers only funds running down within hours, and the 2026-12-28 check found the rest in separate FATF bullets.
+
+Not opened: the FATF 2025 report refused the page reader on 2027-01-01, so its two quotes were not checked again. They were last read on 2026-12-28. The new AUSTRAC quotes were read through a web reader, so they carry no snapshot hash.
+
 ## 2027-01-01: AUSTRAC / Fintel Alliance indicator extract (draft)
 Machine-extracted, unverified. Mapped by `tools/merge_austrac.py` from 2,224 AFI rows. All new or updated entries stay `status: draft` and `review.state: unreviewed`. Citations are tagged `[unverified]`. No snapshot hashes: the extract did not include source bytes.
 

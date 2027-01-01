@@ -1396,8 +1396,8 @@ IND-TXN-187,Low-value test payment or remittance,transaction,medium,3,FR-ATO;FR-
 IND-TXN-188,Payments to the same overseas recipient continuing over months or years,transaction,medium,1,HT-OCSE
 IND-TXN-189,"SIM, telecom or phone purchases in a higher-risk country",transaction,medium,1,HT-OCSE
 IND-TXN-190,Young recipient receives small payments from unrelated people in several places,transaction,high,1,HT-OCSE
-IND-TXN-191,Transfers to a higher-risk jurisdiction made late at night or early in the morning,transaction,medium,1,HT-OCSE
-IND-TXN-192,Young customer's account is depleted within hours by a short run of payments,transaction,high,1,HT-SEXTORT
+IND-TXN-191,Transactions made late at night or early in the morning,transaction,medium,1,HT-OCSE
+IND-TXN-192,Funds in the remitter's account run down within hours,transaction,high,1,HT-SEXTORT
 IND-TXN-193,Commercially unreasonable transfer of property formerly held by a designated person,transaction,high,1,SANC-OWNERSHIP
 IND-TXN-194,Payment to a sanctioned state for safe passage through a strait,transaction,high,1,SANC-OILCAP
 IND-TXN-195,Transfer the majority of funds received for payment of labour hire services to the network,transaction,medium,1,TX-PHOENIX
